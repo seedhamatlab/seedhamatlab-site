@@ -22,6 +22,13 @@ const SITE = {
   cfAnalytics: "",
 };
 
+const HELP_URLS = {
+  cyber: "https://cybercrime.gov.in",
+  bank: "https://cms.rbi.org.in",
+  consumer: "https://consumerhelpline.gov.in",
+};
+const INDEXNOW_KEY = "bc0204fc3dc4e9c9b74d6e7a6e3677a4";
+
 const LOGO = `${SITE.url}/icons/sm-512.png`;
 
 const CATS = {
@@ -69,6 +76,16 @@ const esc = (s) =>
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 const plain = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+
+function isCalendarDate(date) {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date.startsWith("0000-")) return false;
+  const parsed = new Date(date);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+}
+
+const latestDate = (dates) => dates.filter(isCalendarDate).sort().pop();
+const modifiedDate = (item) => latestDate([item.verified, ...(item.history || []).map((row) => row?.d)]);
+const itemDate = (item) => latestDate([item.created, item.date, item.checked, modifiedDate(item)]);
 
 function fmtDateLine(iso) {
   const p = String(iso || "").split("-");
@@ -135,6 +152,51 @@ function inline(s) {
   out = out.replace(/\[\^(\d+)\]/g, '<sup class="ref"><a href="#src-$1">[$1]</a></sup>');
   out = out.replace(/(^|[\s(>—])\*(?=\S)([^*]+?)(?<=\S)\*(?=[\s.,;:!?)<।—]|$)/g, "$1<em>$2</em>");
   return out;
+}
+
+const FAQ_ENTITIES = {
+  amp: "&", AMP: "&", lt: "<", LT: "<", gt: ">", GT: ">", quot: '"', QUOT: '"', apos: "'",
+  nbsp: "\u00a0", ensp: "\u2002", emsp: "\u2003", thinsp: "\u2009",
+  copy: "©", COPY: "©", reg: "®", REG: "®", trade: "™", TRADE: "™",
+  hellip: "…", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", laquo: "«", raquo: "»",
+  ndash: "–", mdash: "—", minus: "−", middot: "·", bull: "•",
+  cent: "¢", pound: "£", yen: "¥", euro: "€", deg: "°", plusmn: "±", times: "×", divide: "÷",
+  frac14: "¼", frac12: "½", frac34: "¾", sup2: "²", sup3: "³",
+  eacute: "é", Eacute: "É", aacute: "á", Aacute: "Á", uml: "¨",
+  larr: "←", uarr: "↑", rarr: "→", darr: "↓", ne: "≠", le: "≤", ge: "≥",
+};
+
+function faqText(html) {
+  // Footnote numbers are citation markers, not part of the FAQ content.
+  const content = html.replace(/<sup class="ref">.*?<\/sup>/gs, "")
+    .replace(/<\/?(?:br|p|li|ul|ol|div)\b[^>]*>/gi, " ")
+    .replace(/<[^>]*>/g, "");
+  return plain(content.replace(/&(?:([A-Za-z][A-Za-z0-9]*);|#(?:(\d+)|[xX]([0-9a-fA-F]+));?)/g,
+    (entity, name, decimal, hex) => {
+      if (name) return Object.hasOwn(FAQ_ENTITIES, name) ? FAQ_ENTITIES[name] : entity;
+      const code = decimal ? Number(decimal) : parseInt(hex, 16);
+      return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff)
+        ? String.fromCodePoint(code) : "\ufffd";
+    }));
+}
+
+function jsonLD(data) {
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
+function faqJSONLD(items) {
+  if (!items.length) return "";
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "hi-IN",
+    mainEntity: items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: faqText(question),
+      acceptedAnswer: { "@type": "Answer", text: faqText(answer) },
+    })),
+  };
+  return jsonLD(ld);
 }
 
 function renderBody(text) {
@@ -465,6 +527,12 @@ footer p{margin:0;font-size:14px;color:var(--on-dark-2);line-height:1.66}
 .kind{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(233,185,73,.55);border-radius:999px;padding:3px 11px}
 .verified{font-size:12.5px;font-weight:600;background:rgba(94,230,220,.12);color:#7FE6DC;border-radius:999px;padding:3px 11px}
 .arthero h1{font-family:var(--sans);font-weight:800;font-size:clamp(27px,6.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin:15px 0 16px;max-width:26ch;text-wrap:balance}
+.answer-source,.home-intro{color:var(--on-dark-2);font-size:14px;margin:8px 0 0}
+.answer-source a,.home-help a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.home-intro{max-width:68ch}
+.home-help{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--on-dark-2);font-size:14px;margin:6px 0 12px}
+.home-help > span{min-width:0;overflow-wrap:anywhere}
+@media print{.answer-source{color:inherit}}
 .one{background:rgba(255,255,255,.06);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;padding:13px 17px;max-width:68ch}
 .one .l{display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.14em;color:var(--gold);margin-bottom:4px}
 .one p{margin:0;font-size:17px;line-height:1.6;font-weight:500;color:var(--on-dark)}
@@ -612,7 +680,7 @@ h1,h2,h3{break-after:avoid}
 
 /* ---------------------------------------------------------------- chrome */
 
-function head({ title, desc, canonical, type = "website", published, home = false, hero = "", ogImage = `${SITE.url}/og.png`, noindex = false }) {
+function head({ title, desc, canonical, type = "website", published, modified, home = false, hero = "", ogImage = `${SITE.url}/og.png`, noindex = false }) {
   const t = esc(title);
   const d = esc(plain(desc));
   return `<!doctype html>
@@ -635,6 +703,7 @@ ${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" hr
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${esc(ogImage)}">
 ${published ? `<meta property="article:published_time" content="${esc(published)}">` : ""}
+${modified ? `<meta property="article:modified_time" content="${esc(modified)}">` : ""}
 <link rel="icon" href="/icons/sm-192.png" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0E1116">
@@ -649,7 +718,8 @@ ${published ? `<meta property="article:published_time" content="${esc(published)
 <a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
 <div class="topband">
 <div class="wrap${hero ? "" : " bandpad"}">
-<header class="masthead">
+<header>
+<div class="masthead">
   <a class="brand" href="/">
     <img class="mark" src="/icons/sm-192.png" alt="" width="48" height="48">
     <span>
@@ -658,6 +728,14 @@ ${published ? `<meta property="article:published_time" content="${esc(published)
     </span>
   </a>
   <div class="header-actions"><a class="contact-top" href="mailto:${esc(SITE.email)}">Contact</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu खोलें">☰ <span>Menu</span></button></div>
+</div>
+${home ? `<p class="home-intro">${esc(SITE.tagline)}</p>
+<div class="home-help">
+  <strong>तुरंत मदद</strong>
+  <span>साइबर ठगी — <a href="tel:1930">1930</a> / <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener">cybercrime.gov.in</a></span>
+  <span>बैंक से हल न हो तो RBI शिकायत — <a href="${HELP_URLS.bank}" target="_blank" rel="noopener">cms.rbi.org.in</a></span>
+  <span>उपभोक्ता — <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener">consumerhelpline.gov.in</a></span>
+</div>` : ""}
 </header>
 <nav id="site-menu" class="site-menu" aria-label="मुख्य menu" hidden>
   <a href="/">Home</a><a href="/#articles">Scam Alerts / Articles</a><a href="/how-to-check/">अभी क्या करें</a><a href="/faq/">FAQ</a><a href="/about/">About</a><a href="/#contact">Contact</a>
@@ -721,9 +799,9 @@ function foot() {
     <div>
       <h4>ज़रूरी नंबर</h4>
       <div class="links">
-        <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">साइबर फ्रॉड <span class="handle">1930</span></a>
-        <a href="https://consumerhelpline.gov.in" target="_blank" rel="noopener">उपभोक्ता हेल्पलाइन <span class="handle">1915</span></a>
-        <a href="https://cms.rbi.org.in" target="_blank" rel="noopener">RBI शिकायत <span class="handle">CMS पोर्टल</span></a>
+        <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener">साइबर फ्रॉड <span class="handle">1930</span></a>
+        <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener">उपभोक्ता हेल्पलाइन <span class="handle">1915</span></a>
+        <a href="${HELP_URLS.bank}" target="_blank" rel="noopener">RBI शिकायत <span class="handle">CMS पोर्टल</span></a>
       </div>
     </div>
   </div>
@@ -934,7 +1012,6 @@ function renderIndex(posts) {
   <section class="landing" aria-label="Seedha Matlab introduction">
     <span class="landing-label">स्रोत के साथ · VERIFIED HELP</span>
     <h2>पहले जाँचिए।<span class="l3">फिर सही कदम उठाइए।</span></h2>
-    <p>संदिग्ध message, बैंक में कटा पैसा, बीमा या EPFO का अटका हक़ — हर जवाब के नीचे सरकारी स्रोत का लिंक, ताकि आप ख़ुद जाँच सकें।</p>
     <div class="herosearch">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <label for="q" class="skip">खोजें</label>
@@ -978,8 +1055,8 @@ function renderIndex(posts) {
   <div class="xres" id="xpages" hidden></div>
   <div class="empty" id="empty" hidden>इस spelling से कुछ नहीं मिला। दूसरी spelling आज़माइए (जैसे OTP या ओटीपी), या श्रेणी बदलिए।</div>
 </main>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script type="application/ld+json">${JSON.stringify(org)}</script>
+${jsonLD(ld)}
+${jsonLD(org)}
 <script>${XSEARCH_JS}${LIST_JS}</script>${MW ? `
 <script src="/mascot-welcome.js" defer></script>` : ""}` + foot();
 }
@@ -1069,7 +1146,7 @@ function autolink(html, ctx) {
   }).join("");
 }
 
-function blockHTML(p, spec, il = inline) {
+function blockHTML(p, spec, il, faq) {
   const [name, arg] = spec.split(/\s+/);
   const need = (v, what) => { if (!v || (Array.isArray(v) && !v.length)) throw new Error(`Post ${p.id}: "::${spec}" ke liye "${what}" nahi mila`); return v; };
 
@@ -1103,8 +1180,12 @@ function blockHTML(p, spec, il = inline) {
   }
 
   if (name === "faq") {
-    return `<div class="qlist">${need(p.faq, "faq").map((f) =>
-      `<div class="q"><b>${esc(f.q)}</b><span>${il(f.a)}</span></div>`).join("")}</div>`;
+    return `<div class="qlist">${need(p.faq, "faq").map((f) => {
+      const question = esc(f.q);
+      const answer = il(f.a);
+      faq.push({ question, answer });
+      return `<div class="q"><b>${question}</b><span>${answer}</span></div>`;
+    }).join("")}</div>`;
   }
 
   if (name === "related") {
@@ -1122,6 +1203,7 @@ function renderBodyWiki(p, self = null) {
   const lines = String(p.body || "").split("\n");
   let html = "", list = null, para = [], n = 0;
   const toc = [];
+  const faq = [];
   const ctx = { self, seen: new Set() };
   const il = (s) => autolink(inline(s), ctx);
   const flushPara = () => { if (para.length) { html += `<p>${il(para.join(" "))}</p>`; para = []; } };
@@ -1138,21 +1220,38 @@ function renderBodyWiki(p, self = null) {
       if (short !== "-") toc.push({ id: `s${n}`, t: short || t });
       html += `<h2 id="s${n}"><i aria-hidden="true">${n}</i><span>${esc(t)}</span></h2>`;
     }
-    else if (ln.startsWith("::")) { flush(); html += blockHTML(p, ln.slice(2).trim(), il); }
+    else if (ln.startsWith("::")) { flush(); html += blockHTML(p, ln.slice(2).trim(), il, faq); }
     else if (ln.startsWith("> ")) { flush(); html += `<div class="rightbox">${il(ln.slice(2))}</div>`; }
     else if (ln.startsWith("- ")) { flushPara(); list = (list || "") + `<li>${il(ln.slice(2))}</li>`; }
     else { flushList(); para.push(ln); }
   }
   flush();
-  return { html, toc, n };
+  return { html, toc, n, faq };
 }
 
 // Srot: dastavez, tareekh, aur kaun si baat dastavez ke kis hisse se li gayi (srot -> daava).
+function sourceLink(source, label = source.label) {
+  const url = srcUrl(source.url);
+  let protocol;
+  try {
+    protocol = new URL(url).protocol;
+  } catch {
+    return esc(label);
+  }
+  if (protocol !== "http:" && protocol !== "https:") return esc(label);
+  return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+}
+
+function answerSource(source) {
+  if (!source?.label) return "";
+  return `<p class="answer-source">स्रोत: ${sourceLink(source, source.label.split(" — ")[0])}</p>`;
+}
+
 function sourcesHTML(srcs) {
   return `<ol class="srclist">${srcs.map((s, i) => {
     const dates = [s.issued ? `जारी: ${fmtDateLine(s.issued)}` : "", s.effective ? `लागू: ${fmtDateLine(s.effective)}` : ""].filter(Boolean).join(" · ");
     const used = (s.used || []).map((u) => `<li><b>${esc(u.ref)}</b><span>${esc(u.c)}</span></li>`).join("");
-    return `<li id="src-${i + 1}"><a href="${esc(srcUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>${dates ? `<span class="srcmeta">${dates}</span>` : ""}${used ? `<span class="srcusedh">किस बात के लिए, दस्तावेज़ का कौन-सा हिस्सा</span><ul class="srcused">${used}</ul>` : ""}</li>`;
+    return `<li id="src-${i + 1}">${sourceLink(s)}${dates ? `<span class="srcmeta">${dates}</span>` : ""}${used ? `<span class="srcusedh">किस बात के लिए, दस्तावेज़ का कौन-सा हिस्सा</span><ul class="srcused">${used}</ul>` : ""}</li>`;
   }).join("")}</ol>`;
 }
 
@@ -1190,6 +1289,8 @@ function renderPost(p, all) {
   const fill = rotated.concat(all.filter((o) => o.id !== p.id && o.cat !== p.cat));
   const others = [...new Set(picked.concat(fill))].slice(0, 4);
   const checked = p.verified || p.date;
+  const published = isCalendarDate(p.date) ? p.date : undefined;
+  const modified = isCalendarDate(checked) ? checked : undefined;
 
   const body = renderBodyWiki(p);
   const srcNo = body.n + 1;
@@ -1209,8 +1310,8 @@ function renderPost(p, all) {
     "@type": "Article",
     headline: plain(p.title),
     description: plain(p.summary),
-    datePublished: p.date,
-    dateModified: checked,
+    datePublished: published,
+    dateModified: modified,
     inLanguage: "hi-IN",
     articleSection: catName(p.cat),
     mainEntityOfPage: url,
@@ -1234,6 +1335,7 @@ function renderPost(p, all) {
   <div class="kindrow"><span class="kind">${esc(catName(p.cat))} · ${esc(SEV[p.severity] || "जानकारी")}</span><span class="verified">✓ स्रोत से जाँचा · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
   <h1>${esc(p.title)}</h1>
   <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">एक लाइन में</span><p>${esc(p.one || p.summary)}</p></div>
+  ${answerSource(srcs[0])}
 </header>`;
 
   return head({
@@ -1241,7 +1343,8 @@ function renderPost(p, all) {
     desc: p.summary,
     canonical: url,
     type: "article",
-    published: p.date,
+    published,
+    modified,
     ogImage: `${SITE.url}/post-og/${encodeURIComponent(p.id)}.png`,
     hero,
   }) + `
@@ -1274,8 +1377,9 @@ function renderPost(p, all) {
 <script>(function(){var b=document.querySelector('.copy-link'),s=document.querySelector('.copy-status');if(!b)return;b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.getAttribute('data-url'));s.textContent='Link copy हो गया';}catch(e){s.textContent='Copy नहीं हुआ—browser का Share विकल्प इस्तेमाल करें';}});})();</script>
 <script>${PDF_JS}</script>
 ${body.html.includes('class="calc"') ? `<script>${CALC_JS}</script>` : ""}
-<script type="application/ld+json">${JSON.stringify(crumbs)}</script>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>` + foot();
+${jsonLD(crumbs)}
+${jsonLD(ld)}
+${faqJSONLD(body.faq)}` + foot();
 }
 
 /* ---- shabdkosh: shabd ke panne (data/terms.json) ---- */
@@ -1295,15 +1399,22 @@ function renderTerm(t, posts) {
   const checked = t.verified || t.created;
   const shareTitle = `${t.term} का मतलब: ${t.one}`;
 
-  const ld = {
-    "@context": "https://schema.org",
+  const term = {
     "@type": "DefinedTerm",
     name: t.term,
     alternateName: t.fullEn || undefined,
     description: plain(t.one),
     url,
-    inLanguage: "hi-IN",
     inDefinedTermSet: `${SITE.url}/shabdkosh/`,
+  };
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url,
+    inLanguage: "hi-IN",
+    datePublished: latestDate([t.created]),
+    dateModified: modifiedDate(t),
+    mainEntity: term,
   };
   // Group ka apna panna nahi hai, aur beech ke hisse ko URL chahiye, isliye JSON-LD me group nahi.
   const crumbs = {
@@ -1322,6 +1433,7 @@ function renderTerm(t, posts) {
   <h1 class="term${String(t.term).length > 10 ? " long" : ""}">${esc(t.term)}</h1>
   <p class="full">${esc(t.full)}</p>
   <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">एक लाइन में</span><p>${esc(t.one)}</p></div>
+  ${answerSource(srcs[0])}
 </header>`;
 
   const base = String(t.term).replace(/\s*\([^()]*\)\s*$/, "").trim() || t.term;
@@ -1360,8 +1472,9 @@ function renderTerm(t, posts) {
 <script>(function(){var b=document.querySelector('.copy-link'),s=document.querySelector('.copy-status');if(!b)return;b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.getAttribute('data-url'));s.textContent='Link copy हो गया';}catch(e){s.textContent='Copy नहीं हुआ—browser का Share विकल्प इस्तेमाल करें';}});})();</script>
 <script>${PDF_JS}</script>
 ${body.html.includes('class="calc"') ? `<script>${CALC_JS}</script>` : ""}
-<script type="application/ld+json">${JSON.stringify(crumbs)}</script>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>` + foot();
+${jsonLD(crumbs)}
+${jsonLD(ld)}
+${faqJSONLD(body.faq)}` + foot();
 }
 
 const TERM_LIST_JS = `(function(){var q=document.getElementById('tq');if(!q)return;var cards=[].slice.call(document.querySelectorAll('.termcard')),groups=[].slice.call(document.querySelectorAll('.azgroup')),empty=document.getElementById('tempty'),count=document.getElementById('tcount'),bar=document.querySelector('.azbar'),xp=document.getElementById('xposts'),xs=document.getElementById('xpages');function run(){var v=q.value.trim().toLowerCase(),n=0,vs=SMX.vars(v);cards.forEach(function(c){var tx=c.getAttribute('data-text'),ok=!v||vs.some(function(w){return tx.indexOf(w)>-1;});c.hidden=!ok;if(ok)n++;});groups.forEach(function(g){g.hidden=!g.querySelector('.termcard:not([hidden])');});empty.hidden=n>0;bar.hidden=!!v;count.textContent=v?('नतीजे: '+n):('कुल शब्द: '+cards.length);SMX.fill(xp,v,'p','लेखों में',6,'/?q=','सारे # लेख देखिए →');SMX.fill(xs,v,'s','और पन्ने',20);}q.addEventListener('input',function(){if(SMX.pending())SMX.load(run);run();});q.addEventListener('focus',function(){SMX.load(run);});var uq=SMX.fromUrl();if(uq){q.value=uq;SMX.load(run);run();}})();`;
@@ -1569,6 +1682,7 @@ const PRIVACY = {
   slug: "privacy",
   title: "निजता नीति",
   desc: "यह साइट आपसे क्या नहीं माँगती, क्या अपने आप दर्ज होता है, और कौन-सी बाहरी सेवाएँ इस्तेमाल होती हैं।",
+  updated: "2026-09-25",
   body: `**आख़िरी बदलाव:** 25 सितम्बर 2026
 
 ## सबसे पहले, छोटा जवाब
@@ -1897,8 +2011,8 @@ function renderHub(hub, posts) {
     </div>
   </div>
 </main>
-<script type="application/ld+json">${JSON.stringify(crumbs)}</script>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>` + foot();
+${jsonLD(crumbs)}
+${jsonLD(ld)}` + foot();
 }
 
 /* ------------------------------------------------------------- सवाल-जवाब */
@@ -2003,20 +2117,11 @@ const FAQ = [
 ];
 
 function renderFAQ() {
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage: "hi-IN",
-    mainEntity: FAQ.map((f) => ({
-      "@type": "Question",
-      name: plain(f.q),
-      acceptedAnswer: { "@type": "Answer", text: plain(f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "")) },
-    })),
-  };
-  const items = FAQ.map((f) =>
+  const faq = FAQ.map((f) => ({ question: esc(f.q), answer: inline(f.a) }));
+  const items = faq.map(({ question, answer }) =>
     `    <details>
-      <summary>${esc(f.q)}</summary>
-      <div class="ans">${inline(f.a)}</div>
+      <summary>${question}</summary>
+      <div class="ans">${answer}</div>
     </details>`
   ).join("\n");
 
@@ -2040,7 +2145,7 @@ ${items}
     ${ask}
   </article>
 </main>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>` + foot();
+${faqJSONLD(faq)}` + foot();
 }
 
 function renderFeed(posts) {
@@ -2189,15 +2294,24 @@ function main() {
   }));
   write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
+  write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
+
+  const parikshaIds = new Set(PK_GROUPS.flatMap((group) => group.ids)
+    .concat(PK_EXAMS.flatMap((exam) => exam.lines.flatMap((line) => line.ids))));
+  const parikshaItems = terms.filter((term) => parikshaIds.has(term.id))
+    .concat(PYQ.filter((set) => PK_EXAMS.some((exam) => exam.c === set.exam)));
   const urls = [
-    { loc: `${SITE.url}/` },
-    ...posts.map((p) => ({ loc: `${SITE.url}/p/${encodeURIComponent(p.id)}/`, lastmod: p.verified || p.date })),
+    { loc: `${SITE.url}/`, lastmod: latestDate([...posts, ...terms].map(itemDate)) },
+    ...posts.map((p) => ({ loc: `${SITE.url}/p/${encodeURIComponent(p.id)}/`, lastmod: itemDate(p) })),
     { loc: `${SITE.url}/faq/` },
-    ...(terms.length ? [{ loc: `${SITE.url}/shabdkosh/` }] : []),
-    ...terms.map((t) => ({ loc: `${SITE.url}/shabdkosh/${encodeURIComponent(t.id)}/`, lastmod: t.verified || t.created })),
-    ...HUBS.map((h) => ({ loc: `${SITE.url}/${h.slug}/` })),
-    ...PAGES.map((pg) => ({ loc: `${SITE.url}/${pg.slug}/` })),
-    ...PYQ.map((p) => ({ loc: `${SITE.url}/pariksha/pyq/${p.slug}/`, lastmod: p.checked })),
+    ...(terms.length ? [{ loc: `${SITE.url}/shabdkosh/`, lastmod: latestDate(terms.map(itemDate)) }] : []),
+    ...terms.map((t) => ({ loc: `${SITE.url}/shabdkosh/${encodeURIComponent(t.id)}/`, lastmod: itemDate(t) })),
+    ...HUBS.map((h) => ({ loc: `${SITE.url}/${h.slug}/`, lastmod: latestDate(hubPosts(h, posts).map(itemDate)) })),
+    ...PAGES.map((pg) => ({
+      loc: `${SITE.url}/${pg.slug}/`,
+      lastmod: pg === PARIKSHA ? latestDate(parikshaItems.map(itemDate)) : latestDate([pg.updated]),
+    })),
+    ...PYQ.map((p) => ({ loc: `${SITE.url}/pariksha/pyq/${p.slug}/`, lastmod: latestDate([p.checked]) })),
   ];
   write("sitemap.xml",
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
