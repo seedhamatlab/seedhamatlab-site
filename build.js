@@ -775,8 +775,9 @@ function entryHTML(p) {
 }
 
 // ---- poori site ki khoj: home aur shabdkosh dono /search.json se ek-doosre ke natije dikhate hain ----
-const postHay = (p) => [p.title, p.summary, p.body, (p.tags || []).join(" "), catName(p.cat)].join(" ").toLowerCase();
-const termHay = (t) => [t.term, t.full, t.fullEn, t.one, (t.aliases || []).join(" ")].join(" ").toLowerCase();
+const searchHay = (parts) => parts.join(" ").replace(/\[\^\d+\]/g, " ").replace(/\s+/g, " ").toLowerCase();
+const postHay = (p) => searchHay([p.title, p.summary, p.body, (p.tags || []).join(" "), catName(p.cat)]);
+const termHay = (t) => searchHay([t.term, t.full, t.fullEn, t.one, (t.aliases || []).join(" ")]);
 const XSEARCH_JS = `
 var SMX=(function(){
   var data=null,state=0,cbs=[];
@@ -845,7 +846,7 @@ var SMX=(function(){
 `;
 
 function searchIndex(posts, terms) {
-  const md = (s) => plain(String(s || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*#>`]/g, " "));
+  const md = (s) => plain(String(s || "").replace(/\[\^\d+\]/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*#>`]/g, " "));
   const idx = [];
   terms.forEach((t) => idx.push({
     k: "t", u: `/shabdkosh/${encodeURIComponent(t.id)}/`, t: t.term, s: t.one, g: `शब्द · ${t.group}`,
@@ -855,7 +856,7 @@ function searchIndex(posts, terms) {
     k: "p", u: `/p/${encodeURIComponent(p.id)}/`, t: p.title, s: p.summary, g: `लेख · ${catName(p.cat)}`, x: postHay(p),
   }));
   const page = (slug, title, desc, text) => idx.push({
-    k: "s", u: `/${slug}/`, t: title, s: desc, g: "पन्ना", x: [title, desc, md(text)].join(" ").toLowerCase(),
+    k: "s", u: `/${slug}/`, t: title, s: desc, g: "पन्ना", x: searchHay([title, desc, md(text)]),
   });
   PAGES.forEach((pg) => page(pg.slug, pg.title, pg.desc, [pg.body, pg.body2 || ""].join(" ")));
   HUBS.forEach((h) => page(h.slug, h.title, h.desc, h.lead));
