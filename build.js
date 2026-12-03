@@ -680,16 +680,18 @@ h1,h2,h3{break-after:avoid}
 
 /* ---------------------------------------------------------------- chrome */
 
-function head({ title, desc, canonical, type = "website", published, modified, home = false, hero = "", ogImage = `${SITE.url}/og.png`, noindex = false }) {
+function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", published, modified, home = false, hero = "", ogImage = `${SITE.url}/og.png`, noindex = false }) {
   const t = esc(title);
   const d = esc(plain(desc));
+  const brandedSeoTitle = seoTitle ? `${seoTitle} | ${SITE.name}` : "";
+  const pageTitle = seoTitle ? esc([...brandedSeoTitle].length <= 65 ? brandedSeoTitle : seoTitle) : t;
   return `<!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${t}</title>
-<meta name="description" content="${d}">
+<title>${pageTitle}</title>
+<meta name="description" content="${seoDesc ? esc(plain(seoDesc)) : d}">
 ${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${esc(canonical)}">`}
 <meta property="og:site_name" content="${esc(SITE.name)} | ${esc(SITE.nameEn)}">
 <meta property="og:type" content="${type}">
@@ -1341,6 +1343,8 @@ function renderPost(p, all) {
   return head({
     title: `${plain(p.title)} — ${SITE.name}`,
     desc: p.summary,
+    seoTitle: p.seoTitle,
+    seoDesc: p.seoDesc,
     canonical: url,
     type: "article",
     published,
@@ -1441,6 +1445,8 @@ function renderTerm(t, posts) {
   return head({
     title: `${base} meaning in Hindi — ${t.term} का मतलब क्या है? | ${SITE.name}`,
     desc: `${base} meaning in Hindi: ${t.one}`,
+    seoTitle: t.seoTitle,
+    seoDesc: t.seoDesc,
     canonical: url,
     type: "article",
     published: t.created,
