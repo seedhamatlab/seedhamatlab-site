@@ -29,6 +29,7 @@ COPY={
 'report-suspect':('Suspicious message?','Official reporting route use karein.'),
 'screen-share-containment':('Screen share kiya tha?','Access band karein. Bank ko batayein.'),
 'sim-connections-check':('Aapke naam par unknown SIM?','Sanchar Saathi par khud check karein.'),
+'ai-encryption-chetavni-sach':('Bank account ab safe nahi?','Abhi turant khatra nahi. OTP kisi ko na dein.'),
 }
 font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'

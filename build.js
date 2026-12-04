@@ -64,6 +64,7 @@ const CARDS = {
   "credit-report-kab-update": { label: "TIMELINE", icon: "◎", headline: "Loan चुकाया, report कब बदलेगी?", points: ["तारीख़ों से हिसाब लगाएं", "रसीद और NOC रखें", "देर हो तो शिकायत करें"] },
   "upi-mdr-15-october": { label: "FACT CHECK", icon: "₹", headline: "UPI पर charge लगेगा?", points: ["ग्राहक से शुल्क नहीं", "ग़लत forward न भेजें", "अलग fee माँगें तो मना करें"] },
   "purana-khata-udgam": { label: "UNCLAIMED MONEY", icon: "◎", headline: "पुराना खाता या FD?", points: ["UDGAM पर नाम से खोजें", "उसी bank की शाखा जाएं", "शुल्क माँगें तो मना करें"] },
+  "ai-encryption-chetavni-sach": { label: "FACT CHECK", icon: "✓", headline: "अब कोई account safe नहीं?", points: ["अभी तत्काल ख़तरा नहीं", "ताला बदलना bank का काम", "OTP / PIN किसी को न दें"] },
   "khata-freeze-cyber": { label: "ACCOUNT FREEZE", icon: "!", headline: "खाता freeze हो गया?", points: ["Bank से लिखित ब्योरा माँगें", "उसी पुलिस इकाई से संपर्क", "अपने कागज़ संभालें"] },
 };
 const MONTHS = ["जन", "फ़र", "मार्च", "अप्रैल", "मई", "जून", "जुल", "अग", "सित", "अक्तू", "नव", "दिस"];
