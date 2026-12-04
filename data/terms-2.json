@@ -1067,11 +1067,15 @@
       "fullEn": "Monetary Policy Committee",
       "group": "बैंकिंग",
       "created": "2026-10-08",
-      "verified": "2026-10-08",
+      "verified": "2026-12-04",
       "history": [
         {
           "d": "2026-10-08",
           "t": "पन्ना बना। India Code पर RBI Act, 1934 (\"As on the 23rd June, 2026\") की धारा 45ZA से 45ZL, और RBI की 7 अक्टूबर 2026 की MPC resolution (press release 2026-2027/1264) से जाँचा।"
+        },
+        {
+          "d": "2026-12-04",
+          "t": "RBI MPC के 4 दिसंबर 2026 के फ़ैसले से दरें अपडेट कीं।"
         }
       ],
       "one": "MPC का पूरा नाम Monetary Policy Committee है। RBI Act की धारा 45ZB के मुताबिक यह RBI की वह समिति है, जो inflation target पाने के लिए Policy Rate तय करती है, और इसका फ़ैसला RBI पर बाध्यकारी है। इसमें छह सदस्य होते हैं, और RBI के Governor इसके अध्यक्ष होते हैं।",
@@ -1093,8 +1097,8 @@
         },
         {
           "k": "Repo rate",
-          "v": "5.50%",
-          "s": "7 अक्टूबर 2026 की बैठक के बाद"
+          "v": "6.00%",
+          "s": "4 दिसंबर 2026 की बैठक के बाद"
         }
       ],
       "flow": {
@@ -1157,7 +1161,7 @@
         },
         {
           "q": "MPC की ताज़ा बैठक में क्या हुआ?",
-          "a": "5 से 7 अक्टूबर 2026 की 63वीं बैठक में MPC ने सर्वसम्मति से policy repo rate 25 basis points बढ़ाकर 5.50% किया; इसके साथ SDF rate 5.25% और MSF rate व Bank Rate 5.75% हो गए। Minutes 21 अक्टूबर 2026 को प्रकाशित होने हैं, और अगली बैठक 2 से 4 दिसंबर 2026 को तय है।[^2]"
+          "a": "2 से 4 दिसंबर 2026 की 64वीं बैठक में MPC ने policy repo rate 50 basis points बढ़ाकर 6.00% किया और calibrated tightening बरकरार रखा। SDF 5.75% और MSF व Bank Rate 6.25% हुए।[^3] पाँच सदस्यों (सौगत भट्टाचार्य, राम सिंह, इंद्रनील भट्टाचार्य, पूनम गुप्ता और संजय मल्होत्रा) ने 50 basis points की बढ़ोतरी के पक्ष में वोट दिया। डॉ. नागेश कुमार ने 25 basis points की बढ़ोतरी के पक्ष में वोट दिया।[^3] पाँच सदस्यों ने calibrated tightening का समर्थन किया। प्रो. राम सिंह ने neutral stance का समर्थन किया।[^3] अगली बैठक 3 से 5 फ़रवरी 2027 को तय है।[^3]"
         }
       ],
       "related": [
@@ -1215,9 +1219,36 @@
               "c": "minutes 21 अक्टूबर 2026 को; अगली बैठक 2 से 4 दिसंबर 2026"
             }
           ]
+        },
+        {
+          "label": "RBI — Resolution of the Monetary Policy Committee, December 2 to 4, 2026 (press release 2026-2027/1638)",
+          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "issued": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 1",
+              "c": "64वीं बैठक 2 से 4 दिसंबर 2026"
+            },
+            {
+              "ref": "पैरा 2",
+              "c": "Repo Rate 50 basis points बढ़कर 6.00%; SDF 5.75%; MSF और Bank Rate 6.25%; calibrated tightening बरकरार"
+            },
+            {
+              "ref": "पैरा 12",
+              "c": "पाँच वोट 50 bps की बढ़ोतरी के लिए; डॉ. नागेश कुमार का वोट 25 bps के लिए"
+            },
+            {
+              "ref": "पैरा 13",
+              "c": "पाँच सदस्य calibrated tightening के पक्ष में; प्रो. राम सिंह neutral के पक्ष में"
+            },
+            {
+              "ref": "पैरा 16",
+              "c": "अगली बैठक 3 से 5 फ़रवरी 2027"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nMPC का पूरा नाम Monetary Policy Committee है।[^2] RBI Act की धारा 45ZB के मुताबिक केंद्र सरकार Official Gazette में notification से यह समिति बनाती है, और यह inflation target पाने के लिए Policy Rate तय करती है।[^1]\n\n- **सदस्य:** RBI के Governor (अध्यक्ष), Deputy Governor, RBI का एक अधिकारी, और केंद्र सरकार के नियुक्त तीन सदस्य।[^1]\n- **फ़ैसला:** बहुमत से; vote बराबर हों, तो Governor का दूसरा (casting) vote।[^1]\n\n## Policy Rate कैसे तय होता है | कैसे तय\n\n::flow\n\n## ताज़ा फ़ैसला\n\n- **7 अक्टूबर 2026:** policy repo rate 25 basis points बढ़कर 5.50%; MSF rate और Bank Rate 5.75%।[^2]\n- **अगली बैठक:** 2 से 4 दिसंबर 2026।[^2]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nMPC का पूरा नाम Monetary Policy Committee है।[^2] RBI Act की धारा 45ZB के मुताबिक केंद्र सरकार Official Gazette में notification से यह समिति बनाती है, और यह inflation target पाने के लिए Policy Rate तय करती है।[^1]\n\n- **सदस्य:** RBI के Governor (अध्यक्ष), Deputy Governor, RBI का एक अधिकारी, और केंद्र सरकार के नियुक्त तीन सदस्य।[^1]\n- **फ़ैसला:** बहुमत से; vote बराबर हों, तो Governor का दूसरा (casting) vote।[^1]\n\n## Policy Rate कैसे तय होता है | कैसे तय\n\n::flow\n\n## ताज़ा फ़ैसला\n\n- **दर का फ़ैसला:** 2 से 4 दिसंबर 2026 की 64वीं बैठक में MPC ने policy repo rate 50 basis points बढ़ाकर 6.00% किया और calibrated tightening बरकरार रखा। SDF 5.75% और MSF व Bank Rate 6.25% हुए।[^3]\n- **दर पर मतदान:** पाँच सदस्यों (सौगत भट्टाचार्य, राम सिंह, इंद्रनील भट्टाचार्य, पूनम गुप्ता और संजय मल्होत्रा) ने 50 basis points की बढ़ोतरी के पक्ष में वोट दिया। डॉ. नागेश कुमार ने 25 basis points की बढ़ोतरी के पक्ष में वोट दिया।[^3]\n- **रुख़ पर मतदान:** पाँच सदस्यों ने calibrated tightening का समर्थन किया। प्रो. राम सिंह ने neutral stance का समर्थन किया।[^3]\n- **अगली बैठक:** 3 से 5 फ़रवरी 2027।[^3]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "bnss",
@@ -1380,24 +1411,28 @@
       "fullEn": "Marginal Standing Facility",
       "group": "बैंकिंग",
       "created": "2026-10-09",
-      "verified": "2026-10-09",
+      "verified": "2026-12-04",
       "history": [
         {
           "d": "2026-10-09",
           "t": "पन्ना बना। RBI के Commercial Banks – Cash Reserve Ratio and Statutory Liquidity Ratio Directions, 2025 (Updated as on August 25, 2026) के पैरा 3, 6(18), 25 और 26, और RBI की 7 अक्टूबर 2026 की MPC resolution से जाँचा।"
+        },
+        {
+          "d": "2026-12-04",
+          "t": "RBI MPC के 4 दिसंबर 2026 के फ़ैसले से दरें अपडेट कीं।"
         }
       ],
-      "one": "MSF का पूरा नाम Marginal Standing Facility है। RBI के मुताबिक यह वह सुविधा है, जिसमें पात्र bank RBI से रातभर (overnight) के लिए पैसा उधार ले सकते हैं, अपनी ज़रूरी SLR holding में से भी, एक तय सीमा तक। इसकी ब्याज दर, यानी MSF rate, LAF repo rate से ऊपर रहती है; 7 अक्टूबर 2026 की MPC resolution के बाद यह 5.75% है।",
+      "one": "MSF का पूरा नाम Marginal Standing Facility है। RBI के मुताबिक यह वह सुविधा है, जिसमें पात्र bank RBI से रातभर (overnight) के लिए पैसा उधार ले सकते हैं, अपनी ज़रूरी SLR holding में से भी, एक तय सीमा तक। इसकी ब्याज दर, यानी MSF rate, LAF repo rate से ऊपर रहती है; 4 दिसंबर 2026 से यह 6.25% है।",
       "facts": [
         {
           "k": "MSF rate",
-          "v": "5.75%",
-          "s": "7 अक्टूबर 2026 की MPC resolution"
+          "v": "6.25%",
+          "s": "4 दिसंबर 2026 से"
         },
         {
           "k": "Repo rate",
-          "v": "5.50%",
-          "s": "उसी resolution में"
+          "v": "6.00%",
+          "s": "4 दिसंबर 2026 से"
         },
         {
           "k": "सीमा",
@@ -1444,7 +1479,7 @@
         },
         {
           "m": "\"MSF rate और repo rate एक ही हैं।\"",
-          "f": "नहीं। पैरा 6(18) के मुताबिक MSF की ब्याज दर LAF repo rate से ऊपर रहती है।[^1] 7 अक्टूबर 2026 की MPC resolution के मुताबिक policy repo rate 5.50% और MSF rate 5.75% है।[^2]"
+          "f": "नहीं। पैरा 6(18) के मुताबिक MSF की ब्याज दर LAF repo rate से ऊपर रहती है।[^1] 4 दिसंबर 2026 से policy repo rate 6.00% और MSF rate 6.25% है।[^3]"
         }
       ],
       "faq": [
@@ -1454,7 +1489,7 @@
         },
         {
           "q": "अभी MSF rate कितना है?",
-          "a": "RBI की 7 अक्टूबर 2026 की MPC resolution के मुताबिक policy repo rate 25 basis points बढ़ाकर 5.50% किया गया, और इसके साथ MSF rate और Bank Rate 5.75% हो गए।[^2]"
+          "a": "4 दिसंबर 2026 से 6.25%। RBI के LAF circular के मुताबिक नई MSF दर तत्काल लागू हुई।[^3][^4]"
         },
         {
           "q": "Bank MSF से कितना उधार ले सकता है?",
@@ -1521,9 +1556,36 @@
               "c": "policy repo rate 5.50%; MSF rate और Bank Rate 5.75%"
             }
           ]
+        },
+        {
+          "label": "RBI — Resolution of the Monetary Policy Committee, December 2 to 4, 2026 (press release 2026-2027/1638)",
+          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "issued": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 2",
+              "c": "Repo Rate 50 basis points बढ़कर 6.00%; SDF 5.75%; MSF और Bank Rate 6.25%; calibrated tightening बरकरार"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Liquidity Adjustment Facility- Change in rates (RBI/2026-27/322, FMOD.MAOG.No.155/01.01.001/2026-27)",
+          "url": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=13775&Mode=0&fn=6",
+          "issued": "2026-12-04",
+          "effective": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 1 (बिना नंबर वाला पहला पैरा)",
+              "c": "Repo Rate 5.50% से 50 basis points बढ़कर 6.00%, तत्काल प्रभाव से"
+            },
+            {
+              "ref": "पैरा 2",
+              "c": "SDF rate 5.75% और MSF rate 6.25%, तत्काल प्रभाव से"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nMSF का पूरा नाम Marginal Standing Facility है।[^1] RBI के निर्देशों के मुताबिक इसमें पात्र bank RBI से रातभर के लिए पैसा उधार ले सकते हैं, अपनी ज़रूरत से ज़्यादा SLR holding के बदले, और ज़रूरी SLR में से भी NDTL के दो प्रतिशत तक।[^1]\n\n- **ब्याज:** MSF rate, जो LAF repo rate से ऊपर रहता है।[^1]\n- **अभी:** 7 अक्टूबर 2026 की MPC resolution के बाद MSF rate 5.75%।[^2]\n\n## MSF कैसे काम करता है | कैसे काम करता है\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nMSF का पूरा नाम Marginal Standing Facility है।[^1] RBI के निर्देशों के मुताबिक इसमें पात्र bank RBI से रातभर के लिए पैसा उधार ले सकते हैं, अपनी ज़रूरत से ज़्यादा SLR holding के बदले, और ज़रूरी SLR में से भी NDTL के दो प्रतिशत तक।[^1]\n\n- **ब्याज:** MSF rate, जो LAF repo rate से ऊपर रहता है।[^1]\n- **अभी:** 4 दिसंबर 2026 से MSF rate 6.25%।[^3][^4]\n\n## MSF कैसे काम करता है | कैसे काम करता है\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "local-area-bank",
@@ -5157,7 +5219,7 @@
       "fullEn": "The rate RBI publishes under Section 49 of the RBI Act, 1934",
       "group": "बैंकिंग",
       "created": "2026-10-07",
-      "verified": "2026-10-11",
+      "verified": "2026-12-04",
       "history": [
         {
           "d": "2026-10-07",
@@ -5170,14 +5232,18 @@
         {
           "d": "2026-10-11",
           "t": "स्रोत की तारीख़ सुधारी: RBI के CRR-SLR निर्देशों का PDF अब \"Updated as on October 09, 2026\" है (9 अक्टूबर 2026 को बदला)। MSF की परिभाषा वाला पैरा 6(18) वैसा ही है; पन्ने की कोई और बात नहीं बदली।"
+        },
+        {
+          "d": "2026-12-04",
+          "t": "RBI MPC के 4 दिसंबर 2026 के फ़ैसले से दरें अपडेट कीं।"
         }
       ],
-      "one": "Bank Rate वह दर है, जिस पर RBI bills of exchange या दूसरे commercial papers ख़रीदने या rediscount करने को तैयार है। RBI इसे RBI Act, 1934 की धारा 49 के तहत घोषित करता है। 7 अक्टूबर 2026 से यह 5.75% है। खाताधारक की मृत्यु के बाद दावे में bank की वजह से देरी हो, तो देरी का ब्याज इसी दर से जुड़ा है।",
+      "one": "Bank Rate वह दर है, जिस पर RBI bills of exchange या दूसरे commercial papers ख़रीदने या rediscount करने को तैयार है। RBI इसे RBI Act, 1934 की धारा 49 के तहत घोषित करता है। 4 दिसंबर 2026 से यह 6.25% है। खाताधारक की मृत्यु के बाद दावे में bank की वजह से देरी हो, तो देरी का ब्याज इसी दर से जुड़ा है।",
       "facts": [
         {
           "k": "अभी की दर",
-          "v": "5.75%",
-          "s": "7 अक्टूबर 2026 से; पहले 5.50%"
+          "v": "6.25%",
+          "s": "4 दिसंबर 2026 से"
         },
         {
           "k": "किस क़ानून में",
@@ -5200,15 +5266,15 @@
         "nodes": [
           {
             "t": "Repo Rate",
-            "s": "MPC तय करती है; 7 अक्टूबर 2026 से 5.50%"
+            "s": "MPC तय करती है; 4 दिसंबर 2026 से 6.00%"
           },
           {
             "t": "MSF rate",
-            "s": "7 अक्टूबर 2026 से 5.75%"
+            "s": "4 दिसंबर 2026 से 6.25%"
           },
           {
             "t": "Bank Rate",
-            "s": "7 अक्टूबर 2026 से 5.75%"
+            "s": "4 दिसंबर 2026 से 6.25%"
           }
         ],
         "arrows": [
@@ -5221,12 +5287,12 @@
             "s": "MSF rate के साथ बदलता है"
           }
         ],
-        "note": "ये दरें 7 अक्टूबर 2026 की हैं।"
+        "note": "ये दरें 4 दिसंबर 2026 से लागू हैं।"
       },
       "myths": [
         {
           "m": "\"Bank Rate और Repo Rate एक ही चीज़ हैं।\"",
-          "f": "नहीं। 7 अक्टूबर 2026 को policy repo rate 5.50% हुआ, और MSF rate और Bank Rate 5.75%।[^2] RBI के 13 फ़रवरी 2012 के press release के मुताबिक Bank Rate आम तौर पर MSF rate के बराबर रहना चाहिए।[^1]"
+          "f": "नहीं। 4 दिसंबर 2026 से policy repo rate 6.00% है और MSF rate व Bank Rate 6.25% हैं।[^8] RBI के 13 फ़रवरी 2012 के press release के मुताबिक Bank Rate आम तौर पर MSF rate के बराबर रहना चाहिए।[^1]"
         },
         {
           "m": "\"Bank Rate वह दर है, जिस पर bank मुझे loan देता है।\"",
@@ -5238,7 +5304,7 @@
         },
         {
           "m": "\"Bank Rate हमेशा एक जैसा रहता है।\"",
-          "f": "नहीं। RBI के 13 फ़रवरी 2012 के press release के मुताबिक जब भी MSF rate बदलता है, RBI Bank Rate को भी नए MSF rate के बराबर करने पर विचार करता है।[^1] 7 अक्टूबर 2026 को यह 5.50% से 5.75% हुआ।[^3]"
+          "f": "नहीं। RBI के 13 फ़रवरी 2012 के press release के मुताबिक जब भी MSF rate बदलता है, RBI Bank Rate को भी नए MSF rate के बराबर करने पर विचार करता है।[^1] 4 दिसंबर 2026 को Bank Rate बढ़कर 6.25% हुआ।[^8]"
         }
       ],
       "faq": [
@@ -5248,7 +5314,7 @@
         },
         {
           "q": "अभी Bank Rate कितना है?",
-          "a": "7 अक्टूबर 2026 से 5.75%। RBI के उसी दिन के circular के मुताबिक यह 5.50% से बढ़ाया गया, तुरंत असर से।"
+          "a": "4 दिसंबर 2026 से 6.25%।[^8]"
         },
         {
           "q": "Bank Rate कौन घोषित करता है?",
@@ -5256,15 +5322,15 @@
         },
         {
           "q": "Bank Rate और Repo Rate में क्या फ़र्क़ है?",
-          "a": "Repo Rate, यानी policy repo rate, liquidity adjustment facility (LAF) के तहत की दर है, जिसे Monetary Policy Committee तय करती है। Bank Rate को RBI ने 2012 में MSF rate के बराबर किया था, और RBI के 8 अप्रैल 2022 के बयान के मुताबिक MSF rate LAF corridor की ऊपरी सीमा है। 7 अक्टूबर 2026 से Repo Rate 5.50% है, और MSF rate और Bank Rate 5.75%।"
+          "a": "Repo Rate, यानी policy repo rate, liquidity adjustment facility (LAF) के तहत की दर है, जिसे Monetary Policy Committee तय करती है। Bank Rate को RBI ने 2012 में MSF rate के बराबर किया था।[^1] RBI के 8 अप्रैल 2022 के बयान के मुताबिक MSF rate LAF corridor की ऊपरी सीमा है।[^6] 4 दिसंबर 2026 से Repo Rate 6.00% है, और MSF rate व Bank Rate 6.25% हैं।[^8]"
         },
         {
           "q": "Bank Rate कब बदलता है?",
-          "a": "RBI के 13 फ़रवरी 2012 के press release के मुताबिक जब भी MSF rate बदलता है, RBI Bank Rate को भी नए MSF rate के बराबर करने पर विचार करता है। 7 अक्टूबर 2026 को policy repo rate बढ़ने के साथ MSF rate और Bank Rate दोनों 5.75% हुए।"
+          "a": "RBI के 13 फ़रवरी 2012 के press release के मुताबिक जब भी MSF rate बदलता है, RBI Bank Rate को भी नए MSF rate के बराबर करने पर विचार करता है।[^1] 4 दिसंबर 2026 को policy repo rate बढ़ने के साथ MSF rate और Bank Rate दोनों 6.25% हुए।[^8]"
         },
         {
           "q": "Basis point क्या होता है?",
-          "a": "RBI के 7 अक्टूबर 2026 के circular में Bank Rate \"25 basis points\" बढ़कर 5.50% से 5.75% हुआ। यानी 25 basis points = 0.25 प्रतिशत अंक।"
+          "a": "RBI के 7 अक्टूबर 2026 के circular में Bank Rate \"25 basis points\" बढ़कर 5.50% से 5.75% हुआ। यानी 25 basis points = 0.25 प्रतिशत अंक।[^3]"
         },
         {
           "q": "दावे में देरी हो, तो कितना ब्याज मिलता है?",
@@ -5315,7 +5381,7 @@
             },
             {
               "ref": "Background",
-              "c": "धारा 49: bills of exchange या commercial paper ख़रीदने या rediscount करने की standard rate; reserve (CRR, SLR) की कमी पर penal दर; कई संस्थाएँ reference rate की तरह इस्तेमाल करती हैं; Bank Rate आम तौर पर MSF rate के बराबर रहना चाहिए"
+              "c": "धारा 49: bills of exchange या commercial paper ख़रीदने या rediscount करने की standard rate; reserve (CRR, SLR) की कमी पर penal interest के लिए Bank Rate का इस्तेमाल; कई संस्थाएँ reference rate की तरह इस्तेमाल करती हैं; Bank Rate आम तौर पर MSF rate के बराबर रहना चाहिए"
             }
           ]
         },
@@ -5414,9 +5480,24 @@
               "c": "MSF की परिभाषा: ज़्यादा SLR holding के बदले, और तय सीमा तक ज़रूरी SLR में से overnight; ब्याज LAF repo rate से ऊपर"
             }
           ]
+        },
+        {
+          "label": "RBI — Resolution of the Monetary Policy Committee, December 2 to 4, 2026 (press release 2026-2027/1638)",
+          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "issued": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 1",
+              "c": "MPC की बैठक 2 से 4 दिसंबर 2026"
+            },
+            {
+              "ref": "पैरा 2",
+              "c": "Repo Rate 50 basis points बढ़कर 6.00%; SDF 5.75%; MSF और Bank Rate 6.25%; calibrated tightening बरकरार"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nBank Rate वह दर है, जिस पर RBI bills of exchange या दूसरे commercial paper ख़रीदने या rediscount करने को तैयार है। RBI Act, 1934 की धारा 49 के मुताबिक RBI को यह standard rate समय-समय पर सार्वजनिक करना है।[^1][^4]\n\nRBI के मुताबिक Bank Rate उस penal दर का काम भी करता है, जो banks से तब ली जाती है, जब वे अपना reserve (cash reserve ratio और statutory liquidity ratio) पूरा नहीं रख पाते। कई दूसरी संस्थाएँ भी इसे reference rate की तरह इस्तेमाल करती हैं।[^1]\n\nRBI के commercial banks वाले निर्देशों में \"Bank Rate\" की परिभाषा है: वह दर, जो RBI, RBI Act की धारा 49 के तहत प्रकाशित करता है।[^5]\n\n## अभी Bank Rate कितना है | अभी की दर\n\n- **7 अक्टूबर 2026 से:** 5.75%। RBI ने इसे 5.50% से 25 basis points बढ़ाया, तुरंत असर से।[^3]\n- **क्यों बदला:** Monetary Policy Committee (MPC) ने 5 से 7 अक्टूबर 2026 की बैठक में policy repo rate 25 basis points बढ़ाकर 5.50% किया। इसके साथ MSF rate और Bank Rate 5.75% हो गए।[^2]\n\n## Bank Rate कैसे तय होता है | कैसे तय\n\n::flow\n\n- **Repo Rate:** policy repo rate, liquidity adjustment facility (LAF) के तहत की दर।[^2] RBI Act में \"Policy Rate\" का मतलब repo लेन-देन की दर है।[^4]\n- **Policy rate कौन तय करता है:** Monetary Policy Committee (MPC)।[^4]\n- **MSF rate:** Marginal Standing Facility की दर। RBI के CRR-SLR निर्देशों के मुताबिक MSF में पात्र banks RBI से अपनी ज़रूरत से ज़्यादा SLR holding के बदले पैसा ले सकते हैं, और एक तय सीमा तक अपनी ज़रूरी SLR holding में से भी रातभर (overnight) के लिए; इसकी ब्याज दर LAF repo rate से ऊपर रहती है।[^7] RBI के 8 अप्रैल 2022 के बयान के मुताबिक LAF corridor policy repo rate के दोनों ओर बराबर है, और MSF rate उसकी ऊपरी सीमा है।[^6] 7 अक्टूबर 2026 को policy repo rate 5.50% और MSF rate 5.75% हुआ, यानी 25 basis points ऊपर।[^2]\n- **Bank Rate:** RBI ने 13 फ़रवरी 2012 को Bank Rate को MSF rate के बराबर किया, और कहा कि आगे जब भी MSF rate बदलेगा, वह Bank Rate को भी नए MSF rate के बराबर करने पर विचार करेगा।[^1] 7 अक्टूबर 2026 को भी MSF rate और Bank Rate साथ-साथ 5.75% हुए।[^2]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **दावे में देरी का ब्याज:** खाताधारक की मृत्यु के बाद उसके deposit खाते का दावा bank को 15 calendar दिन के भीतर निपटाना है, सारे ज़रूरी काग़ज़ मिलने की तारीख़ से। देरी bank की वजह से हो, तो उसे देरी के समय का ब्याज देना है: कम से कम \"Bank Rate + 4 प्रतिशत सालाना\" की दर से, दावे में मिलने वाली रकम पर।[^5]\n- **किस दिन का Bank Rate:** उस तारीख़ का, जिस दिन bank को दावा करने वाले से सारे ज़रूरी काग़ज़ मिले। रकम भी उसी तारीख़ की गिनी जाती है।[^5]\n- **मिसाल:** सारे काग़ज़ उस दिन मिले हों, जब Bank Rate 5.75% था, तो देरी के ब्याज की दर कम से कम 9.75% सालाना बनती है (5.75 + 4)।[^3][^5]\n- **Locker के दावे में:** देरी का मुआवज़ा Bank Rate से नहीं जुड़ा है। वहाँ bank तय समय-सीमा न माने, तो उसे हर दिन की देरी के ₹5,000 देने हैं।[^5]\n- **किन banks पर:** देरी के ब्याज वाला यह नियम RBI के commercial banks के लिए बने निर्देशों का है।[^5]\n\n## Banks के लिए Bank Rate | Banks के लिए\n\n- **Reserve कम पड़े, तो:** RBI Act की धारा 42(3) के मुताबिक scheduled bank का RBI के पास रखा औसत daily balance किसी fortnight में तय न्यूनतम से कम रहे, तो कमी की रकम पर penal interest लगता है: bank rate से 3 प्रतिशत ऊपर। अगले fortnight भी कमी रहे, तो bank rate से 5 प्रतिशत ऊपर।[^4]\n- **7 अक्टूबर 2026 से penal दरें:** CRR और SLR की कमी पर Bank Rate + 3.0 प्रतिशत अंक (8.75%) या Bank Rate + 5.0 प्रतिशत अंक (10.75%); कौन-सी लगेगी, यह इस पर निर्भर है कि कमी कितने समय रही।[^3]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> खाताधारक की मृत्यु के बाद deposit खाते का दावा निपटाने में देरी bank की वजह से हो, तो bank को देरी के समय का ब्याज देना है: कम से कम Bank Rate + 4 प्रतिशत सालाना की दर से।[^5]\n\n- **देरी की वजह:** दावा 15 calendar दिन में न निपटे, तो bank को दावा करने वालों को देरी की वजह बतानी है।[^5]\n- **काग़ज़ मिलने की पुष्टि:** दावे के सारे ज़रूरी काग़ज़ जमा हो जाएँ, तो bank को इसकी पुष्टि देनी है।[^5]\n\n## अभी क्या करें\n\n- दावा देते समय bank से पावती लीजिए। सारे काग़ज़ जमा हो जाएँ, तो उसकी पुष्टि भी लीजिए और वह तारीख़ नोट कर लीजिए; देरी के ब्याज में रकम और Bank Rate उसी तारीख़ के गिने जाते हैं।[^5]\n- उस तारीख़ का Bank Rate देख लीजिए। मिसाल: RBI के 7 अक्टूबर 2026 के circular के मुताबिक उस दिन से Bank Rate 5.75% है।[^3]\n- 15 calendar दिन में दावा न निपटे, तो bank से देरी की वजह पूछिए; यह बताना bank की ज़िम्मेदारी है।[^5]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nBank Rate वह दर है, जिस पर RBI bills of exchange या दूसरे commercial paper ख़रीदने या rediscount करने को तैयार है। RBI Act, 1934 की धारा 49 के मुताबिक RBI को यह standard rate समय-समय पर सार्वजनिक करना है।[^1][^4]\n\nCRR या SLR की कमी पर banks से लिया जाने वाला penal interest Bank Rate से जुड़ा है। कमी की अवधि के अनुसार दर Bank Rate से 3 या 5 प्रतिशत अंक ऊपर होती है।[^3] RBI के मुताबिक कई दूसरी संस्थाएँ भी Bank Rate को reference rate की तरह इस्तेमाल करती हैं।[^1]\n\nRBI के commercial banks वाले निर्देशों में \"Bank Rate\" की परिभाषा है: वह दर, जो RBI, RBI Act की धारा 49 के तहत प्रकाशित करता है।[^5]\n\n## अभी Bank Rate कितना है | अभी की दर\n\n- **4 दिसंबर 2026 से:** Bank Rate 6.25%।[^8]\n- **क्यों बदला:** 2 से 4 दिसंबर 2026 की बैठक में MPC ने policy repo rate 50 basis points बढ़ाकर 6.00% किया। इसके साथ MSF rate और Bank Rate 6.25% हो गए।[^8]\n\n## Bank Rate कैसे तय होता है | कैसे तय\n\n::flow\n\n- **Repo Rate:** policy repo rate, liquidity adjustment facility (LAF) के तहत की दर।[^2] RBI Act में \"Policy Rate\" का मतलब repo लेन-देन की दर है।[^4]\n- **Policy rate कौन तय करता है:** Monetary Policy Committee (MPC)।[^4]\n- **MSF rate:** Marginal Standing Facility की दर। RBI के CRR-SLR निर्देशों के मुताबिक MSF में पात्र banks RBI से अपनी ज़रूरत से ज़्यादा SLR holding के बदले पैसा ले सकते हैं, और एक तय सीमा तक अपनी ज़रूरी SLR holding में से भी रातभर (overnight) के लिए; इसकी ब्याज दर LAF repo rate से ऊपर रहती है।[^7] RBI के 8 अप्रैल 2022 के बयान के मुताबिक LAF corridor policy repo rate के दोनों ओर बराबर है, और MSF rate उसकी ऊपरी सीमा है।[^6] 4 दिसंबर 2026 से policy repo rate 6.00% और MSF rate 6.25% है, यानी 25 basis points ऊपर।[^8]\n- **Bank Rate:** RBI ने 13 फ़रवरी 2012 को Bank Rate को MSF rate के बराबर किया, और कहा कि आगे जब भी MSF rate बदलेगा, वह Bank Rate को भी नए MSF rate के बराबर करने पर विचार करेगा।[^1] 4 दिसंबर 2026 को भी MSF rate और Bank Rate साथ-साथ बढ़कर 6.25% हुए।[^8]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **दावे में देरी का ब्याज:** खाताधारक की मृत्यु के बाद उसके deposit खाते का दावा bank को 15 calendar दिन के भीतर निपटाना है, सारे ज़रूरी काग़ज़ मिलने की तारीख़ से। देरी bank की वजह से हो, तो उसे देरी के समय का ब्याज देना है: कम से कम \"Bank Rate + 4 प्रतिशत सालाना\" की दर से, दावे में मिलने वाली रकम पर।[^5]\n- **किस दिन का Bank Rate:** उस तारीख़ का, जिस दिन bank को दावा करने वाले से सारे ज़रूरी काग़ज़ मिले। रकम भी उसी तारीख़ की गिनी जाती है।[^5]\n- **मिसाल:** सारे काग़ज़ उस दिन मिले हों, जब Bank Rate 5.75% था, तो देरी के ब्याज की दर कम से कम 9.75% सालाना बनती है (5.75 + 4)।[^3][^5]\n- **Locker के दावे में:** देरी का मुआवज़ा Bank Rate से नहीं जुड़ा है। वहाँ bank तय समय-सीमा न माने, तो उसे हर दिन की देरी के ₹5,000 देने हैं।[^5]\n- **किन banks पर:** देरी के ब्याज वाला यह नियम RBI के commercial banks के लिए बने निर्देशों का है।[^5]\n\n## Banks के लिए Bank Rate | Banks के लिए\n\n- **Reserve कम पड़े, तो:** RBI Act की धारा 42(3) के मुताबिक scheduled bank का RBI के पास रखा औसत daily balance किसी fortnight में तय न्यूनतम से कम रहे, तो कमी की रकम पर penal interest लगता है: bank rate से 3 प्रतिशत ऊपर। अगले fortnight भी कमी रहे, तो bank rate से 5 प्रतिशत ऊपर।[^4]\n- **अक्टूबर 2026 के circular में दर्ज penal दरें (तब Bank Rate 5.75% था):** CRR और SLR की कमी पर Bank Rate + 3.0 प्रतिशत अंक (तब 8.75%) या Bank Rate + 5.0 प्रतिशत अंक (तब 10.75%); कौन-सी लगेगी, यह इस पर निर्भर है कि कमी कितने समय रही।[^3]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> खाताधारक की मृत्यु के बाद deposit खाते का दावा निपटाने में देरी bank की वजह से हो, तो bank को देरी के समय का ब्याज देना है: कम से कम Bank Rate + 4 प्रतिशत सालाना की दर से।[^5]\n\n- **देरी की वजह:** दावा 15 calendar दिन में न निपटे, तो bank को दावा करने वालों को देरी की वजह बतानी है।[^5]\n- **काग़ज़ मिलने की पुष्टि:** दावे के सारे ज़रूरी काग़ज़ जमा हो जाएँ, तो bank को इसकी पुष्टि देनी है।[^5]\n\n## अभी क्या करें\n\n- दावा देते समय bank से पावती लीजिए। सारे काग़ज़ जमा हो जाएँ, तो उसकी पुष्टि भी लीजिए और वह तारीख़ नोट कर लीजिए; देरी के ब्याज में रकम और Bank Rate उसी तारीख़ के गिने जाते हैं।[^5]\n- उस तारीख़ का Bank Rate देख लीजिए। मिसाल: अगर सारे काग़ज़ 4 दिसंबर 2026 को मिले, तो उस तारीख़ का Bank Rate 6.25% है।[^8]\n- 15 calendar दिन में दावा न निपटे, तो bank से देरी की वजह पूछिए; यह बताना bank की ज़िम्मेदारी है।[^5]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "replaces": true,
@@ -5430,7 +5511,7 @@
       "fullEn": "The policy repo rate under the RBI's liquidity adjustment facility (LAF)",
       "group": "बैंकिंग",
       "created": "2026-10-07",
-      "verified": "2026-10-09",
+      "verified": "2026-12-04",
       "history": [
         {
           "d": "2026-10-07",
@@ -5439,14 +5520,18 @@
         {
           "d": "2026-10-09",
           "t": "सुधार: RBI के Monetary Policy overview पन्ने की जगह (वह phone पर RBI का home page खोल देता था) RBI का 8 अप्रैल 2022 का बयान (LAF corridor), केंद्र सरकार की 25 मार्च 2026 की gazette अधिसूचना (inflation target) और RBI का 13 फ़रवरी 2012 का Bank Rate वाला press release स्रोत बनाए; MPC की बैठक, vote और minutes वाली बातें RBI Act (धारा 45Z-I, 45ZK, 45ZL) से जोड़ीं; सब आज पढ़े। Repo Rate की परिभाषा MPC resolution और RBI Act के शब्दों में लिखी। \"Current Rates\" वाली बात हटाई, क्योंकि वह पन्ना phone पर जाँचा नहीं जा सका।"
+        },
+        {
+          "d": "2026-12-04",
+          "t": "RBI MPC के 4 दिसंबर 2026 के फ़ैसले से दरें अपडेट कीं।"
         }
       ],
-      "one": "Repo Rate, यानी policy repo rate, वह दर है, जिसे Monetary Policy Committee (MPC) RBI की liquidity adjustment facility (LAF) के तहत तय करती है। 7 अक्टूबर 2026 को यह 25 basis points बढ़कर 5.50% हुआ। Bank का floating दर वाला retail loan Repo Rate से जुड़ा हो, तो उसकी दर reset पर इसी के साथ बदलती है।",
+      "one": "Repo Rate, यानी policy repo rate, वह दर है, जिसे Monetary Policy Committee (MPC) RBI की liquidity adjustment facility (LAF) के तहत तय करती है। 4 दिसंबर 2026 से यह 50 basis points बढ़कर 6.00% हो गया। Bank का floating दर वाला retail loan Repo Rate से जुड़ा हो, तो उसकी दर reset पर इसी के साथ बदलती है।",
       "facts": [
         {
           "k": "अभी की दर",
-          "v": "5.50%",
-          "s": "7 अक्टूबर 2026 को 25 basis points बढ़ी"
+          "v": "6.00%",
+          "s": "4 दिसंबर 2026 को 50 basis points बढ़ी"
         },
         {
           "k": "कौन तय करता है",
@@ -5477,7 +5562,7 @@
           },
           {
             "t": "Repo Rate",
-            "s": "7 अक्टूबर 2026 को 5.50%"
+            "s": "4 दिसंबर 2026 से 6.00%"
           }
         ],
         "arrows": [
@@ -5490,7 +5575,7 @@
             "s": "हर बैठक के बाद प्रकाशित"
           }
         ],
-        "note": "यह दर 7 अक्टूबर 2026 की है।"
+        "note": "यह दर 4 दिसंबर 2026 से लागू है।"
       },
       "myths": [
         {
@@ -5507,7 +5592,7 @@
         },
         {
           "m": "\"Repo Rate और Bank Rate एक ही चीज़ हैं।\"",
-          "f": "नहीं। RBI के मुताबिक Bank Rate आम तौर पर MSF rate के बराबर रहना चाहिए,[^6] और MSF rate LAF corridor की ऊपरी सीमा है।[^1] 7 अक्टूबर 2026 को Repo Rate 5.50% और Bank Rate 5.75% हुआ।[^2]"
+          "f": "नहीं। RBI के मुताबिक Bank Rate आम तौर पर MSF rate के बराबर रहना चाहिए,[^6] और MSF rate LAF corridor की ऊपरी सीमा है।[^1] 4 दिसंबर 2026 से Repo Rate 6.00% और Bank Rate 6.25% है।[^7]"
         }
       ],
       "faq": [
@@ -5517,7 +5602,7 @@
         },
         {
           "q": "अभी Repo Rate कितना है?",
-          "a": "7 अक्टूबर 2026 को Monetary Policy Committee ने इसे 25 basis points बढ़ाकर 5.50% किया।"
+          "a": "4 दिसंबर 2026 से 6.00%। RBI के LAF circular के मुताबिक दर 5.50% से 50 basis points बढ़ी और तत्काल लागू हुई।[^7][^8]"
         },
         {
           "q": "\"Repo\" शब्द का मतलब क्या है?",
@@ -5553,11 +5638,11 @@
         },
         {
           "q": "Repo Rate, SDF rate और MSF rate में क्या रिश्ता है?",
-          "a": "RBI के 8 अप्रैल 2022 के बयान के मुताबिक LAF corridor policy repo rate के दोनों ओर बराबर है: MSF rate ऊपरी सीमा और SDF rate निचली सीमा। 7 अक्टूबर 2026 को SDF rate 5.25%, Repo Rate 5.50% और MSF rate 5.75% हुआ, यानी दोनों repo rate से 25 basis points दूर।"
+          "a": "4 दिसंबर 2026 से SDF rate (निचली सीमा) 5.75%, Repo Rate (बीच की दर) 6.00% और MSF rate (ऊपरी सीमा) 6.25% है। SDF और MSF, दोनों Repo Rate से 25 basis points दूर हैं।[^1][^7]"
         },
         {
           "q": "MPC की अगली बैठक कब है?",
-          "a": "7 अक्टूबर 2026 के resolution के मुताबिक अगली बैठक 2 से 4 दिसंबर 2026 को तय है। 5 से 7 अक्टूबर की बैठक के minutes 21 अक्टूबर 2026 को प्रकाशित होने हैं।"
+          "a": "अगली बैठक 3 से 5 फ़रवरी 2027 को तय है।[^7]"
         },
         {
           "q": "Loan वाले ये नियम किन banks पर लागू हैं?",
@@ -5699,9 +5784,40 @@
               "c": "Bank Rate आम तौर पर MSF rate के बराबर; MSF rate बदलने पर Bank Rate को भी बराबर करने पर विचार"
             }
           ]
+        },
+        {
+          "label": "RBI — Resolution of the Monetary Policy Committee, December 2 to 4, 2026 (press release 2026-2027/1638)",
+          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "issued": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 2",
+              "c": "Repo Rate 50 basis points बढ़कर 6.00%; SDF 5.75%; MSF और Bank Rate 6.25%; calibrated tightening बरकरार"
+            },
+            {
+              "ref": "पैरा 16",
+              "c": "अगली MPC बैठक 3 से 5 फ़रवरी 2027"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Liquidity Adjustment Facility- Change in rates (RBI/2026-27/322, FMOD.MAOG.No.155/01.01.001/2026-27)",
+          "url": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=13775&Mode=0&fn=6",
+          "issued": "2026-12-04",
+          "effective": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 1 (बिना नंबर वाला पहला पैरा)",
+              "c": "Repo Rate 5.50% से 50 basis points बढ़कर 6.00%, तत्काल प्रभाव से"
+            },
+            {
+              "ref": "पैरा 2",
+              "c": "SDF rate 5.75% और MSF rate 6.25%, तत्काल प्रभाव से"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nRepo Rate, यानी policy repo rate, वह दर है, जिसे Monetary Policy Committee (MPC) RBI की liquidity adjustment facility (LAF) के तहत तय करती है।[^2]\n\nRBI Act, 1934 में \"Policy Rate\" का मतलब है: धारा 17(12AB) के repo लेन-देन की दर। उसी धारा के मुताबिक \"repo\" पैसे उधार लेने का वह तरीक़ा है, जिसमें securities बेची जाती हैं, इस समझौते के साथ कि उन्हें आगे की तय तारीख़ पर, तय कीमत पर वापस ख़रीदा जाएगा; उस कीमत में उधार ली गई रकम का ब्याज शामिल होता है।[^3]\n\n## अभी Repo Rate कितना है | अभी की दर\n\n- **7 अक्टूबर 2026 को:** 5.50%। Monetary Policy Committee (MPC) ने 5 से 7 अक्टूबर 2026 की बैठक में सर्वसम्मति से policy repo rate 25 basis points बढ़ाया।[^2]\n- **साथ की दरें:** SDF rate 5.25%; MSF rate और Bank Rate 5.75%।[^2]\n- **Stance:** MPC ने stance बदलकर \"calibrated tightening\" किया। Resolution के मुताबिक इसका संकेत सिर्फ़ इतना है कि मौजूदा हालात में निकट भविष्य में दर घटाने की गुंजाइश नहीं है, और आगे का क़दम दर बढ़ाना या रोकना ही हो सकता है, बदलते हालात और outlook के मुताबिक।[^2]\n\n## Repo Rate कौन और कैसे तय करता है | कौन तय करता है\n\n::flow\n\n- **Inflation target:** RBI Act की धारा 45ZA के मुताबिक केंद्र सरकार, RBI से सलाह करके, हर पाँच साल में Consumer Price Index के आधार पर inflation target तय करती है।[^3] केंद्र सरकार की 25 मार्च 2026 की अधिसूचना के मुताबिक 1 अप्रैल 2026 से 31 मार्च 2031 तक यह 4 प्रतिशत है, ऊपरी सीमा 6 प्रतिशत और निचली सीमा 2 प्रतिशत के साथ।[^5]\n- **MPC:** छह सदस्यों की committee: RBI के Governor (अध्यक्ष), monetary policy के प्रभारी Deputy Governor, RBI का एक अधिकारी, और केंद्र सरकार के नियुक्त किए हुए तीन सदस्य।[^3]\n- **MPC का काम:** वह Policy Rate तय करना, जो inflation target पाने के लिए ज़रूरी हो। MPC का फ़ैसला RBI पर बाध्यकारी है।[^3]\n- **बैठकें और vote:** MPC को साल में कम से कम चार बार मिलना है। Quorum चार सदस्यों का है। हर सदस्य का एक vote होता है; votes बराबर हों, तो Governor का दूसरा (casting) vote होता है।[^3]\n- **जानकारी सार्वजनिक:** हर बैठक के बाद resolution प्रकाशित होता है, और 14वें दिन बैठक के minutes।[^3]\n\n## बाक़ी दरें Repo Rate से कैसे जुड़ी हैं | बाक़ी दरें\n\n- **Corridor:** RBI के 8 अप्रैल 2022 के बयान के मुताबिक LAF corridor policy repo rate के दोनों ओर बराबर है।[^1]\n- **SDF rate:** corridor की निचली सीमा (floor)।[^1] 7 अक्टूबर 2026 को 5.25%, यानी policy repo rate से 25 basis points नीचे।[^2]\n- **MSF rate:** corridor की ऊपरी सीमा (ceiling)।[^1] 7 अक्टूबर 2026 को 5.75%, यानी policy repo rate से 25 basis points ऊपर।[^2]\n- **Bank Rate:** RBI के 13 फ़रवरी 2012 के press release के मुताबिक Bank Rate आम तौर पर MSF rate के बराबर रहना चाहिए, और MSF rate बदलने पर RBI Bank Rate को भी उसके बराबर करने पर विचार करता है।[^6] 7 अक्टूबर 2026 को यह 5.75% हुआ।[^2]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **Floating दर वाले retail loan:** commercial banks के सभी floating rate personal या retail loans (housing, auto वग़ैरह), और MSME को दिए गए floating rate loans, किसी External Benchmark Rate से जुड़े होने चाहिए।[^4]\n- **External benchmark क्या हो सकता है:** RBI का policy Repo Rate; भारत सरकार के तीन महीने और छह महीने के Treasury Bill की yield, जो FBIL प्रकाशित करता है; या FBIL का प्रकाशित कोई और benchmark market interest rate।[^4]\n- **हर loan Repo Rate से नहीं जुड़ा:** आपका loan किस benchmark से जुड़ा है, यह loan contract की शर्तों में लिखा होता है। Bank एक loan category में एक ही external benchmark रख सकता है।[^4]\n- **आपकी दर कैसे बनती है:** benchmark में bank का spread जोड़कर।[^4]\n- **दर कब बदलती है:** external benchmark वाले loan की ब्याज दर कम से कम तीन महीने में एक बार reset होनी चाहिए। आपके loan का benchmark Repo Rate हो, तो Repo Rate बदलने के बाद आपकी दर अगले reset पर बदलती है।[^4]\n- **Spread:** bank spread ख़ुद तय करता है। पर credit risk premium तभी बदल सकता है, जब आपके credit assessment में बड़ा बदलाव आए, जैसा loan contract में तय हो। Spread के बाक़ी हिस्से तीन साल में एक बार बदले जा सकते हैं; ग्राहक को बनाए रखने के लिए bank इन्हें तीन साल से पहले घटा सकता है।[^4]\n- **Fixed और floating:** fixed rate loan की ब्याज दर पूरी अवधि के लिए तय रहती है; floating rate loan की दर अवधि के दौरान तय नहीं रहती। Bank हर तरह का advance fixed या floating दर पर दे सकता है।[^4]\n- **किन banks पर:** loan वाले ये नियम RBI के commercial banks के लिए बने निर्देशों के हैं।[^4]\n\n## पुराना loan MCLR या Base Rate पर हो | पुराना loan\n\n- **जारी रह सकता है:** MCLR, Base Rate या BPLR से जुड़े मौजूदा loan चुकाए जाने या renewal तक वैसे ही चल सकते हैं।[^4]\n- **बिना charge के बदलाव:** जिन borrowers को floating rate term loan बिना pre-payment charge के पहले चुकाने की छूट है, वे बिना किसी charge या fee के external benchmark पर जा सकते हैं; सिर्फ़ वाजिब administrative या legal ख़र्च लग सकता है।[^4]\n- **बाक़ी borrowers:** आपसी सहमति की शर्तों पर external benchmark पर जा सकते हैं।[^4]\n- **Foreclosure नहीं:** यह बदलाव मौजूदा loan का foreclosure नहीं माना जाता।[^4]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Commercial bank का floating rate personal या retail loan external benchmark से जुड़ा होना चाहिए, और उसकी ब्याज दर कम से कम तीन महीने में एक बार reset होनी चाहिए।[^4]\n\n- **Benchmark contract में:** जिस benchmark से आपकी दर तय होती है, वह loan contract की शर्तों का हिस्सा होना चाहिए।[^4]\n- **Credit risk premium:** यह तभी बदल सकता है, जब आपके credit assessment में बड़ा बदलाव आए, जैसा loan contract में तय हो।[^4]\n\n## अभी क्या करें\n\n- अपने loan के काग़ज़ में देखिए: दर fixed है या floating, और benchmark कौन-सा है।[^4]\n- Benchmark Repo Rate हो, तो bank से reset की तारीख़ पूछ लीजिए; reset कम से कम तीन महीने में एक बार होना चाहिए।[^4]\n- Loan MCLR, Base Rate या BPLR पर हो, तो bank से external benchmark पर जाने की शर्तें पूछिए।[^4]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nRepo Rate, यानी policy repo rate, वह दर है, जिसे Monetary Policy Committee (MPC) RBI की liquidity adjustment facility (LAF) के तहत तय करती है।[^2]\n\nRBI Act, 1934 में \"Policy Rate\" का मतलब है: धारा 17(12AB) के repo लेन-देन की दर। उसी धारा के मुताबिक \"repo\" पैसे उधार लेने का वह तरीक़ा है, जिसमें securities बेची जाती हैं, इस समझौते के साथ कि उन्हें आगे की तय तारीख़ पर, तय कीमत पर वापस ख़रीदा जाएगा; उस कीमत में उधार ली गई रकम का ब्याज शामिल होता है।[^3]\n\n## अभी Repo Rate कितना है | अभी की दर\n\n- **4 दिसंबर 2026 से:** policy repo rate 5.50% से 50 basis points बढ़कर 6.00% हुई। नई दर तत्काल लागू हुई।[^7][^8]\n- **साथ की दरें:** SDF rate 5.75%; MSF rate और Bank Rate 6.25%।[^7]\n- **Stance:** MPC ने calibrated tightening का रुख़ बरकरार रखा।[^7]\n\n## Repo Rate कौन और कैसे तय करता है | कौन तय करता है\n\n::flow\n\n- **Inflation target:** RBI Act की धारा 45ZA के मुताबिक केंद्र सरकार, RBI से सलाह करके, हर पाँच साल में Consumer Price Index के आधार पर inflation target तय करती है।[^3] केंद्र सरकार की 25 मार्च 2026 की अधिसूचना के मुताबिक 1 अप्रैल 2026 से 31 मार्च 2031 तक यह 4 प्रतिशत है, ऊपरी सीमा 6 प्रतिशत और निचली सीमा 2 प्रतिशत के साथ।[^5]\n- **MPC:** छह सदस्यों की committee: RBI के Governor (अध्यक्ष), monetary policy के प्रभारी Deputy Governor, RBI का एक अधिकारी, और केंद्र सरकार के नियुक्त किए हुए तीन सदस्य।[^3]\n- **MPC का काम:** वह Policy Rate तय करना, जो inflation target पाने के लिए ज़रूरी हो। MPC का फ़ैसला RBI पर बाध्यकारी है।[^3]\n- **बैठकें और vote:** MPC को साल में कम से कम चार बार मिलना है। Quorum चार सदस्यों का है। हर सदस्य का एक vote होता है; votes बराबर हों, तो Governor का दूसरा (casting) vote होता है।[^3]\n- **जानकारी सार्वजनिक:** हर बैठक के बाद resolution प्रकाशित होता है, और 14वें दिन बैठक के minutes।[^3]\n\n## बाक़ी दरें Repo Rate से कैसे जुड़ी हैं | बाक़ी दरें\n\n- **Corridor:** RBI के 8 अप्रैल 2022 के बयान के मुताबिक LAF corridor policy repo rate के दोनों ओर बराबर है।[^1]\n- **SDF rate:** corridor की निचली सीमा (floor)।[^1] 4 दिसंबर 2026 से 5.75%, यानी policy repo rate से 25 basis points नीचे।[^7]\n- **MSF rate:** corridor की ऊपरी सीमा (ceiling)।[^1] 4 दिसंबर 2026 से 6.25%, यानी policy repo rate से 25 basis points ऊपर।[^7]\n- **Bank Rate:** RBI के 13 फ़रवरी 2012 के press release के मुताबिक Bank Rate आम तौर पर MSF rate के बराबर रहना चाहिए, और MSF rate बदलने पर RBI Bank Rate को भी उसके बराबर करने पर विचार करता है।[^6] 4 दिसंबर 2026 से यह 6.25% है।[^7]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **Floating दर वाले retail loan:** commercial banks के सभी floating rate personal या retail loans (housing, auto वग़ैरह), और MSME को दिए गए floating rate loans, किसी External Benchmark Rate से जुड़े होने चाहिए।[^4]\n- **External benchmark क्या हो सकता है:** RBI का policy Repo Rate; भारत सरकार के तीन महीने और छह महीने के Treasury Bill की yield, जो FBIL प्रकाशित करता है; या FBIL का प्रकाशित कोई और benchmark market interest rate।[^4]\n- **हर loan Repo Rate से नहीं जुड़ा:** आपका loan किस benchmark से जुड़ा है, यह loan contract की शर्तों में लिखा होता है। Bank एक loan category में एक ही external benchmark रख सकता है।[^4]\n- **आपकी दर कैसे बनती है:** benchmark में bank का spread जोड़कर।[^4]\n- **दर कब बदलती है:** external benchmark वाले loan की ब्याज दर कम से कम तीन महीने में एक बार reset होनी चाहिए। आपके loan का benchmark Repo Rate हो, तो Repo Rate बदलने के बाद आपकी दर अगले reset पर बदलती है।[^4]\n- **Spread:** bank spread ख़ुद तय करता है। पर credit risk premium तभी बदल सकता है, जब आपके credit assessment में बड़ा बदलाव आए, जैसा loan contract में तय हो। Spread के बाक़ी हिस्से तीन साल में एक बार बदले जा सकते हैं; ग्राहक को बनाए रखने के लिए bank इन्हें तीन साल से पहले घटा सकता है।[^4]\n- **Fixed और floating:** fixed rate loan की ब्याज दर पूरी अवधि के लिए तय रहती है; floating rate loan की दर अवधि के दौरान तय नहीं रहती। Bank हर तरह का advance fixed या floating दर पर दे सकता है।[^4]\n- **किन banks पर:** loan वाले ये नियम RBI के commercial banks के लिए बने निर्देशों के हैं।[^4]\n\n## पुराना loan MCLR या Base Rate पर हो | पुराना loan\n\n- **जारी रह सकता है:** MCLR, Base Rate या BPLR से जुड़े मौजूदा loan चुकाए जाने या renewal तक वैसे ही चल सकते हैं।[^4]\n- **बिना charge के बदलाव:** जिन borrowers को floating rate term loan बिना pre-payment charge के पहले चुकाने की छूट है, वे बिना किसी charge या fee के external benchmark पर जा सकते हैं; सिर्फ़ वाजिब administrative या legal ख़र्च लग सकता है।[^4]\n- **बाक़ी borrowers:** आपसी सहमति की शर्तों पर external benchmark पर जा सकते हैं।[^4]\n- **Foreclosure नहीं:** यह बदलाव मौजूदा loan का foreclosure नहीं माना जाता।[^4]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Commercial bank का floating rate personal या retail loan external benchmark से जुड़ा होना चाहिए, और उसकी ब्याज दर कम से कम तीन महीने में एक बार reset होनी चाहिए।[^4]\n\n- **Benchmark contract में:** जिस benchmark से आपकी दर तय होती है, वह loan contract की शर्तों का हिस्सा होना चाहिए।[^4]\n- **Credit risk premium:** यह तभी बदल सकता है, जब आपके credit assessment में बड़ा बदलाव आए, जैसा loan contract में तय हो।[^4]\n\n## अभी क्या करें\n\n- अपने loan के काग़ज़ में देखिए: दर fixed है या floating, और benchmark कौन-सा है।[^4]\n- Benchmark Repo Rate हो, तो bank से reset की तारीख़ पूछ लीजिए; reset कम से कम तीन महीने में एक बार होना चाहिए।[^4]\n- Loan MCLR, Base Rate या BPLR पर हो, तो bank से external benchmark पर जाने की शर्तें पूछिए।[^4]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "capex",

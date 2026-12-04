@@ -17062,14 +17062,18 @@
       "fullEn": "Standing Deposit Facility",
       "group": "बैंकिंग",
       "created": "2026-10-17",
-      "verified": "2026-10-17",
+      "verified": "2026-12-04",
       "history": [
         {
           "d": "2026-10-17",
           "t": "पन्ना बना। RBI की Instruments of Monetary Policy वाली जानकारी और 7 अक्टूबर 2026 के MPC resolution से जाँचा।"
+        },
+        {
+          "d": "2026-12-04",
+          "t": "RBI MPC के 4 दिसंबर 2026 के फ़ैसले से दरें अपडेट कीं।"
         }
       ],
-      "one": "SDF (Standing Deposit Facility) वह सुविधा है, जिसमें bank अपना फ़ालतू पैसा रातभर (overnight) के लिए RBI के पास जमा कर सकते हैं, और RBI इसके बदले कोई security गिरवी नहीं देता। SDF rate, Repo Rate से 0.25% कम रखा जाता है; 7 अक्टूबर 2026 से यह 5.25% है।",
+      "one": "SDF (Standing Deposit Facility) वह सुविधा है, जिसमें bank अपना फ़ालतू पैसा रातभर (overnight) के लिए RBI के पास जमा कर सकते हैं, और RBI इसके बदले कोई security गिरवी नहीं देता। SDF rate, Repo Rate से 0.25 प्रतिशत अंक (25 basis points) नीचे रखा जाता है; 4 दिसंबर 2026 से यह 5.75% है।",
       "facts": [
         {
           "k": "किसके लिए",
@@ -17087,9 +17091,9 @@
           "s": "25 basis points कम"
         },
         {
-          "k": "7.10.2026 से",
-          "v": "5.25%",
-          "s": "Repo Rate 5.50%"
+          "k": "4 दिसंबर 2026 से",
+          "v": "5.75%",
+          "s": "Repo Rate 6.00%"
         }
       ],
       "flow": {
@@ -17136,7 +17140,7 @@
         },
         {
           "q": "SDF rate कितना है?",
-          "a": "RBI के मुताबिक SDF rate, Repo Rate से 25 basis points (यानी 0.25%) नीचे रहता है। 7 अक्टूबर 2026 को Repo Rate 5.50% हुआ, तो SDF rate 5.25% हो गया।[^1][^2]"
+          "a": "4 दिसंबर 2026 से SDF rate 5.75% है। यह 6.00% के Repo Rate से 25 basis points (0.25 प्रतिशत अंक) नीचे है। नई दर तत्काल लागू हुई।[^1][^3][^4]"
         },
         {
           "q": "Basis point क्या होता है?",
@@ -17192,9 +17196,36 @@
               "c": "Repo Rate 25 bps बढ़कर 5.50%; SDF 5.25%; MSF और Bank Rate 5.75%"
             }
           ]
+        },
+        {
+          "label": "RBI — Resolution of the Monetary Policy Committee, December 2 to 4, 2026 (press release 2026-2027/1638)",
+          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "issued": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 2",
+              "c": "Repo Rate 50 basis points बढ़कर 6.00%; SDF 5.75%; MSF और Bank Rate 6.25%; calibrated tightening बरकरार"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Liquidity Adjustment Facility- Change in rates (RBI/2026-27/322, FMOD.MAOG.No.155/01.01.001/2026-27)",
+          "url": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=13775&Mode=0&fn=6",
+          "issued": "2026-12-04",
+          "effective": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 1 (बिना नंबर वाला पहला पैरा)",
+              "c": "Repo Rate 5.50% से 50 basis points बढ़कर 6.00%, तत्काल प्रभाव से"
+            },
+            {
+              "ref": "पैरा 2",
+              "c": "SDF rate 5.75% और MSF rate 6.25%, तत्काल प्रभाव से"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nSDF यानी Standing Deposit Facility। RBI के मुताबिक यह वह दर है, जिस पर RBI, LAF में शामिल संस्थाओं (जैसे bank) से रातभर के लिए पैसा जमा लेता है, बिना कोई security गिरवी दिए।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **सीधा असर नहीं:** यह bank और RBI के बीच की सुविधा है, आम ग्राहक की जमा योजना नहीं।[^1]\n- **दरों के दायरे का निचला सिरा:** RBI के मुताबिक SDF rate, LAF corridor का floor है; ऊपर MSF और बीच में Repo Rate।[^1]\n\n## SDF कैसे काम करता है | कैसे\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## परीक्षा के लिए\n\n> याद रखने लायक़: SDF अप्रैल 2022 में आया; बिना collateral; Repo − 25 bps; LAF corridor का floor (ऊपर MSF); 7 अक्टूबर 2026 से 5.25%। इस तरह के बाक़ी शब्द [परीक्षा के लिए](/pariksha/) पन्ने पर हैं।[^1][^2]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nSDF यानी Standing Deposit Facility वह सुविधा है, जिसमें पात्र संस्थाएँ (जैसे bank) RBI के पास बिना कोई security गिरवी लिए रातभर के लिए पैसा जमा कर सकती हैं। इस जमा पर मिलने वाली ब्याज दर को SDF rate कहते हैं।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **सीधा असर नहीं:** यह bank और RBI के बीच की सुविधा है, आम ग्राहक की जमा योजना नहीं।[^1]\n- **दरों के दायरे का निचला सिरा:** RBI के मुताबिक SDF rate, LAF corridor का floor है; ऊपर MSF और बीच में Repo Rate।[^1]\n\n## SDF कैसे काम करता है | कैसे\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## परीक्षा के लिए\n\n> याद रखने लायक़: SDF अप्रैल 2022 में आया; बिना collateral; Repo − 25 bps; LAF corridor का floor (ऊपर MSF); 4 दिसंबर 2026 से 5.75%।[^1][^3] इस तरह के बाक़ी शब्द [परीक्षा के लिए](/pariksha/) पन्ने पर हैं।\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "laf",
@@ -17208,11 +17239,15 @@
       "fullEn": "Liquidity Adjustment Facility",
       "group": "बैंकिंग",
       "created": "2026-10-17",
-      "verified": "2026-10-17",
+      "verified": "2026-12-04",
       "history": [
         {
           "d": "2026-10-17",
           "t": "पन्ना बना। RBI की Instruments of Monetary Policy वाली जानकारी और 7 अक्टूबर 2026 के MPC resolution से जाँचा।"
+        },
+        {
+          "d": "2026-12-04",
+          "t": "RBI MPC के 4 दिसंबर 2026 के फ़ैसले से दरें अपडेट कीं।"
         }
       ],
       "one": "LAF (Liquidity Adjustment Facility) RBI के वो काम हैं, जिनसे वह bank व्यवस्था में पैसा (liquidity) डालता या उससे खींचता है। इसमें repo, reverse repo, SDF और MSF आते हैं। इनकी दरें एक 'corridor' बनाती हैं: नीचे SDF, बीच में Repo Rate, ऊपर MSF।",
@@ -17228,8 +17263,8 @@
           "s": "bank RBI के पास रखते हैं"
         },
         {
-          "k": "Corridor (7.10.2026)",
-          "v": "5.25% – 5.50% – 5.75%",
+          "k": "Corridor (4 दिसंबर 2026 से)",
+          "v": "5.75% – 6.00% – 6.25%",
           "s": "SDF – Repo – MSF"
         },
         {
@@ -17282,7 +17317,7 @@
         },
         {
           "q": "LAF corridor क्या है?",
-          "a": "RBI के मुताबिक MSF rate ऊपरी सीमा, SDF rate निचली सीमा, और Repo Rate बीच में। 7 अक्टूबर 2026 से ये 5.75%, 5.25% और 5.50% हैं।[^1][^2]"
+          "a": "RBI के मुताबिक MSF rate ऊपरी सीमा, SDF rate निचली सीमा, और Repo Rate बीच में है। 4 दिसंबर 2026 से MSF 6.25%, SDF 5.75% और Repo Rate 6.00% हैं। तीनों दरें तत्काल लागू हुईं।[^1][^3][^4]"
         },
         {
           "q": "7-दिन वाला repo क्या है?",
@@ -17332,6 +17367,33 @@
             {
               "ref": "पैरा 2",
               "c": "Repo 5.50%; SDF 5.25%; MSF और Bank Rate 5.75%"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Resolution of the Monetary Policy Committee, December 2 to 4, 2026 (press release 2026-2027/1638)",
+          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "issued": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 2",
+              "c": "Repo Rate 50 basis points बढ़कर 6.00%; SDF 5.75%; MSF और Bank Rate 6.25%; calibrated tightening बरकरार"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Liquidity Adjustment Facility- Change in rates (RBI/2026-27/322, FMOD.MAOG.No.155/01.01.001/2026-27)",
+          "url": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=13775&Mode=0&fn=6",
+          "issued": "2026-12-04",
+          "effective": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 1 (बिना नंबर वाला पहला पैरा)",
+              "c": "Repo Rate 5.50% से 50 basis points बढ़कर 6.00%, तत्काल प्रभाव से"
+            },
+            {
+              "ref": "पैरा 2",
+              "c": "SDF rate 5.75% और MSF rate 6.25%, तत्काल प्रभाव से"
             }
           ]
         }
@@ -18899,11 +18961,15 @@
       "fullEn": "Monetary Policy",
       "group": "पैसे की बुनियाद",
       "created": "2026-10-17",
-      "verified": "2026-10-17",
+      "verified": "2026-12-04",
       "history": [
         {
           "d": "2026-10-17",
           "t": "पन्ना बना। RBI की Monetary Policy वाली official जानकारी और 7 अक्टूबर 2026 के MPC resolution से जाँचा।"
+        },
+        {
+          "d": "2026-12-04",
+          "t": "RBI MPC के 4 दिसंबर 2026 के फ़ैसले से दरें अपडेट कीं।"
         }
       ],
       "one": "Monetary Policy (मौद्रिक नीति) RBI का वह काम है, जिसमें वह ब्याज दरों (मुख्य रूप से Repo Rate) और bank व्यवस्था में पैसे की उपलब्धता के ज़रिए दाम स्थिर रखने की कोशिश करता है, विकास का ध्यान रखते हुए। 2016 से भारत में यह 'flexible inflation targeting' ढाँचे में चलती है: target 4% CPI महँगाई, और Repo Rate छह सदस्यों वाली MPC तय करती है।",
@@ -18924,8 +18990,8 @@
           "s": "quorum 4 सदस्य"
         },
         {
-          "k": "Repo Rate (7.10.2026)",
-          "v": "5.50%",
+          "k": "Repo Rate (4 दिसंबर 2026 से)",
+          "v": "6.00%",
           "s": "stance: calibrated tightening"
         }
       ],
@@ -18985,7 +19051,7 @@
         },
         {
           "q": "अभी नीति क्या है?",
-          "a": "RBI के 7 अक्टूबर 2026 के resolution के मुताबिक MPC ने सर्वसम्मति से Repo Rate 25 basis points बढ़ाकर 5.50% किया (SDF 5.25%, MSF और Bank Rate 5.75%), और stance बदलकर 'calibrated tightening' किया।[^2]"
+          "a": "4 दिसंबर 2026 के resolution में MPC ने Repo Rate 50 basis points बढ़ाकर 6.00% किया। SDF 5.75% और MSF व Bank Rate 6.25% हुए। MPC ने calibrated tightening का रुख़ बरकरार रखा।[^3]"
         }
       ],
       "related": [
@@ -19044,6 +19110,17 @@
             {
               "ref": "पैरा 2",
               "c": "सर्वसम्मति; Repo 5.50%; SDF 5.25%; MSF और Bank Rate 5.75%; stance calibrated tightening"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Resolution of the Monetary Policy Committee, December 2 to 4, 2026 (press release 2026-2027/1638)",
+          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "issued": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 2",
+              "c": "Repo Rate 50 basis points बढ़कर 6.00%; SDF 5.75%; MSF और Bank Rate 6.25%; calibrated tightening बरकरार"
             }
           ]
         }
@@ -21119,7 +21196,7 @@
     },
     {
       "created": "2026-10-17",
-      "verified": "2026-10-17",
+      "verified": "2026-12-04",
       "id": "basis-point",
       "term": "Basis Point",
       "aliases": [
@@ -21135,6 +21212,10 @@
         {
           "d": "2026-10-17",
           "t": "पन्ना बना। RBI Glossary और 7 अक्टूबर 2026 के MPC resolution से जाँचा।"
+        },
+        {
+          "d": "2026-12-04",
+          "t": "RBI MPC के 4 दिसंबर 2026 के फ़ैसले से दरें अपडेट कीं।"
         }
       ],
       "one": "Basis point (bps) ब्याज दर या yield के बदलाव को नापने की इकाई है। RBI Glossary के मुताबिक 1 basis point = एक प्रतिशत का सौवाँ हिस्सा, यानी 0.01%। इसलिए 25 basis points = 0.25% और 100 basis points = 1%।",
@@ -21172,7 +21253,7 @@
           },
           {
             "t": "Repo Rate 5.50%",
-            "s": "7.10.2026 से"
+            "s": "अक्टूबर 2026 की दर"
           }
         ],
         "arrows": [
@@ -21249,9 +21330,36 @@
               "c": "Repo Rate 25 basis points बढ़कर 5.50%"
             }
           ]
+        },
+        {
+          "label": "RBI — Resolution of the Monetary Policy Committee, December 2 to 4, 2026 (press release 2026-2027/1638)",
+          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "issued": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 2",
+              "c": "Repo Rate 50 basis points बढ़कर 6.00%; SDF 5.75%; MSF और Bank Rate 6.25%; calibrated tightening बरकरार"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Liquidity Adjustment Facility- Change in rates (RBI/2026-27/322, FMOD.MAOG.No.155/01.01.001/2026-27)",
+          "url": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=13775&Mode=0&fn=6",
+          "issued": "2026-12-04",
+          "effective": "2026-12-04",
+          "used": [
+            {
+              "ref": "पैरा 1 (बिना नंबर वाला पहला पैरा)",
+              "c": "Repo Rate 5.50% से 50 basis points बढ़कर 6.00%, तत्काल प्रभाव से"
+            },
+            {
+              "ref": "पैरा 2",
+              "c": "SDF rate 5.75% और MSF rate 6.25%, तत्काल प्रभाव से"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nBasis Point यानी 'आधार अंक'। RBI Glossary के मुताबिक यह एक प्रतिशत का सौवाँ हिस्सा है: 1 basis point = 0.01%, और इसका इस्तेमाल ब्याज दर या yield के बदलाव नापने में होता है।[^1]\n\n## Basis point कैसे गिनें | कैसे\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## परीक्षा के लिए\n\n> याद रखने लायक़: 1 bps = 0.01%; 25 bps = 0.25%; 100 bps = 1%; 7.10.2026 को Repo Rate +25 bps → 5.50%।[^1][^2] इस तरह के बाक़ी शब्द [परीक्षा के लिए](/pariksha/) पन्ने पर हैं।\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nBasis Point यानी 'आधार अंक'। RBI Glossary के मुताबिक यह एक प्रतिशत का सौवाँ हिस्सा है: 1 basis point = 0.01%, और इसका इस्तेमाल ब्याज दर या yield के बदलाव नापने में होता है।[^1]\n\n## Basis point कैसे गिनें | कैसे\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## परीक्षा के लिए\n\n> याद रखने लायक़: 1 bps = 0.01%; 25 bps = 0.25%; 100 bps = 1%; 7.10.2026 को Repo Rate +25 bps → 5.50%।[^1][^2] 4 दिसंबर 2026 को Repo Rate 5.50% से बढ़कर 6.00% हुई। यह 50 bps यानी 0.50 प्रतिशत अंक की बढ़ोतरी है। नई दर तत्काल लागू हुई।[^3][^4] इस तरह के बाक़ी शब्द [परीक्षा के लिए](/pariksha/) पन्ने पर हैं।\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "created": "2026-10-17",
