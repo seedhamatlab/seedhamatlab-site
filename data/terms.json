@@ -609,6 +609,10 @@
         {
           "d": "2026-10-06",
           "t": "पन्ना बना। गृह मंत्रालय की तीन press release (17 जून 2021, 6 अप्रैल 2022, 28 जुलाई 2026) और cybercrime.gov.in के दस्तावेज़ों से जाँचा।"
+        },
+        {
+          "d": "2026-12-06",
+          "t": "पोर्टल के स्रोत अपडेट किए और 1930 से जुड़े पुष्ट दावों के लिए I4C FAQ जोड़ा। हटाए गए PDF पर निर्भर सूची और दावे हटाए। Call का ब्योरा और रक़म रोकने का क्रम PIB से, और 24 घंटे की हिदायत I4C FAQ से दी। I4C FAQ का मूल वाक्य जोड़ा और SMS के acknowledgement number से 24 घंटे के अंदर औपचारिक शिकायत दर्ज करने का क्रम साफ़ किया। 1930 के नंबर का हवाला पोर्टल के मुख्य पन्ने से दिया।"
         }
       ],
       "one": "1930 गृह मंत्रालय की toll-free helpline है। ऑनलाइन ठगी में पैसा कट जाए, तो तुरंत इसी नंबर पर call करके बताया जाता है।",
@@ -627,7 +631,7 @@
         {
           "k": "call के बाद",
           "v": "24 घंटे",
-          "s": "में cybercrime.gov.in पर शिकायत पूरी करनी है"
+          "s": "में SMS के acknowledgement number से portal पर औपचारिक शिकायत दर्ज करें"
         },
         {
           "k": "अब तक बचा",
@@ -669,11 +673,7 @@
         },
         {
           "m": "\"1930 पर call कर दी, अब और कुछ नहीं करना।\"",
-          "f": "करना है। SMS या mail में मिले acknowledgement number से 24 घंटे के अंदर cybercrime.gov.in पर शिकायत पूरी करनी है।[^4]"
-        },
-        {
-          "m": "\"1930 सिर्फ़ bank खाते की ठगी के लिए है।\"",
-          "f": "नहीं। पैसा bank खाते, wallet, UPI या card, किसी से भी कटा हो, बताया जा सकता है।[^4]"
+          "f": "करना है। SMS से मिले acknowledgement number से 24 घंटे के अंदर cybercrime.gov.in पर औपचारिक शिकायत दर्ज करनी है।[^6]"
         }
       ],
       "faq": [
@@ -785,49 +785,37 @@
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — Citizen Financial Cyber Frauds Reporting and Management System: Steps for reporting of financial cyber frauds (दस्तावेज़ पर तारीख़ नहीं है)",
-          "url": "https://cybercrime.gov.in/UploadMedia/instructions_citizenreportingcyberfrauds.pdf",
+          "label": "National Cyber Crime Reporting Portal — मुख्य पन्ना",
+          "url": "https://cybercrime.gov.in/",
           "used": [
             {
-              "ref": "बिंदु i",
-              "c": "ठगी का शिकार 1930 पर call कर सकता है या cybercrime.gov.in पर report कर सकता है"
-            },
-            {
-              "ref": "बिंदु iii",
-              "c": "helpline पर कौन-सी जानकारी देनी होती है (सूची)"
-            },
-            {
-              "ref": "बिंदु iv",
-              "c": "acknowledgement number से 24 घंटे के अंदर portal पर शिकायत पूरी करना ज़रूरी"
-            },
-            {
-              "ref": "बिंदु v",
-              "c": "पुलिस अधिकारी जाँचकर bank या wallet को रक़म रोकने के लिए कहता है"
+              "ref": "Financial cyber fraud helpline",
+              "c": "Any victim of financial cyber fraud can dial helpline number 1930"
             }
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — Contact Us (राज्यवार Nodal / Grievance Officer)",
-          "url": "https://cybercrime.gov.in/Webform/Crime_NodalGrivanceList.aspx",
-          "used": [
-            {
-              "ref": "ऊपर की पंक्ति",
-              "c": "नाम: \"National cybercrime helpline number 1930\""
-            }
-          ]
-        },
-        {
-          "label": "National Cyber Crime Reporting Portal — FAQ (सवाल ऊपर से गिने गए हैं)",
-          "url": "https://cybercrime.gov.in/Webform/FAQ.aspx",
+          "label": "National Cyber Crime Reporting Portal — Frequently Asked Questions (FAQ)",
+          "url": "https://cybercrime.gov.in/faq",
           "used": [
             {
               "ref": "सवाल 13",
               "c": "acknowledgement number से portal पर शिकायत का status देखा जा सकता है"
             }
           ]
+        },
+        {
+          "label": "I4C — Frequently Asked Questions (FAQ)",
+          "url": "https://i4c.mha.gov.in/FAQ.aspx",
+          "used": [
+            {
+              "ref": "How can citizens register complaint on the Citizen Financial Cyber Fraud Reporting and Management System?",
+              "c": "Complainants can call on the helpline number 1930 and provide few mandatory details like Name, Mobile Number, Address, Transaction details etc. and after receiving acknowledgement number the complainants are needed to make a formal complaint on the portal (https://cybercrime.gov.in/) within 24 hrs using the acknowledgement number received on SMS."
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\n1930 गृह मंत्रालय की toll-free helpline है। यह पैसे की ऑनलाइन ठगी तुरंत बताने के लिए है, और cybercrime.gov.in पर शिकायत दर्ज करने में मदद भी इसी पर मिलती है।[^1] पहले यह नंबर 155260 था।[^1]\n\nCall आपके राज्य की पुलिस उठाती है।[^2] शिकायत जिस system पर चढ़ती है, उसका नाम CFCFRMS है (Citizen Financial Cyber Fraud Reporting and Management System)। यह गृह मंत्रालय के I4C के तहत चलता है।[^3]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **ऑनलाइन ठगी में पैसा कट गया है:** तुरंत 1930 पर call कीजिए या cybercrime.gov.in पर report कीजिए।[^4]\n- **देर मत कीजिए:** पैसा तभी रोका जा सकता है जब तक वह digital system से बाहर न निकला हो।[^2]\n- **पैसा नहीं गया, सिर्फ़ संदिग्ध link या number मिला है:** उसका रास्ता अलग है। [कहाँ report करें, यहाँ देखिए](/p/report-suspect/)।\n\n## कैसे काम करता है\n\n::flow\n\n- आप 1930 पर call करते हैं। Call आपके राज्य की पुलिस का operator उठाता है।[^2]\n- Operator ठगी वाले लेनदेन का ब्योरा और आपकी बुनियादी जानकारी लेकर system पर ticket बनाता है।\n- Ticket आपके bank तक, और उस bank या wallet तक जाता है जहाँ पैसा गया है।\n- रक़म वहाँ अभी बची है, तो bank उसे रोक देता है। आगे किसी और bank में जा चुकी है, तो ticket उस bank को चला जाता है।\n- आपको SMS से शिकायत का acknowledgement number मिलता है।\n\n30 जून 2026 तक इस system से 32.80 लाख से ज़्यादा शिकायतों में ₹11,158 करोड़ से ज़्यादा बचाए गए हैं।[^3]\n\n## call पर क्या बताना होता है | क्या बताना है\n\ncybercrime.gov.in के दस्तावेज़ के मुताबिक helpline पर यह जानकारी देनी होती है:[^4]\n\n- आपका mobile number\n- जिस bank, wallet या merchant से पैसा कटा, उसका नाम\n- खाता संख्या, wallet ID, merchant ID या UPI ID, जिससे पैसा कटा\n- Transaction ID\n- Transaction की तारीख़\n- ठगी card की जानकारी से हुई है, तो debit या credit card का number\n- Transaction का screenshot या ठगी से जुड़ी कोई तस्वीर, अगर हो\n\nइस सूची में OTP, UPI PIN या CVV नहीं है।\n\n## call के बाद क्या करना है | call के बाद\n\n- SMS या mail से एक Log-in ID या acknowledgement number मिलेगा। उसी से **24 घंटे के अंदर** cybercrime.gov.in पर शिकायत पूरी कीजिए। दस्तावेज़ में लिखा है: *\"This is mandatory.\"*[^4]\n- इसके बाद पुलिस अधिकारी मामले को जाँचकर bank या wallet को रक़म रोकने के लिए कहता है।[^4]\n- अपने bank को भी अलग से बताइए। दोनों अलग रास्ते हैं। [पूरा क्रम यहाँ है](/p/online-fraud-kya-kare/)।\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> 1930 toll-free है। Call का कोई शुल्क नहीं लगता।[^1]\n\n- शिकायत के बाद आपको acknowledgement number मिलता है। उससे आप portal पर अपनी शिकायत का status देख सकते हैं।[^6]\n- गृह मंत्रालय ने इस system के लिए एक SOP जारी किया है। ठगी की रक़म जल्दी लौटाने के लिए Money Restoration Module, और खाता freeze या lien की शिकायतों के लिए Grievance Redressal Module, अप्रैल 2026 से चालू हैं।[^3]\n\n## अभी क्या करें\n\n- 1930 अपने phone में save कर लीजिए, और घर के बड़ों के phone में भी।\n- ठगी हो जाए तो क्रम याद रखिए: bank को बताइए, 1930 पर call कीजिए, 24 घंटे के अंदर portal पर शिकायत पूरी कीजिए।\n- कोई OTP, UPI PIN या CVV माँगे, तो मत दीजिए।\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\n1930 गृह मंत्रालय की toll-free helpline है। यह पैसे की ऑनलाइन ठगी तुरंत बताने के लिए है, और cybercrime.gov.in पर शिकायत दर्ज करने में मदद भी इसी पर मिलती है।[^1] पहले यह नंबर 155260 था।[^1]\n\nCall आपके राज्य की पुलिस उठाती है।[^2] शिकायत जिस system पर चढ़ती है, उसका नाम CFCFRMS है (Citizen Financial Cyber Fraud Reporting and Management System)। यह गृह मंत्रालय के I4C के तहत चलता है।[^3]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **ऑनलाइन ठगी में पैसा कट गया है:** तुरंत 1930 पर call कीजिए।[^4]\n- **देर मत कीजिए:** पैसा तभी रोका जा सकता है जब तक वह digital system से बाहर न निकला हो।[^2]\n- **पैसा नहीं गया, सिर्फ़ संदिग्ध link या number मिला है:** उसका रास्ता अलग है। [कहाँ report करें, यहाँ देखिए](/p/report-suspect/)।\n\n## कैसे काम करता है\n\n::flow\n\n- आप 1930 पर call करते हैं। Call आपके राज्य की पुलिस का operator उठाता है।[^2]\n- Operator ठगी वाले लेनदेन का ब्योरा और आपकी बुनियादी जानकारी लेकर system पर ticket बनाता है।\n- Ticket आपके bank तक, और उस bank या wallet तक जाता है जहाँ पैसा गया है।\n- रक़म वहाँ अभी बची है, तो bank उसे रोक देता है। आगे किसी और bank में जा चुकी है, तो ticket उस bank को चला जाता है।\n- आपको SMS से शिकायत का acknowledgement number मिलता है।\n\n30 जून 2026 तक इस system से 32.80 लाख से ज़्यादा शिकायतों में ₹11,158 करोड़ से ज़्यादा बचाए गए हैं।[^3]\n\n## call पर क्या बताना होता है | क्या बताना है\n\nPIB में गृह मंत्रालय के बताए क्रम के मुताबिक operator ठगी वाले लेनदेन का ब्योरा और आपकी बुनियादी जानकारी लेता है।[^2]\n\n## call के बाद क्या करना है | call के बाद\n\n- SMS से मिले acknowledgement number से **24 घंटे के अंदर** cybercrime.gov.in पर औपचारिक शिकायत दर्ज कीजिए।[^6]\n- रक़म खाते में बची है, तो bank उसे रोक देता है।[^2]\n- अपने bank को भी अलग से बताइए। दोनों अलग रास्ते हैं। [पूरा क्रम यहाँ है](/p/online-fraud-kya-kare/)।\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> 1930 toll-free है। Call का कोई शुल्क नहीं लगता।[^1]\n\n- शिकायत के बाद आपको acknowledgement number मिलता है। उससे आप portal पर अपनी शिकायत का status देख सकते हैं।[^5]\n- गृह मंत्रालय ने इस system के लिए एक SOP जारी किया है। ठगी की रक़म जल्दी लौटाने के लिए Money Restoration Module, और खाता freeze या lien की शिकायतों के लिए Grievance Redressal Module, अप्रैल 2026 से चालू हैं।[^3]\n\n## अभी क्या करें\n\n- 1930 अपने phone में save कर लीजिए, और घर के बड़ों के phone में भी।\n- ठगी हो जाए, तो bank को तुरंत बताइए। 1930 पर call कीजिए और SMS से मिले acknowledgement number का इस्तेमाल करके 24 घंटे के अंदर portal पर औपचारिक शिकायत दर्ज कीजिए।[^6]\n- कोई OTP, UPI PIN या CVV माँगे, तो मत दीजिए।\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "cybercrime-gov-in",
@@ -850,6 +838,10 @@
         {
           "d": "2026-10-11",
           "t": "सुधार: status देखने और SMS/e-mail से reference number मिलने की सुविधा portal के FAQ में सिर्फ़ \"Report and Track\" और \"Report Other Cybercrime\" की शिकायतों के लिए लिखी है; पहले यह शर्त छूटी थी। विदेशी और ग़ैर-नागरिक वाली बात FAQ के शब्दों के मुताबिक़ की। e-Zero FIR की व्यवस्था (28 जुलाई 2026 का लोकसभा उत्तर: 18 राज्य / केंद्र-शासित प्रदेश) जोड़ी।"
+        },
+        {
+          "d": "2026-12-06",
+          "t": "पोर्टल के स्रोत अपडेट किए और 1930 से जुड़े पुष्ट दावों के लिए I4C FAQ जोड़ा। I4C FAQ का मूल वाक्य जोड़ा और SMS के acknowledgement number से 24 घंटे के अंदर औपचारिक शिकायत दर्ज करने का क्रम साफ़ किया।"
         }
       ],
       "one": "cybercrime.gov.in गृह मंत्रालय का portal है, जहाँ हर तरह के साइबर अपराध की शिकायत ऑनलाइन दर्ज की जा सकती है।",
@@ -998,8 +990,8 @@
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — FAQ (सवाल ऊपर से गिने गए हैं)",
-          "url": "https://cybercrime.gov.in/Webform/FAQ.aspx",
+          "label": "National Cyber Crime Reporting Portal — Frequently Asked Questions (FAQ)",
+          "url": "https://cybercrime.gov.in/faq",
           "used": [
             {
               "ref": "सवाल 4",
@@ -1040,16 +1032,12 @@
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — Citizen Financial Cyber Frauds Reporting and Management System: Steps for reporting of financial cyber frauds (दस्तावेज़ पर तारीख़ नहीं है)",
-          "url": "https://cybercrime.gov.in/UploadMedia/instructions_citizenreportingcyberfrauds.pdf",
+          "label": "I4C — Frequently Asked Questions (FAQ)",
+          "url": "https://i4c.mha.gov.in/FAQ.aspx",
           "used": [
             {
-              "ref": "बिंदु i",
-              "c": "पैसे की ठगी में 1930 पर call या portal पर report"
-            },
-            {
-              "ref": "बिंदु iv",
-              "c": "call के बाद 24 घंटे के अंदर portal पर शिकायत पूरी करना ज़रूरी"
+              "ref": "How can citizens register complaint on the Citizen Financial Cyber Fraud Reporting and Management System?",
+              "c": "Complainants can call on the helpline number 1930 and provide few mandatory details like Name, Mobile Number, Address, Transaction details etc. and after receiving acknowledgement number the complainants are needed to make a formal complaint on the portal (https://cybercrime.gov.in/) within 24 hrs using the acknowledgement number received on SMS."
             }
           ]
         },
@@ -1068,8 +1056,8 @@
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — Contact Us (राज्यवार Nodal / Grievance Officer)",
-          "url": "https://cybercrime.gov.in/Webform/Crime_NodalGrivanceList.aspx",
+          "label": "National Cyber Crime Reporting Portal — State/UT Nodal Officer and Grievance Officer Contact Details",
+          "url": "https://cybercrime.gov.in/contactus",
           "used": [
             {
               "ref": "Note",
@@ -1093,7 +1081,7 @@
           ]
         }
       ],
-      "body": "## मतलब\n\ncybercrime.gov.in गृह मंत्रालय का portal है। इसका पूरा नाम National Cyber Crime Reporting Portal है, छोटा नाम NCRP। यहाँ आम लोग हर तरह के साइबर अपराध की शिकायत ऑनलाइन दर्ज कर सकते हैं। महिलाओं और बच्चों के ख़िलाफ़ साइबर अपराध पर इसका ख़ास ध्यान है। यह I4C का हिस्सा है।[^1]\n\nयह portal 20 सितंबर 2018 को शुरू हुआ था। तब यहाँ सिर्फ़ बच्चों के यौन शोषण और यौन हिंसा से जुड़ी ऑनलाइन सामग्री की report होती थी। 30 अगस्त 2019 से यहाँ हर तरह के साइबर अपराध की शिकायत दर्ज होती है।[^2]\n\nPortal का पता: [https://cybercrime.gov.in](https://cybercrime.gov.in)\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **ऑनलाइन ठगी में पैसा कट गया है:** 1930 पर call कीजिए या इसी portal पर report कीजिए। Call की है, तो 24 घंटे के अंदर शिकायत यहीं पूरी करनी होती है।[^5]\n- **कोई और साइबर अपराध हुआ है** (जैसे hacking, ransomware, social media पर अपराध): शिकायत इसी portal पर दर्ज होती है।[^4]\n- **पैसा नहीं गया, सिर्फ़ संदिग्ध link या number मिला है:** portal पर इसके लिए \"Report Suspect\" की अलग सुविधा है।[^6] [कैसे करें, यहाँ देखिए](/p/report-suspect/)।\n\n## कैसे काम करता है\n\n::flow\n\n- Portal पर तीन रास्ते दिखते हैं: Women/Children Related Crime, Financial Fraud और Other Cyber Crime।[^6]\n- शिकायत के लिए अपने नाम और भारतीय mobile number से register करना होता है। Mobile पर OTP आता है, जो 30 मिनट तक चलता है।[^4]\n- फिर अपराध की श्रेणी चुनकर ब्योरा और सबूत देने होते हैं।\n- शिकायत जमा होने पर portal पर ही पुष्टि का message दिखता है। शिकायत \"Report and Track\" या \"Report Other Cybercrime\" से की हो, तो SMS और e-mail से एक reference number भी मिलता है।[^4]\n- शिकायत उस राज्य की पुलिस के पास जाती है, जिसे आपने चुना।\n- शिकायत को FIR में बदलना और आगे की कार्रवाई उसी राज्य की पुलिस करती है।[^3]\n- कुछ राज्यों में e-Zero FIR की व्यवस्था है। गृह मंत्रालय के 28 जुलाई 2026 के लोकसभा उत्तर के मुताबिक 18 राज्यों और केंद्र-शासित प्रदेशों में portal या 1930 पर की गई पैसों की ठगी की शिकायत, रक़म उस राज्य की तय की हुई सीमा से ऊपर हो, तो अपने-आप e-Zero FIR बन जाती है। शिकायतकर्ता को 3 दिन के अंदर संबंधित थाने जाकर उसे नियमित FIR में बदलवाना होता है।[^8]\n\n## सबूत में क्या रखें | सबूत\n\nPortal के FAQ में सबूत की यह सूची दी गई है:[^4]\n\n- Bank statement\n- Online money transfer की रसीद\n- Credit card की रसीद\n- Email की copy\n- Webpage का URL\n- Chat का पूरा ब्योरा\n- संदिग्ध mobile number का screenshot\n- Video और तस्वीरें\n- डाक या courier से कुछ आया हो, तो उसका लिफ़ाफ़ा\n- कोई brochure या pamphlet\n- मामले से जुड़ा कोई और दस्तावेज़\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> \"Report and Track\" या \"Report Other Cybercrime\" से की गई शिकायत का status आप ख़ुद देख सकते हैं: acknowledgement number से, portal पर।[^4]\n\n- \"Report & Track\" से शिकायत की है और जवाब ठीक नहीं मिला, तो अपने राज्य के Nodal Officer या Grievance Officer से संपर्क कर सकते हैं। उनकी सूची portal के Contact Us पन्ने पर है।[^7]\n- आप भारत के नागरिक हैं और ठगने वाला विदेशी व्यक्ति या कंपनी है, तब भी शिकायत दर्ज की जा सकती है। आप भारत के नागरिक नहीं हैं, पर ठगने वाला व्यक्ति या कंपनी भारत में है, तब भी।[^4]\n\n## अभी क्या करें\n\n- Portal का पता ख़ुद type कीजिए: cybercrime.gov.in। किसी message या mail में आए link से मत खोलिए।\n- सबूत मत मिटाइए। Chat, email, screenshot और transaction की रसीद सँभालकर रखिए।[^4]\n- शिकायत में सही जानकारी दीजिए। FAQ के मुताबिक झूठी जानकारी देने पर कानूनी कार्रवाई हो सकती है।[^4]\n- शिकायत के बाद मिला acknowledgement number सँभालकर रखिए।\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\ncybercrime.gov.in गृह मंत्रालय का portal है। इसका पूरा नाम National Cyber Crime Reporting Portal है, छोटा नाम NCRP। यहाँ आम लोग हर तरह के साइबर अपराध की शिकायत ऑनलाइन दर्ज कर सकते हैं। महिलाओं और बच्चों के ख़िलाफ़ साइबर अपराध पर इसका ख़ास ध्यान है। यह I4C का हिस्सा है।[^1]\n\nयह portal 20 सितंबर 2018 को शुरू हुआ था। तब यहाँ सिर्फ़ बच्चों के यौन शोषण और यौन हिंसा से जुड़ी ऑनलाइन सामग्री की report होती थी। 30 अगस्त 2019 से यहाँ हर तरह के साइबर अपराध की शिकायत दर्ज होती है।[^2]\n\nPortal का पता: [https://cybercrime.gov.in](https://cybercrime.gov.in)\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **ऑनलाइन ठगी में पैसा कट गया है:** 1930 पर call कीजिए। SMS से मिले acknowledgement number का इस्तेमाल करके 24 घंटे के अंदर इसी portal पर औपचारिक शिकायत दर्ज कीजिए।[^5]\n- **कोई और साइबर अपराध हुआ है** (जैसे hacking, ransomware, social media पर अपराध): शिकायत इसी portal पर दर्ज होती है।[^4]\n- **पैसा नहीं गया, सिर्फ़ संदिग्ध link या number मिला है:** portal पर इसके लिए \"Report Suspect\" की अलग सुविधा है।[^6] [कैसे करें, यहाँ देखिए](/p/report-suspect/)।\n\n## कैसे काम करता है\n\n::flow\n\n- Portal पर तीन रास्ते दिखते हैं: Women/Children Related Crime, Financial Fraud और Other Cyber Crime।[^6]\n- शिकायत के लिए अपने नाम और भारतीय mobile number से register करना होता है। Mobile पर OTP आता है, जो 30 मिनट तक चलता है।[^4]\n- फिर अपराध की श्रेणी चुनकर ब्योरा और सबूत देने होते हैं।\n- शिकायत जमा होने पर portal पर ही पुष्टि का message दिखता है। शिकायत \"Report and Track\" या \"Report Other Cybercrime\" से की हो, तो SMS और e-mail से एक reference number भी मिलता है।[^4]\n- शिकायत उस राज्य की पुलिस के पास जाती है, जिसे आपने चुना।\n- शिकायत को FIR में बदलना और आगे की कार्रवाई उसी राज्य की पुलिस करती है।[^3]\n- कुछ राज्यों में e-Zero FIR की व्यवस्था है। गृह मंत्रालय के 28 जुलाई 2026 के लोकसभा उत्तर के मुताबिक 18 राज्यों और केंद्र-शासित प्रदेशों में portal या 1930 पर की गई पैसों की ठगी की शिकायत, रक़म उस राज्य की तय की हुई सीमा से ऊपर हो, तो अपने-आप e-Zero FIR बन जाती है। शिकायतकर्ता को 3 दिन के अंदर संबंधित थाने जाकर उसे नियमित FIR में बदलवाना होता है।[^8]\n\n## सबूत में क्या रखें | सबूत\n\nPortal के FAQ में सबूत की यह सूची दी गई है:[^4]\n\n- Bank statement\n- Online money transfer की रसीद\n- Credit card की रसीद\n- Email की copy\n- Webpage का URL\n- Chat का पूरा ब्योरा\n- संदिग्ध mobile number का screenshot\n- Video और तस्वीरें\n- डाक या courier से कुछ आया हो, तो उसका लिफ़ाफ़ा\n- कोई brochure या pamphlet\n- मामले से जुड़ा कोई और दस्तावेज़\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> \"Report and Track\" या \"Report Other Cybercrime\" से की गई शिकायत का status आप ख़ुद देख सकते हैं: acknowledgement number से, portal पर।[^4]\n\n- \"Report & Track\" से शिकायत की है और जवाब ठीक नहीं मिला, तो अपने राज्य के Nodal Officer या Grievance Officer से संपर्क कर सकते हैं। उनकी सूची portal के Contact Us पन्ने पर है।[^7]\n- आप भारत के नागरिक हैं और ठगने वाला विदेशी व्यक्ति या कंपनी है, तब भी शिकायत दर्ज की जा सकती है। आप भारत के नागरिक नहीं हैं, पर ठगने वाला व्यक्ति या कंपनी भारत में है, तब भी।[^4]\n\n## अभी क्या करें\n\n- Portal का पता ख़ुद type कीजिए: cybercrime.gov.in। किसी message या mail में आए link से मत खोलिए।\n- सबूत मत मिटाइए। Chat, email, screenshot और transaction की रसीद सँभालकर रखिए।[^4]\n- शिकायत में सही जानकारी दीजिए। FAQ के मुताबिक झूठी जानकारी देने पर कानूनी कार्रवाई हो सकती है।[^4]\n- शिकायत के बाद मिला acknowledgement number सँभालकर रखिए।\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "otp",
@@ -1110,6 +1098,10 @@
         {
           "d": "2026-10-06",
           "t": "पन्ना बना। RBI के Authentication Directions, 2025, RBI की दो press release (22 जून 2020, 28 जनवरी 2022) और cybercrime.gov.in के FAQ से जाँचा।"
+        },
+        {
+          "d": "2026-12-06",
+          "t": "साइबर अपराध पोर्टल के स्रोत लिंक और पन्नों के नाम अपडेट किए।"
         }
       ],
       "one": "OTP एक बार चलने वाला code है, जो आपके phone पर आता है, ताकि पक्का हो कि भुगतान या login आप ही कर रहे हैं। इसे किसी को नहीं बताना है, bank वालों को भी नहीं।",
@@ -1286,8 +1278,8 @@
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — FAQ (सवाल ऊपर से गिने गए हैं)",
-          "url": "https://cybercrime.gov.in/Webform/FAQ.aspx",
+          "label": "National Cyber Crime Reporting Portal — Frequently Asked Questions (FAQ)",
+          "url": "https://cybercrime.gov.in/faq",
           "used": [
             {
               "ref": "सवाल 5",
@@ -2430,6 +2422,10 @@
         {
           "d": "2026-10-11",
           "t": "जोड़ा: IT Rules की क़ानूनी समय-सीमा (शिकायत पर 2 घंटे, अदालत या सरकारी सूचना पर 3 घंटे; 20 फ़रवरी 2026 से), जो I4C के बताए 6 और 36 घंटे से अलग है। Status वाली बात पर दोनों सरकारी स्रोत लिखे: I4C का Public Notice और portal का FAQ।"
+        },
+        {
+          "d": "2026-12-06",
+          "t": "साइबर अपराध पोर्टल के स्रोत लिंक और पन्नों के नाम अपडेट किए।"
         }
       ],
       "one": "I4C गृह मंत्रालय का वह केंद्र है जो देश में साइबर अपराध से निपटने के काम में तालमेल बैठाता है। यह ख़ुद जाँच नहीं करता; आपकी शिकायत की जाँच आपके राज्य की पुलिस करती है।",
@@ -2678,8 +2674,8 @@
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — FAQ (पन्ने पर 'Last Updated: 02/02/2024')",
-          "url": "https://cybercrime.gov.in/Webform/FAQ.aspx",
+          "label": "National Cyber Crime Reporting Portal — Frequently Asked Questions (FAQ)",
+          "url": "https://cybercrime.gov.in/faq",
           "used": [
             {
               "ref": "सवाल \"Can I check the status of my complaint?\"",
@@ -3444,6 +3440,10 @@
         {
           "d": "2026-10-07",
           "t": "पन्ना बना। गृह मंत्रालय के press release (17 जून 2021), लोकसभा उत्तर (28 जुलाई 2026), cybercrime.gov.in के दस्तावेज़ और I4C के Public Notice (22 जनवरी 2026) से जाँचा।"
+        },
+        {
+          "d": "2026-12-06",
+          "t": "पोर्टल के स्रोत अपडेट किए और 1930 से जुड़े पुष्ट दावों के लिए I4C FAQ जोड़ा। हटाए गए PDF पर निर्भर दावे हटाए, रक़म रोकने की भूमिका PIB के क्रम के मुताबिक लिखी और 24 घंटे की हिदायत I4C FAQ से दी। I4C FAQ का मूल वाक्य जोड़ा और SMS के acknowledgement number से 24 घंटे के अंदर औपचारिक शिकायत दर्ज करने का क्रम साफ़ किया।"
         }
       ],
       "one": "CFCFRMS गृह मंत्रालय के I4C का वह system है, जिस पर पैसों की साइबर ठगी की शिकायत चढ़ती है, ताकि पुलिस और bank रक़म को ठगों के हाथ में जाने से रोक सकें। आप इस तक 1930 या cybercrime.gov.in से पहुँचते हैं।",
@@ -3461,13 +3461,13 @@
         {
           "k": "शिकायत कैसे",
           "v": "1930",
-          "s": "या cybercrime.gov.in पर",
+          "s": "पैसे की ऑनलाइन ठगी के लिए helpline",
           "good": true
         },
         {
           "k": "portal पर शिकायत पूरी करें",
           "v": "24 घंटे में",
-          "s": "acknowledgement number से; यह ज़रूरी है"
+          "s": "SMS से मिले acknowledgement number से"
         }
       ],
       "flow": {
@@ -3500,7 +3500,7 @@
       "myths": [
         {
           "m": "\"1930 और CFCFRMS अलग-अलग हैं, दोनों जगह अलग शिकायत करनी होगी।\"",
-          "f": "नहीं। Helpline पर की गई शिकायत ही ticket बनकर CFCFRMS पर चढ़ती है।[^1] हाँ, call के बाद 24 घंटे के अंदर cybercrime.gov.in पर शिकायत पूरी करना ज़रूरी है।[^3]"
+          "f": "नहीं। Helpline पर की गई शिकायत ही ticket बनकर CFCFRMS पर चढ़ती है।[^1] हाँ, SMS से मिले acknowledgement number से 24 घंटे के अंदर cybercrime.gov.in पर औपचारिक शिकायत दर्ज करना ज़रूरी है।[^4]"
         },
         {
           "m": "\"शिकायत कर दी, तो पैसा वापस आ ही जाएगा।\"",
@@ -3512,13 +3512,13 @@
         },
         {
           "m": "\"मेरा bank खाता I4C ने freeze किया है।\"",
-          "f": "नहीं। I4C के मुताबिक खाते पर lien लगाने या उसे freeze करने का फ़ैसला जाँच अधिकारी लेता है, या bank के अधिकारी RBI के नियमों के तहत लेते हैं। I4C यह काम नहीं करता।[^4]"
+          "f": "नहीं। I4C के मुताबिक खाते पर lien लगाने या उसे freeze करने का फ़ैसला जाँच अधिकारी लेता है, या bank के अधिकारी RBI के नियमों के तहत लेते हैं। I4C यह काम नहीं करता।[^3]"
         }
       ],
       "faq": [
         {
           "q": "CFCFRMS का पूरा नाम क्या है?",
-          "a": "Citizen Financial Cyber Fraud Reporting and Management System। cybercrime.gov.in के दस्तावेज़ में इसे 'Citizen Financial Cyber Frauds Reporting and Management System' लिखा गया है।"
+          "a": "Citizen Financial Cyber Fraud Reporting and Management System।[^2]"
         },
         {
           "q": "CFCFRMS कब शुरू हुआ?",
@@ -3531,10 +3531,6 @@
         {
           "q": "इससे अब तक कितना पैसा बचा है?",
           "a": "गृह मंत्रालय के मुताबिक 30 जून 2026 तक 32.80 लाख से ज़्यादा शिकायतों में ₹11,158 करोड़ से ज़्यादा।"
-        },
-        {
-          "q": "क्या bank भी इस पर report कर सकता है?",
-          "a": "हाँ। cybercrime.gov.in के दस्तावेज़ के मुताबिक bank, financial intermediary या payment wallet भी 1930 या portal से पैसों की ठगी की report कर सकते हैं।"
         },
         {
           "q": "शिकायत की जाँच कौन करता है?",
@@ -3609,36 +3605,6 @@
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — Citizen Financial Cyber Frauds Reporting and Management System: Steps for reporting of financial cyber frauds (दस्तावेज़ पर तारीख़ नहीं है)",
-          "url": "https://cybercrime.gov.in/UploadMedia/instructions_citizenreportingcyberfrauds.pdf",
-          "used": [
-            {
-              "ref": "शीर्षक",
-              "c": "नाम: Citizen Financial Cyber Frauds Reporting and Management System"
-            },
-            {
-              "ref": "बिंदु i",
-              "c": "ठगी का शिकार 1930 पर call कर सकता है या cybercrime.gov.in पर report कर सकता है"
-            },
-            {
-              "ref": "बिंदु ii",
-              "c": "bank, financial intermediary या payment wallet भी इन्हीं रास्तों से report कर सकते हैं"
-            },
-            {
-              "ref": "बिंदु iv",
-              "c": "Log-in ID या acknowledgement number से 24 घंटे के अंदर portal पर शिकायत पूरी करना ज़रूरी"
-            },
-            {
-              "ref": "बिंदु v",
-              "c": "पुलिस अधिकारी जाँचकर bank, financial intermediary या wallet को रक़म रोकने के लिए कहता है"
-            },
-            {
-              "ref": "बिंदु vi",
-              "c": "हर मामले में पुलिस, bank, payment wallet या financial intermediary क़ानून के मुताबिक कार्रवाई करते हैं"
-            }
-          ]
-        },
-        {
           "label": "I4C — Public Notice No. 22003/208/CPGRAMS/2025-I4C, 22 जनवरी 2026",
           "url": "https://i4c.mha.gov.in/docs/Public%20Notice-CPGRAMS.pdf",
           "issued": "2026-01-22",
@@ -3652,9 +3618,19 @@
               "c": "खाते पर lien या freeze I4C नहीं करता; फ़ैसला जाँच अधिकारी या bank अधिकारी का"
             }
           ]
+        },
+        {
+          "label": "I4C — Frequently Asked Questions (FAQ)",
+          "url": "https://i4c.mha.gov.in/FAQ.aspx",
+          "used": [
+            {
+              "ref": "How can citizens register complaint on the Citizen Financial Cyber Fraud Reporting and Management System?",
+              "c": "Complainants can call on the helpline number 1930 and provide few mandatory details like Name, Mobile Number, Address, Transaction details etc. and after receiving acknowledgement number the complainants are needed to make a formal complaint on the portal (https://cybercrime.gov.in/) within 24 hrs using the acknowledgement number received on SMS."
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nCFCFRMS यानी Citizen Financial Cyber Fraud Reporting and Management System। यह गृह मंत्रालय के I4C के तहत 2021 में शुरू हुआ, ताकि पैसों की ठगी की तुरंत report हो सके और रक़म ठगों के हाथ में जाने से रोकी जा सके।[^2]\n\nइसे I4C ने ख़ुद बनाया है। यह पुलिस को banks और financial intermediaries से जोड़ता है।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **आप इस तक दो रास्तों से पहुँचते हैं:** 1930 पर call करके, या cybercrime.gov.in पर report करके।[^3]\n- **देर मत कीजिए:** रक़म तभी रोकी जा सकती है, जब तक ठग उसे digital system से बाहर न निकाल ले।[^1]\n- **Call के बाद काम पूरा नहीं होता:** SMS या mail से मिले Log-in ID या acknowledgement number से 24 घंटे के अंदर cybercrime.gov.in पर शिकायत पूरी करना ज़रूरी है।[^3]\n\n## कैसे काम करता है\n\n::flow\n\nगृह मंत्रालय ने 17 जून 2021 को इसका क्रम बताया था। तब helpline का नंबर 155260 था;[^1] अब 1930 है।[^2]\n\n- ठगी का शिकार helpline पर call करता है। Call संबंधित राज्य की पुलिस उठाती है।\n- पुलिस का operator ठगी वाले लेनदेन का ब्योरा और call करने वाले की बुनियादी जानकारी लेकर CFCFRMS पर ticket बनाता है।\n- Ticket संबंधित bank, wallet या merchant तक जाता है: आपके bank तक, और उस bank या wallet तक जहाँ पैसा गया है।\n- आपको SMS से acknowledgement number मिलता है, और 24 घंटे के अंदर cybercrime.gov.in पर ठगी का पूरा ब्योरा देने को कहा जाता है।\n- Bank को ticket अपने dashboard पर दिखता है। वह अपने system में ब्योरा जाँचता है।\n- रक़म अभी बची है, तो bank उसे रोक देता है, यानी ठग उसे निकाल नहीं सकता। रक़म किसी और bank में जा चुकी है, तो ticket उस bank को चला जाता है। यही क्रम आगे के bank के साथ दोहराया जाता है।\n\n30 जून 2026 तक CFCFRMS से 32.80 लाख से ज़्यादा शिकायतों में ₹11,158 करोड़ से ज़्यादा बचाए गए हैं।[^2]\n\n## कौन क्या करता है | कौन क्या\n\n- **आप:** 1930 पर call करते हैं या cybercrime.gov.in पर report करते हैं, और फिर 24 घंटे के अंदर portal पर शिकायत पूरी करते हैं।[^3]\n- **Bank, financial intermediary या payment wallet:** ये भी इन्हीं रास्तों से पैसों की ठगी की report कर सकते हैं।[^3]\n- **पुलिस अधिकारी:** शिकायत मिलने पर मामले को जाँचता है, और जाँच के बाद संबंधित bank, financial intermediary या payment wallet को रक़म रोकने के लिए कहता है।[^3]\n- **I4C:** यह system चलाता है।[^2] वह ख़ुद जाँच एजेंसी नहीं है; जाँच राज्य या केंद्र शासित प्रदेश की पुलिस करती है।[^4]\n- **खाते पर lien या freeze:** I4C के मुताबिक यह फ़ैसला जाँच अधिकारी लेता है, या bank के अधिकारी RBI के नियमों के तहत लेते हैं; I4C नहीं।[^4]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> ठगी की रक़म जल्दी लौटाने के लिए Money Restoration Module, और खाता freeze या रक़म पर lien की शिकायतें समय पर सुनने के लिए Grievance Redressal Module, अप्रैल 2026 से चालू हैं।[^2]\n\n- गृह मंत्रालय ने NCRP-CFCFRMS के लिए एक SOP जारी किया है। इसमें शिकायत पर कार्रवाई, bank से तालमेल, शिकायत निवारण, lien हटाने और ठगी की रक़म सही दावेदार को लौटाने का ढाँचा तय किया गया है।[^2]\n- हर मामले में पुलिस, bank, payment wallet या financial intermediary क़ानून के मुताबिक कार्रवाई करते हैं।[^3]\n\n## अभी क्या करें\n\n- 1930 अपने phone में save कर लीजिए।\n- ठगी हो जाए, तो तुरंत 1930 पर call कीजिए या cybercrime.gov.in पर report कीजिए।[^3]\n- Call के बाद मिला acknowledgement number सँभालकर रखिए, और 24 घंटे के अंदर portal पर शिकायत पूरी कीजिए।[^3]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nCFCFRMS यानी Citizen Financial Cyber Fraud Reporting and Management System। यह गृह मंत्रालय के I4C के तहत 2021 में शुरू हुआ, ताकि पैसों की ठगी की तुरंत report हो सके और रक़म ठगों के हाथ में जाने से रोकी जा सके।[^2]\n\nइसे I4C ने ख़ुद बनाया है। यह पुलिस को banks और financial intermediaries से जोड़ता है।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **देर मत कीजिए:** रक़म तभी रोकी जा सकती है, जब तक ठग उसे digital system से बाहर न निकाल ले।[^1]\n- **Call के बाद काम पूरा नहीं होता:** SMS से मिले acknowledgement number से 24 घंटे के अंदर cybercrime.gov.in पर औपचारिक शिकायत दर्ज करना ज़रूरी है।[^4]\n\n## कैसे काम करता है\n\n::flow\n\nगृह मंत्रालय ने 17 जून 2021 को इसका क्रम बताया था। तब helpline का नंबर 155260 था;[^1] अब 1930 है।[^2]\n\n- ठगी का शिकार helpline पर call करता है। Call संबंधित राज्य की पुलिस उठाती है।\n- पुलिस का operator ठगी वाले लेनदेन का ब्योरा और call करने वाले की बुनियादी जानकारी लेकर CFCFRMS पर ticket बनाता है।\n- Ticket संबंधित bank, wallet या merchant तक जाता है: आपके bank तक, और उस bank या wallet तक जहाँ पैसा गया है।\n- आपको SMS से acknowledgement number मिलता है।[^1] उसी नंबर से 24 घंटे के अंदर cybercrime.gov.in पर औपचारिक शिकायत दर्ज करनी है।[^4]\n- Bank को ticket अपने dashboard पर दिखता है। वह अपने system में ब्योरा जाँचता है।\n- रक़म अभी बची है, तो bank उसे रोक देता है, यानी ठग उसे निकाल नहीं सकता। रक़म किसी और bank में जा चुकी है, तो ticket उस bank को चला जाता है। यही क्रम आगे के bank के साथ दोहराया जाता है।\n\n30 जून 2026 तक CFCFRMS से 32.80 लाख से ज़्यादा शिकायतों में ₹11,158 करोड़ से ज़्यादा बचाए गए हैं।[^2]\n\n## कौन क्या करता है | कौन क्या\n\n- **आप:** 1930 पर call करते हैं। SMS से मिले acknowledgement number से 24 घंटे के अंदर portal पर औपचारिक शिकायत दर्ज करते हैं।[^4]\n- **Bank:** Ticket का ब्योरा जाँचता है। रक़म खाते में बची है, तो bank उसे रोक देता है।[^1]\n- **I4C:** यह system चलाता है।[^2] वह ख़ुद जाँच एजेंसी नहीं है; जाँच राज्य या केंद्र शासित प्रदेश की पुलिस करती है।[^3]\n- **खाते पर lien या freeze:** I4C के मुताबिक यह फ़ैसला जाँच अधिकारी लेता है, या bank के अधिकारी RBI के नियमों के तहत लेते हैं; I4C नहीं।[^3]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> ठगी की रक़म जल्दी लौटाने के लिए Money Restoration Module, और खाता freeze या रक़म पर lien की शिकायतें समय पर सुनने के लिए Grievance Redressal Module, अप्रैल 2026 से चालू हैं।[^2]\n\n- गृह मंत्रालय ने NCRP-CFCFRMS के लिए एक SOP जारी किया है। इसमें शिकायत पर कार्रवाई, bank से तालमेल, शिकायत निवारण, lien हटाने और ठगी की रक़म सही दावेदार को लौटाने का ढाँचा तय किया गया है।[^2]\n\n## अभी क्या करें\n\n- 1930 अपने phone में save कर लीजिए।\n- ठगी हो जाए, तो तुरंत 1930 पर call कीजिए। SMS से मिले acknowledgement number से 24 घंटे के अंदर portal पर औपचारिक शिकायत दर्ज कीजिए।[^4]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "suspect-registry",
@@ -3671,6 +3647,10 @@
         {
           "d": "2026-10-07",
           "t": "पन्ना बना। गृह मंत्रालय के press release (10 सितंबर 2024), लोकसभा उत्तर (28 जुलाई 2026) और cybercrime.gov.in के पहले पन्ने और 'Suspect Search' के दोनों पन्नों से जाँचा।"
+        },
+        {
+          "d": "2026-12-06",
+          "t": "साइबर अपराध पोर्टल के स्रोत लिंक और पन्नों के नाम अपडेट किए।"
         }
       ],
       "one": "Suspect Registry साइबर अपराधियों से जुड़ी पहचानों का registry है, जिसे I4C ने banks के साथ मिलकर शुरू किया। नागरिक cybercrime.gov.in की 'Suspect Repository' सुविधा से ख़ुद खोजकर देख सकते हैं कि कोई number, खाता या link साइबर अपराधियों से जुड़ा तो नहीं।",
@@ -3842,8 +3822,8 @@
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — Suspect Search: Check Suspect (mobile, email, etc.) (पन्ने पर तारीख़ नहीं है)",
-          "url": "https://cybercrime.gov.in/Webform/suspect_search_repository.aspx",
+          "label": "National Cyber Crime Reporting Portal — Suspect Search",
+          "url": "https://cybercrime.gov.in/suspect-search",
           "used": [
             {
               "ref": "ऊपर की पंक्ति",
@@ -3868,8 +3848,8 @@
           ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — Suspect Search: Check Suspect (Website/App) (पन्ने पर तारीख़ नहीं है)",
-          "url": "https://cybercrime.gov.in/Webform/suspect_search_websites.aspx",
+          "label": "National Cyber Crime Reporting Portal — Suspect Search",
+          "url": "https://cybercrime.gov.in/suspect-search",
           "used": [
             {
               "ref": "Suspect Type",

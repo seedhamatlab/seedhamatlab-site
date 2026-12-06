@@ -43,7 +43,7 @@ const SEV = { alert: "अलर्ट", right: "आपका अधिकार"
 const CARDS = {
   "call-par-otp": { label: "CALL ALERT", icon: "☎", headline: "Call पर OTP माँगा?", points: ["OTP न बताएं", "Call काटें", "Official number पर पुष्टि"] },
   "cibil-galat-entry": { label: "KNOW YOUR RIGHT", icon: "✓", headline: "Report में गलत entry?", points: ["30 दिन में निपटारा", "देरी पर ₹100 रोज़", "फिर RBI Ombudsman"] },
-  "online-fraud-kya-kare": { label: "EMERGENCY GUIDE", icon: "!", headline: "Fraud ho gaya?", points: ["Bank को तुरंत बताएं", "1930 पर report करें", "UTR और proof रखें"] },
+  "online-fraud-kya-kare": { label: "EMERGENCY GUIDE", icon: "!", headline: "Fraud ho gaya?", points: ["Bank को तुरंत बताएं", "वित्तीय ठगी में 1930 पर call करें", "लेन-देन का ब्योरा और सबूत रखें"] },
   "digital-arrest": { label: "SCAM ALERT", icon: "✦", headline: "Video call पर arrest?", points: ["Call काटें", "पैसे या OTP न दें", "1930 पर report करें"] },
   "golden-hour-3-din": { label: "QUICK ACTION", icon: "↗", headline: "पैसे कटे? अभी ये करें", points: ["Bank को तुरंत बताएं", "Complaint number रखें", "Cyber fraud: 1930"] },
   "free-look-30-din": { label: "KNOW YOUR RIGHT", icon: "✓", headline: "Life/health policy: 30-day free look", points: ["1 साल+ की जीवन या नई व्यक्तिगत स्वास्थ्य पॉलिसी", "Document मिलने से 30 दिन", "Claim न किया हो तो रद्द"] },
@@ -1637,8 +1637,9 @@ Message में account बंद होने का डर, refund का �
 
 ## 3. अपने अगले कदम का रास्ता चुनें
 
-- **सिर्फ संदिग्ध call/message:** Sanchar Saathi के [Chakshu](https://sancharsaathi.gov.in/sfc/) या I4C के [Report Suspect](https://cybercrime.gov.in/Webform/cyber_suspect.aspx) में उपयुक्त जानकारी report करें। [इन रास्तों का फर्क](/p/report-suspect/)।
-- **पैसा कट गया या cybercrime हुआ:** अपने bank को official helpline/app से तुरंत बताएं; [1930 या cybercrime.gov.in](https://cybercrime.gov.in) पर शिकायत करें। कोई recovery की guarantee नहीं है।
+- **सिर्फ संदिग्ध call/message:** Sanchar Saathi के [Chakshu](https://sancharsaathi.gov.in/sfc/) या I4C के [Report Suspect](https://cybercrime.gov.in/cyber_suspect) में उपयुक्त जानकारी report करें। [इन रास्तों का फर्क](/p/report-suspect/)।
+- **पैसा कट गया (वित्तीय साइबर ठगी):** अपने bank को official helpline/app से तुरंत बताएं; 1930 पर call करें या [cybercrime.gov.in](https://cybercrime.gov.in) पर शिकायत करें। कोई recovery की guarantee नहीं है।
+- **दूसरा cybercrime (पैसा नहीं गया):** [cybercrime.gov.in](https://cybercrime.gov.in) पर शिकायत करें।
 - **Screen-sharing access दी थी:** Sharing बंद करें, permissions हटाएँ और bank से account की सुरक्षा जाँच कराएँ। [तुरंत करने वाले कदम](/p/screen-share-containment/)।
 
 ## और जानें
@@ -2071,7 +2072,7 @@ const FAQ = [
   },
   {
     q: "संदिग्ध WhatsApp/SMS message report कहाँ करूँ अगर पैसा नहीं गया?",
-    a: "DoT के **[Sanchar Saathi Chakshu](https://sancharsaathi.gov.in/sfc)** पर suspected fraud communication report कर सकते हैं। अगर पैसा चला गया या cybercrime हुआ है तो **1930** या [cybercrime.gov.in](https://cybercrime.gov.in) पर तत्काल शिकायत करें। स्रोत: DoT, I4C; जाँच 23 Sep 2026।",
+    a: "DoT के **[Sanchar Saathi Chakshu](https://sancharsaathi.gov.in/sfc)** पर suspected fraud communication report कर सकते हैं। वित्तीय साइबर ठगी हुई है तो तुरंत **1930** पर call करें या [cybercrime.gov.in](https://cybercrime.gov.in) पर शिकायत दर्ज करें। गैर-वित्तीय साइबर अपराध की शिकायत [cybercrime.gov.in](https://cybercrime.gov.in) पर दर्ज करें। स्रोत: DoT, I4C; जाँच 23 Sep 2026।",
   },
   {
     q: "1930 पर call करने से पैसे वापस आना पक्का है?",
@@ -2103,7 +2104,7 @@ const FAQ = [
   },
   {
     q: "संदिग्ध URL report कर दिया—क्या fraud complaint भी दर्ज हो गई?",
-    a: "**नहीं।** I4C का [Report Suspect](https://cybercrime.gov.in/Webform/cyber_suspect.aspx) suspected URL/number जैसे identifiers दर्ज करता है। पैसा गया या crime हुआ तो bank को बताएं और 1930/cybercrime.gov.in पर victim complaint करें। [दोनों रास्ते](/p/report-suspect/)। स्रोत: I4C portal; जाँच 23 Sep 2026।",
+    a: "**नहीं।** I4C का [Report Suspect](https://cybercrime.gov.in/cyber_suspect) suspected URL/number जैसे identifiers दर्ज करता है। वित्तीय साइबर ठगी हुई है तो bank को तुरंत बताएं और **1930** पर call करें या [cybercrime.gov.in](https://cybercrime.gov.in) पर औपचारिक शिकायत दर्ज करें। गैर-वित्तीय साइबर अपराध की शिकायत [cybercrime.gov.in](https://cybercrime.gov.in) पर दर्ज करें। [दोनों रास्ते](/p/report-suspect/)। स्रोत: I4C portal; जाँच 23 Sep 2026।",
   },
   {
     q: "Screen share app install कर ली थी—क्या सिर्फ uninstall काफ़ी है?",

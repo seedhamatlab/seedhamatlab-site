@@ -54,7 +54,7 @@
         "OTP माँगा"
       ],
       "summary": "RBI के मुताबिक bank और payment कंपनियाँ password, PIN, OTP या CVV कभी नहीं माँगतीं — bank अधिकारी बनकर भी कोई माँगे तो न दें। Call काटें और bank के official number पर खुद पुष्टि करें।",
-      "body": "## Situation\n\nCall आती है: “Bank से बोल रहा हूँ — KYC अधूरा है / card block हो जाएगा / refund आना है, अभी जो OTP आया वह बता दीजिए।” Caller के पास आपका नाम या card के कुछ अंक भी हो सकते हैं, इसलिए call असली लगती है।\n\n## Verified verdict\n\nRBI ने साफ़ कहा है कि **bank और payment system operator कभी password, PIN, OTP या CVV नहीं माँगते**। RBI की 2022 की चेतावनी और आगे जाती है: ये details **किसी को न दें — bank अधिकारी को भी नहीं, चाहे वह कितना भी असली लगे**। I4C के cybercrime portal का brochure भी यही कहता है कि कोई bank या उसका कर्मचारी call या email पर OTP नहीं माँगेगा।\n\nOTP का काम एक ही है: **आपके अपने शुरू किए लेनदेन को आप खुद पूरा करें।** जो OTP आपने माँगा ही नहीं, वह किसी और की कोशिश का संकेत है।\n\n## अभी क्या करें\n\n- OTP बताए बिना call काट दें। जल्दबाज़ी और डर इस जाल का हिस्सा है।\n- OTP वाला SMS पूरा पढ़ें — उसमें आम तौर पर लिखा होता है कि वह किस काम या रकम के लिए है।\n- पुष्टि करनी हो तो bank को card के पीछे या official website/app पर लिखे number से खुद call करें; caller के दिए number पर नहीं। [Customer-care number कैसे जाँचें](/p/fake-customer-care/)।\n- Caller के कहने पर कोई app install न करें और screen share न करें। [Screen access दे दी हो तो](/p/screen-share-containment/)।\n\n## OTP बता दिया हो तो\n\n- तुरंत bank को बताएं और card/account block करवाएं; complaint number रखें। देर न करें — [देरी का असर देनदारी पर पड़ता है](/p/golden-hour-3-din/)।\n- **1930** पर call करें या **cybercrime.gov.in** पर report करें। [पूरा क्रम यहाँ है](/p/online-fraud-kya-kare/)।\n- Net-banking password और UPI PIN बदल दें।\n\n**Source check:** RBI press release 2019-2020/2534 (22 Jun 2020); RBI press release 2021-2022/1630 (28 Jan 2022); I4C NCRP Financial Fraud brochure; 4 Oct 2026.",
+      "body": "## Situation\n\nCall आती है: “Bank से बोल रहा हूँ — KYC अधूरा है / card block हो जाएगा / refund आना है, अभी जो OTP आया वह बता दीजिए।” Caller के पास आपका नाम या card के कुछ अंक भी हो सकते हैं, इसलिए call असली लगती है।\n\n## Verified verdict\n\nRBI ने साफ़ कहा है कि **bank और payment system operator कभी password, PIN, OTP या CVV नहीं माँगते**।[^1] RBI की 2022 की चेतावनी और आगे जाती है: ये details **किसी को न दें — bank अधिकारी को भी नहीं, चाहे वह कितना भी असली लगे**।[^2]\n\nOTP का काम एक ही है: **आपके अपने शुरू किए लेनदेन को आप खुद पूरा करें।** जो OTP आपने माँगा ही नहीं, वह किसी और की कोशिश का संकेत है।\n\n## अभी क्या करें\n\n- OTP बताए बिना call काट दें। जल्दबाज़ी और डर इस जाल का हिस्सा है।\n- OTP वाला SMS पूरा पढ़ें — उसमें आम तौर पर लिखा होता है कि वह किस काम या रकम के लिए है।\n- पुष्टि करनी हो तो bank को card के पीछे या official website/app पर लिखे number से खुद call करें; caller के दिए number पर नहीं। [Customer-care number कैसे जाँचें](/p/fake-customer-care/)।\n- Caller के कहने पर कोई app install न करें और screen share न करें। [Screen access दे दी हो तो](/p/screen-share-containment/)।\n\n## OTP बता दिया हो तो\n\n- तुरंत bank को बताएं और card/account block करवाएं; complaint number रखें। देर न करें — [देरी का असर देनदारी पर पड़ता है](/p/golden-hour-3-din/)।\n- पैसे के लेनदेन वाला OTP बताने के बाद अगर पैसा कटा है या वित्तीय साइबर ठगी हुई है, तो तुरंत **1930** पर call करें या **cybercrime.gov.in** पर शिकायत दर्ज करें।[^3] गैर-वित्तीय साइबर अपराध की शिकायत cybercrime.gov.in पर दर्ज करें। [पूरा क्रम यहाँ है](/p/online-fraud-kya-kare/)।\n- Net-banking password और UPI PIN बदल दें।\n\n**Source check:** RBI press release 2019-2020/2534 (22 Jun 2020); RBI press release 2021-2022/1630 (28 Jan 2022); 4 Oct 2026.",
       "sources": [
         {
           "label": "RBI — Safe use of digital transactions (22 Jun 2020)",
@@ -65,12 +65,14 @@
           "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=53185"
         },
         {
-          "label": "I4C / NCRP — Financial Fraud brochure",
-          "url": "https://cybercrime.gov.in/pdf/Financial%20Fraud%20Brochures%20final.pdf"
-        },
-        {
           "label": "I4C — National Cyber Crime Reporting Portal",
           "url": "https://cybercrime.gov.in"
+        }
+      ],
+      "history": [
+        {
+          "d": "2026-12-06",
+          "t": "Financial Fraud brochure का टूटा PDF लिंक हटाया। OTP की चेतावनी के लिए लेख में RBI की 2020 और 2022 की press releases रखीं और brochure का हवाला हटाया। लेख के दावों के साथ संबंधित स्रोतों के फुटनोट लगाए। 1930 की सलाह वित्तीय साइबर ठगी तक सीमित की।"
         }
       ]
     },
@@ -90,28 +92,52 @@
         "cybercrime",
         "पैसा कट गया"
       ],
-      "summary": "पैसा कटते ही अपने bank को आधिकारिक नंबर या app से बताएं और शिकायत नंबर लें। साइबर financial fraud में 1930 पर तुरंत call करें या cybercrime.gov.in पर report करें। Transaction ID/UTR और सबूत संभालें।",
-      "body": "## सीधा जवाब\n\nऑनलाइन fraud में पैसे चले गए हैं तो इंतज़ार न करें। अपने bank को आधिकारिक app, website या कार्ड के पीछे दिए नंबर से तुरंत सूचना दें और **शिकायत नंबर** लिख लें। साइबर financial fraud को **1930** पर तुरंत बताएं या [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/) पर शिकायत दर्ज करें।\n\n## अभी ये 3 काम करें\n\n1. **Bank को तुरंत बताएं।** कहें कि कौन-सा transaction आपकी अनुमति के बिना हुआ या किस तरह धोखे से payment कराई गई। ज़रूरत हो तो card, UPI, net banking या संबंधित access सुरक्षित/ब्लॉक कराने का अनुरोध करें। शिकायत नंबर और सूचना देने का समय संभालें।\n2. **1930 पर call करें।** साथ में cybercrime.gov.in पर **Financial Fraud** की शिकायत दर्ज करें। Bank को बताना और cybercrime शिकायत करना—दोनों ज़रूरी रास्ते हैं। कोई व्यक्ति refund के नाम पर फिर PIN/OTP माँगे तो न दें।\n3. **सबूत एक जगह रखें।** Transaction ID/UTR, रकम, तारीख और समय, bank/wallet का नाम, SMS, चैट, scammer का नंबर/UPI ID और शिकायत की पावती सुरक्षित रखें। Portal इन्हीं लेनदेन विवरण और संबंधित evidence को माँगता है।\n\n## अगर UPI PIN या OTP आपने खुद डाला था?\n\nफिर भी **तुरंत bank और 1930 को report करें**। Bank को सच-सच बताएं कि transaction कैसे हुआ। RBI के unauthorized electronic transaction नियम में ग्राहक की देनदारी घटना की वजह और सूचना देने के समय पर निर्भर करती है; हर fraud में **automatic refund या zero liability** नहीं मिलती।\n\n## शिकायत का status कैसे देखें?\n\n[Cybercrime portal के Track your Complaint](https://cybercrime.gov.in/Webform/chkackstatus.aspx) पर acknowledgement number से status देख सकते हैं। Bank की अलग शिकायत का status उसी bank के official channel से पूछें। **1930 पर report करने से पैसा वापस आने की गारंटी नहीं है**, लेकिन जल्दी सूचना देना ज़रूरी है।\n\n## परिवार को भेजने लायक छोटा संदेश\n\n“Online fraud में पैसा कटे तो तुरंत अपने bank के official नंबर/app पर शिकायत करें और शिकायत नंबर लें। साइबर financial fraud के लिए 1930 पर call करें या cybercrime.gov.in पर report करें। UTR, SMS और chat सुरक्षित रखें। Refund के नाम पर OTP/UPI PIN किसी को न दें।”\n\n**Source check:** National Cyber Crime Reporting Portal (cybercrime.gov.in) के पन्ने: शिकायत की check list, Track your Complaint और Contact Us; Reserve Bank of India (Commercial Banks – Responsible Business Conduct) Directions, 2025 — 28 November 2025 के, \"Updated as on October 1, 2026\" (पैरा 67 से 70); 7 Oct 2026.\n\n**सुधार (7 Oct 2026):** RBI वाला स्रोत बदला गया। पहले यहाँ 2017 के circular का हवाला था; अब ग्राहक की देनदारी का नियम ऊपर लिखे Directions में है। लेख की बातें वही हैं।",
+      "summary": "पैसा कटते ही अपने bank को आधिकारिक नंबर या app से बताएं और शिकायत नंबर लें। साइबर financial fraud में 1930 पर तुरंत call करें या cybercrime.gov.in पर report करें। लेनदेन का ब्योरा (जैसे transaction ID) और सबूत — जैसे bank statement, online transfer की रसीद या screenshot — संभालें।",
+      "body": "## सीधा जवाब\n\nऑनलाइन fraud में पैसे चले गए हैं तो इंतज़ार न करें। अपने bank को आधिकारिक app, website या कार्ड के पीछे दिए नंबर से तुरंत सूचना दें और **शिकायत नंबर** लिख लें। साइबर financial fraud को **1930** पर तुरंत बताएं या [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/) पर शिकायत दर्ज करें।[^1]\n\n## अभी ये 3 काम करें\n\n1. **Bank को तुरंत बताएं।** कहें कि कौन-सा transaction आपकी अनुमति के बिना हुआ या किस तरह धोखे से payment कराई गई। ज़रूरत हो तो card, UPI, net banking या संबंधित access सुरक्षित/ब्लॉक कराने का अनुरोध करें। शिकायत नंबर और सूचना देने का समय संभालें।\n2. **1930 पर call करें।** Call पर नाम, mobile number, पता और लेन-देन का ब्योरा दें। SMS से मिले acknowledgement number से 24 घंटे के अंदर cybercrime.gov.in पर औपचारिक शिकायत दर्ज करें।[^2] Bank को बताना और cybercrime शिकायत करना—दोनों ज़रूरी रास्ते हैं। कोई व्यक्ति refund के नाम पर फिर PIN/OTP माँगे तो न दें।\n3. **सबूत एक जगह रखें।** Portal के FAQ के मुताबिक, मामले से जुड़े सबूत संभालें, जैसे bank statement, online money transfer की रसीद, chat का पूरा ब्योरा और संदिग्ध mobile number का screenshot।[^3]\n\n## अगर UPI PIN या OTP आपने खुद डाला था?\n\nफिर भी **तुरंत bank और 1930 को report करें**। Bank को सच-सच बताएं कि transaction कैसे हुआ। RBI के unauthorized electronic transaction नियम में ग्राहक की देनदारी घटना की वजह और सूचना देने के समय पर निर्भर करती है; हर fraud में **automatic refund या zero liability** नहीं मिलती।[^4]\n\n## शिकायत का status कैसे देखें?\n\n[Cybercrime portal के Track Your Complaint Status](https://cybercrime.gov.in/check-status) पर acknowledgement number से status देख सकते हैं।[^5] Bank की अलग शिकायत का status उसी bank के official channel से पूछें। **1930 पर report करने से पैसा वापस आने की गारंटी नहीं है**, लेकिन जल्दी सूचना देना ज़रूरी है।\n\n## परिवार को भेजने लायक छोटा संदेश\n\n“Online fraud में पैसा कटे तो तुरंत अपने bank के official नंबर/app पर शिकायत करें और शिकायत नंबर लें। साइबर financial fraud के लिए 1930 पर call करें या cybercrime.gov.in पर report करें। लेन-देन का ब्योरा, रसीद और chat सुरक्षित रखें। Refund के नाम पर OTP/UPI PIN किसी को न दें।”\n\n**Source check:** National Cyber Crime Reporting Portal (cybercrime.gov.in) का मुख्य पन्ना, FAQ और Track Your Complaint Status; I4C FAQ; Reserve Bank of India (Commercial Banks – Responsible Business Conduct) Directions, 2025 — 28 November 2025 के, \"Updated as on October 1, 2026\" (पैरा 67 से 70); 7 Oct 2026.\n\n**सुधार (7 Oct 2026):** RBI वाला स्रोत बदला गया। पहले यहाँ 2017 के circular का हवाला था; अब ग्राहक की देनदारी का नियम ऊपर लिखे Directions में है। लेख की बातें वही हैं।",
       "sources": [
         {
           "label": "National Cyber Crime Reporting Portal — financial fraud reporting",
-          "url": "https://cybercrime.gov.in/"
+          "url": "https://cybercrime.gov.in/",
+          "used": [
+            {
+              "ref": "Financial cyber fraud helpline",
+              "c": "Any victim of financial cyber fraud can dial helpline number 1930"
+            }
+          ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — 1930 helpline",
-          "url": "https://cybercrime.gov.in/Webform/Crime_NodalGrivanceList.aspx"
+          "label": "I4C — Frequently Asked Questions (FAQ)",
+          "url": "https://i4c.mha.gov.in/FAQ.aspx",
+          "used": [
+            {
+              "ref": "How can citizens register complaint on the Citizen Financial Cyber Fraud Reporting and Management System?",
+              "c": "Complainants can call on the helpline number 1930 and provide few mandatory details like Name, Mobile Number, Address, Transaction details etc. and after receiving acknowledgement number the complainants are needed to make a formal complaint on the portal (https://cybercrime.gov.in/) within 24 hrs using the acknowledgement number received on SMS."
+            }
+          ]
         },
         {
-          "label": "National Cyber Crime Reporting Portal — complaint information checklist",
-          "url": "https://cybercrime.gov.in/Webform/Crime_AuthoLogin.aspx"
+          "label": "National Cyber Crime Reporting Portal — Frequently Asked Questions (FAQ)",
+          "url": "https://cybercrime.gov.in/faq",
+          "used": [
+            {
+              "ref": "What type of information would be considered as evidence while filing my complaint related to cybercrime?",
+              "c": "सबूत की सूची में Bank statement, Online money transfer receipt, Chat transcripts और Suspect mobile number screenshot हैं।"
+            }
+          ]
         },
         {
           "label": "RBI — (Commercial Banks – Responsible Business Conduct) Directions, 2025 (Updated as on October 1, 2026)",
           "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140"
         },
         {
-          "label": "National Cyber Crime Reporting Portal — track complaint",
-          "url": "https://cybercrime.gov.in/Webform/chkackstatus.aspx"
+          "label": "National Cyber Crime Reporting Portal — Track Your Complaint Status",
+          "url": "https://cybercrime.gov.in/check-status"
+        }
+      ],
+      "history": [
+        {
+          "d": "2026-12-06",
+          "t": "साइबर अपराध पोर्टल के स्रोत लिंक और पन्नों के नाम अपडेट किए। 1930 पर दिए जाने वाले ब्योरे और 24 घंटे की हिदायत के लिए I4C FAQ, और सबूत की सूची के लिए पोर्टल FAQ का हवाला दिया। सारांश में लेनदेन के ब्योरे और सबूत के उदाहरण दिए।"
         }
       ]
     },
@@ -538,8 +564,8 @@
     },
     {
       "id": "report-suspect",
-      "seoTitle": "Suspect WhatsApp Number का मतलब हिंदी में",
-      "seoDesc": "Suspect WhatsApp Number का मतलब है संदिग्ध WhatsApp नंबर, जिससे ठगी के शक वाला मैसेज या कॉल आया हो। आधिकारिक स्रोत के साथ।",
+      "seoTitle": "Suspect WhatsApp Number Meaning in Hindi | संदिग्ध नंबर",
+      "seoDesc": "Suspect WhatsApp Number Meaning in Hindi — संदिग्ध WhatsApp नंबर। ऐसा नंबर cybercrime.gov.in के Report Suspect पन्ने पर कैसे report करें?",
       "title": "Suspect WhatsApp number का मतलब क्या है — और उसे कहाँ report करें?",
       "cat": "scam",
       "date": "2026-09-23",
@@ -552,12 +578,12 @@
         "WhatsApp",
         "URL"
       ],
-      "summary": "Suspect का मतलब है संदिग्ध: वह WhatsApp number, link या phone number जिससे ठगी की कोशिश हुई हो। पैसा नहीं गया तो उसे I4C के Report Suspect में दर्ज करें; पैसा गया हो तो bank और 1930।",
-      "body": "## Suspect WhatsApp number का मतलब\n\n**Suspect** का सीधा मतलब है **संदिग्ध**, यानी जिस पर शक हो। “Suspect WhatsApp number” वह WhatsApp number है जिससे आपको ठगी के शक वाला message या call आया। यह आपका अपना number नहीं है।\n\nI4C के cybercrime.gov.in पर “Report Suspect” सुविधा ऐसे ही number, link या ID दर्ज करने के लिए है, जिनसे cybercrime की **कोशिश** हुई हो।\n\n## दो अलग रास्ते\n\n**केवल suspicious attempt:** I4C के National Cyber Crime Reporting Portal में “Report Suspect” खोलें। वहाँ suspicious website URL, WhatsApp/Telegram handle, phone number, email या SMS identifier जैसी जानकारी दी जा सकती है। Portal बताता है कि इन reports का इस्तेमाल analysis और monitoring में होता है।\n\n**पैसा कट गया / crime हो चुका है:** अपने bank को तुरंत inform करें; 1930 पर call करें या cybercrime.gov.in पर formal complaint दर्ज करें। “Report Suspect” भेजना victim complaint के बराबर नहीं है।\n\n## क्या साथ रखें\n\nMessage का screenshot, link का मूल address, sender number और समय सुरक्षित रखें। Report Suspect के form में घटना का राज्य, सबूत की file (5 MB तक) और 500 characters तक का ब्योरा माँगा जाता है। अनजान link खोलकर “verify” करने या सबूत के लिए app install करने की जरूरत नहीं।\n\n## Privacy check\n\nPublic posts या हमारे X replies में अपना number, OTP, bank detail या screenshot का निजी हिस्सा साझा न करें। Complaint हमेशा official portal पर ही दर्ज करें।\n\n**Source checked:** 10 Oct 2026. यह सामान्य decision guide है; किसी ताज़ा घटना या guaranteed outcome का दावा नहीं।",
+      "summary": "Suspect WhatsApp number का मतलब है संदिग्ध WhatsApp नंबर। ऐसे नंबर, Telegram handle, phone number या website URL की जानकारी cybercrime.gov.in के Report Suspect पन्ने पर दे सकते हैं।",
+      "body": "## Suspect WhatsApp number का मतलब\n\n**Suspect WhatsApp number** का मतलब है **संदिग्ध WhatsApp नंबर**, यानी ऐसा WhatsApp नंबर जिस पर साइबर ठगी का शक हो। इसकी जानकारी National Cyber Crime Reporting Portal के [Report Suspect](https://cybercrime.gov.in/cyber_suspect) पन्ने पर दे सकते हैं।[^1]\n\n## दो अलग रास्ते\n\n**केवल suspicious attempt:** I4C के National Cyber Crime Reporting Portal में “Report Suspect” खोलें। वहाँ suspicious website URL, WhatsApp/Telegram handle, phone number, email या SMS identifier जैसी जानकारी दी जा सकती है। Portal बताता है कि इन reports का इस्तेमाल analysis और monitoring में होता है।\n\n**वित्तीय साइबर ठगी हुई है:** अपने bank को तुरंत बताएं और **1930** पर call करें या cybercrime.gov.in पर औपचारिक शिकायत दर्ज करें।[^2] गैर-वित्तीय साइबर अपराध की शिकायत cybercrime.gov.in पर दर्ज करें। “Report Suspect” भेजना victim complaint के बराबर नहीं है।\n\n## क्या साथ रखें\n\nMessage का screenshot, link का मूल address, sender number और समय सुरक्षित रखें। Report Suspect के form में घटना का राज्य, सबूत की file (5 MB तक) और 500 characters तक का ब्योरा माँगा जाता है। अनजान link खोलकर “verify” करने या सबूत के लिए app install करने की जरूरत नहीं।\n\n## Privacy check\n\nPublic posts या हमारे X replies में अपना number, OTP, bank detail या screenshot का निजी हिस्सा साझा न करें। Complaint हमेशा official portal पर ही दर्ज करें।\n\n**Source checked:** 10 Oct 2026. यह सामान्य decision guide है; किसी ताज़ा घटना या guaranteed outcome का दावा नहीं।",
       "sources": [
         {
-          "label": "I4C — Report Suspect",
-          "url": "https://cybercrime.gov.in/Webform/cyber_suspect.aspx"
+          "label": "National Cyber Crime Reporting Portal — Report Suspect",
+          "url": "https://cybercrime.gov.in/cyber_suspect"
         },
         {
           "label": "I4C — National Cyber Crime Reporting Portal",
@@ -569,6 +595,10 @@
         {
           "d": "2026-10-10",
           "t": "“Suspect” शब्द का मतलब जोड़ा गया, और Report Suspect के form में माँगी जाने वाली जानकारी (राज्य, सबूत की file, ब्योरा) जोड़ी गई। I4C का पन्ना दोबारा जाँचा गया।"
+        },
+        {
+          "d": "2026-12-06",
+          "t": "Report Suspect का नया लिंक लगाया और खोज शीर्षक, विवरण व शुरुआती जवाब अपडेट किए। लेख के दावों के साथ संबंधित स्रोतों के फुटनोट लगाए। 1930 की सलाह वित्तीय साइबर ठगी तक सीमित की।"
         }
       ]
     },
@@ -1049,11 +1079,11 @@
         "NCRP"
       ],
       "summary": "किसी और की धोखाधड़ी का पैसा आपके खाते में आ जाए तो खाता रुक सकता है। इस विषय पर कई बातें अब भी तय नहीं हैं — हाईकोर्ट आपस में बँटे हैं, और RBI Ombudsman इस मामले में काम नहीं आता। पर गृह मंत्रालय के SOP में hold हटाने की शिकायत का तरीक़ा दर्ज है। यह पन्ना वही बताता है जो वाक़ई दर्ज है।",
-      "body": "## Situation\n\nआपने सामान बेचा, किराया लिया, या किसी से भुगतान लिया। बाद में पता चला कि वह पैसा किसी धोखाधड़ी का था। अब आपका खाता रुका हुआ है या उस पर **lien** लग गई है — और आपका उस अपराध से कोई लेना-देना नहीं।\n\nयह पन्ना इस विषय पर **सलाह नहीं** देता। यह सिर्फ़ यह अलग करके बताता है कि **क्या आधिकारिक रूप से दर्ज है और क्या नहीं** — क्योंकि इस विषय पर इंटरनेट पर जो घूम रहा है, उसका बड़ा हिस्सा किसी दस्तावेज़ पर आधारित नहीं है।\n\n## जो तय है\n\n- **तंत्र \"lien marking\" है।** गृह मंत्रालय ने 21 जुलाई 2026 को लोकसभा में बताया कि CFCFRMS के ज़रिए 30 जून 2026 तक **₹8,189 करोड़ से ज़्यादा lien के रूप में चिह्नित** किए गए हैं।\n- **शिकायत का रास्ता:** 1930 या NCRP पर शिकायत → पुलिस अधिकारी जाँच के बाद बैंक को सूचित करता है → रक़म रोकी जाती है।\n- **शिकायत निवारण मॉड्यूल मौजूद है।** गृह मंत्रालय के अनुसार NCRP पर *\"खाते के freeze और lien marking से जुड़ी शिकायतों\"* के लिए अलग मॉड्यूल **अप्रैल 2026 से चालू** है।\n- **राज्यवार Nodal और Grievance Officer की सूची** NCRP पर सार्वजनिक है।\n\n## जो तय नहीं है — और यही असली बात है\n\n**1. पूरा खाता रोका जाए या सिर्फ़ विवादित रक़म?**\nइस पर RBI का कोई परिपत्र **नहीं मिलता**। पर गृह मंत्रालय के SOP (2 जनवरी 2026) के पैरा 6.1(j) में लिखा है कि पैसा पाने वाला bank **शिकायत में दर्ज रक़म तक** hold लगाएगा। किसी खाते की NCRP पर बार-बार शिकायत हो, तो पैरा 9.1 के मुताबिक पुलिस के कानूनी निर्देश (BNSS की धारा 106) पर bank उस खाते की digital banking सेवाएँ बंद कर सकता है या खाता seize कर सकता है।\n\nदिल्ली हाईकोर्ट ने *Neelkanth Pharma Logistics* (20 फ़रवरी 2025) में कहा था कि *\"रक़म पहचानी जा सके तो उस पर lien लगाना ज़्यादा उपयुक्त अंतरिम उपाय होगा\"* — पर वह याचिका *not pressed* कहकर निपटी थी, इसलिए वह **टिप्पणी है, बाध्यकारी व्यवस्था नहीं।**\n\n**2. हाईकोर्ट एकमत नहीं हैं।**\nदिल्ली हाईकोर्ट ने निर्दोष खाताधारक के पूरे खाते को रोकने पर कड़ी टिप्पणी की है। इलाहाबाद हाईकोर्ट (*Marufa Begum*, 29 अक्तूबर 2025) ने राहत नहीं दी और कहा कि उचित अदालत या जाँच अधिकारी के पास जाइए। यह भी विवाद में है कि BNSS की **धारा 106** अकेले खाता रोकने की शक्ति देती है या इसके लिए **धारा 107** और मजिस्ट्रेट का आदेश चाहिए।\n\n**3. गृह मंत्रालय का SOP अब उपलब्ध है — पर हर सवाल का जवाब उसमें नहीं।**\nराज्यसभा में 4 फ़रवरी 2026 को बताया गया कि **2 जनवरी 2026** को एक विस्तृत SOP जारी हुआ है। उत्तराखंड हाईकोर्ट ने 18 जून 2026 के परिपत्र के साथ यह 98 पन्नों का SOP अपनी अदालतों को भेजा है, और यह हाईकोर्ट की website पर उपलब्ध है। उसके पैरा 10.1 के मुताबिक hold के ख़िलाफ़ शिकायत का तरीक़ा यह है:\n\n- खाताधारक अपनी bank शाखा (या bank की तय शाखा) में जाए।\n- Bank CDD और EDD करके, बात सही लगने पर, **7 दिन के अंदर** शिकायत NCRP के grievance module पर भेजे।\n- जाँच अधिकारी **15 दिन में** hold हटाने का निर्देश दे, या संतुष्ट न हो तो कारण दर्ज करे।\n- उसके फ़ैसले से संतुष्ट न हों, तो **15 दिन के अंदर** उसी bank शाखा के ज़रिए District Grievance Officer के पास review माँगा जा सकता है।\n\n**4. कागज़ों की कोई सरकारी सूची नहीं है।**\nनिर्दोष खाताधारक क्या जमा करे — इसकी कोई आधिकारिक सूची RBI, MHA, I4C या NCRP ने प्रकाशित नहीं की। ऑनलाइन जो सूचियाँ मिलती हैं, वे किसी दस्तावेज़ से नहीं आतीं।\n\n**5. शिकायत वापस लेने से freeze हटता है या नहीं — कोई आधिकारिक बयान नहीं।**\nNCRP का FAQ सिर्फ़ इतना कहता है कि FIR बनने से पहले साइबर शिकायत वापस ली जा सकती है। lien पर उसका क्या असर होगा, यह कहीं दर्ज नहीं।\n\n**6. RBI Ombudsman इस मामले में रास्ता नहीं है।**\nयह बात ख़ास ध्यान देने की है, क्योंकि आमतौर पर उल्टा बताया जाता है। **RB-IOS, 2026** में स्पष्ट अपवाद है — *\"action taken by a Regulated Entity in compliance with orders of a judicial/quasi-judicial, statutory or law enforcing authority\"* पर शिकायत **स्वीकार्य नहीं** होती। पुलिस के निर्देश पर लगी lien ठीक इसी श्रेणी में आती है।\n\n## अभी क्या करें\n\n- **बैंक से लिखित में** माँगिए: lien किस तारीख़ को, किसके निर्देश पर, किस शिकायत या FIR संख्या के आधार पर लगी, और कौन-सा थाना या साइबर इकाई इसके पीछे है। यही जानकारी आगे हर कदम का आधार है।\n- वही ब्योरा मिलने पर **उसी पुलिस इकाई** से संपर्क कीजिए, क्योंकि रक़म बैंक ने अपनी मर्ज़ी से नहीं रोकी।\n- अपने पक्ष के कागज़ संभालिए — बिल, समझौता, चालान, बैंक विवरण — जो दिखाएँ कि रक़म किस काम के बदले आई।\n- **hold के ख़िलाफ़ शिकायत अपनी bank शाखा में दीजिए।** गृह मंत्रालय के SOP के मुताबिक bank ही उसे NCRP के शिकायत निवारण मॉड्यूल पर भेजता है। राज्य के **Nodal/Grievance Officer** की सूची NCRP पर है।\n- रक़म बड़ी हो या मामला लंबा खिंचे तो **वकील से मिलिए।** ऊपर जो अदालती फ़ैसले गिनाए हैं, उनका इस्तेमाल आपके मामले पर कोई वकील ही कर सकता है। **हम वकील नहीं हैं और यह कानूनी सलाह नहीं है।**\n- Ombudsman पर समय मत गँवाइए — ऊपर बताया गया अपवाद इसी स्थिति पर लागू होता है।\n\n**Source check:** लोकसभा अतारांकित प्रश्न 251 (21 जुलाई 2026); राज्यसभा अतारांकित प्रश्न 553 (4 फ़रवरी 2026); गृह मंत्रालय — SOP for NCRP-CFCFRMS (2 जनवरी 2026), उत्तराखंड हाईकोर्ट के परिपत्र (18 जून 2026) के साथ; दिल्ली उच्च न्यायालय — Neelkanth Pharma Logistics (20 फ़रवरी 2025); RBI — Integrated Ombudsman Scheme, 2026; NCRP; 8 Oct 2026.\n\n**सुधार (8 Oct 2026):** पहले यहाँ लिखा था कि गृह मंत्रालय का SOP सार्वजनिक नहीं है। यह ग़लत था: SOP उत्तराखंड हाईकोर्ट की website पर उपलब्ध है। अब उसके पैरा 6.1(j), 9.1 और 10.1 की बातें जोड़ी गई हैं।\n\n*इस विषय पर कई बातें अभी तय नहीं हैं। नए सरकारी निर्देश या अदालती फ़ैसले आने पर हम यह पन्ना फिर जाँचेंगे।*",
+      "body": "## Situation\n\nआपने सामान बेचा, किराया लिया, या किसी से भुगतान लिया। बाद में पता चला कि वह पैसा किसी धोखाधड़ी का था। अब आपका खाता रुका हुआ है या उस पर **lien** लग गई है — और आपका उस अपराध से कोई लेना-देना नहीं।\n\nयह पन्ना इस विषय पर **सलाह नहीं** देता। यह सिर्फ़ यह अलग करके बताता है कि **क्या आधिकारिक रूप से दर्ज है और क्या नहीं** — क्योंकि इस विषय पर इंटरनेट पर जो घूम रहा है, उसका बड़ा हिस्सा किसी दस्तावेज़ पर आधारित नहीं है।\n\n## जो तय है\n\n- **तंत्र \"lien marking\" है।** गृह मंत्रालय ने 21 जुलाई 2026 को लोकसभा में बताया कि CFCFRMS के ज़रिए 30 जून 2026 तक **₹8,189 करोड़ से ज़्यादा lien के रूप में चिह्नित** किए गए हैं।\n- **शिकायत का रास्ता:** 1930 या NCRP पर शिकायत → पुलिस अधिकारी जाँच के बाद बैंक को सूचित करता है → रक़म रोकी जाती है।\n- **शिकायत निवारण मॉड्यूल मौजूद है।** गृह मंत्रालय के अनुसार NCRP पर *\"खाते के freeze और lien marking से जुड़ी शिकायतों\"* के लिए अलग मॉड्यूल **अप्रैल 2026 से चालू** है।\n- **राज्यवार Nodal और Grievance Officer की सूची** NCRP पर सार्वजनिक है।[^1]\n\n## जो तय नहीं है — और यही असली बात है\n\n**1. पूरा खाता रोका जाए या सिर्फ़ विवादित रक़म?**\nइस पर RBI का कोई परिपत्र **नहीं मिलता**। पर गृह मंत्रालय के SOP (2 जनवरी 2026) के पैरा 6.1(j) में लिखा है कि पैसा पाने वाला bank **शिकायत में दर्ज रक़म तक** hold लगाएगा।[^2] किसी खाते की NCRP पर बार-बार शिकायत हो, तो पैरा 9.1 के मुताबिक पुलिस के कानूनी निर्देश (BNSS की धारा 106) पर bank उस खाते की digital banking सेवाएँ बंद कर सकता है या खाता seize कर सकता है।\n\nदिल्ली हाईकोर्ट ने *Neelkanth Pharma Logistics* (20 फ़रवरी 2025) में कहा था कि *\"रक़म पहचानी जा सके तो उस पर lien लगाना ज़्यादा उपयुक्त अंतरिम उपाय होगा\"* — पर वह याचिका *not pressed* कहकर निपटी थी, इसलिए वह **टिप्पणी है, बाध्यकारी व्यवस्था नहीं।**[^3]\n\n**2. हाईकोर्ट एकमत नहीं हैं।**\nदिल्ली हाईकोर्ट ने निर्दोष खाताधारक के पूरे खाते को रोकने पर कड़ी टिप्पणी की है। इलाहाबाद हाईकोर्ट (*Marufa Begum*, 29 अक्तूबर 2025) ने राहत नहीं दी और कहा कि उचित अदालत या जाँच अधिकारी के पास जाइए। यह भी विवाद में है कि BNSS की **धारा 106** अकेले खाता रोकने की शक्ति देती है या इसके लिए **धारा 107** और मजिस्ट्रेट का आदेश चाहिए।\n\n**3. गृह मंत्रालय का SOP अब उपलब्ध है — पर हर सवाल का जवाब उसमें नहीं।**\nराज्यसभा में 4 फ़रवरी 2026 को बताया गया कि **2 जनवरी 2026** को एक विस्तृत SOP जारी हुआ है। उत्तराखंड हाईकोर्ट ने 18 जून 2026 के परिपत्र के साथ यह 98 पन्नों का SOP अपनी अदालतों को भेजा है, और यह हाईकोर्ट की website पर उपलब्ध है। उसके पैरा 10.1 के मुताबिक hold के ख़िलाफ़ शिकायत का तरीक़ा यह है:\n\n- खाताधारक अपनी bank शाखा (या bank की तय शाखा) में जाए।\n- Bank CDD और EDD करके, बात सही लगने पर, **7 दिन के अंदर** शिकायत NCRP के grievance module पर भेजे।\n- जाँच अधिकारी **15 दिन में** hold हटाने का निर्देश दे, या संतुष्ट न हो तो कारण दर्ज करे।\n- उसके फ़ैसले से संतुष्ट न हों, तो **15 दिन के अंदर** उसी bank शाखा के ज़रिए District Grievance Officer के पास review माँगा जा सकता है।\n\n**4. कागज़ों की कोई सरकारी सूची नहीं है।**\nनिर्दोष खाताधारक क्या जमा करे — इसकी कोई आधिकारिक सूची RBI, MHA, I4C या NCRP ने प्रकाशित नहीं की। ऑनलाइन जो सूचियाँ मिलती हैं, वे किसी दस्तावेज़ से नहीं आतीं।\n\n**5. शिकायत वापस लेने से freeze हटता है या नहीं — कोई आधिकारिक बयान नहीं।**\nNCRP का FAQ सिर्फ़ इतना कहता है कि FIR बनने से पहले साइबर शिकायत वापस ली जा सकती है। lien पर उसका क्या असर होगा, यह कहीं दर्ज नहीं।\n\n**6. RBI Ombudsman इस मामले में रास्ता नहीं है।**[^4]\nयह बात ख़ास ध्यान देने की है, क्योंकि आमतौर पर उल्टा बताया जाता है। **RB-IOS, 2026** में स्पष्ट अपवाद है — *\"action taken by a Regulated Entity in compliance with orders of a judicial/quasi-judicial, statutory or law enforcing authority\"* पर शिकायत **स्वीकार्य नहीं** होती। पुलिस के निर्देश पर लगी lien ठीक इसी श्रेणी में आती है।\n\n## अभी क्या करें\n\n- **बैंक से लिखित में** माँगिए: lien किस तारीख़ को, किसके निर्देश पर, किस शिकायत या FIR संख्या के आधार पर लगी, और कौन-सा थाना या साइबर इकाई इसके पीछे है। यही जानकारी आगे हर कदम का आधार है।\n- वही ब्योरा मिलने पर **उसी पुलिस इकाई** से संपर्क कीजिए, क्योंकि रक़म बैंक ने अपनी मर्ज़ी से नहीं रोकी।\n- अपने पक्ष के कागज़ संभालिए — बिल, समझौता, चालान, बैंक विवरण — जो दिखाएँ कि रक़म किस काम के बदले आई।\n- **hold के ख़िलाफ़ शिकायत अपनी bank शाखा में दीजिए।** गृह मंत्रालय के SOP के मुताबिक bank ही उसे NCRP के शिकायत निवारण मॉड्यूल पर भेजता है। राज्य के **Nodal/Grievance Officer** की सूची NCRP पर है।\n- रक़म बड़ी हो या मामला लंबा खिंचे तो **वकील से मिलिए।** ऊपर जो अदालती फ़ैसले गिनाए हैं, उनका इस्तेमाल आपके मामले पर कोई वकील ही कर सकता है। **हम वकील नहीं हैं और यह कानूनी सलाह नहीं है।**\n- Ombudsman पर समय मत गँवाइए — ऊपर बताया गया अपवाद इसी स्थिति पर लागू होता है।\n\n**Source check:** लोकसभा अतारांकित प्रश्न 251 (21 जुलाई 2026); राज्यसभा अतारांकित प्रश्न 553 (4 फ़रवरी 2026); गृह मंत्रालय — SOP for NCRP-CFCFRMS (2 जनवरी 2026), उत्तराखंड हाईकोर्ट के परिपत्र (18 जून 2026) के साथ; दिल्ली उच्च न्यायालय — Neelkanth Pharma Logistics (20 फ़रवरी 2025); RBI — Integrated Ombudsman Scheme, 2026; NCRP; 8 Oct 2026.\n\n**सुधार (8 Oct 2026):** पहले यहाँ लिखा था कि गृह मंत्रालय का SOP सार्वजनिक नहीं है। यह ग़लत था: SOP उत्तराखंड हाईकोर्ट की website पर उपलब्ध है। अब उसके पैरा 6.1(j), 9.1 और 10.1 की बातें जोड़ी गई हैं।\n\n*इस विषय पर कई बातें अभी तय नहीं हैं। नए सरकारी निर्देश या अदालती फ़ैसले आने पर हम यह पन्ना फिर जाँचेंगे।*",
       "sources": [
         {
-          "label": "NCRP — राज्यवार Nodal / Grievance Officer सूची",
-          "url": "https://cybercrime.gov.in/Webform/Crime_NodalGrivanceList.aspx"
+          "label": "National Cyber Crime Reporting Portal — State/UT Nodal Officer and Grievance Officer Contact Details",
+          "url": "https://cybercrime.gov.in/contactus"
         },
         {
           "label": "उत्तराखंड हाईकोर्ट — परिपत्र C.L. No. 21/I.T./XXXIV/NCL/2025-26 (18 जून 2026), साथ में गृह मंत्रालय का SOP for NCRP-CFCFRMS, Custody, Restoration of money and Grievance Redressal (2 जनवरी 2026)",
@@ -1068,7 +1098,13 @@
           "url": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf"
         }
       ],
-      "verified": "2026-10-08"
+      "verified": "2026-10-08",
+      "history": [
+        {
+          "d": "2026-12-06",
+          "t": "साइबर अपराध पोर्टल के स्रोत लिंक और पन्नों के नाम अपडेट किए। लेख के दावों के साथ संबंधित स्रोतों के फुटनोट लगाए।"
+        }
+      ]
     }
   ]
 }
