@@ -1,0 +1,2786 @@
+[
+  {
+    "topic_id": "SM-EX-bank-rate",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Bank Rate",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/bank-rate/"
+  },
+  {
+    "topic_id": "SM-EX-repo-rate",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Repo Rate",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/repo-rate/"
+  },
+  {
+    "topic_id": "SM-EX-mpc",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "MPC",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/mpc/"
+  },
+  {
+    "topic_id": "SM-EX-msf",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "MSF",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/msf/"
+  },
+  {
+    "topic_id": "SM-EX-slr",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "SLR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/slr/"
+  },
+  {
+    "topic_id": "SM-EX-crr",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CRR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/crr/"
+  },
+  {
+    "topic_id": "SM-EX-ndtl",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NDTL",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ndtl/"
+  },
+  {
+    "topic_id": "SM-EX-sdf",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "SDF",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sdf/"
+  },
+  {
+    "topic_id": "SM-EX-laf",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "LAF",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/laf/"
+  },
+  {
+    "topic_id": "SM-EX-omo",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "OMO",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/omo/"
+  },
+  {
+    "topic_id": "SM-EX-reverse-repo",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Reverse Repo",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/reverse-repo/"
+  },
+  {
+    "topic_id": "SM-EX-system-liquidity",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "System Liquidity",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/system-liquidity/"
+  },
+  {
+    "topic_id": "SM-EX-monetary-policy",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Monetary Policy",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/monetary-policy/"
+  },
+  {
+    "topic_id": "SM-EX-basis-point",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Basis Point",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/basis-point/"
+  },
+  {
+    "topic_id": "SM-EX-money-supply",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Money Supply",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/money-supply/"
+  },
+  {
+    "topic_id": "SM-EX-money",
+    "cat_id": "05",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Money (पैसा / मुद्रा)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/money/"
+  },
+  {
+    "topic_id": "SM-EX-gdp",
+    "cat_id": "08",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "GDP",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/gdp/"
+  },
+  {
+    "topic_id": "SM-EX-gva",
+    "cat_id": "08",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "GVA",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/gva/"
+  },
+  {
+    "topic_id": "SM-EX-national-income",
+    "cat_id": "08",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "National Income (राष्ट्रीय आय)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/national-income/"
+  },
+  {
+    "topic_id": "SM-EX-gdp-deflator",
+    "cat_id": "08",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "GDP Deflator",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/gdp-deflator/"
+  },
+  {
+    "topic_id": "SM-EX-mospi",
+    "cat_id": "04",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "MoSPI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/mospi/"
+  },
+  {
+    "topic_id": "SM-EX-iip",
+    "cat_id": "04",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "IIP",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/iip/"
+  },
+  {
+    "topic_id": "SM-EX-niti-aayog",
+    "cat_id": "04",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NITI Aayog",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/niti-aayog/"
+  },
+  {
+    "topic_id": "SM-EX-ppp",
+    "cat_id": "04",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Public Private Partnership",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ppp/"
+  },
+  {
+    "topic_id": "SM-EX-economic-survey",
+    "cat_id": "04",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Economic Survey",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/economic-survey/"
+  },
+  {
+    "topic_id": "SM-EX-rbi",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "RBI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/rbi/"
+  },
+  {
+    "topic_id": "SM-EX-kyc",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "KYC",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/kyc/"
+  },
+  {
+    "topic_id": "SM-EX-rbi-ombudsman",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "RBI Ombudsman",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/rbi-ombudsman/"
+  },
+  {
+    "topic_id": "SM-EX-nominee",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Nominee",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nominee/"
+  },
+  {
+    "topic_id": "SM-EX-unclaimed-deposit",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Unclaimed Deposit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/unclaimed-deposit/"
+  },
+  {
+    "topic_id": "SM-EX-inoperative-account",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Inoperative Account",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/inoperative-account/"
+  },
+  {
+    "topic_id": "SM-EX-udgam",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "UDGAM",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/udgam/"
+  },
+  {
+    "topic_id": "SM-EX-legal-heir",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Legal Heir",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/legal-heir/"
+  },
+  {
+    "topic_id": "SM-EX-probate",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Probate",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/probate/"
+  },
+  {
+    "topic_id": "SM-EX-letter-of-administration",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Letter of Administration",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/letter-of-administration/"
+  },
+  {
+    "topic_id": "SM-EX-succession-certificate",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Succession Certificate",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/succession-certificate/"
+  },
+  {
+    "topic_id": "SM-EX-will",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Will (वसीयत)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/will/"
+  },
+  {
+    "topic_id": "SM-EX-officially-valid-document",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Officially Valid Document",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/officially-valid-document/"
+  },
+  {
+    "topic_id": "SM-EX-fd",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "FD",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fd/"
+  },
+  {
+    "topic_id": "SM-EX-locker",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Locker",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/locker/"
+  },
+  {
+    "topic_id": "SM-EX-indemnity-bond",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Indemnity Bond",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/indemnity-bond/"
+  },
+  {
+    "topic_id": "SM-EX-survivorship-clause",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Survivorship Clause",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/survivorship-clause/"
+  },
+  {
+    "topic_id": "SM-EX-v-cip",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "V-CIP",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/v-cip/"
+  },
+  {
+    "topic_id": "SM-EX-small-account",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Small Account",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/small-account/"
+  },
+  {
+    "topic_id": "SM-EX-executor",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Executor",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/executor/"
+  },
+  {
+    "topic_id": "SM-EX-surety",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Surety",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/surety/"
+  },
+  {
+    "topic_id": "SM-EX-ckycr",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CKYCR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ckycr/"
+  },
+  {
+    "topic_id": "SM-EX-death-certificate",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Death Certificate",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/death-certificate/"
+  },
+  {
+    "topic_id": "SM-EX-dicgc",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "DICGC",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/dicgc/"
+  },
+  {
+    "topic_id": "SM-EX-affidavit",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Affidavit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/affidavit/"
+  },
+  {
+    "topic_id": "SM-EX-notary-public",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Notary Public",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/notary-public/"
+  },
+  {
+    "topic_id": "SM-EX-apostille",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Apostille",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/apostille/"
+  },
+  {
+    "topic_id": "SM-EX-aadhaar",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Aadhaar",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/aadhaar/"
+  },
+  {
+    "topic_id": "SM-EX-power-of-attorney",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Power of Attorney",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/power-of-attorney/"
+  },
+  {
+    "topic_id": "SM-EX-cms",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CMS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cms/"
+  },
+  {
+    "topic_id": "SM-EX-dea-fund",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "DEA Fund",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/dea-fund/"
+  },
+  {
+    "topic_id": "SM-EX-minor",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Minor (नाबालिग)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/minor/"
+  },
+  {
+    "topic_id": "SM-EX-passport",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Passport",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/passport/"
+  },
+  {
+    "topic_id": "SM-EX-cheque",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Cheque",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cheque/"
+  },
+  {
+    "topic_id": "SM-EX-lien",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Lien",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/lien/"
+  },
+  {
+    "topic_id": "SM-EX-magistrate",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Magistrate",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/magistrate/"
+  },
+  {
+    "topic_id": "SM-EX-bsbd",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "BSBD",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/bsbd/"
+  },
+  {
+    "topic_id": "SM-EX-small-finance-bank",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Small Finance Bank",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/small-finance-bank/"
+  },
+  {
+    "topic_id": "SM-EX-payments-bank",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Payments Bank",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/payments-bank/"
+  },
+  {
+    "topic_id": "SM-EX-savings-account",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Savings Bank Account",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/savings-account/"
+  },
+  {
+    "topic_id": "SM-EX-high-court",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "High Court",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/high-court/"
+  },
+  {
+    "topic_id": "SM-EX-current-account",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Current Account",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/current-account/"
+  },
+  {
+    "topic_id": "SM-EX-district-judge",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "District Judge",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/district-judge/"
+  },
+  {
+    "topic_id": "SM-EX-udrn",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "UDRN",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/udrn/"
+  },
+  {
+    "topic_id": "SM-EX-local-area-bank",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Local Area Bank",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/local-area-bank/"
+  },
+  {
+    "topic_id": "SM-EX-e-kyc",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "e-KYC",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/e-kyc/"
+  },
+  {
+    "topic_id": "SM-EX-uidai",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "UIDAI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/uidai/"
+  },
+  {
+    "topic_id": "SM-EX-commercial-bank",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Commercial Bank",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/commercial-bank/"
+  },
+  {
+    "topic_id": "SM-EX-passbook",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Passbook",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/passbook/"
+  },
+  {
+    "topic_id": "SM-EX-demand-draft",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Demand Draft",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/demand-draft/"
+  },
+  {
+    "topic_id": "SM-EX-standing-instructions",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Standing Instructions",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/standing-instructions/"
+  },
+  {
+    "topic_id": "SM-EX-co-operative-bank",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Co-operative Bank",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/co-operative-bank/"
+  },
+  {
+    "topic_id": "SM-EX-joint-account",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Joint Account",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/joint-account/"
+  },
+  {
+    "topic_id": "SM-EX-nomination-form",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Nomination Form",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nomination-form/"
+  },
+  {
+    "topic_id": "SM-EX-bank-charges",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Bank Charges",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/bank-charges/"
+  },
+  {
+    "topic_id": "SM-EX-internal-ombudsman",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Internal Ombudsman",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/internal-ombudsman/"
+  },
+  {
+    "topic_id": "SM-EX-business-correspondent",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Business Correspondent",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/business-correspondent/"
+  },
+  {
+    "topic_id": "SM-EX-regional-rural-bank",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Regional Rural Bank",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/regional-rural-bank/"
+  },
+  {
+    "topic_id": "SM-EX-rd",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "RD",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/rd/"
+  },
+  {
+    "topic_id": "SM-EX-doorstep-banking",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Doorstep Banking",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/doorstep-banking/"
+  },
+  {
+    "topic_id": "SM-EX-minimum-balance",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Minimum Balance",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/minimum-balance/"
+  },
+  {
+    "topic_id": "SM-EX-lead-bank-scheme",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Lead Bank Scheme",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/lead-bank-scheme/"
+  },
+  {
+    "topic_id": "SM-EX-capital-adequacy-ratio",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Capital Adequacy Ratio",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/capital-adequacy-ratio/"
+  },
+  {
+    "topic_id": "SM-EX-exim-bank",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "EXIM Bank",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/exim-bank/"
+  },
+  {
+    "topic_id": "SM-EX-nhb",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NHB",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nhb/"
+  },
+  {
+    "topic_id": "SM-EX-nabfid",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NaBFID",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nabfid/"
+  },
+  {
+    "topic_id": "SM-EX-inflation",
+    "cat_id": "09",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Inflation",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/inflation/"
+  },
+  {
+    "topic_id": "SM-EX-cpi",
+    "cat_id": "09",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CPI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cpi/"
+  },
+  {
+    "topic_id": "SM-EX-wpi",
+    "cat_id": "09",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "WPI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/wpi/"
+  },
+  {
+    "topic_id": "SM-EX-purchasing-power",
+    "cat_id": "09",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Purchasing Power (क्रय शक्ति)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/purchasing-power/"
+  },
+  {
+    "topic_id": "SM-EX-core-inflation",
+    "cat_id": "09",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Core Inflation",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/core-inflation/"
+  },
+  {
+    "topic_id": "SM-EX-union-budget",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Union Budget",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/union-budget/"
+  },
+  {
+    "topic_id": "SM-EX-capex",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Capital Expenditure (Capex)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/capex/"
+  },
+  {
+    "topic_id": "SM-EX-fiscal-deficit",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Fiscal Deficit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fiscal-deficit/"
+  },
+  {
+    "topic_id": "SM-EX-finance-commission",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Finance Commission",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/finance-commission/"
+  },
+  {
+    "topic_id": "SM-EX-revenue-deficit",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Revenue Deficit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/revenue-deficit/"
+  },
+  {
+    "topic_id": "SM-EX-capital-receipts",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Capital Receipts",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/capital-receipts/"
+  },
+  {
+    "topic_id": "SM-EX-primary-deficit",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Primary Deficit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/primary-deficit/"
+  },
+  {
+    "topic_id": "SM-EX-revenue-receipts",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Revenue Receipts",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/revenue-receipts/"
+  },
+  {
+    "topic_id": "SM-EX-revenue-expenditure",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Revenue Expenditure",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/revenue-expenditure/"
+  },
+  {
+    "topic_id": "SM-EX-disinvestment",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Disinvestment",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/disinvestment/"
+  },
+  {
+    "topic_id": "SM-EX-divisible-pool",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Divisible Pool",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/divisible-pool/"
+  },
+  {
+    "topic_id": "SM-EX-frbm-act",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "FRBM Act",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/frbm-act/"
+  },
+  {
+    "topic_id": "SM-EX-fiscal-policy",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Fiscal Policy",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fiscal-policy/"
+  },
+  {
+    "topic_id": "SM-EX-subsidy",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Subsidy",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/subsidy/"
+  },
+  {
+    "topic_id": "SM-EX-public-debt",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Public Debt (सरकारी क़र्ज़)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/public-debt/"
+  },
+  {
+    "topic_id": "SM-EX-budget-estimates",
+    "cat_id": "10",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Budget Estimates (BE)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/budget-estimates/"
+  },
+  {
+    "topic_id": "SM-EX-bond",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Bond (बॉन्ड)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/bond/"
+  },
+  {
+    "topic_id": "SM-EX-call-money",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Call Money",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/call-money/"
+  },
+  {
+    "topic_id": "SM-EX-certificate-of-deposit",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Certificate of Deposit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/certificate-of-deposit/"
+  },
+  {
+    "topic_id": "SM-EX-commercial-paper",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Commercial Paper",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/commercial-paper/"
+  },
+  {
+    "topic_id": "SM-EX-sovereign-gold-bond",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Sovereign Gold Bond",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sovereign-gold-bond/"
+  },
+  {
+    "topic_id": "SM-EX-credit-rating-agency",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Credit Rating Agency",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/credit-rating-agency/"
+  },
+  {
+    "topic_id": "SM-EX-money-market",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Money Market",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/money-market/"
+  },
+  {
+    "topic_id": "SM-EX-treasury-bill",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Treasury Bill",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/treasury-bill/"
+  },
+  {
+    "topic_id": "SM-EX-government-securities",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Government Securities",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/government-securities/"
+  },
+  {
+    "topic_id": "SM-EX-aif",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "AIF",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/aif/"
+  },
+  {
+    "topic_id": "SM-EX-fno",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "F&O",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fno/"
+  },
+  {
+    "topic_id": "SM-EX-hedge-fund",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Hedge Fund",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/hedge-fund/"
+  },
+  {
+    "topic_id": "SM-EX-capital-market",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Capital Market",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/capital-market/"
+  },
+  {
+    "topic_id": "SM-EX-bond-yield",
+    "cat_id": "14",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Bond yield (बॉन्ड यील्ड)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/bond-yield/"
+  },
+  {
+    "topic_id": "SM-EX-foreign-exchange-reserves",
+    "cat_id": "19",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Foreign Exchange Reserves",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/foreign-exchange-reserves/"
+  },
+  {
+    "topic_id": "SM-EX-exchange-rate",
+    "cat_id": "19",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Exchange Rate",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/exchange-rate/"
+  },
+  {
+    "topic_id": "SM-EX-plfs",
+    "cat_id": "25",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PLFS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/plfs/"
+  },
+  {
+    "topic_id": "SM-EX-demographic-dividend",
+    "cat_id": "25",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Demographic Dividend",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/demographic-dividend/"
+  },
+  {
+    "topic_id": "SM-EX-credit-risk",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Credit Risk",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/credit-risk/"
+  },
+  {
+    "topic_id": "SM-EX-credit-report",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Credit Report",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/credit-report/"
+  },
+  {
+    "topic_id": "SM-EX-credit-bureau",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Credit Bureau",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/credit-bureau/"
+  },
+  {
+    "topic_id": "SM-EX-credit-score",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Credit Score",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/credit-score/"
+  },
+  {
+    "topic_id": "SM-EX-cibil",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CIBIL",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cibil/"
+  },
+  {
+    "topic_id": "SM-EX-credit-card",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Credit Card",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/credit-card/"
+  },
+  {
+    "topic_id": "SM-EX-nbfc",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NBFC",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nbfc/"
+  },
+  {
+    "topic_id": "SM-EX-emi",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "EMI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/emi/"
+  },
+  {
+    "topic_id": "SM-EX-loan-statement",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Loan Statement",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/loan-statement/"
+  },
+  {
+    "topic_id": "SM-EX-recovery-agent",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Recovery Agent",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/recovery-agent/"
+  },
+  {
+    "topic_id": "SM-EX-digital-lending",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Digital Lending",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/digital-lending/"
+  },
+  {
+    "topic_id": "SM-EX-home-loan",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Home Loan",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/home-loan/"
+  },
+  {
+    "topic_id": "SM-EX-gold-loan",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Gold Loan",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/gold-loan/"
+  },
+  {
+    "topic_id": "SM-EX-apr",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "APR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/apr/"
+  },
+  {
+    "topic_id": "SM-EX-prepayment",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Prepayment",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/prepayment/"
+  },
+  {
+    "topic_id": "SM-EX-loan-settlement",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Loan Settlement",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/loan-settlement/"
+  },
+  {
+    "topic_id": "SM-EX-moratorium",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Moratorium (मोहलत)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/moratorium/"
+  },
+  {
+    "topic_id": "SM-EX-fixed-vs-floating-rate",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Fixed vs Floating Rate",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fixed-vs-floating-rate/"
+  },
+  {
+    "topic_id": "SM-EX-ltv",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "LTV",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ltv/"
+  },
+  {
+    "topic_id": "SM-EX-overdraft",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Overdraft",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/overdraft/"
+  },
+  {
+    "topic_id": "SM-EX-cash-credit",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Cash Credit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cash-credit/"
+  },
+  {
+    "topic_id": "SM-EX-term-loan",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Term Loan",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/term-loan/"
+  },
+  {
+    "topic_id": "SM-EX-collateral",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Collateral",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/collateral/"
+  },
+  {
+    "topic_id": "SM-EX-microfinance",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Microfinance",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/microfinance/"
+  },
+  {
+    "topic_id": "SM-EX-personal-loan",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Personal Loan",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/personal-loan/"
+  },
+  {
+    "topic_id": "SM-EX-npa",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NPA",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/npa/"
+  },
+  {
+    "topic_id": "SM-EX-kfs",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "KFS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/kfs/"
+  },
+  {
+    "topic_id": "SM-EX-penal-charges",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Penal Charges",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/penal-charges/"
+  },
+  {
+    "topic_id": "SM-EX-wilful-defaulter",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Wilful Defaulter",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/wilful-defaulter/"
+  },
+  {
+    "topic_id": "SM-EX-eblr",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "EBLR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/eblr/"
+  },
+  {
+    "topic_id": "SM-EX-mclr",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "MCLR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/mclr/"
+  },
+  {
+    "topic_id": "SM-EX-priority-sector-lending",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Priority Sector Lending",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/priority-sector-lending/"
+  },
+  {
+    "topic_id": "SM-EX-arc",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "ARC (Asset Reconstruction Company)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/arc/"
+  },
+  {
+    "topic_id": "SM-EX-nbfc-mfi",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NBFC-MFI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nbfc-mfi/"
+  },
+  {
+    "topic_id": "SM-EX-self-help-group",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Self-Help Group",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/self-help-group/"
+  },
+  {
+    "topic_id": "SM-EX-joint-liability-group",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Joint Liability Group",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/joint-liability-group/"
+  },
+  {
+    "topic_id": "SM-EX-pan",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PAN",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pan/"
+  },
+  {
+    "topic_id": "SM-EX-form-60",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Form 60",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/form-60/"
+  },
+  {
+    "topic_id": "SM-EX-tds",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "TDS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/tds/"
+  },
+  {
+    "topic_id": "SM-EX-income-tax-act-2025",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Income-tax Act, 2025",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/income-tax-act-2025/"
+  },
+  {
+    "topic_id": "SM-EX-ais",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "AIS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ais/"
+  },
+  {
+    "topic_id": "SM-EX-itr",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "ITR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/itr/"
+  },
+  {
+    "topic_id": "SM-EX-tax-regime",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Tax Regime",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/tax-regime/"
+  },
+  {
+    "topic_id": "SM-EX-standard-deduction",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Standard Deduction",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/standard-deduction/"
+  },
+  {
+    "topic_id": "SM-EX-form-16",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Form 16",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/form-16/"
+  },
+  {
+    "topic_id": "SM-EX-income-tax",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Income Tax",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/income-tax/"
+  },
+  {
+    "topic_id": "SM-EX-capital-gains",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Capital Gains",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/capital-gains/"
+  },
+  {
+    "topic_id": "SM-EX-gst",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "GST",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/gst/"
+  },
+  {
+    "topic_id": "SM-EX-direct-indirect-tax",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Direct और Indirect Tax",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/direct-indirect-tax/"
+  },
+  {
+    "topic_id": "SM-EX-agricultural-income",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Agricultural Income",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/agricultural-income/"
+  },
+  {
+    "topic_id": "SM-EX-customs-duty",
+    "cat_id": "11",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Customs Duty (सीमा शुल्क)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/customs-duty/"
+  },
+  {
+    "topic_id": "SM-EX-sensex-nifty",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Sensex और Nifty",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sensex-nifty/"
+  },
+  {
+    "topic_id": "SM-EX-ipo",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "IPO",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ipo/"
+  },
+  {
+    "topic_id": "SM-EX-sebi-scores",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "SEBI SCORES",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sebi-scores/"
+  },
+  {
+    "topic_id": "SM-EX-sebi",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "SEBI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sebi/"
+  },
+  {
+    "topic_id": "SM-EX-equity-share",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Equity Share",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/equity-share/"
+  },
+  {
+    "topic_id": "SM-EX-listed-company",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Listed Company",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/listed-company/"
+  },
+  {
+    "topic_id": "SM-EX-market-capitalisation",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Market Capitalisation",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/market-capitalisation/"
+  },
+  {
+    "topic_id": "SM-EX-investment-adviser",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Investment Adviser",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/investment-adviser/"
+  },
+  {
+    "topic_id": "SM-EX-corporate-governance",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Corporate Governance",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/corporate-governance/"
+  },
+  {
+    "topic_id": "SM-EX-ppf",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PPF",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ppf/"
+  },
+  {
+    "topic_id": "SM-EX-interest",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Interest (ब्याज)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/interest/"
+  },
+  {
+    "topic_id": "SM-EX-savings",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Savings (बचत)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/savings/"
+  },
+  {
+    "topic_id": "SM-EX-simple-interest",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Simple Interest (साधारण ब्याज)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/simple-interest/"
+  },
+  {
+    "topic_id": "SM-EX-compound-interest",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Compound Interest (चक्रवृद्धि ब्याज)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/compound-interest/"
+  },
+  {
+    "topic_id": "SM-EX-emergency-fund",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Emergency Fund (आपातकालीन फ़ंड)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/emergency-fund/"
+  },
+  {
+    "topic_id": "SM-EX-budgeting",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Budgeting (बजट बनाना)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/budgeting/"
+  },
+  {
+    "topic_id": "SM-EX-assets",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Assets (संपत्ति)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/assets/"
+  },
+  {
+    "topic_id": "SM-EX-liabilities",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Liabilities (देनदारियाँ)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/liabilities/"
+  },
+  {
+    "topic_id": "SM-EX-time-value-of-money",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Time Value of Money (पैसे का समय-मूल्य)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/time-value-of-money/"
+  },
+  {
+    "topic_id": "SM-EX-net-worth",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Net Worth (कुल शुद्ध संपत्ति)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/net-worth/"
+  },
+  {
+    "topic_id": "SM-EX-financial-goals",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Financial Goals (वित्तीय लक्ष्य)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/financial-goals/"
+  },
+  {
+    "topic_id": "SM-EX-personal-assets",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Personal Assets (निजी संपत्ति)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/personal-assets/"
+  },
+  {
+    "topic_id": "SM-EX-cash-flow",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Cash Flow (नकदी का आना-जाना)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cash-flow/"
+  },
+  {
+    "topic_id": "SM-EX-investment-risk",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Investment Risk (निवेश का जोखिम)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/investment-risk/"
+  },
+  {
+    "topic_id": "SM-EX-rule-of-72",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Rule of 72",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/rule-of-72/"
+  },
+  {
+    "topic_id": "SM-EX-sukanya-samriddhi",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Sukanya Samriddhi",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sukanya-samriddhi/"
+  },
+  {
+    "topic_id": "SM-EX-small-savings-schemes",
+    "cat_id": "17",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Small Savings Schemes",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/small-savings-schemes/"
+  },
+  {
+    "topic_id": "SM-EX-mdr",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "MDR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/mdr/"
+  },
+  {
+    "topic_id": "SM-EX-p2pm",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "P2PM",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/p2pm/"
+  },
+  {
+    "topic_id": "SM-EX-p2m",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "P2M",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/p2m/"
+  },
+  {
+    "topic_id": "SM-EX-upi",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "UPI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/upi/"
+  },
+  {
+    "topic_id": "SM-EX-upi-pin",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "UPI PIN",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/upi-pin/"
+  },
+  {
+    "topic_id": "SM-EX-npci",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NPCI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/npci/"
+  },
+  {
+    "topic_id": "SM-EX-p2p",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "P2P",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/p2p/"
+  },
+  {
+    "topic_id": "SM-EX-acquiring-bank",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Acquiring bank",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/acquiring-bank/"
+  },
+  {
+    "topic_id": "SM-EX-cvv",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CVV",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cvv/"
+  },
+  {
+    "topic_id": "SM-EX-debit-card",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Debit Card",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/debit-card/"
+  },
+  {
+    "topic_id": "SM-EX-qr-code",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "QR Code",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/qr-code/"
+  },
+  {
+    "topic_id": "SM-EX-autopay",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "AutoPay",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/autopay/"
+  },
+  {
+    "topic_id": "SM-EX-wallet",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Wallet",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/wallet/"
+  },
+  {
+    "topic_id": "SM-EX-upi-id",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "UPI ID",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/upi-id/"
+  },
+  {
+    "topic_id": "SM-EX-atm",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "ATM",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/atm/"
+  },
+  {
+    "topic_id": "SM-EX-rupay",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "RuPay",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/rupay/"
+  },
+  {
+    "topic_id": "SM-EX-payment-aggregator",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Payment Aggregator",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/payment-aggregator/"
+  },
+  {
+    "topic_id": "SM-EX-neft",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NEFT",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/neft/"
+  },
+  {
+    "topic_id": "SM-EX-rtgs",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "RTGS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/rtgs/"
+  },
+  {
+    "topic_id": "SM-EX-pos",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PoS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pos/"
+  },
+  {
+    "topic_id": "SM-EX-upi-lite",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "UPI Lite",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/upi-lite/"
+  },
+  {
+    "topic_id": "SM-EX-fastag",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "FASTag",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fastag/"
+  },
+  {
+    "topic_id": "SM-EX-digisaathi",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "DigiSaathi",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/digisaathi/"
+  },
+  {
+    "topic_id": "SM-EX-imps",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "IMPS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/imps/"
+  },
+  {
+    "topic_id": "SM-EX-nach",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NACH",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nach/"
+  },
+  {
+    "topic_id": "SM-EX-aeps",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "AePS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/aeps/"
+  },
+  {
+    "topic_id": "SM-EX-aadhaar-seeding",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Aadhaar Seeding",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/aadhaar-seeding/"
+  },
+  {
+    "topic_id": "SM-EX-cbdc",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CBDC",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cbdc/"
+  },
+  {
+    "topic_id": "SM-EX-settlement",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Settlement (भुगतान)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/settlement/"
+  },
+  {
+    "topic_id": "SM-EX-domestic-money-transfer",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Domestic Money Transfer (घरेलू धन अंतरण / DMT)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/domestic-money-transfer/"
+  },
+  {
+    "topic_id": "SM-EX-net-banking",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Net Banking",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/net-banking/"
+  },
+  {
+    "topic_id": "SM-EX-mobile-banking",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Mobile Banking",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/mobile-banking/"
+  },
+  {
+    "topic_id": "SM-EX-account-aggregator",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Account Aggregator",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/account-aggregator/"
+  },
+  {
+    "topic_id": "SM-EX-foreign-trade-policy",
+    "cat_id": "20",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Foreign Trade Policy",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/foreign-trade-policy/"
+  },
+  {
+    "topic_id": "SM-EX-trade-deficit",
+    "cat_id": "20",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Trade Deficit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/trade-deficit/"
+  },
+  {
+    "topic_id": "SM-EX-nabard",
+    "cat_id": "22",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NABARD",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nabard/"
+  },
+  {
+    "topic_id": "SM-EX-kisan-credit-card",
+    "cat_id": "22",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Kisan Credit Card",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/kisan-credit-card/"
+  },
+  {
+    "topic_id": "SM-EX-msp",
+    "cat_id": "22",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "MSP",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/msp/"
+  },
+  {
+    "topic_id": "SM-EX-pmfby",
+    "cat_id": "22",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PMFBY",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pmfby/"
+  },
+  {
+    "topic_id": "SM-EX-pds",
+    "cat_id": "22",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PDS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pds/"
+  },
+  {
+    "topic_id": "SM-EX-food-security",
+    "cat_id": "22",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Food Security",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/food-security/"
+  },
+  {
+    "topic_id": "SM-EX-buffer-stock",
+    "cat_id": "22",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Buffer Stock",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/buffer-stock/"
+  },
+  {
+    "topic_id": "SM-EX-sidbi",
+    "cat_id": "23",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "SIDBI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sidbi/"
+  },
+  {
+    "topic_id": "SM-EX-msme",
+    "cat_id": "23",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "MSME",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/msme/"
+  },
+  {
+    "topic_id": "SM-EX-pli-scheme",
+    "cat_id": "23",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Production Linked Incentive (PLI) Scheme",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pli-scheme/"
+  },
+  {
+    "topic_id": "SM-EX-venture-capital",
+    "cat_id": "23",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Venture Capital",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/venture-capital/"
+  },
+  {
+    "topic_id": "SM-EX-coir-board",
+    "cat_id": "23",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Coir Board",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/coir-board/"
+  },
+  {
+    "topic_id": "SM-EX-national-automotive-board",
+    "cat_id": "23",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "National Automotive Board",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/national-automotive-board/"
+  },
+  {
+    "topic_id": "SM-EX-financial-inclusion",
+    "cat_id": "26",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Financial Inclusion",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/financial-inclusion/"
+  },
+  {
+    "topic_id": "SM-EX-multidimensional-poverty",
+    "cat_id": "26",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Multidimensional Poverty Index",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/multidimensional-poverty/"
+  },
+  {
+    "topic_id": "SM-EX-inclusive-growth",
+    "cat_id": "26",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Inclusive Growth",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/inclusive-growth/"
+  },
+  {
+    "topic_id": "SM-EX-human-development-index",
+    "cat_id": "26",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Human Development Index (HDI)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/human-development-index/"
+  },
+  {
+    "topic_id": "SM-EX-poverty-line",
+    "cat_id": "26",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Poverty Line (ग़रीबी रेखा)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/poverty-line/"
+  },
+  {
+    "topic_id": "SM-EX-mpce",
+    "cat_id": "26",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "MPCE (Monthly Per Capita Consumption Expenditure)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/mpce/"
+  },
+  {
+    "topic_id": "SM-EX-mudra-loan",
+    "cat_id": "27",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Mudra Loan",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/mudra-loan/"
+  },
+  {
+    "topic_id": "SM-EX-pmjjby",
+    "cat_id": "27",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PMJJBY",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pmjjby/"
+  },
+  {
+    "topic_id": "SM-EX-pmsby",
+    "cat_id": "27",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PMSBY",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pmsby/"
+  },
+  {
+    "topic_id": "SM-EX-pmjdy",
+    "cat_id": "27",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Jan Dhan (PMJDY)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pmjdy/"
+  },
+  {
+    "topic_id": "SM-EX-dbt",
+    "cat_id": "27",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "DBT",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/dbt/"
+  },
+  {
+    "topic_id": "SM-EX-pm-kisan",
+    "cat_id": "27",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PM-KISAN",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pm-kisan/"
+  },
+  {
+    "topic_id": "SM-EX-stand-up-india",
+    "cat_id": "27",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Stand-Up India (स्टैंड-अप इंडिया)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/stand-up-india/"
+  },
+  {
+    "topic_id": "SM-EX-pss-act",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PSS Act",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pss-act/"
+  },
+  {
+    "topic_id": "SM-EX-pmla",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PMLA",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pmla/"
+  },
+  {
+    "topic_id": "SM-EX-fiu-ind",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "FIU-IND",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fiu-ind/"
+  },
+  {
+    "topic_id": "SM-EX-indian-succession-act",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Indian Succession Act",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/indian-succession-act/"
+  },
+  {
+    "topic_id": "SM-EX-indian-contract-act",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Indian Contract Act",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/indian-contract-act/"
+  },
+  {
+    "topic_id": "SM-EX-bnss",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "BNSS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/bnss/"
+  },
+  {
+    "topic_id": "SM-EX-banking-regulation-act",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Banking Regulation Act",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/banking-regulation-act/"
+  },
+  {
+    "topic_id": "SM-EX-rbi-act",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "RBI Act",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/rbi-act/"
+  },
+  {
+    "topic_id": "SM-EX-ni-act",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NI Act",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ni-act/"
+  },
+  {
+    "topic_id": "SM-EX-aadhaar-act",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Aadhaar Act",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/aadhaar-act/"
+  },
+  {
+    "topic_id": "SM-EX-sarfaesi",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "SARFAESI Act",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sarfaesi/"
+  },
+  {
+    "topic_id": "SM-EX-ibc",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "IBC",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ibc/"
+  },
+  {
+    "topic_id": "SM-EX-ibbi",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "IBBI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ibbi/"
+  },
+  {
+    "topic_id": "SM-EX-irdai",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "IRDAI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/irdai/"
+  },
+  {
+    "topic_id": "SM-EX-enforcement-directorate",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Enforcement Directorate",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/enforcement-directorate/"
+  },
+  {
+    "topic_id": "SM-EX-dri",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "DRI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/dri/"
+  },
+  {
+    "topic_id": "SM-EX-pngrb",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PNGRB",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pngrb/"
+  },
+  {
+    "topic_id": "SM-EX-fugitive-economic-offender",
+    "cat_id": "34",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Fugitive Economic Offender",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fugitive-economic-offender/"
+  },
+  {
+    "topic_id": "SM-EX-mutual-fund",
+    "cat_id": "13",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Mutual Fund",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/mutual-fund/"
+  },
+  {
+    "topic_id": "SM-EX-sip",
+    "cat_id": "13",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "SIP",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sip/"
+  },
+  {
+    "topic_id": "SM-EX-insurance-basics",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Insurance Basics (बीमा की बुनियाद)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/insurance-basics/"
+  },
+  {
+    "topic_id": "SM-EX-insurance",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Life Insurance (जीवन बीमा)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/insurance/"
+  },
+  {
+    "topic_id": "SM-EX-premium",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Life Insurance Premium (जीवन बीमा प्रीमियम)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/premium/"
+  },
+  {
+    "topic_id": "SM-EX-waiting-period",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Waiting Period",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/waiting-period/"
+  },
+  {
+    "topic_id": "SM-EX-free-look-period",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Free Look Period",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/free-look-period/"
+  },
+  {
+    "topic_id": "SM-EX-health-insurance-portability",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Health Insurance Portability",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/health-insurance-portability/"
+  },
+  {
+    "topic_id": "SM-EX-insurance-grace-period",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Grace Period (Insurance)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/insurance-grace-period/"
+  },
+  {
+    "topic_id": "SM-EX-sum-assured",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Sum Assured",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sum-assured/"
+  },
+  {
+    "topic_id": "SM-EX-claim-settlement",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Claim Settlement",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/claim-settlement/"
+  },
+  {
+    "topic_id": "SM-EX-surrender-value",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Surrender Value",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/surrender-value/"
+  },
+  {
+    "topic_id": "SM-EX-policy-lapse",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Policy Lapse",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/policy-lapse/"
+  },
+  {
+    "topic_id": "SM-EX-ulip",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "ULIP",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ulip/"
+  },
+  {
+    "topic_id": "SM-EX-pension",
+    "cat_id": "16",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Pension (पेंशन)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pension/"
+  },
+  {
+    "topic_id": "SM-EX-scss",
+    "cat_id": "16",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "SCSS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/scss/"
+  },
+  {
+    "topic_id": "SM-EX-pension-fund",
+    "cat_id": "16",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Pension Fund (NPS)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pension-fund/"
+  },
+  {
+    "topic_id": "SM-EX-eps",
+    "cat_id": "16",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "EPS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/eps/"
+  },
+  {
+    "topic_id": "SM-EX-nps",
+    "cat_id": "16",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NPS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nps/"
+  },
+  {
+    "topic_id": "SM-EX-apy",
+    "cat_id": "16",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "APY",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/apy/"
+  },
+  {
+    "topic_id": "SM-EX-pfrda",
+    "cat_id": "16",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "PFRDA",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pfrda/"
+  },
+  {
+    "topic_id": "SM-EX-current-account-deficit",
+    "cat_id": "21",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Current Account Deficit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/current-account-deficit/"
+  },
+  {
+    "topic_id": "SM-EX-balance-of-payments",
+    "cat_id": "21",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Balance of Payments",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/balance-of-payments/"
+  },
+  {
+    "topic_id": "SM-EX-fdi-fpi",
+    "cat_id": "21",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "FDI और FPI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fdi-fpi/"
+  },
+  {
+    "topic_id": "SM-EX-middle-income-country",
+    "cat_id": "21",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Middle Income Country",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/middle-income-country/"
+  },
+  {
+    "topic_id": "SM-EX-globalisation",
+    "cat_id": "21",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Globalisation (वैश्वीकरण)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/globalisation/"
+  },
+  {
+    "topic_id": "SM-EX-external-debt",
+    "cat_id": "21",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "External Debt (विदेशी क़र्ज़)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/external-debt/"
+  },
+  {
+    "topic_id": "SM-EX-1930",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "1930",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/1930/"
+  },
+  {
+    "topic_id": "SM-EX-cybercrime-gov-in",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "cybercrime.gov.in",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cybercrime-gov-in/"
+  },
+  {
+    "topic_id": "SM-EX-otp",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "OTP",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/otp/"
+  },
+  {
+    "topic_id": "SM-EX-i4c",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "I4C",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/i4c/"
+  },
+  {
+    "topic_id": "SM-EX-cfcfrms",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CFCFRMS",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cfcfrms/"
+  },
+  {
+    "topic_id": "SM-EX-suspect-registry",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Suspect Registry",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/suspect-registry/"
+  },
+  {
+    "topic_id": "SM-EX-sanchar-saathi",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Sanchar Saathi",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sanchar-saathi/"
+  },
+  {
+    "topic_id": "SM-EX-chakshu",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Chakshu",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/chakshu/"
+  },
+  {
+    "topic_id": "SM-EX-fake-customer-care",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Fake Customer Care",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fake-customer-care/"
+  },
+  {
+    "topic_id": "SM-EX-vishing",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Vishing",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/vishing/"
+  },
+  {
+    "topic_id": "SM-EX-screen-sharing",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Screen Sharing",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/screen-sharing/"
+  },
+  {
+    "topic_id": "SM-EX-sim-swap",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "SIM Swap",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sim-swap/"
+  },
+  {
+    "topic_id": "SM-EX-impersonation",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Impersonation",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/impersonation/"
+  },
+  {
+    "topic_id": "SM-EX-fir",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "FIR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fir/"
+  },
+  {
+    "topic_id": "SM-EX-trai",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "TRAI",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/trai/"
+  },
+  {
+    "topic_id": "SM-EX-dot",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "DoT (दूरसंचार विभाग)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/dot/"
+  },
+  {
+    "topic_id": "SM-EX-cert-in",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CERT-In",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cert-in/"
+  },
+  {
+    "topic_id": "SM-EX-cyberdost",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "CyberDost",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/cyberdost/"
+  },
+  {
+    "topic_id": "SM-EX-qr-scam",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "QR Scam",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/qr-scam/"
+  },
+  {
+    "topic_id": "SM-EX-smishing",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Smishing",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/smishing/"
+  },
+  {
+    "topic_id": "SM-EX-investment-scam",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Investment Scam",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/investment-scam/"
+  },
+  {
+    "topic_id": "SM-EX-loan-scam",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Loan Scam",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/loan-scam/"
+  },
+  {
+    "topic_id": "SM-EX-mule-account",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Mule Account",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/mule-account/"
+  },
+  {
+    "topic_id": "SM-EX-zero-liability",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Zero Liability",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/zero-liability/"
+  },
+  {
+    "topic_id": "SM-EX-non-bank-pso-cyber-resilience",
+    "cat_id": "29",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Non-bank PSO Cyber Resilience (भुगतान प्रणाली की साइबर सुरक्षा)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/non-bank-pso-cyber-resilience/"
+  },
+  {
+    "topic_id": "SM-EX-brsr",
+    "cat_id": "30",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "BRSR",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/brsr/"
+  },
+  {
+    "topic_id": "SM-EX-esg",
+    "cat_id": "30",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "ESG",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/esg/"
+  },
+  {
+    "topic_id": "SM-EX-bank-nationalisation",
+    "cat_id": "32",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Bank Nationalisation",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/bank-nationalisation/"
+  },
+  {
+    "topic_id": "SM-EX-liberalisation",
+    "cat_id": "32",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Liberalisation (1991 के आर्थिक सुधार)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/liberalisation/"
+  },
+  {
+    "topic_id": "SM-EX-fatf",
+    "cat_id": "35",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "FATF",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/fatf/"
+  },
+  {
+    "topic_id": "SM-EX-hague-apostille-convention",
+    "cat_id": "35",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Hague Apostille Convention",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/hague-apostille-convention/"
+  },
+  {
+    "topic_id": "SM-EX-world-bank",
+    "cat_id": "35",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "World Bank (IBRD)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/world-bank/"
+  },
+  {
+    "topic_id": "SM-EX-ida",
+    "cat_id": "35",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "IDA",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/ida/"
+  },
+  {
+    "topic_id": "SM-EX-wto",
+    "cat_id": "35",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "WTO",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/wto/"
+  }
+]

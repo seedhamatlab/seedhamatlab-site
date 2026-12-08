@@ -1,0 +1,527 @@
+[
+  {
+    "cat_id": "01",
+    "name_hi": "अर्थशास्त्र की बुनियाद",
+    "group": "economics-foundations",
+    "learning_stage": 1,
+    "modules": [
+      "अर्थव्यवस्था और चुनाव"
+    ],
+    "prerequisite_cat_ids": [],
+    "slug": "economics-basics"
+  },
+  {
+    "cat_id": "02",
+    "name_hi": "सूक्ष्म अर्थशास्त्र (Microeconomics)",
+    "group": "economics-foundations",
+    "learning_stage": 2,
+    "modules": [
+      "उपभोक्ता",
+      "उत्पादन",
+      "बाजार",
+      "उन्नत सूक्ष्म सिद्धांत"
+    ],
+    "prerequisite_cat_ids": [
+      "01"
+    ],
+    "slug": "microeconomics"
+  },
+  {
+    "cat_id": "03",
+    "name_hi": "समष्टि अर्थशास्त्र (Macroeconomics)",
+    "group": "economics-foundations",
+    "learning_stage": 6,
+    "modules": [
+      "राष्ट्रीय गतिविधि",
+      "मॉडल और चक्र"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "08",
+      "05"
+    ],
+    "slug": "macroeconomics"
+  },
+  {
+    "cat_id": "04",
+    "name_hi": "भारतीय अर्थव्यवस्था",
+    "group": "indian-economy",
+    "learning_stage": 7,
+    "modules": [
+      "संरचना",
+      "सुधार और अवसंरचना",
+      "राज्य एवं क्षेत्रीय अर्थव्यवस्था"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "08"
+    ],
+    "slug": "india-economy"
+  },
+  {
+    "cat_id": "05",
+    "name_hi": "मुद्रा और मौद्रिक नीति",
+    "group": "banking-money-payments",
+    "learning_stage": 3,
+    "modules": [
+      "मुद्रा",
+      "नीति और औजार"
+    ],
+    "prerequisite_cat_ids": [
+      "01"
+    ],
+    "slug": "money-monetary-policy"
+  },
+  {
+    "cat_id": "06",
+    "name_hi": "बैंकिंग",
+    "group": "banking-money-payments",
+    "learning_stage": 8,
+    "modules": [
+      "खाते और सेवाएँ",
+      "प्रणाली"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "05"
+    ],
+    "slug": "banking"
+  },
+  {
+    "cat_id": "07",
+    "name_hi": "कर्ज और ब्याज",
+    "group": "banking-money-payments",
+    "learning_stage": 14,
+    "modules": [
+      "ऋण की बुनियाद"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "06"
+    ],
+    "slug": "loans-interest"
+  },
+  {
+    "cat_id": "08",
+    "name_hi": "राष्ट्रीय आय और GDP",
+    "group": "indian-economy",
+    "learning_stage": 4,
+    "modules": [
+      "लेखा और मापन"
+    ],
+    "prerequisite_cat_ids": [
+      "01"
+    ],
+    "slug": "national-income-gdp"
+  },
+  {
+    "cat_id": "09",
+    "name_hi": "महंगाई",
+    "group": "indian-economy",
+    "learning_stage": 9,
+    "modules": [
+      "मूल्य सूचकांक"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "08"
+    ],
+    "slug": "inflation-price-indices"
+  },
+  {
+    "cat_id": "10",
+    "name_hi": "बजट और सरकारी वित्त",
+    "group": "budget-tax-law",
+    "learning_stage": 10,
+    "modules": [
+      "बजट दस्तावेज",
+      "आय व्यय और घाटा",
+      "सार्वजनिक अर्थशास्त्र"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "08"
+    ],
+    "slug": "budget-public-finance"
+  },
+  {
+    "cat_id": "11",
+    "name_hi": "टैक्स और GST",
+    "group": "budget-tax-law",
+    "learning_stage": 15,
+    "modules": [
+      "प्रत्यक्ष कर",
+      "अप्रत्यक्ष कर"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "10"
+    ],
+    "slug": "tax-gst"
+  },
+  {
+    "cat_id": "12",
+    "name_hi": "शेयर बाजार",
+    "group": "investment-personal-finance",
+    "learning_stage": 16,
+    "modules": [
+      "बुनियाद",
+      "प्रक्रिया"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "14"
+    ],
+    "slug": "stock-market"
+  },
+  {
+    "cat_id": "13",
+    "name_hi": "म्यूचुअल फंड",
+    "group": "investment-personal-finance",
+    "learning_stage": 27,
+    "modules": [
+      "फंड संरचना",
+      "श्रेणियाँ और मापन"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "12",
+      "14"
+    ],
+    "slug": "mutual-funds"
+  },
+  {
+    "cat_id": "14",
+    "name_hi": "बॉन्ड और वित्तीय बाजार",
+    "group": "investment-personal-finance",
+    "learning_stage": 11,
+    "modules": [
+      "बॉन्ड",
+      "बाजार औजार"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "05"
+    ],
+    "slug": "bonds-financial-markets"
+  },
+  {
+    "cat_id": "15",
+    "name_hi": "बीमा",
+    "group": "investment-personal-finance",
+    "learning_stage": 28,
+    "modules": [
+      "बुनियाद",
+      "उत्पाद एवं दावे"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "17"
+    ],
+    "slug": "insurance-products-claims"
+  },
+  {
+    "cat_id": "16",
+    "name_hi": "पेंशन और सामाजिक सुरक्षा",
+    "group": "investment-personal-finance",
+    "learning_stage": 29,
+    "modules": [
+      "सेवानिवृत्ति",
+      "कर्मचारी और सुरक्षा"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "17"
+    ],
+    "slug": "pension-social-security"
+  },
+  {
+    "cat_id": "17",
+    "name_hi": "व्यक्तिगत वित्त",
+    "group": "investment-personal-finance",
+    "learning_stage": 17,
+    "modules": [
+      "पैसे का प्रबंधन"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "06"
+    ],
+    "slug": "personal-finance"
+  },
+  {
+    "cat_id": "18",
+    "name_hi": "डिजिटल भुगतान और FinTech",
+    "group": "banking-money-payments",
+    "learning_stage": 18,
+    "modules": [
+      "भुगतान",
+      "फिनटेक"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "06"
+    ],
+    "slug": "digital-payments-fintech"
+  },
+  {
+    "cat_id": "19",
+    "name_hi": "विदेशी मुद्रा",
+    "group": "global-economy",
+    "learning_stage": 12,
+    "modules": [
+      "दरें"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "05",
+      "08"
+    ],
+    "slug": "foreign-exchange"
+  },
+  {
+    "cat_id": "20",
+    "name_hi": "अंतरराष्ट्रीय व्यापार",
+    "group": "global-economy",
+    "learning_stage": 19,
+    "modules": [
+      "सिद्धांत",
+      "उन्नत व्यापार सिद्धांत"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "02",
+      "19"
+    ],
+    "slug": "international-trade"
+  },
+  {
+    "cat_id": "21",
+    "name_hi": "विश्व अर्थव्यवस्था",
+    "group": "global-economy",
+    "learning_stage": 30,
+    "modules": [
+      "वैश्विक अर्थव्यवस्था"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "08",
+      "19",
+      "20"
+    ],
+    "slug": "world-economy"
+  },
+  {
+    "cat_id": "22",
+    "name_hi": "कृषि अर्थशास्त्र",
+    "group": "sectors-development",
+    "learning_stage": 20,
+    "modules": [
+      "कृषि संरचना",
+      "बाजार, ऋण, खाद्य"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "02",
+      "04"
+    ],
+    "slug": "agricultural-economics"
+  },
+  {
+    "cat_id": "23",
+    "name_hi": "उद्योग और MSME",
+    "group": "sectors-development",
+    "learning_stage": 21,
+    "modules": [
+      "उद्योग",
+      "MSME"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "02",
+      "04"
+    ],
+    "slug": "industry-msme"
+  },
+  {
+    "cat_id": "24",
+    "name_hi": "सेवा क्षेत्र",
+    "group": "sectors-development",
+    "learning_stage": 22,
+    "modules": [
+      "सेवाएँ"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "04"
+    ],
+    "slug": "services-sector"
+  },
+  {
+    "cat_id": "25",
+    "name_hi": "रोजगार और जनसंख्या",
+    "group": "indian-economy",
+    "learning_stage": 13,
+    "modules": [
+      "जनसंख्या",
+      "श्रम",
+      "जनांकिकी के उन्नत विषय"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "08"
+    ],
+    "slug": "employment-population"
+  },
+  {
+    "cat_id": "26",
+    "name_hi": "गरीबी और आर्थिक विकास",
+    "group": "indian-economy",
+    "learning_stage": 23,
+    "modules": [
+      "विकास",
+      "सिद्धांत",
+      "विकास सिद्धांत का विस्तार"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "08",
+      "25"
+    ],
+    "slug": "poverty-economic-development"
+  },
+  {
+    "cat_id": "27",
+    "name_hi": "सरकारी आर्थिक योजनाएँ",
+    "group": "sectors-development",
+    "learning_stage": 24,
+    "modules": [
+      "वित्तीय सहायता",
+      "कृषि और उत्पादन"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "04"
+    ],
+    "slug": "government-economic-schemes"
+  },
+  {
+    "cat_id": "28",
+    "name_hi": "उपभोक्ता अधिकार",
+    "group": "consumer-cyber-safety",
+    "learning_stage": 25,
+    "modules": [
+      "अधिकार"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "06"
+    ],
+    "slug": "consumer-rights"
+  },
+  {
+    "cat_id": "29",
+    "name_hi": "साइबर एवं वित्तीय धोखाधड़ी",
+    "group": "consumer-cyber-safety",
+    "learning_stage": 31,
+    "modules": [
+      "रोकथाम"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "06",
+      "18"
+    ],
+    "slug": "cyber-financial-fraud"
+  },
+  {
+    "cat_id": "30",
+    "name_hi": "पर्यावरण अर्थशास्त्र",
+    "group": "sectors-development",
+    "learning_stage": 32,
+    "modules": [
+      "पर्यावरण और संसाधन",
+      "पर्यावरण नीति के सिद्धांत"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "02",
+      "26"
+    ],
+    "slug": "environmental-economics"
+  },
+  {
+    "cat_id": "31",
+    "name_hi": "व्यावहारिक अर्थशास्त्र",
+    "group": "economics-foundations",
+    "learning_stage": 33,
+    "modules": [
+      "व्यवहार"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "02",
+      "17"
+    ],
+    "slug": "behavioral-economics"
+  },
+  {
+    "cat_id": "32",
+    "name_hi": "आर्थिक इतिहास",
+    "group": "sectors-development",
+    "learning_stage": 34,
+    "modules": [
+      "विश्व",
+      "भारत"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "04",
+      "21"
+    ],
+    "slug": "economic-history"
+  },
+  {
+    "cat_id": "33",
+    "name_hi": "अर्थमिति और सांख्यिकी",
+    "group": "economics-foundations",
+    "learning_stage": 5,
+    "modules": [
+      "डेटा",
+      "मॉडल",
+      "गणितीय अर्थशास्त्र"
+    ],
+    "prerequisite_cat_ids": [
+      "01"
+    ],
+    "slug": "econometrics-statistics"
+  },
+  {
+    "cat_id": "34",
+    "name_hi": "वित्तीय कानून एवं नियामक",
+    "group": "budget-tax-law",
+    "learning_stage": 26,
+    "modules": [
+      "कानून और दस्तावेज"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "06"
+    ],
+    "slug": "financial-law-regulators"
+  },
+  {
+    "cat_id": "35",
+    "name_hi": "अंतरराष्ट्रीय आर्थिक संस्थाएँ",
+    "group": "global-economy",
+    "learning_stage": 35,
+    "modules": [
+      "संस्थाएँ"
+    ],
+    "prerequisite_cat_ids": [
+      "01",
+      "21"
+    ],
+    "slug": "international-economic-institutions"
+  }
+]

@@ -255,15 +255,33 @@ button{font:inherit;color:inherit}
 /* ---- dark top band: masthead + hero ---- */
 .topband{background:var(--band);color:var(--on-dark)}
 .topband .wrap{padding-block:0}
-.topband .eyebrow{color:#76828D}
+.topband .eyebrow{color:#98A3AE;font-size:12px}
 .topband .wordmark{color:var(--on-dark)}
 .masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:17px 14px}
 .header-actions{display:flex;align-items:center;gap:10px}
-.contact-top{font-size:13px;color:var(--gold);font-weight:600;text-decoration:none}
 .menu-toggle{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--on-dark);font-size:17px;line-height:1.1}
 .menu-toggle:hover{background:rgba(255,255,255,.13)}
-.menu-toggle span{font-size:12px;vertical-align:middle;margin-left:4px}
+.menu-toggle span{font-size:14px}
+.menu-toggle,.site-search button{min-height:44px}
+.site-search{display:flex;gap:8px;margin:0 0 12px;max-width:520px}
+.site-search input{flex:1;min-width:0;padding:8px 12px;border:1px solid #76828D;border-radius:8px;font:inherit;color:var(--ink);background:var(--surface)}
+.site-search button{padding:6px 12px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:var(--band);cursor:pointer}
+.topband :focus-visible{outline-color:var(--gold)}
+.site-search .skip:focus{color:var(--ink)}
+.catalog-links{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:0;list-style:none}
+.catalog-links a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.catalog-links small{display:block}
+.catalog-pending{display:block;padding:10px 14px;color:var(--ink-3)}
+.catalog-pending small{display:inline-block;margin-inline-start:8px;padding:0 8px;border-radius:999px;background:var(--line)}
+.catalog-section{margin-block:24px}
+.catalog-section h2{margin-bottom:8px}
+@media screen and (min-width:760px){
+  .menu-toggle{display:none}
+}
+@media screen and (max-width:759px){.site-menu:not(.is-open){display:none}}
+@media print{.site-search{display:none}}
 .site-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px;margin:0 0 16px}
+@media screen and (min-width:760px){.site-menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .site-menu a{display:block;background:rgba(255,255,255,.06);border-radius:11px;padding:10px 13px;text-decoration:none;color:var(--on-dark);font-weight:600;font-size:14.5px}
 .site-menu a:hover,.site-menu a:focus-visible{background:rgba(255,255,255,.15)}
 .bandpad{padding-bottom:18px}
@@ -364,7 +382,6 @@ button{font:inherit;color:inherit}
 .mw-line span.on{color:#0A1A52;background:var(--gold,#E9B949)}
 .mw-note{margin:8px 0 0;font-size:13px;color:#FFD7A0}
 .mw-note button{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:0}
-@media(min-width:980px){.landing{position:relative}.mw-hero{position:absolute;right:0;top:0;width:280px;margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.mw-hero .mw-stage{width:280px;height:267px}.mw-hero .mw-stage>img{left:45px;top:27px;width:187px}.mw-hero .mw-ctl{justify-content:center}}
 .kx-picks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .kx-picks a{background:rgba(42,82,230,.22);border:1px solid rgba(110,145,255,.45);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--on-dark);text-decoration:none}
 .kx-picks a:hover{background:rgba(42,82,230,.38)}
@@ -374,6 +391,22 @@ button{font:inherit;color:inherit}
 @media(min-width:760px){.koshbox{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:30px;align-items:center;padding:22px 28px;background:linear-gradient(100deg,#000 0%,#000 42%,#0A1A52 100%)}.koshbox h2{grid-row:1/span 4;margin:0}}
 .one .l{display:flex!important;align-items:center;gap:10px}
 .one .l img{flex:none;width:62px;height:auto}
+/* ---- homepage ---- */
+.home-motto{margin:0 0 12px;color:var(--gold);font-size:clamp(18px,4.8vw,26px);font-weight:700}
+.home-section{margin-block:28px}
+.home-section h2{margin:0 0 12px}
+.home-posts,.economy-cards{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.home-posts a,.economy-card{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}
+.home-posts time,.economy-card span{display:block;color:var(--ink-2);font-size:.9rem}
+#listhead:empty{margin:0}
+.home-more{margin-top:10px}
+.home-more summary{cursor:pointer;color:var(--ink);font-weight:700;padding:8px 0}
+.economy-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.economy-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.home-discovery{padding-bottom:16px}
+.home-discovery .mw-hero{margin:12px 0 0;max-width:540px}
+
+
 /* ---- hero ---- */
 .landing{padding:14px 0 44px}
 .landing-label{display:block;color:var(--on-dark-2);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
@@ -389,8 +422,8 @@ button{font:inherit;color:inherit}
 .herosearch .go{flex:none;background:var(--gold);color:var(--gold-ink);border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:var(--sans)}
 .herosearch .go:hover{filter:brightness(1.07)}
 .popular{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.popular .plabel{font-size:12.5px;color:var(--on-dark-2);font-family:var(--mono);letter-spacing:.06em}
-.popular a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--on-dark);font-size:13.5px}
+.popular .plabel{font-size:12.5px;color:var(--on-dark-2);font-family:var(--sans);letter-spacing:0}
+.popular a{display:inline-flex;align-items:center;min-height:44px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--on-dark);font-size:13.5px}
 .popular a:hover{background:rgba(255,255,255,.15)}
 .quickpaths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 30px}
 .quickpaths a{display:block;padding:20px;border:1px solid var(--line-soft);background:var(--surface);border-radius:18px;text-decoration:none;color:var(--ink);line-height:1.5;transition:border-color .15s,transform .15s}
@@ -406,7 +439,7 @@ button{font:inherit;color:inherit}
 .copy-status{font-size:13px;color:#0e5e57;align-self:center}
 .sectionlabel{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:40px 0 9px}
 .articles-title{font-family:var(--sans);font-weight:800;font-size:clamp(25px,5.6vw,36px);line-height:1.18;margin:0 0 8px;letter-spacing:-.025em}
-@media(max-width:550px){.masthead{align-items:center}.contact-top{display:none}.stamp{display:none}.wordmark{font-size:27px}.mark{width:40px;height:40px}}
+@media(max-width:550px){.masthead{align-items:center}.stamp{display:none}.wordmark{font-size:27px}.mark{width:40px;height:40px}}
 .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit}
 .mark{flex:none;width:40px;height:40px;border-radius:50%;display:block}
 .hero{margin:6px 0 4px;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#1767bf}
@@ -447,7 +480,7 @@ button{font:inherit;color:inherit}
 .qa .ans{padding-top:9px;font-size:15px;color:var(--ink-2);line-height:1.72}
 .verline{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:14px;padding-top:10px;border-top:1px solid var(--line-soft);line-height:1.7}
 .brand{text-decoration:none;display:block}
-.eyebrow{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.eyebrow{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:0;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
 .wordmark{font-family:var(--serif);font-size:clamp(26px,6.4vw,34px);line-height:1.08;letter-spacing:-.01em;margin:0;font-weight:400}
 .stamp{flex:none;transform:rotate(-7deg);border:1.5px solid var(--stamp);color:var(--stamp);border-radius:3px;padding:5px 9px 4px;text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;line-height:1.5;opacity:.9;margin-top:6px}
 .stamp b{display:block;font-size:11px;letter-spacing:.06em;font-weight:500}
@@ -462,7 +495,7 @@ button{font:inherit;color:inherit}
 .search input{border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;width:100%;outline:none;padding:0}
 .cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.chip{flex:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px 5px;font-size:13.5px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.chip{min-height:44px;flex:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px 5px;font-size:13.5px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 .chip:hover{border-color:var(--ink-3)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 
@@ -509,12 +542,14 @@ article h1{font-family:var(--serif);font-weight:400;font-size:clamp(25px,6.4vw,3
 .footband .wrap{padding-block:0 40px}
 footer{padding-top:38px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}
-footer h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 9px;font-weight:500}
+footer h4{font-family:var(--sans);font-size:10px;letter-spacing:0;text-transform:uppercase;color:var(--gold);margin:0 0 9px;font-weight:500}
 footer p{margin:0;font-size:14px;color:var(--on-dark-2);line-height:1.66}
 .links{display:flex;flex-direction:column;gap:6px}
 .links a{font-size:14px;color:var(--on-dark);text-decoration:none;display:flex;gap:8px;align-items:baseline}
 .links a:hover{text-decoration:underline;text-underline-offset:3px}
 .links .handle{font-family:var(--mono);font-size:12px;color:var(--on-dark-2)}
+.footer-mobile{display:none}
+.footer-social{display:contents}
 .fine{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:var(--on-dark-2)}
 .copyright{display:flex;align-items:center;gap:9px;margin-top:17px;color:var(--on-dark-2);font-size:12px}
 .copyright img{border-radius:50%;width:27px;height:27px}
@@ -530,8 +565,8 @@ footer p{margin:0;font-size:14px;color:var(--on-dark-2);line-height:1.66}
 .arthero h1{font-family:var(--sans);font-weight:800;font-size:clamp(27px,6.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin:15px 0 16px;max-width:26ch;text-wrap:balance}
 .answer-source,.home-intro{color:var(--on-dark-2);font-size:14px;margin:8px 0 0}
 .answer-source a,.home-help a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.home-intro{max-width:68ch}
-.home-help{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--on-dark-2);font-size:14px;margin:6px 0 12px}
+.home-intro{max-width:68ch;margin:0 0 12px}
+.home-help{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--on-dark-2);font-size:14px;line-height:1.45;margin:8px 0 0;padding:8px 10px;border:1px solid rgba(255,255,255,.18);border-radius:8px}
 .home-help > span{min-width:0;overflow-wrap:anywhere}
 @media print{.answer-source{color:inherit}}
 .one{background:rgba(255,255,255,.06);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;padding:13px 17px;max-width:68ch}
@@ -641,6 +676,54 @@ sup.ref a{color:var(--verify);text-decoration:none}
 .srcused span{color:var(--ink-2)}
 .srcused b,.srcused span{overflow-wrap:break-word}
 @media(max-width:479px){.srcused li{grid-template-columns:minmax(0,1fr);gap:1px}}
+@media(max-width:480px){
+  .chip{min-width:44px}
+  a.skip:focus,.home-help a,.kx-picks a,.links a{display:inline-flex;align-items:center}
+  a.skip:focus,.home-help a,.kx-picks a,.mw-ctl button,.links a{min-height:44px;min-width:44px}
+  .home-help a,.footer-social a,.footer-numbers a{justify-content:center}
+  .home-motto{margin-bottom:4px}
+  .home-discovery{padding-bottom:10px}
+  .home-discovery .popular{margin-top:10px;gap:4px}
+  .home-discovery .popular a{padding-inline:10px}
+  .home-discovery .mw-hero{grid-template-columns:80px minmax(0,1fr);gap:8px;margin-top:6px}
+  .home-discovery .mw-stage{width:80px;height:76px}
+  .home-discovery .mw-stage>img{left:13px;top:8px;width:54px}
+  .home-discovery .mw-line{margin-top:4px}
+  .home-section{margin-block:16px}
+  .home-section h2{margin-bottom:6px}
+  .home-section .controls{padding-block:2px 6px}
+  .home-posts{gap:5px}
+  .home-posts a{padding:6px 10px}
+  .koshbox{margin:16px 0;padding:12px}
+  .koshbox h2 a{max-width:156px}
+  .koshbox p,.kx-picks{margin-bottom:8px}
+  .koshbox .kx-ask{display:none}
+  #home-groups + .catalog-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+  #home-groups + .catalog-links > li:last-child:nth-child(odd){grid-column:1/-1}
+  #home-groups + .catalog-links a{height:100%;padding:6px 8px;line-height:1.35;overflow-wrap:anywhere}
+  .home-section .quickpaths{margin:8px 0;gap:6px}
+  .home-section .quickpaths a{padding:6px 10px;border-radius:8px}
+  .home-section .quickpaths span{margin-top:0}
+  .footband{margin-top:18px}
+  .footband .wrap{padding-bottom:16px}
+  footer{padding-top:16px}
+  .fgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+  footer h4{margin-bottom:3px}
+  footer p,.links a{font-size:13px;line-height:1.4}
+  .footer-about .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
+  .footer-about .links a{flex-wrap:wrap;align-content:center;gap:0 8px;overflow-wrap:anywhere}
+  .footer-contacts .links,.footer-social{display:flex;flex-flow:row wrap;gap:2px 6px;align-items:center}
+  .footer-social{flex-basis:100%}
+  .footer-contacts .handle{font-size:11px}
+  .footer-social a .handle,.footer-contacts .footer-label,.footer-numbers .footer-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .footer-mobile{display:inline}
+  .footer-hotline{display:none}
+  .footer-numbers,.footer-numbers .links{display:flex;flex-wrap:wrap;align-items:center;flex-direction:row;gap:4px}
+  .footer-numbers h4{margin:0}
+  .fine{margin-top:10px;padding-top:8px}
+  .copyright{margin-top:6px}
+  .copyright img{width:20px;height:20px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .selfcheck{border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--surface);border-radius:0 6px 6px 0;padding:12px 16px;margin:24px 0 0;font-size:14.5px;line-height:1.65;color:var(--ink)}
 .selfcheck b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);font-weight:500;margin-bottom:3px}
@@ -693,7 +776,8 @@ function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", pub
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${pageTitle}</title>
 <meta name="description" content="${seoDesc ? esc(plain(seoDesc)) : d}">
-${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${esc(canonical)}">`}
+${noindex ? `<meta name="robots" content="${noindex === true ? "noindex" : noindex}">` : ""}
+<link rel="canonical" href="${esc(canonical)}">
 <meta property="og:site_name" content="${esc(SITE.name)} | ${esc(SITE.nameEn)}">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${t}">
@@ -730,21 +814,21 @@ ${modified ? `<meta property="article:modified_time" content="${esc(modified)}">
       ${home ? `<h1 class="wordmark">${esc(SITE.name)} | ${esc(SITE.nameEn)}</h1>` : `<p class="wordmark">${esc(SITE.name)} | ${esc(SITE.nameEn)}</p>`}
     </span>
   </a>
-  <div class="header-actions"><a class="contact-top" href="mailto:${esc(SITE.email)}">Contact</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu खोलें">☰ <span>Menu</span></button></div>
+  <div class="header-actions"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span>मेनू</span></button></div>
 </div>
-${home ? `<p class="home-intro">${esc(SITE.tagline)}</p>
-<div class="home-help">
-  <strong>तुरंत मदद</strong>
-  <span>साइबर ठगी — <a href="tel:1930">1930</a> / <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener">cybercrime.gov.in</a></span>
-  <span>बैंक से हल न हो तो RBI शिकायत — <a href="${HELP_URLS.bank}" target="_blank" rel="noopener">cms.rbi.org.in</a></span>
-  <span>उपभोक्ता — <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener">consumerhelpline.gov.in</a></span>
-</div>` : ""}
+${home ? `<p class="home-motto">सही जानकारी। सरल हिंदी। पक्का स्रोत।</p>
+<p class="home-intro">बैंकिंग, पैसा, कर और साइबर ठगी के शब्द और नियम।</p>` : ""}
 </header>
-<nav id="site-menu" class="site-menu" aria-label="मुख्य menu" hidden>
-  <a href="/">Home</a><a href="/#articles">Scam Alerts / Articles</a><a href="/how-to-check/">अभी क्या करें</a><a href="/faq/">FAQ</a><a href="/about/">About</a><a href="/#contact">Contact</a>
+<form class="site-search" role="search" aria-label="पूरी साइट में खोजें" action="/" method="get">
+  <label for="${home ? "q" : "site-q"}" class="skip">पूरी साइट में खोजें</label>
+  <input id="${home ? "q" : "site-q"}" name="q" type="search" placeholder="जैसे OTP, फ़र्ज़ी लिंक, CIBIL" autocomplete="off">
+  <button type="submit">खोजें</button>
+</form>
+<nav id="site-menu" class="site-menu" aria-label="मुख्य मेनू">
+  <a href="/">होम</a><a href="/shabdkosh/">शब्दकोश</a><a href="/pariksha/">परीक्षा</a><a href="/#articles">लेख</a><a href="/how-to-check/">अभी क्या करें</a><a href="/faq/">सवाल-जवाब</a><a href="/about/">हमारे बारे में</a><a href="/#contact">संपर्क</a>
 </nav>
 ${TERM_LINKS.re && !home && canonical !== `${SITE.url}/shabdkosh/` ? `<a class="koshbar" href="/shabdkosh/"><span class="kb-ic" aria-hidden="true"><img src="/shabdkosh-emblem.webp" width="96" height="75" alt=""></span><span class="kb-t"><b>शब्दकोश <i>|</i> Shabdkosh</b><span>पैसे के ज़रूरी शब्दों का सीधा मतलब</span></span><span class="kb-go">खोलिए →</span></a>` : ""}
-${canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>परीक्षा के लिए<i>।</i>For Examination</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">खोलिए →</span></a>` : ""}
+${!home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>परीक्षा के लिए<i>।</i>For Examination</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">खोलिए →</span></a>` : ""}
 ${hero}
 </div>
 </div>
@@ -772,18 +856,21 @@ function foot() {
       <h4>यह डेस्क क्या है</h4>
       <p>नियम और चेतावनियाँ सीधी भाषा में — बिना डर बेचे, बिना वायरल किए। हर पोस्ट के नीचे सरकारी स्रोत का लिंक रहता है ताकि आप खुद जाँच सकें।</p>
     </div>
-    <div>
+    <div class="footer-contacts">
       <h4>कहाँ मिलेंगे</h4>
       <div class="links">
-        <a href="mailto:${esc(SITE.email)}">Contact <span class="handle">${esc(SITE.email)}</span></a>
-        <a href="${esc(SITE.url)}/">Website <span class="handle">seedhamatlab.com</span></a>
-        <a href="${esc(SITE.x)}" target="_blank" rel="noopener">X <span class="handle">@seedhamatlab</span></a>
-        ${yt}
-        ${wa}
-        ${ig}
+        <a href="mailto:${esc(SITE.email)}"><span class="footer-label">Contact </span><span class="handle">${esc(SITE.email)}</span></a>
+        <a href="${esc(SITE.url)}/"><span class="footer-label">Website </span><span class="handle">seedhamatlab.com</span></a>
+        <div class="footer-social">
+          <a href="${esc(SITE.x)}" target="_blank" rel="noopener">X <span class="handle">@seedhamatlab</span></a>
+          ${yt}
+          ${wa}
+          ${ig}
+          <span class="handle footer-mobile" aria-hidden="true">@seedhamatlab</span>
+        </div>
       </div>
     </div>
-    <div>
+    <div class="footer-about">
       <h4>इस डेस्क के बारे में</h4>
       <div class="links">
         <a href="/scam-safety/">संदिग्ध message और स्कैम</a>
@@ -799,12 +886,14 @@ function foot() {
         <a href="/feed.xml">RSS फ़ीड <span class="handle">बिना ऐप के जुड़िए</span></a>
       </div>
     </div>
-    <div>
+    <div class="footer-numbers">
       <h4>ज़रूरी नंबर</h4>
       <div class="links">
-        <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener">साइबर फ्रॉड <span class="handle">1930</span></a>
-        <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener">उपभोक्ता हेल्पलाइन <span class="handle">1915</span></a>
-        <a href="${HELP_URLS.bank}" target="_blank" rel="noopener">RBI शिकायत <span class="handle">CMS पोर्टल</span></a>
+        <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener"><span class="footer-label">साइबर फ्रॉड </span><span class="handle">1930</span></a>
+        <span class="footer-mobile" aria-hidden="true">·</span>
+        <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener"><span class="footer-label">उपभोक्ता हेल्पलाइन </span><span class="handle">1915</span></a>
+        <span class="footer-mobile" aria-hidden="true">·</span>
+        <a href="${HELP_URLS.bank}" target="_blank" rel="noopener" aria-label="RBI शिकायत CMS पोर्टल"><span class="footer-hotline">RBI शिकायत <span class="handle">CMS पोर्टल</span></span><span class="handle footer-mobile">RBI CMS</span></a>
       </div>
     </div>
   </div>
@@ -813,7 +902,24 @@ function foot() {
 </footer>
 </div>
 </div>
-<script>(function(){var b=document.querySelector('.menu-toggle'),m=document.getElementById('site-menu');b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));b.setAttribute('aria-label',open?'Menu खोलें':'Menu बंद करें');m.hidden=open;});})();</script>
+<script>
+(function(){
+  var button=document.querySelector('.menu-toggle'), menu=document.getElementById('site-menu');
+  function toggle(open){
+    button.setAttribute('aria-expanded',String(open));
+    menu.classList.toggle('is-open',open);
+  }
+  button.addEventListener('click',function(){toggle(button.getAttribute('aria-expanded')!=='true');});
+  function escape(event){
+    if(event.key==='Escape' && button.getAttribute('aria-expanded')==='true' && button.getClientRects().length){
+      toggle(false);
+      button.focus();
+    }
+  }
+  button.addEventListener('keydown',escape);
+  menu.addEventListener('keydown',escape);
+})();
+</script>
 ${SITE.cfAnalytics ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(SITE.cfAnalytics)}"}'></script>` : ""}
 </body>
 </html>`;
@@ -926,7 +1032,7 @@ var SMX=(function(){
 })();
 `;
 
-function searchIndex(posts, terms) {
+function searchIndex(posts, terms, catalog) {
   const md = (s) => plain(String(s || "").replace(/\[\^\d+\]/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*#>`]/g, " "));
   const idx = [];
   terms.forEach((t) => idx.push({
@@ -941,16 +1047,19 @@ function searchIndex(posts, terms) {
   });
   PAGES.forEach((pg) => page(pg.slug, pg.title, pg.desc, [pg.body, pg.body2 || ""].join(" ")));
   HUBS.forEach((h) => page(h.slug, h.title, h.desc, h.lead));
+  for (const hub of catalog.hubs) {
+    if (hub.count) page(hub.url.slice(1, -1), hub.name, hub.intro, "");
+  }
   page("faq", "सवाल-जवाब", "जो सवाल सबसे ज़्यादा आते हैं, उनके सीधे जवाब।", FAQ.map((f) => `${f.q} ${f.a}`).join(" "));
   return idx;
 }
 
 const LIST_JS = `
 (function(){
-  var q=document.getElementById('q'), entries=[].slice.call(document.querySelectorAll('.entry'));
+  var q=document.getElementById('q'), entries=[].slice.call(document.querySelectorAll('.home-post'));
   var chips=[].slice.call(document.querySelectorAll('.chip')), empty=document.getElementById('empty');
   var head=document.getElementById('listhead'), cat='all';
-  var xt=document.getElementById('xterms'), xs=document.getElementById('xpages');
+  var xt=document.getElementById('xterms'), xs=document.getElementById('xpages'), more=document.getElementById('home-more');
   function apply(){
     var term=(q.value||'').trim().toLowerCase(), shown=0, vs=SMX.vars(term);
     entries.forEach(function(el){
@@ -963,15 +1072,21 @@ const LIST_JS = `
     var sn=SMX.fill(xs,term,'s','और पन्ने',20);
     var wait=term.length>1&&SMX.pending();
     empty.hidden=shown>0||tn+sn>0||wait;
-    head.textContent=term?('लेखों में — '+shown):(cat!=='all'?('खोज परिणाम — '+shown):'ताज़ा पोस्ट');
-    head.hidden=!!term&&shown===0&&(tn+sn>0||wait);
+    var filtering=!!term||cat!=='all';
+    if(more){
+      more.hidden=!more.querySelector('.home-post:not([hidden])');
+      if(filtering&&!more.hidden)more.open=true;
+    }
+    head.textContent=filtering?'लेखों में — '+shown:'';
   }
   q.addEventListener('input',function(){if(SMX.pending())SMX.load(apply);apply();});
   q.addEventListener('focus',function(){SMX.load(apply);});
-  function jump(){var t=document.getElementById((q.value||'').trim()?'sres':'articles');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
-  var go=document.getElementById('gosearch');
-  if(go) go.addEventListener('click',function(){apply();jump();});
-  q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();apply();jump();}});
+  function jump(){
+    var target=document.getElementById('articles');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
+  q.form.addEventListener('submit',function(e){e.preventDefault();apply();jump();});
   [].slice.call(document.querySelectorAll('.popular a[data-q]')).forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();q.value=a.getAttribute('data-q');apply();jump();});
   });
@@ -987,7 +1102,18 @@ const LIST_JS = `
 })();
 `;
 
-function renderIndex(posts) {
+
+function homePostList(posts) {
+  return `<ul class="home-posts">${posts.map((post) => `
+    <li class="home-post" data-cat="${esc(post.cat)}" data-text="${esc(postHay(post))}">
+      <a href="/p/${encodeURIComponent(post.id)}/"><strong>${esc(post.title)}</strong><time datetime="${esc(post.date)}">${fmtDateLine(post.date)}</time></a>
+    </li>`).join("")}</ul>`;
+}
+
+function renderIndex(posts, catalog, economyCards) {
+  const latest = posts.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const previewCount = 5;
+  const remaining = latest.slice(previewCount);
   const chips =
     `<button class="chip" data-cat="all" aria-pressed="true">सब</button>` +
     Object.keys(CATS).map((k) => `<button class="chip" data-cat="${k}" aria-pressed="false">${esc(CATS[k].name)}</button>`).join("");
@@ -1012,24 +1138,22 @@ function renderIndex(posts) {
   };
 
   const hero = `
-  <section class="landing" aria-label="Seedha Matlab introduction">
-    <span class="landing-label">स्रोत के साथ · VERIFIED HELP</span>
-    <h2>पहले जाँचिए।<span class="l3">फिर सही कदम उठाइए।</span></h2>
-    <div class="herosearch">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <label for="q" class="skip">खोजें</label>
-      <input id="q" type="search" placeholder="जैसे OTP, फ़र्ज़ी लिंक, CIBIL" autocomplete="off">
-      <button class="go" type="button" id="gosearch">खोजें</button>
-    </div>
+  <div class="home-help">
+    <strong>तुरंत मदद</strong>
+    <span>साइबर ठगी — <a href="tel:1930">1930</a> / <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener">cybercrime.gov.in</a></span>
+    <span>बैंक से हल न हो तो RBI शिकायत — <a href="${HELP_URLS.bank}" target="_blank" rel="noopener">cms.rbi.org.in</a></span>
+    <span>उपभोक्ता — <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener">consumerhelpline.gov.in</a></span>
+  </div>
+  <div class="home-discovery">
     <div class="popular">
       <span class="plabel">अक्सर पूछा जाता है:</span>
-      <a href="#articles" data-q="CIBIL">CIBIL रिपोर्ट</a>
-      <a href="#articles" data-q="OTP">OTP</a>
-      <a href="#articles" data-q="डिजिटल अरेस्ट">डिजिटल अरेस्ट</a>
-      <a href="#articles" data-q="EPFO">EPFO</a>
+      <a href="/?q=${encodeURIComponent("CIBIL")}#sres" data-q="CIBIL">CIBIL रिपोर्ट</a>
+      <a href="/?q=${encodeURIComponent("OTP")}#sres" data-q="OTP">OTP</a>
+      <a href="/?q=${encodeURIComponent("डिजिटल अरेस्ट")}#sres" data-q="डिजिटल अरेस्ट">डिजिटल अरेस्ट</a>
+      <a href="/?q=${encodeURIComponent("EPFO")}#sres" data-q="EPFO">EPFO</a>
     </div>${MW ? `
-    <div class="mw mw-hero" data-mw="/" data-mw-audio="${MW.audio ? "/mw-welcome.mp3" : ""}" data-mw-cues="${MW.cues || ""}"><div class="mw-stage"><img src="/sm-mascot.webp" width="240" height="257" alt="सीधा मतलब का घड़ी वाला mascot"></div><div class="mw-side"><div class="mw-ctl"><button type="button" class="mw-play">🔊 स्वागत सुनें</button><button type="button" class="mw-stop" hidden>⏹ रोकें</button></div><p class="mw-line" lang="hi"><span>नमस्ते!</span> <span>सीधा मतलब पर आपका स्वागत है।</span> <span>पहले जाँचिए,</span> <span>फिर सही कदम उठाइए।</span></p><p class="mw-note" role="status" hidden></p></div></div>` : ""}
-  </section>`;
+    <div class="mw mw-hero" data-mw="/" data-mw-audio="${MW.audio ? "/mw-welcome.mp3" : ""}" data-mw-cues="${MW.cues || ""}"><div class="mw-stage"><img src="/sm-mascot.webp" width="240" height="257" alt="सीधा मतलब का घड़ी वाला शुभंकर"></div><div class="mw-side"><div class="mw-ctl"><button type="button" class="mw-play">🔊 स्वागत सुनें</button><button type="button" class="mw-stop" hidden>⏹ रोकें</button></div><p class="mw-line" lang="hi"><span>नमस्ते!</span> <span>सीधा मतलब पर आपका स्वागत है।</span> <span>पहले जाँचिए,</span> <span>फिर सही कदम उठाइए।</span></p><p class="mw-note" role="status" hidden></p></div></div>` : ""}
+  </div>`;
 
   return head({
     title: `${SITE.name} | ${SITE.nameEn}`,
@@ -1039,24 +1163,41 @@ function renderIndex(posts) {
     hero,
   }) + `
 <main id="main">
+  <section class="home-section" aria-labelledby="articles">
+    <h2 id="articles" tabindex="-1">सत्यापित नवीनतम</h2>
+    <div class="controls"><div class="cats" role="group" aria-label="लेखों की श्रेणियाँ">${chips}</div></div>
+    <div id="sres"><div class="xres" id="xterms" hidden></div></div>
+    <p id="listhead" role="status"></p>
+    ${homePostList(latest.slice(0, previewCount))}
+    ${remaining.length ? `<details class="home-more" id="home-more">
+      <summary>बाकी लेख देखें</summary>
+      ${homePostList(remaining)}
+    </details>` : ""}
+    <div class="xres" id="xpages" hidden></div>
+    <p class="empty" id="empty" hidden>कोई नतीजा नहीं मिला। दूसरी वर्तनी या श्रेणी आज़माएँ।</p>
+  </section>
+  ${economyCards.length ? `<section class="home-section" aria-labelledby="economy-title">
+    <h2 id="economy-title">अर्थव्यवस्था एक नज़र में</h2>
+    <ul class="economy-cards">${economyCards.map(({ label, value }) => `<li class="economy-card"><strong>${esc(label)}</strong><span>${esc(value)}</span></li>`).join("")}</ul>
+  </section>` : ""}
   ${koshBox()}
-  <nav class="quickpaths" aria-label="कहाँ से शुरू करें">
-    <a href="/how-to-check/"><strong>संदिग्ध message मिला?</strong><span>Link, call या offer को check करने का तरीका</span></a>
-    <a href="/p/online-fraud-kya-kare/"><strong>पैसा कट गया?</strong><span>Bank और cyber fraud reporting के अगले कदम</span></a>
-    <a href="#articles"><strong>Articles देखें</strong><span>Search और category से अपना सवाल चुनें</span></a>
-  </nav>
-  <a class="promise" href="/how-to-check/">${esc(SITE.tagline)}<span class="promise-more">कैसे verify करें? Step-by-step guide खोलें →</span></a>
-  <a class="asklink" href="/faq/"><b>कोई सवाल है?</b> — सबसे ज़्यादा पूछे जाने वाले सवालों के जवाब यहाँ देखिए →</a>
-  <span class="sectionlabel" id="articles">हर लेख के नीचे सरकारी स्रोत</span>
-  <h2 class="articles-title">इस समय लोग यही पूछ रहे हैं</h2>
-  <div class="controls">
-    <div class="cats">${chips}</div>
-  </div>
-  <div id="sres"><div class="xres" id="xterms" hidden></div></div>
-  <div class="listhead" id="listhead">ताज़ा पोस्ट</div>
-  <div class="listings">${posts.map(entryHTML).join("\n")}</div>
-  <div class="xres" id="xpages" hidden></div>
-  <div class="empty" id="empty" hidden>इस spelling से कुछ नहीं मिला। दूसरी spelling आज़माइए (जैसे OTP या ओटीपी), या श्रेणी बदलिए।</div>
+  <section class="home-section" aria-labelledby="home-groups">
+    <h2 id="home-groups">विषय समूह</h2>
+    ${catalogLinks(catalog.groups.filter(({ count }) => count > 0), true)}
+  </section>
+  <section class="home-section" aria-labelledby="home-help-title">
+    <h2 id="home-help-title">उपयोगी मार्गदर्शक और सुरक्षा</h2>
+    <nav class="quickpaths" aria-label="मार्गदर्शक">
+      <a href="/how-to-check/"><strong>संदिग्ध संदेश मिला?</strong><span>लिंक, कॉल या ऑफ़र जाँचने का तरीका</span></a>
+      <a href="/p/online-fraud-kya-kare/"><strong>पैसा कट गया?</strong><span>बैंक और साइबर ठगी की शिकायत कैसे करें</span></a>
+      <a href="/scam-safety/"><strong>साइबर ठगी से सुरक्षा</strong><span>आम स्कैम पहचानें और सुरक्षित कदम जानें</span></a>
+    </nav>
+    <a class="asklink" href="/faq/">अक्सर पूछे जाने वाले सवाल</a>
+  </section>
+  <section class="home-section" aria-labelledby="home-exams">
+    <h2 id="home-exams">परीक्षा</h2>
+    <p><a href="/pariksha/">UPSC, SSC, राज्य PSC और बैंकिंग परीक्षाओं की तैयारी</a></p>
+  </section>
 </main>
 ${jsonLD(ld)}
 ${jsonLD(org)}
@@ -1396,7 +1537,125 @@ function termParts(t) {
   return { body, srcs, toc, srcNo: body.n + 1 };
 }
 
-function renderTerm(t, posts) {
+const catalogHome = { name: SITE.name, url: "/" };
+
+// B1 stores group slugs without display names.
+const catalogGroupNames = {
+  "economics-foundations": "अर्थशास्त्र की बुनियाद",
+  "indian-economy": "भारतीय अर्थव्यवस्था",
+  "banking-money-payments": "बैंकिंग, पैसा और भुगतान",
+  "budget-tax-law": "बजट, कर और कानून",
+  "investment-personal-finance": "निवेश और व्यक्तिगत वित्त",
+  "global-economy": "वैश्विक अर्थव्यवस्था",
+  "sectors-development": "अर्थव्यवस्था के क्षेत्र और विकास",
+  "consumer-cyber-safety": "उपभोक्ता और साइबर सुरक्षा",
+};
+
+const termURL = (term) => `/shabdkosh/${encodeURIComponent(term.id)}/`;
+
+function loadCatalog(terms) {
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, "catalog", `${name}.json`), "utf8"));
+  const termByURL = new Map(terms.map((term) => [termURL(term), term]));
+  const categoryByTermURL = new Map();
+  const categories = read("categories").map((category) => ({
+    ...category,
+    name: category.name_hi,
+    url: `/shabdkosh/category/${category.slug}/`,
+    topicsByModule: new Map(category.modules.map((module) => [module, []])),
+    count: 0,
+  }));
+  const categoryById = new Map(categories.map((category) => [category.cat_id, category]));
+  for (const topic of read("topics")) {
+    if (topic.status !== "EXISTING") continue;
+    const category = categoryById.get(topic.cat_id);
+    const term = termByURL.get(topic.canonical_url);
+    if (!term || !category || categoryByTermURL.has(topic.canonical_url)) {
+      throw new Error(`Invalid EXISTING catalog entry: ${topic.topic_id}`);
+    }
+    categoryByTermURL.set(topic.canonical_url, category);
+    if (!category.topicsByModule.has(topic.module)) category.topicsByModule.set(topic.module, []);
+    category.topicsByModule.get(topic.module).push({ name: term.term, url: topic.canonical_url });
+    category.count++;
+  }
+  for (const term of terms) {
+    if (!categoryByTermURL.has(termURL(term))) throw new Error(`Term missing from catalog: ${term.id}`);
+  }
+
+  const groups = read("groups").map(({ slug, cat_ids }) => {
+    const group = {
+      name: catalogGroupNames[slug],
+      url: `/shabdkosh/group/${slug}/`,
+      categories: cat_ids.map((id) => categoryById.get(id)),
+    };
+    if (!group.name) throw new Error(`Missing catalog group name: ${slug}`);
+    group.intro = group.categories.map((category) => category.name).join(" · ");
+    group.count = group.categories.reduce((count, category) => count + category.count, 0);
+    for (const category of group.categories) category.group = group;
+    return group;
+  });
+  for (const category of categories) {
+    category.intro = category.count > 0
+      ? `${category.name}: ${category.count} शब्द, आसान हिंदी में।`
+      : `${category.name}: शब्द जल्द जुड़ेंगे।`;
+    category.prerequisites = category.prerequisite_cat_ids.map((id) => categoryById.get(id));
+  }
+  return { groups, hubs: [...groups, ...categories], categoryByTermURL };
+}
+
+function breadcrumbHTML(trail) {
+  return `<nav class="crumbs" aria-label="पन्ने का रास्ता">${trail.map(({ name, url }, i) =>
+    i === trail.length - 1
+      ? `<span aria-current="page">${esc(name)}</span>`
+      : url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<span>${esc(name)}</span>`
+  ).join(' <span aria-hidden="true">›</span> ')}</nav>`;
+}
+
+function breadcrumbJSONLD(trail) {
+  return jsonLD({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map(({ name, url }, i) =>
+      ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + url })),
+  });
+}
+
+function catalogLinks(items, showCount = false) {
+  return `<ul class="catalog-links">${items.map(({ name, url, count }) => count === 0
+    ? `<li><span class="catalog-pending">${esc(name)}<small>जल्द</small></span></li>`
+    : `<li><a href="${esc(url)}">${esc(name)}${showCount ? `<small>${count} तैयार विषय</small>` : ""}</a></li>`
+  ).join("")}</ul>`;
+}
+
+function renderCatalogHub(hub) {
+  const parent = hub.group;
+  const trail = [catalogHome, ...(parent ? [parent.count ? parent : { name: parent.name }] : []), hub];
+  const hero = `<header class="arthero">
+    ${breadcrumbHTML(trail)}
+    <h1 class="term idx">${esc(hub.name)}</h1>
+    ${hub.group ? `<p class="full">${esc(hub.intro)}</p>` : ""}
+  </header>`;
+  const content = hub.categories
+    ? `<section class="catalog-section"><h2>श्रेणियाँ</h2>${catalogLinks(hub.categories, true)}</section>`
+    : [...hub.topicsByModule].filter(([, topics]) => topics.length).map(([name, topics]) =>
+      `<section class="catalog-section"><h2>${esc(name === "मौजूदा शब्द-पृष्ठ" ? "तैयार शब्द" : name)}</h2>${catalogLinks(topics)}</section>`
+    ).join("");
+  return head({
+    title: `${hub.name} — शब्दकोश | ${SITE.name}`,
+    desc: hub.intro,
+    canonical: SITE.url + hub.url,
+    noindex: hub.count === 0 ? "noindex,follow" : false,
+    hero,
+  }) + `
+<main id="main">
+  ${content}
+  ${hub.count ? "" : "<p>इस पन्ने पर अभी कोई विषय तैयार नहीं है।</p>"}
+  ${hub.prerequisites?.length ? `<section class="catalog-section"><h2>पहले ये श्रेणियाँ पढ़ें</h2>${catalogLinks(hub.prerequisites)}</section>` : ""}
+  <p><a href="/shabdkosh/#catalog-groups">सभी विषय समूह देखें</a></p>
+</main>
+${hub.count ? breadcrumbJSONLD(trail) : ""}` + foot();
+}
+
+function renderTerm(t, posts, category) {
   const url = `${SITE.url}/shabdkosh/${encodeURIComponent(t.id)}/`;
   const { body, srcs, toc, srcNo } = termParts(t);
   const art = t.article ? posts.find((p) => p.id === t.article) : null;
@@ -1421,19 +1680,9 @@ function renderTerm(t, posts) {
     dateModified: modifiedDate(t),
     mainEntity: term,
   };
-  // Group ka apna panna nahi hai, aur beech ke hisse ko URL chahiye, isliye JSON-LD me group nahi.
-  const crumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: SITE.name, item: `${SITE.url}/` },
-      { "@type": "ListItem", position: 2, name: "शब्दकोश", item: `${SITE.url}/shabdkosh/` },
-      { "@type": "ListItem", position: 3, name: t.term, item: url },
-    ],
-  };
-
+  const trail = [catalogHome, category.group, category, { name: t.term, url: termURL(t) }];
   const hero = `<header class="arthero">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.name)}</a> <span>›</span> <a href="/shabdkosh/">शब्दकोश</a> <span>›</span> <span>${esc(t.group)}</span> <span>›</span> <span>${esc(t.term)}</span></nav>
+  ${breadcrumbHTML(trail)}
   <div class="kindrow"><span class="kind">शब्द · ${esc(t.group)}</span><span class="verified">✓ स्रोत से जाँचा · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
   <h1 class="term${String(t.term).length > 10 ? " long" : ""}">${esc(t.term)}</h1>
   <p class="full">${esc(t.full)}</p>
@@ -1479,14 +1728,14 @@ function renderTerm(t, posts) {
 <script>(function(){var b=document.querySelector('.copy-link'),s=document.querySelector('.copy-status');if(!b)return;b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.getAttribute('data-url'));s.textContent='Link copy हो गया';}catch(e){s.textContent='Copy नहीं हुआ—browser का Share विकल्प इस्तेमाल करें';}});})();</script>
 <script>${PDF_JS}</script>
 ${body.html.includes('class="calc"') ? `<script>${CALC_JS}</script>` : ""}
-${jsonLD(crumbs)}
+${breadcrumbJSONLD(trail)}
 ${jsonLD(ld)}
 ${faqJSONLD(body.faq)}` + foot();
 }
 
 const TERM_LIST_JS = `(function(){var q=document.getElementById('tq');if(!q)return;var cards=[].slice.call(document.querySelectorAll('.termcard')),groups=[].slice.call(document.querySelectorAll('.azgroup')),empty=document.getElementById('tempty'),count=document.getElementById('tcount'),bar=document.querySelector('.azbar'),xp=document.getElementById('xposts'),xs=document.getElementById('xpages');function run(){var v=q.value.trim().toLowerCase(),n=0,vs=SMX.vars(v);cards.forEach(function(c){var tx=c.getAttribute('data-text'),ok=!v||vs.some(function(w){return tx.indexOf(w)>-1;});c.hidden=!ok;if(ok)n++;});groups.forEach(function(g){g.hidden=!g.querySelector('.termcard:not([hidden])');});empty.hidden=n>0;bar.hidden=!!v;count.textContent=v?('नतीजे: '+n):('कुल शब्द: '+cards.length);SMX.fill(xp,v,'p','लेखों में',6,'/?q=','सारे # लेख देखिए →');SMX.fill(xs,v,'s','और पन्ने',20);}q.addEventListener('input',function(){if(SMX.pending())SMX.load(run);run();});q.addEventListener('focus',function(){SMX.load(run);});var uq=SMX.fromUrl();if(uq){q.value=uq;SMX.load(run);run();}})();`;
 
-function renderTermIndex(terms) {
+function renderTermIndex(terms, catalog) {
   const url = `${SITE.url}/shabdkosh/`;
   const key = (t) => String(t.sort || t.term).trim();
   const letterOf = (t) => { const c = key(t).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : /[0-9]/.test(c) ? "0–9" : "अ"; };
@@ -1518,6 +1767,10 @@ function renderTermIndex(terms) {
     hero,
   }) + `
 <main id="main">
+  <section class="catalog-section" id="catalog-groups">
+    <h2>विषय समूह</h2>
+    ${catalogLinks(catalog.groups.filter(({ count }) => count > 0), true)}
+  </section>
   <nav class="azbar" aria-label="A से Z">${bar}</nav>
   <p class="azcount" id="tcount" role="status" aria-live="polite">कुल शब्द: ${list.length}</p>
   ${["0–9"].concat(AZ, ["अ"]).filter((L) => groups[L]).map((L) => `<section class="azgroup" id="${idOf(L)}" aria-label="${L}">
@@ -2213,13 +2466,24 @@ function sorted(posts) {
   });
 }
 
+const pageManifest = new Set();
+
 function write(rel, content) {
+  if (rel.endsWith(".html")) {
+    const url = "/" + rel.replace(/(^|\/)index\.html$/, "$1");
+    if (pageManifest.has(url)) throw new Error(`Page URL collision: ${url}`);
+    pageManifest.add(url);
+  }
   const full = path.join(__dirname, "dist", rel);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, content, "utf8");
 }
 
 function main() {
+  // Populate only with verified display values. The homepage renders no empty cards.
+  const economyCards = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "economy-cards.json"), "utf8"))
+    .filter(({ verified, label, value }) => verified === true && typeof label === "string" && label.trim() &&
+      typeof value === "string" && value.trim());
   const raw = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "posts.json"), "utf8"));
   const posts = sorted((raw.posts || []).filter((p) => p && p.id && p.title));
   const ogCards = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "post-og.json"), "utf8"));
@@ -2254,6 +2518,7 @@ function main() {
   }
   const seenIds = new Set();
   terms.forEach((t) => { if (seenIds.has(t.id)) throw new Error(`Duplicate term id: ${t.id}`); seenIds.add(t.id); });
+  const catalog = loadCatalog(terms);
   setTermLinks(terms);
   terms.forEach((t) => { TERM_TITLE[t.id] = t.term; });
   for (const g of PK_GROUPS) for (const id of g.ids) if (!seenIds.has(id)) throw new Error(`Pariksha: unknown term id ${id}`);
@@ -2269,7 +2534,7 @@ function main() {
 
   fs.rmSync(path.join(__dirname, "dist"), { recursive: true, force: true });
 
-  write("index.html", renderIndex(posts));
+  write("index.html", renderIndex(posts, catalog, economyCards));
   write("404.html", render404());
   posts.forEach((p) => write(path.join("p", p.id, "index.html"), renderPost(p, posts)));
   fs.mkdirSync(path.join(__dirname, "dist", "post-og"), { recursive: true });
@@ -2278,10 +2543,11 @@ function main() {
   PYQ.forEach((p) => write(path.join("pariksha", "pyq", p.slug, "index.html"), renderPYQ(p)));
   HUBS.forEach((h) => write(path.join(h.slug, "index.html"), renderHub(h, posts)));
   write(path.join("faq", "index.html"), renderFAQ());
-  terms.forEach((t) => write(path.join("shabdkosh", t.id, "index.html"), renderTerm(t, posts)));
-  if (terms.length) write(path.join("shabdkosh", "index.html"), renderTermIndex(terms));
+  terms.forEach((t) => write(path.join("shabdkosh", t.id, "index.html"), renderTerm(t, posts, catalog.categoryByTermURL.get(termURL(t)))));
+  if (terms.length) write(path.join("shabdkosh", "index.html"), renderTermIndex(terms, catalog));
+  for (const hub of catalog.hubs) write(path.join(hub.url.slice(1), "index.html"), renderCatalogHub(hub));
 
-  write("search.json", JSON.stringify(searchIndex(posts, terms)));
+  write("search.json", JSON.stringify(searchIndex(posts, terms, catalog)));
   write("feed.xml", renderFeed(posts));
   write("manifest.webmanifest", JSON.stringify({
     id: "/",
@@ -2309,6 +2575,7 @@ function main() {
   const parikshaItems = terms.filter((term) => parikshaIds.has(term.id))
     .concat(PYQ.filter((set) => PK_EXAMS.some((exam) => exam.c === set.exam)));
   const urls = [
+    ...catalog.hubs.filter((hub) => hub.count).map((hub) => ({ loc: SITE.url + hub.url })),
     { loc: `${SITE.url}/`, lastmod: latestDate([...posts, ...terms].map(itemDate)) },
     ...posts.map((p) => ({ loc: `${SITE.url}/p/${encodeURIComponent(p.id)}/`, lastmod: itemDate(p) })),
     { loc: `${SITE.url}/faq/` },
@@ -2347,6 +2614,7 @@ function main() {
     fs.copyFileSync(src, path.join(__dirname, "dist", "icons", f));
   }
 
+  write("page-manifest.json", JSON.stringify([...pageManifest].sort(), null, 2) + "\n");
   console.log(`बन गया: ${posts.length} पोस्ट + होम + 404 → dist/`);
 }
 
