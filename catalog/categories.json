@@ -4,9 +4,7 @@
     "name_hi": "अर्थशास्त्र की बुनियाद",
     "group": "economics-foundations",
     "learning_stage": 1,
-    "modules": [
-      "अर्थव्यवस्था और चुनाव"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [],
     "slug": "economics-basics"
   },
@@ -15,12 +13,7 @@
     "name_hi": "सूक्ष्म अर्थशास्त्र (Microeconomics)",
     "group": "economics-foundations",
     "learning_stage": 2,
-    "modules": [
-      "उपभोक्ता",
-      "उत्पादन",
-      "बाजार",
-      "उन्नत सूक्ष्म सिद्धांत"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01"
     ],
@@ -31,10 +24,7 @@
     "name_hi": "समष्टि अर्थशास्त्र (Macroeconomics)",
     "group": "economics-foundations",
     "learning_stage": 6,
-    "modules": [
-      "राष्ट्रीय गतिविधि",
-      "मॉडल और चक्र"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "08",
@@ -47,11 +37,7 @@
     "name_hi": "भारतीय अर्थव्यवस्था",
     "group": "indian-economy",
     "learning_stage": 7,
-    "modules": [
-      "संरचना",
-      "सुधार और अवसंरचना",
-      "राज्य एवं क्षेत्रीय अर्थव्यवस्था"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "08"
@@ -63,10 +49,7 @@
     "name_hi": "मुद्रा और मौद्रिक नीति",
     "group": "banking-money-payments",
     "learning_stage": 3,
-    "modules": [
-      "मुद्रा",
-      "नीति और औजार"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01"
     ],
@@ -77,10 +60,7 @@
     "name_hi": "बैंकिंग",
     "group": "banking-money-payments",
     "learning_stage": 8,
-    "modules": [
-      "खाते और सेवाएँ",
-      "प्रणाली"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "05"
@@ -92,9 +72,7 @@
     "name_hi": "कर्ज और ब्याज",
     "group": "banking-money-payments",
     "learning_stage": 14,
-    "modules": [
-      "ऋण की बुनियाद"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "06"
@@ -106,9 +84,7 @@
     "name_hi": "राष्ट्रीय आय और GDP",
     "group": "indian-economy",
     "learning_stage": 4,
-    "modules": [
-      "लेखा और मापन"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01"
     ],
@@ -119,9 +95,7 @@
     "name_hi": "महंगाई",
     "group": "indian-economy",
     "learning_stage": 9,
-    "modules": [
-      "मूल्य सूचकांक"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "08"
@@ -133,11 +107,7 @@
     "name_hi": "बजट और सरकारी वित्त",
     "group": "budget-tax-law",
     "learning_stage": 10,
-    "modules": [
-      "बजट दस्तावेज",
-      "आय व्यय और घाटा",
-      "सार्वजनिक अर्थशास्त्र"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "08"
@@ -149,10 +119,7 @@
     "name_hi": "टैक्स और GST",
     "group": "budget-tax-law",
     "learning_stage": 15,
-    "modules": [
-      "प्रत्यक्ष कर",
-      "अप्रत्यक्ष कर"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "10"
@@ -164,10 +131,7 @@
     "name_hi": "शेयर बाजार",
     "group": "investment-personal-finance",
     "learning_stage": 16,
-    "modules": [
-      "बुनियाद",
-      "प्रक्रिया"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "14"
@@ -179,10 +143,7 @@
     "name_hi": "म्यूचुअल फंड",
     "group": "investment-personal-finance",
     "learning_stage": 27,
-    "modules": [
-      "फंड संरचना",
-      "श्रेणियाँ और मापन"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "12",
@@ -195,10 +156,7 @@
     "name_hi": "बॉन्ड और वित्तीय बाजार",
     "group": "investment-personal-finance",
     "learning_stage": 11,
-    "modules": [
-      "बॉन्ड",
-      "बाजार औजार"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "05"
@@ -210,10 +168,7 @@
     "name_hi": "बीमा",
     "group": "investment-personal-finance",
     "learning_stage": 28,
-    "modules": [
-      "बुनियाद",
-      "उत्पाद एवं दावे"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "17"
@@ -225,10 +180,7 @@
     "name_hi": "पेंशन और सामाजिक सुरक्षा",
     "group": "investment-personal-finance",
     "learning_stage": 29,
-    "modules": [
-      "सेवानिवृत्ति",
-      "कर्मचारी और सुरक्षा"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "17"
@@ -240,9 +192,7 @@
     "name_hi": "व्यक्तिगत वित्त",
     "group": "investment-personal-finance",
     "learning_stage": 17,
-    "modules": [
-      "पैसे का प्रबंधन"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "06"
@@ -254,10 +204,7 @@
     "name_hi": "डिजिटल भुगतान और FinTech",
     "group": "banking-money-payments",
     "learning_stage": 18,
-    "modules": [
-      "भुगतान",
-      "फिनटेक"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "06"
@@ -269,9 +216,7 @@
     "name_hi": "विदेशी मुद्रा",
     "group": "global-economy",
     "learning_stage": 12,
-    "modules": [
-      "दरें"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "05",
@@ -284,10 +229,7 @@
     "name_hi": "अंतरराष्ट्रीय व्यापार",
     "group": "global-economy",
     "learning_stage": 19,
-    "modules": [
-      "सिद्धांत",
-      "उन्नत व्यापार सिद्धांत"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "02",
@@ -300,9 +242,7 @@
     "name_hi": "विश्व अर्थव्यवस्था",
     "group": "global-economy",
     "learning_stage": 30,
-    "modules": [
-      "वैश्विक अर्थव्यवस्था"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "08",
@@ -316,10 +256,7 @@
     "name_hi": "कृषि अर्थशास्त्र",
     "group": "sectors-development",
     "learning_stage": 20,
-    "modules": [
-      "कृषि संरचना",
-      "बाजार, ऋण, खाद्य"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "02",
@@ -332,10 +269,7 @@
     "name_hi": "उद्योग और MSME",
     "group": "sectors-development",
     "learning_stage": 21,
-    "modules": [
-      "उद्योग",
-      "MSME"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "02",
@@ -348,9 +282,7 @@
     "name_hi": "सेवा क्षेत्र",
     "group": "sectors-development",
     "learning_stage": 22,
-    "modules": [
-      "सेवाएँ"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "04"
@@ -362,11 +294,7 @@
     "name_hi": "रोजगार और जनसंख्या",
     "group": "indian-economy",
     "learning_stage": 13,
-    "modules": [
-      "जनसंख्या",
-      "श्रम",
-      "जनांकिकी के उन्नत विषय"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "08"
@@ -378,11 +306,7 @@
     "name_hi": "गरीबी और आर्थिक विकास",
     "group": "indian-economy",
     "learning_stage": 23,
-    "modules": [
-      "विकास",
-      "सिद्धांत",
-      "विकास सिद्धांत का विस्तार"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "08",
@@ -395,10 +319,7 @@
     "name_hi": "सरकारी आर्थिक योजनाएँ",
     "group": "sectors-development",
     "learning_stage": 24,
-    "modules": [
-      "वित्तीय सहायता",
-      "कृषि और उत्पादन"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "04"
@@ -410,9 +331,7 @@
     "name_hi": "उपभोक्ता अधिकार",
     "group": "consumer-cyber-safety",
     "learning_stage": 25,
-    "modules": [
-      "अधिकार"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "06"
@@ -424,9 +343,7 @@
     "name_hi": "साइबर एवं वित्तीय धोखाधड़ी",
     "group": "consumer-cyber-safety",
     "learning_stage": 31,
-    "modules": [
-      "रोकथाम"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "06",
@@ -439,10 +356,7 @@
     "name_hi": "पर्यावरण अर्थशास्त्र",
     "group": "sectors-development",
     "learning_stage": 32,
-    "modules": [
-      "पर्यावरण और संसाधन",
-      "पर्यावरण नीति के सिद्धांत"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "02",
@@ -455,9 +369,7 @@
     "name_hi": "व्यावहारिक अर्थशास्त्र",
     "group": "economics-foundations",
     "learning_stage": 33,
-    "modules": [
-      "व्यवहार"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "02",
@@ -470,10 +382,7 @@
     "name_hi": "आर्थिक इतिहास",
     "group": "sectors-development",
     "learning_stage": 34,
-    "modules": [
-      "विश्व",
-      "भारत"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "04",
@@ -486,11 +395,7 @@
     "name_hi": "अर्थमिति और सांख्यिकी",
     "group": "economics-foundations",
     "learning_stage": 5,
-    "modules": [
-      "डेटा",
-      "मॉडल",
-      "गणितीय अर्थशास्त्र"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01"
     ],
@@ -501,9 +406,7 @@
     "name_hi": "वित्तीय कानून एवं नियामक",
     "group": "budget-tax-law",
     "learning_stage": 26,
-    "modules": [
-      "कानून और दस्तावेज"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "06"
@@ -515,9 +418,7 @@
     "name_hi": "अंतरराष्ट्रीय आर्थिक संस्थाएँ",
     "group": "global-economy",
     "learning_stage": 35,
-    "modules": [
-      "संस्थाएँ"
-    ],
+    "modules": [],
     "prerequisite_cat_ids": [
       "01",
       "21"
