@@ -986,9 +986,33 @@ var SMX=(function(){
     fetch('/search.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){data=j;state=2;fire();}).catch(function(){state=3;fire();});
   }
   var SYN=[[["ओटीपी", "ओ टी पी"], ["otp"]], [["यूपीआई पिन", "यूपीआई पिन"], ["upi pin"]], [["यूपीआई", "यू पी आई"], ["upi"]], [["पिन"], ["pin"]], [["ईपीएफओ"], ["epfo"]], [["पीएफ", "ईपीएफ"], ["epf"]], [["केवाईसी"], ["kyc"]], [["सिबिल"], ["cibil"]], [["एफआईआर"], ["fir "]], [["आरबीआई"], ["rbi"]], [["एटीएम"], ["atm"]], [["पैन कार्ड", "पैन"], ["pan "]], [["सीवीवी"], ["cvv"]], [["एमडीआर"], ["mdr"]], [["रेपो"], ["repo rate"]], [["सिम"], ["sim "]], [["क्यूआर"], ["qr"]], [["डिजिटल अरेस्ट"], ["digital arrest"]], [["लोन"], ["loan"]], [["नॉमिनी", "नोमिनी"], ["nominee"]], [["paise kat", "paisa kat", "paise cut", "paisa cut", "paise chale", "paisa chala", "paise gaye", "paisa gaya", "पैसे कट", "पैसा कट", "पैसे चले", "पैसा चला", "पैसे गए", "पैसा गया", "money deducted"], ["पैसा कट"]], [["fraud ho", "froud", "thagi", "thugi", "dhokha", "धोखा", "फ्रॉड", "फ़्रॉड"], ["fraud", "ठगी"]], [["otp bata", "otp de diya", "pin bata", "pin de diya", "ओटीपी बता", "पिन बता"], ["otp", "upi pin"]], [["khata", "khaata"], ["खाता", "account"]], [["freeze", "फ्रीज", "फ़्रीज़", "खाता बंद", "account band", "khata band"], ["freeze"]], [["refund", "रिफंड", "रिफ़ंड", "paise wapas", "paisa wapas", "पैसे वापस", "पैसा वापस"], ["refund"]], [["shikayat", "complaint"], ["शिकायत"]], [["bima"], ["बीमा", "insurance"]]];
+  // Match these alternatives against the whole query to avoid expanding unrelated English searches.
+  var QUERY_ALIASES=[
+    [["जीएसटी", "जी एस टी", "gst ka matlab"], "gst"],
+    [["एमएसएफ", "एम एस एफ"], "msf"],
+    [["एफडी", "एफ डी", "fixd deposit"], "fixed deposit"],
+    [["जीडीपी", "जी डी पी"], "gdp"],
+    [["एनईएफटी", "एन ई एफ टी"], "neft"],
+    [["आरटीजीएस", "आर टी जी एस"], "rtgs"],
+    [["क्रेडिट कार्ड"], "credit card"],
+    [["डेबिट कार्ड"], "debit card"],
+    [["infaltion"], "inflation"],
+    [["pasport"], "passport"],
+    [["sum asured"], "sum assured"],
+    [["mutal fund"], "mutual fund"],
+    [["hom loan"], "home loan"],
+    [["incom tax"], "income tax"],
+    [["digitial arrest"], "digital arrest"],
+    [["kyc kya hai"], "kyc"]
+  ];
   function vars(v){
-    v=String(v||'').trim().toLowerCase().replace(/ +/g,' ');
+    v=String(v||'').trim().toLowerCase().replace(/\\s+/g,' ');
     var out=[v];
+    var simple=v.normalize('NFD').replace(/\u093c/g,'').normalize('NFC');
+    if(simple!==v)out.push(simple);
+    QUERY_ALIASES.forEach(function(s){
+      if(s[0].indexOf(simple)>-1&&out.indexOf(s[1])<0)out.unshift(s[1]);
+    });
     SYN.forEach(function(s){
       if(s[0].some(function(p){return v.indexOf(p)>-1;}))s[1].forEach(function(t){if(out.indexOf(t)<0)out.push(t);});
     });
