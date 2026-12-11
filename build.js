@@ -398,6 +398,11 @@ button{font:inherit;color:inherit}
 .home-posts,.economy-cards{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .home-posts a,.economy-card{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}
 .home-posts time,.economy-card span{display:block;color:var(--ink-2);font-size:.9rem}
+#site-menu a[href="/news/"],#all-news,#news-list a{min-height:44px}
+#all-news,#main[aria-labelledby="news-title"] .crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+#all-news{margin-block:8px}
+#news-list .economy-card > a{background:transparent;border:0;padding:10px 0}
+#news-list .economy-card > p{margin:6px 0}
 #listhead:empty{margin:0}
 .home-more{margin-top:10px}
 .home-more summary{cursor:pointer;color:var(--ink);font-weight:700;padding:8px 0}
@@ -834,7 +839,7 @@ ${home ? `<p class="home-motto">सही जानकारी। सरल ह
   <button type="submit">खोजें</button>
 </form>
 <nav id="site-menu" class="site-menu" aria-label="मुख्य मेनू">
-  <a href="/">होम</a><a href="/shabdkosh/">शब्दकोश</a><a href="/pariksha/">परीक्षा</a><a href="/#articles">लेख</a><a href="/how-to-check/">अभी क्या करें</a><a href="/faq/">सवाल-जवाब</a><a href="/about/">हमारे बारे में</a><a href="/#contact">संपर्क</a>
+  <a href="/">होम</a><a href="/shabdkosh/">शब्दकोश</a><a href="/pariksha/">परीक्षा</a><a href="/#articles">लेख</a><a href="/news/">ताज़ा खबर</a><a href="/how-to-check/">अभी क्या करें</a><a href="/faq/">सवाल-जवाब</a><a href="/about/">हमारे बारे में</a><a href="/#contact">संपर्क</a>
 </nav>
 ${TERM_LINKS.re && !home && canonical !== `${SITE.url}/shabdkosh/` ? `<a class="koshbar" href="/shabdkosh/"><span class="kb-ic" aria-hidden="true"><img src="/shabdkosh-emblem.webp" width="96" height="75" alt=""></span><span class="kb-t"><b>शब्दकोश <i>|</i> Shabdkosh</b><span>पैसे के ज़रूरी शब्दों का सीधा मतलब</span></span><span class="kb-go">खोलिए →</span></a>` : ""}
 ${!home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>परीक्षा के लिए<i>।</i>For Examination</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">खोलिए →</span></a>` : ""}
@@ -1198,6 +1203,7 @@ function renderIndex(posts, catalog, economyCards) {
 <main id="main">
   <section class="home-section" aria-labelledby="articles">
     <h2 id="articles" tabindex="-1">सत्यापित नवीनतम</h2>
+    <a id="all-news" href="/news/">सारी खबरें →</a>
     <div class="controls"><div class="cats" role="group" aria-label="लेखों की श्रेणियाँ">${chips}</div></div>
     <div id="sres"><div class="xres" id="xterms" hidden></div></div>
     <p id="listhead" role="status"></p>
@@ -1650,6 +1656,57 @@ function breadcrumbJSONLD(trail) {
     itemListElement: trail.map(({ name, url }, i) =>
       ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + url })),
   });
+}
+
+function renderNews(posts) {
+  const name = "ताज़ा खबर";
+  const desc = "यहाँ सिर्फ़ वे लेख हैं जिनके आधिकारिक स्रोत जाँचे गए हैं। नई खबरें जाँच के बाद ही जुड़ती हैं।";
+  const url = "/news/";
+  const canonical = SITE.url + url;
+  const trail = [{ name: SITE.name, url: "/" }, { name, url }];
+  const articles = posts.filter((post) => {
+    const source = post.sources?.[0];
+    return source?.label?.trim() && source.url?.trim() && post.verified?.trim();
+  }).sort((a, b) => b.date.localeCompare(a.date))
+    .map((post) => ({ post, source: post.sources[0], url: `/p/${encodeURIComponent(post.id)}/` }));
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    description: desc,
+    url: canonical,
+    inLanguage: "hi-IN",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListOrder: "https://schema.org/ItemListOrderDescending",
+      itemListElement: articles.map(({ url }, i) =>
+        ({ "@type": "ListItem", position: i + 1, url: SITE.url + url })),
+    },
+  };
+
+  return head({
+    title: `${name} — सत्यापित आर्थिक और बैंकिंग खबरें | ${SITE.name}`,
+    desc,
+    canonical,
+  }) + `
+<main id="main" aria-labelledby="news-title">
+  ${breadcrumbHTML(trail)}
+  <h1 id="news-title">${esc(name)}</h1>
+  <p class="standfirst">${esc(desc)}</p>
+  <ul id="news-list" class="home-posts home-section">
+    ${articles.map(({ post, source, url }) => `<li class="economy-card">
+      <a href="${esc(url)}"><strong>${esc(post.title)}</strong></a>
+      <time datetime="${esc(post.date)}">प्रकाशित: ${fmtDateLine(post.date)}</time>
+      <span>${esc(catName(post.cat))}</span>
+      <p>${esc(post.summary)}</p>
+      <span>स्रोत:</span>
+      <a href="${esc(source.url)}">${esc(source.label)}</a>
+      <time datetime="${esc(post.verified)}">✓ स्रोत से जाँचा · ${fmtDateEn(post.verified)}</time>
+    </li>`).join("\n    ")}
+  </ul>
+</main>
+${jsonLD(ld)}
+${breadcrumbJSONLD(trail)}` + foot();
 }
 
 function catalogLinks(items, showCount = false) {
@@ -2568,6 +2625,7 @@ function main() {
   fs.rmSync(path.join(__dirname, "dist"), { recursive: true, force: true });
 
   write("index.html", renderIndex(posts, catalog, economyCards));
+  write("news/index.html", renderNews(posts));
   write("404.html", render404());
   posts.forEach((p) => write(path.join("p", p.id, "index.html"), renderPost(p, posts)));
   fs.mkdirSync(path.join(__dirname, "dist", "post-og"), { recursive: true });
@@ -2610,6 +2668,7 @@ function main() {
   const urls = [
     ...catalog.hubs.filter((hub) => hub.count).map((hub) => ({ loc: SITE.url + hub.url })),
     { loc: `${SITE.url}/`, lastmod: latestDate([...posts, ...terms].map(itemDate)) },
+    { loc: `${SITE.url}/news/`, lastmod: latestDate(posts.map(itemDate)) },
     ...posts.map((p) => ({ loc: `${SITE.url}/p/${encodeURIComponent(p.id)}/`, lastmod: itemDate(p) })),
     { loc: `${SITE.url}/faq/` },
     ...(terms.length ? [{ loc: `${SITE.url}/shabdkosh/`, lastmod: latestDate(terms.map(itemDate)) }] : []),
