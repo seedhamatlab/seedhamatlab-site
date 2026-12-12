@@ -1658,16 +1658,20 @@ function breadcrumbJSONLD(trail) {
   });
 }
 
+function newsArticles(posts) {
+  return posts.filter((post) => {
+    const source = post.sources?.[0];
+    return source?.label?.trim() && source.url?.trim() && post.verified?.trim();
+  });
+}
+
 function renderNews(posts) {
   const name = "ताज़ा खबर";
   const desc = "यहाँ सिर्फ़ वे लेख हैं जिनके आधिकारिक स्रोत जाँचे गए हैं। नई खबरें जाँच के बाद ही जुड़ती हैं।";
   const url = "/news/";
   const canonical = SITE.url + url;
   const trail = [{ name: SITE.name, url: "/" }, { name, url }];
-  const articles = posts.filter((post) => {
-    const source = post.sources?.[0];
-    return source?.label?.trim() && source.url?.trim() && post.verified?.trim();
-  }).sort((a, b) => b.date.localeCompare(a.date))
+  const articles = newsArticles(posts).sort((a, b) => b.date.localeCompare(a.date))
     .map((post) => ({ post, source: post.sources[0], url: `/p/${encodeURIComponent(post.id)}/` }));
   const ld = {
     "@context": "https://schema.org",
@@ -1688,6 +1692,10 @@ function renderNews(posts) {
     title: `${name} — सत्यापित आर्थिक और बैंकिंग खबरें | ${SITE.name}`,
     desc,
     canonical,
+    pageCSS: `
+#news-list .news-source{color:var(--ink-2);font-size:.9rem}
+#news-list .news-source a{display:inline-block;min-height:44px;max-width:100%;vertical-align:middle;background:transparent;border:0;padding:10px 0;font-size:1rem;overflow-wrap:anywhere}
+`,
   }) + `
 <main id="main" aria-labelledby="news-title">
   ${breadcrumbHTML(trail)}
@@ -1699,8 +1707,7 @@ function renderNews(posts) {
       <time datetime="${esc(post.date)}">प्रकाशित: ${fmtDateLine(post.date)}</time>
       <span>${esc(catName(post.cat))}</span>
       <p>${esc(post.summary)}</p>
-      <span>स्रोत:</span>
-      <a href="${esc(source.url)}">${esc(source.label)}</a>
+      <p class="news-source">स्रोत: <a href="${esc(source.url)}">${esc(source.label)}</a></p>
       <time datetime="${esc(post.verified)}">✓ स्रोत से जाँचा · ${fmtDateEn(post.verified)}</time>
     </li>`).join("\n    ")}
   </ul>
@@ -2702,7 +2709,7 @@ function main() {
   const urls = [
     ...catalog.hubs.filter((hub) => hub.count).map((hub) => ({ loc: SITE.url + hub.url })),
     { loc: `${SITE.url}/`, lastmod: latestDate([...posts, ...terms].map(itemDate)) },
-    { loc: `${SITE.url}/news/`, lastmod: latestDate(posts.map(itemDate)) },
+    { loc: `${SITE.url}/news/`, lastmod: latestDate(newsArticles(posts).map(itemDate)) },
     ...posts.map((p) => ({ loc: `${SITE.url}/p/${encodeURIComponent(p.id)}/`, lastmod: itemDate(p) })),
     { loc: `${SITE.url}/faq/` },
     ...(terms.length ? [{ loc: `${SITE.url}/shabdkosh/`, lastmod: latestDate(terms.map(itemDate)) }] : []),
