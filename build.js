@@ -778,7 +778,7 @@ h1,h2,h3{break-after:avoid}
 
 /* ---------------------------------------------------------------- chrome */
 
-function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", published, modified, home = false, hero = "", ogImage = `${SITE.url}/og.png`, noindex = false }) {
+function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", published, modified, home = false, hero = "", pageCSS = "", ogImage = `${SITE.url}/og.png`, noindex = false }) {
   const t = esc(title);
   const d = esc(plain(desc));
   const brandedSeoTitle = seoTitle ? `${seoTitle} | ${SITE.name}` : "";
@@ -813,7 +813,7 @@ ${modified ? `<meta property="article:modified_time" content="${esc(modified)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>${CSS}</style>
+<style>${CSS}${pageCSS}</style>
 </head>
 <body>
 <a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
@@ -1745,6 +1745,28 @@ function renderCatalogHub(hub) {
 ${hub.count ? breadcrumbJSONLD(trail) : ""}` + foot();
 }
 
+const CORRECTION_CSS = `
+.correction-note{margin:14px 0;padding:12px 14px;border:1px solid #D5C396;border-radius:8px;background:#FFF8E7;color:#23211C;overflow-wrap:anywhere}
+.correction-note h2{margin:0;font-size:1.125rem;line-height:1.4}
+.correction-note p{margin:6px 0}
+.correction-note ul{margin:0;padding-inline-start:1.25em}
+.correction-note a{color:#174F82;text-decoration:underline}
+`;
+
+function correctionHTML({ date, text, sources }) {
+  const formattedDate = new Intl.DateTimeFormat("hi-IN", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  }).format(new Date(date));
+  return `
+  <aside class="correction-note" role="note" aria-labelledby="correction-note-title">
+    <h2 id="correction-note-title">सुधार-सूचना — ${esc(formattedDate)}</h2>
+    <p>${esc(text)}</p>
+    <ul>
+      ${sources.map(({ label, url }) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join("\n      ")}
+    </ul>
+  </aside>`;
+}
+
 function renderTerm(t, posts, category) {
   const url = `${SITE.url}/shabdkosh/${encodeURIComponent(t.id)}/`;
   const { body, srcs, toc, srcNo } = termParts(t);
@@ -1776,7 +1798,7 @@ function renderTerm(t, posts, category) {
   <div class="kindrow"><span class="kind">शब्द · ${esc(t.group)}</span><span class="verified">✓ स्रोत से जाँचा · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
   <h1 class="term${String(t.term).length > 10 ? " long" : ""}">${esc(t.term)}</h1>
   <p class="full">${esc(t.full)}</p>
-  <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">एक लाइन में</span><p>${esc(t.one)}</p></div>
+  <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">एक लाइन में</span><p>${esc(t.one)}</p></div>${t.correction ? correctionHTML(t.correction) : ""}
   ${answerSource(srcs[0])}
 </header>`;
 
@@ -1791,6 +1813,7 @@ function renderTerm(t, posts, category) {
     type: "article",
     published: t.created,
     hero,
+    pageCSS: t.correction ? CORRECTION_CSS : "",
   }) + `
 <main id="main">
   <article>
@@ -2607,7 +2630,18 @@ function main() {
     }
   }
   const seenIds = new Set();
-  terms.forEach((t) => { if (seenIds.has(t.id)) throw new Error(`Duplicate term id: ${t.id}`); seenIds.add(t.id); });
+  for (const t of terms) {
+    if (seenIds.has(t.id)) throw new Error(`Duplicate term id: ${t.id}`);
+    seenIds.add(t.id);
+    if (t.correction === undefined) continue;
+    const { date, text, sources } = t.correction ?? {};
+    if (!isCalendarDate(date) || typeof text !== "string" || !text.trim() ||
+        !Array.isArray(sources) || !sources.length || sources.some((source) =>
+          typeof source?.label !== "string" || !source.label.trim() ||
+          typeof source.url !== "string" || !/^https?:\/\//i.test(source.url) || !URL.canParse(source.url))) {
+      throw new Error(`Term ${t.id}: invalid correction notice`);
+    }
+  }
   const catalog = loadCatalog(terms);
   setTermLinks(terms);
   terms.forEach((t) => { TERM_TITLE[t.id] = t.term; });
