@@ -11,7 +11,7 @@ const SITE = {
   name: "सीधा मतलब",
   nameEn: "Seedha Matlab",
   tagline: "संदिग्ध message, बैंक में कटा पैसा, बीमा या EPFO का अटका हक़ — हर जवाब के नीचे सरकारी स्रोत का लिंक, ताकि आप ख़ुद जाँच सकें।",
-  eyebrow: "सूचना डेस्क · भारत",
+  eyebrow: "Info Desk · India",
   instagram: "", // Instagram handle abhi nahi hai — link yahan daalein tabhi footer me dikhega
   x: "https://x.com/seedhamatlab",
   youtube: "https://www.youtube.com/@seedhamatlab",
@@ -32,13 +32,13 @@ const INDEXNOW_KEY = "bc0204fc3dc4e9c9b74d6e7a6e3677a4";
 const LOGO = `${SITE.url}/icons/sm-512.png`;
 
 const CATS = {
-  scam: { name: "साइबर स्कैम", v: "--c-scam" },
-  bank: { name: "बैंकिंग / RBI", v: "--c-bank" },
-  consumer: { name: "उपभोक्ता अधिकार", v: "--c-consumer" },
-  insurance: { name: "बीमा / IRDAI", v: "--c-insurance" },
-  epfo: { name: "EPFO / सैलरी", v: "--c-epfo" },
+  scam: { name: "साइबर स्कैम", label: "Cyber Scam", v: "--c-scam" },
+  bank: { name: "बैंकिंग / RBI", label: "Banking / RBI", v: "--c-bank" },
+  consumer: { name: "उपभोक्ता अधिकार", label: "Consumer Rights", v: "--c-consumer" },
+  insurance: { name: "बीमा / IRDAI", label: "Insurance / IRDAI", v: "--c-insurance" },
+  epfo: { name: "EPFO / सैलरी", label: "EPFO / Salary", v: "--c-epfo" },
 };
-const SEV = { alert: "अलर्ट", right: "आपका अधिकार", info: "जानकारी" };
+const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
   "call-par-otp": { label: "CALL ALERT", icon: "☎", headline: "Call पर OTP माँगा?", points: ["OTP न बताएं", "Call काटें", "Official number पर पुष्टि"] },
@@ -97,12 +97,12 @@ const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"
 function fmtDateEn(iso) {
   const p = String(iso || "").split("-");
   if (p.length !== 3) return "";
-  return `${parseInt(p[2], 10)} ${MONTHS_EN[parseInt(p[1], 10) - 1] || ""} ${p[0]}`;
+  return `${p[2]} ${MONTHS_EN[parseInt(p[1], 10) - 1] || ""} ${p[0]}`;
 }
 function fmtDateStack(iso) {
   const p = String(iso || "").split("-");
   if (p.length !== 3) return "";
-  return `${p[2]} ${MONTHS[parseInt(p[1], 10) - 1] || ""}<br>${p[0]}`;
+  return `${p[2]} ${MONTHS_EN[parseInt(p[1], 10) - 1] || ""}<br>${p[0]}`;
 }
 
 // RBI ke "Scripts" panne chhoti screen (phone) par apne-aap RBI home par chale jaate hain;
@@ -222,6 +222,7 @@ const waShare = (title, url) =>
   `https://wa.me/?text=${encodeURIComponent(`${plain(title)}\n\n${url}`)}`;
 
 const catName = (c) => (CATS[c] ? CATS[c].name : c);
+const catLabel = (c) => CATS[c]?.label || c;
 const catColor = (c) => (CATS[c] ? `var(${CATS[c].v})` : "var(--ink-3)");
 
 /* ---------------------------------------------------------------- styles */
@@ -342,7 +343,7 @@ button{font:inherit;color:inherit}
 .pyq-o li{position:relative;margin:0 0 3px;counter-increment:o}
 .pyq-o li:before{content:"(" counter(o,lower-alpha) ")";position:absolute;left:-30px;font-style:italic;color:var(--ink-2)}
 .pyq-a{margin:0 0 10px;border-top:1px dashed var(--line);padding-top:10px}
-.pyq-a summary{cursor:pointer;font-weight:700;color:#1F4FA6;font-size:15px}
+.pyq-a summary{cursor:pointer;font-weight:700;color:#1F4FA6;font-size:15px;overflow-wrap:anywhere}
 .pyq-a[open] summary{margin-bottom:10px}
 .pyq-ans{margin:0 0 10px;padding:9px 12px;border-radius:8px;background:#E7F1EF;color:var(--ink);font-size:15px}
 .pyq-a p{font-size:15.5px;line-height:1.7}
@@ -483,7 +484,7 @@ button{font:inherit;color:inherit}
 .qa details{border-bottom:1px solid var(--line-soft);padding:13px 0}
 .qa summary{cursor:pointer;font-size:16px;font-weight:600;line-height:1.5;list-style:none}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary::before{content:"स ";font-family:var(--sans);font-size:11px;color:var(--ink-3);margin-right:7px}
+.qa summary::before{content:"Q ";font-family:var(--sans);font-size:11px;color:var(--ink-3);margin-right:7px}
 .qa details[open] summary{color:var(--stamp)}
 .qa .ans{padding-top:9px;font-size:15px;color:var(--ink-2);line-height:1.72}
 .verline{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:14px;padding-top:10px;border-top:1px solid var(--line-soft);line-height:1.7}
@@ -503,7 +504,7 @@ button{font:inherit;color:inherit}
 .search input{border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;width:100%;outline:none;padding:0}
 .cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.chip{min-height:44px;flex:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px 5px;font-size:13.5px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.chip{min-height:44px;min-width:44px;flex:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px 5px;font-size:13.5px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 .chip:hover{border-color:var(--ink-3)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 
@@ -771,7 +772,7 @@ main,main *{color:#000!important}
 .prose a,sup.ref a,.srclist a{text-decoration:none}
 .calc{border:1px dashed #777;border-radius:0;padding:8px 12px}
 .calc>*{display:none!important}
-.calc:before{content:"हिसाब लगाने का calculator सिर्फ़ site पर चलता है। नीचे लिखे पते पर यह पन्ना खोलिए।";font-size:10.5pt}
+.calc:before{content:"Calculator इस्तेमाल करने के लिए नीचे दिए पते पर यह page खोलिए।";font-size:10.5pt}
 .srclist a[href^="http"]:after{content:" (" attr(href) ")";font-family:var(--mono);font-size:8.5pt;font-weight:400;word-break:break-all}
 h1,h2,h3{break-after:avoid}
 .fact,.flow,.srclist li,.histlist li,.selfcheck,.prose blockquote,.one{break-inside:avoid}
@@ -819,7 +820,7 @@ ${modified ? `<meta property="article:modified_time" content="${esc(modified)}">
 <style>${CSS}${pageCSS}</style>
 </head>
 <body>
-<a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
+<a class="skip" href="#main">Skip to main content</a>
 <div class="topband">
 <div class="wrap${hero ? "" : " bandpad"}">
 <header>
@@ -834,18 +835,18 @@ ${modified ? `<meta property="article:modified_time" content="${esc(modified)}">
   <div class="header-actions"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span></button></div>
 </div>
 ${home ? `<p class="home-motto">सही जानकारी। सरल हिंदी। पक्का स्रोत।</p>
-<p class="home-intro">बैंकिंग, पैसा, कर और साइबर ठगी के शब्द और नियम।</p>` : ""}
+<p class="home-intro">Banking, पैसा, Tax और Cyber Fraud के शब्द और नियम।</p>` : ""}
 </header>
-<form class="site-search" role="search" aria-label="पूरी साइट में खोजें" action="/" method="get">
-  <label for="${home ? "q" : "site-q"}" class="skip">पूरी साइट में खोजें</label>
-  <input id="${home ? "q" : "site-q"}" name="q" type="search" placeholder="जैसे OTP, फ़र्ज़ी लिंक, CIBIL" autocomplete="off">
-  <button type="submit">खोजें</button>
+<form class="site-search" role="search" aria-label="Search the site" action="/" method="get">
+  <label for="${home ? "q" : "site-q"}" class="skip">Search the site</label>
+  <input id="${home ? "q" : "site-q"}" name="q" type="search" placeholder="e.g. OTP, fake link, CIBIL" autocomplete="off">
+  <button type="submit">Search</button>
 </form>
-<nav id="site-menu" class="site-menu" aria-label="मुख्य मेनू">
+<nav id="site-menu" class="site-menu" aria-label="Main menu">
   <a href="/">Home</a><a href="/shabdkosh/">Shabdkosh</a><a href="/pariksha/">Exams</a><a href="/#articles">Articles</a><a href="/news/">News</a><a href="/how-to-check/">Help Now</a><a href="/faq/">FAQ</a>
 </nav>
-${TERM_LINKS.re && !home && canonical !== `${SITE.url}/shabdkosh/` ? `<a class="koshbar" href="/shabdkosh/"><span class="kb-ic" aria-hidden="true"><img src="/shabdkosh-emblem.webp" width="96" height="75" alt=""></span><span class="kb-t"><b>शब्दकोश <i>|</i> Shabdkosh</b><span>पैसे के ज़रूरी शब्दों का सीधा मतलब</span></span><span class="kb-go">खोलिए →</span></a>` : ""}
-${!home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>परीक्षा के लिए<i>।</i>For Examination</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">खोलिए →</span></a>` : ""}
+${TERM_LINKS.re && !home && canonical !== `${SITE.url}/shabdkosh/` ? `<a class="koshbar" href="/shabdkosh/"><span class="kb-ic" aria-hidden="true"><img src="/shabdkosh-emblem.webp" width="96" height="75" alt=""></span><span class="kb-t"><b>शब्दकोश <i>|</i> Shabdkosh</b><span>पैसे के ज़रूरी शब्दों का सीधा मतलब</span></span><span class="kb-go">Open →</span></a>` : ""}
+${!home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>Exams</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">Open →</span></a>` : ""}
 ${hero}
 </div>
 </div>
@@ -870,11 +871,11 @@ function foot() {
 <footer id="contact">
   <div class="fgrid">
     <div>
-      <h4>यह डेस्क क्या है</h4>
+      <h4>What This Desk Is</h4>
       <p>नियम और चेतावनियाँ सीधी भाषा में — बिना डर बेचे, बिना वायरल किए। हर पोस्ट के नीचे सरकारी स्रोत का लिंक रहता है ताकि आप खुद जाँच सकें।</p>
     </div>
     <div class="footer-contacts">
-      <h4>कहाँ मिलेंगे</h4>
+      <h4>Find Us</h4>
       <div class="links">
         <a href="mailto:${esc(SITE.email)}"><span class="footer-label">Contact </span><span class="handle">${esc(SITE.email)}</span></a>
         <a href="${esc(SITE.url)}/"><span class="footer-label">Website </span><span class="handle">seedhamatlab.com</span></a>
@@ -888,34 +889,34 @@ function foot() {
       </div>
     </div>
     <div class="footer-about">
-      <h4>इस डेस्क के बारे में</h4>
+      <h4>About This Desk</h4>
       <div class="links">
-        <a href="/scam-safety/">संदिग्ध message और स्कैम</a>
-        <a href="/paise-ke-adhikar/">पैसे पर आपके अधिकार</a>
-        <a href="/faq/">सवाल-जवाब</a>
-        <a href="/pariksha/">परीक्षा के लिए</a>
-        ${TERM_LINKS.re ? `<a href="/shabdkosh/">पैसे का शब्दकोश</a>` : ""}
-        <a href="/about/">हमारे बारे में</a>
-        <a href="/source-policy/">स्रोत नीति</a>
-        <a href="/contact/">संपर्क</a>
-        <a href="/privacy/">निजता नीति</a>
-        <a href="/disclaimer/">ज़रूरी सूचना</a>
-        <a href="/feed.xml">RSS फ़ीड <span class="handle">बिना ऐप के जुड़िए</span></a>
+        <a href="/scam-safety/">Suspicious Messages &amp; Scams</a>
+        <a href="/paise-ke-adhikar/">Your Money Rights</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/pariksha/">Exams</a>
+        ${TERM_LINKS.re ? `<a href="/shabdkosh/">Money Shabdkosh</a>` : ""}
+        <a href="/about/">About Us</a>
+        <a href="/source-policy/">Source Policy</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/feed.xml">RSS Feed <span class="handle">· Follow without an app</span></a>
       </div>
     </div>
     <div class="footer-numbers">
-      <h4>ज़रूरी नंबर</h4>
+      <h4>Important Numbers</h4>
       <div class="links">
-        <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener"><span class="footer-label">साइबर फ्रॉड </span><span class="handle">1930</span></a>
+        <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener"><span class="footer-label">Cyber Fraud </span><span class="handle">1930</span></a>
         <span class="footer-mobile" aria-hidden="true">·</span>
-        <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener"><span class="footer-label">उपभोक्ता हेल्पलाइन </span><span class="handle">1915</span></a>
+        <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener"><span class="footer-label">Consumer Helpline </span><span class="handle">1915</span></a>
         <span class="footer-mobile" aria-hidden="true">·</span>
-        <a href="${HELP_URLS.bank}" target="_blank" rel="noopener" aria-label="RBI शिकायत CMS पोर्टल"><span class="footer-hotline">RBI शिकायत <span class="handle">CMS पोर्टल</span></span><span class="handle footer-mobile">RBI CMS</span></a>
+        <a href="${HELP_URLS.bank}" target="_blank" rel="noopener" aria-label="RBI Complaint CMS Portal"><span class="footer-hotline">RBI Complaint <span class="handle">CMS Portal</span></span><span class="handle footer-mobile">RBI Complaint CMS Portal</span></a>
       </div>
     </div>
   </div>
   <p class="fine">यह सामान्य जानकारी है, कानूनी या वित्तीय सलाह नहीं। अपने मामले में आधिकारिक स्रोत या पेशेवर से पुष्टि करें।</p>
-  <div class="copyright"><img src="/icons/sm-192.png" alt="Seedha Matlab logo" width="27" height="27"><span>© ${new Date().getFullYear()} Seedha Matlab · स्वतंत्र जन-जागरूकता सामग्री</span></div>
+  <div class="copyright"><img src="/icons/sm-192.png" alt="Seedha Matlab logo" width="27" height="27"><span>© ${new Date().getFullYear()} Seedha Matlab · Independent public-awareness content</span></div>
 </footer>
 </div>
 </div>
@@ -950,7 +951,7 @@ function infoVisual(p, feature = false) {
   return `<div class="visual${feature ? " visual-feature" : ""}" data-cat="${esc(p.cat)}" data-sev="${esc(p.severity || "info")}" role="img" aria-label="${esc(`${c.headline}: ${c.points.join(', ')}`)}">
     <div class="v-top"><span>${esc(c.label)}</span><span class="v-icon" aria-hidden="true">${esc(c.icon)}</span></div>
     <div><strong>${esc(c.headline)}</strong><ul>${c.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul></div>
-    <small>Seedha Matlab · ${esc((p.sources || [])[0]?.label.split(" — ")[0] || "Official source")} · checked ${esc(p.verified || p.date)}</small>
+    <small>Seedha Matlab · ${esc((p.sources || [])[0]?.label.split(" — ")[0] || "Official source")} · checked ${fmtDateEn(p.verified || p.date)}</small>
   </div>`;
 }
 
@@ -961,7 +962,7 @@ function entryHTML(p) {
     return `<a class="entry pinned" href="${href}" data-cat="${esc(p.cat)}" data-text="${hay}">
   ${infoVisual(p)}
   <div>
-    <span class="alertlabel">ताज़ा ${esc(SEV[p.severity] || "जानकारी")} · ${fmtDateLine(p.date)}</span>
+    <span class="alertlabel">Latest ${esc(SEV[p.severity] || SEV.info)} · ${fmtDateEn(p.date)}</span>
     <h2>${esc(p.title)}</h2>
     <p>${esc(p.summary)}</p>
   </div>
@@ -971,7 +972,7 @@ function entryHTML(p) {
   ${infoVisual(p)}
   <div class="meta"><i class="cdot" style="background:${catColor(p.cat)}"></i>${fmtDateStack(p.date)}</div>
   <div>
-    <div class="catname" style="color:${catColor(p.cat)}">${esc(catName(p.cat))}</div>
+    <div class="catname" style="color:${catColor(p.cat)}">${esc(catLabel(p.cat))}</div>
     <h2>${esc(p.title)}</h2>
     <p>${esc(p.summary)}</p>
   </div>
@@ -1077,21 +1078,47 @@ function searchIndex(posts, terms, catalog) {
   const md = (s) => plain(String(s || "").replace(/\[\^\d+\]/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*#>`]/g, " "));
   const idx = [];
   terms.forEach((t) => idx.push({
-    k: "t", u: `/shabdkosh/${encodeURIComponent(t.id)}/`, t: t.term, s: t.one, g: `शब्द · ${t.group}`,
+    k: "t", u: `/shabdkosh/${encodeURIComponent(t.id)}/`, t: t.term, s: t.one, g: `Term · ${t.group}`,
     n: [t.term].concat(t.aliases || []).map((n) => String(n).toLowerCase()), x: termHay(t),
   }));
   posts.forEach((p) => idx.push({
-    k: "p", u: `/p/${encodeURIComponent(p.id)}/`, t: p.title, s: p.summary, g: `लेख · ${catName(p.cat)}`, x: postHay(p),
+    k: "p", u: `/p/${encodeURIComponent(p.id)}/`, t: p.title, s: p.summary, g: `Article · ${catLabel(p.cat)}`, x: postHay(p),
   }));
-  const page = (slug, title, desc, text) => idx.push({
-    k: "s", u: `/${slug}/`, t: title, s: desc, g: "पन्ना", x: searchHay([title, desc, md(text)]),
+  // Restore earlier labels in context so searches can span a label and its surrounding text.
+  const legacyLabels = {
+    "Source Policy": "स्रोत नीति",
+    "Privacy Policy": "निजता नीति",
+    "About Us": "हमारे बारे में",
+    Contact: "संपर्क",
+    FAQ: "सवाल-जवाब",
+    "By Exam": "परीक्षा के हिसाब से",
+    "All Terms by Topic": "विषय के हिसाब से सारे शब्द",
+    "Syllabus Match": "Syllabus से मेल",
+    "Keep in Mind": "ध्यान रखें",
+    "Source Verified": "स्रोत से जाँचा",
+  };
+  const labelPattern = new RegExp(`\\b(?:${Object.keys(legacyLabels).join("|")})\\b`, "g");
+  const page = (slug, title, desc, text, keywords = []) => idx.push({
+    k: "s", u: `/${slug}/`, t: title, s: desc, g: "Page", x: searchHay([title, desc, md(text), ...keywords]),
   });
-  PAGES.forEach((pg) => page(pg.slug, pg.title, pg.desc, [pg.body, pg.body2 || ""].join(" ")));
-  HUBS.forEach((h) => page(h.slug, h.title, h.desc, h.lead));
+  PAGES.forEach((pg) => {
+    const body = [pg.body, pg.body2 || ""].join(" ");
+    const keywords = [pg.label];
+    let legacyBody = body;
+    if (pg.slug === "how-to-check") {
+      legacyBody = legacyBody.replaceAll("[FAQ](/faq/)", "[अक्सर पूछे सवाल](/faq/)")
+        .replaceAll("[Source Policy](/source-policy/)", "[हमारी source policy](/source-policy/)");
+      keywords.push("स्रोत नीति", "Help Now");
+    }
+    legacyBody = legacyBody.replace(labelPattern, (label) => legacyLabels[label]);
+    if (legacyBody !== body) keywords.push(pg.title, pg.desc, md(legacyBody));
+    page(pg.slug, pg.title, pg.desc, body, keywords);
+  });
+  HUBS.forEach((h) => page(h.slug, h.title, h.desc, h.lead, [h.label]));
   for (const hub of catalog.hubs) {
     if (hub.count) page(hub.url.slice(1, -1), hub.name, hub.intro, "");
   }
-  page("faq", "सवाल-जवाब", "जो सवाल सबसे ज़्यादा आते हैं, उनके सीधे जवाब।", FAQ.map((f) => `${f.q} ${f.a}`).join(" "));
+  page("faq", "सवाल-जवाब", "जो सवाल सबसे ज़्यादा आते हैं, उनके सीधे जवाब।", FAQ.map((f) => `${f.q} ${f.a}`).join(" "), ["FAQ"]);
   return idx;
 }
 
@@ -1109,8 +1136,8 @@ const LIST_JS = `
              (!term||vs.some(function(w){return tx.indexOf(w)!==-1;}));
       el.hidden=!ok; if(ok) shown++;
     });
-    var tn=SMX.fill(xt,term,'t','शब्दकोश में',6,'/shabdkosh/?q=','शब्दकोश के सारे # नतीजे देखिए →');
-    var sn=SMX.fill(xs,term,'s','और पन्ने',20);
+    var tn=SMX.fill(xt,term,'t','In Shabdkosh',6,'/shabdkosh/?q=','See all # results in Shabdkosh →');
+    var sn=SMX.fill(xs,term,'s','More Pages',20);
     var wait=term.length>1&&SMX.pending();
     empty.hidden=shown>0||tn+sn>0||wait;
     var filtering=!!term||cat!=='all';
@@ -1118,7 +1145,7 @@ const LIST_JS = `
       more.hidden=!more.querySelector('.home-post:not([hidden])');
       if(filtering&&!more.hidden)more.open=true;
     }
-    head.textContent=filtering?'लेखों में — '+shown:'';
+    head.textContent=filtering?'In Articles — '+shown:'';
   }
   q.addEventListener('input',function(){if(SMX.pending())SMX.load(apply);apply();});
   q.addEventListener('focus',function(){SMX.load(apply);});
@@ -1147,7 +1174,7 @@ const LIST_JS = `
 function homePostList(posts) {
   return `<ul class="home-posts">${posts.map((post) => `
     <li class="home-post" data-cat="${esc(post.cat)}" data-text="${esc(postHay(post))}">
-      <a href="/p/${encodeURIComponent(post.id)}/"><strong>${esc(post.title)}</strong><time datetime="${esc(post.date)}">${fmtDateLine(post.date)}</time></a>
+      <a href="/p/${encodeURIComponent(post.id)}/"><strong>${esc(post.title)}</strong><time datetime="${esc(post.date)}">${fmtDateEn(post.date)}</time></a>
     </li>`).join("")}</ul>`;
 }
 
@@ -1156,8 +1183,8 @@ function renderIndex(posts, catalog, economyCards) {
   const previewCount = 5;
   const remaining = latest.slice(previewCount);
   const chips =
-    `<button class="chip" data-cat="all" aria-pressed="true">सब</button>` +
-    Object.keys(CATS).map((k) => `<button class="chip" data-cat="${k}" aria-pressed="false">${esc(CATS[k].name)}</button>`).join("");
+    `<button class="chip" data-cat="all" aria-pressed="true">All</button>` +
+    Object.keys(CATS).map((k) => `<button class="chip" data-cat="${k}" aria-pressed="false">${esc(CATS[k].label)}</button>`).join("");
 
   const ld = {
     "@context": "https://schema.org",
@@ -1180,20 +1207,20 @@ function renderIndex(posts, catalog, economyCards) {
 
   const hero = `
   <div class="home-help">
-    <strong>तुरंत मदद</strong>
-    <span>साइबर ठगी — <a href="tel:1930">1930</a> / <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener">cybercrime.gov.in</a></span>
-    <span>बैंक से हल न हो तो RBI शिकायत — <a href="${HELP_URLS.bank}" target="_blank" rel="noopener">cms.rbi.org.in</a></span>
-    <span>उपभोक्ता — <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener">consumerhelpline.gov.in</a></span>
+    <strong>Emergency Help</strong>
+    <span>Cyber Fraud — <a href="tel:1930">1930</a> / <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener">cybercrime.gov.in</a></span>
+    <span>Bank not resolving? RBI Complaint — <a href="${HELP_URLS.bank}" target="_blank" rel="noopener">cms.rbi.org.in</a></span>
+    <span>Consumer Helpline — <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener">consumerhelpline.gov.in</a></span>
   </div>
   <div class="home-discovery">
     <div class="popular">
-      <span class="plabel">अक्सर पूछा जाता है:</span>
-      <a href="/?q=${encodeURIComponent("CIBIL")}#sres" data-q="CIBIL">CIBIL रिपोर्ट</a>
+      <span class="plabel">Popular:</span>
+      <a href="/?q=${encodeURIComponent("CIBIL")}#sres" data-q="CIBIL">CIBIL Report</a>
       <a href="/?q=${encodeURIComponent("OTP")}#sres" data-q="OTP">OTP</a>
-      <a href="/?q=${encodeURIComponent("डिजिटल अरेस्ट")}#sres" data-q="डिजिटल अरेस्ट">डिजिटल अरेस्ट</a>
+      <a href="/?q=${encodeURIComponent("डिजिटल अरेस्ट")}#sres" data-q="डिजिटल अरेस्ट">Digital Arrest</a>
       <a href="/?q=${encodeURIComponent("EPFO")}#sres" data-q="EPFO">EPFO</a>
     </div>${MW ? `
-    <div class="mw mw-hero" data-mw="/" data-mw-audio="${MW.audio ? "/mw-welcome.mp3" : ""}" data-mw-cues="${MW.cues || ""}"><div class="mw-stage"><img src="/sm-mascot.webp" width="240" height="257" alt="सीधा मतलब का घड़ी वाला शुभंकर"></div><div class="mw-side"><div class="mw-ctl"><button type="button" class="mw-play">🔊 स्वागत सुनें</button><button type="button" class="mw-stop" hidden>⏹ रोकें</button></div><p class="mw-line" lang="hi"><span>नमस्ते!</span> <span>सीधा मतलब पर आपका स्वागत है।</span> <span>पहले जाँचिए,</span> <span>फिर सही कदम उठाइए।</span></p><p class="mw-note" role="status" hidden></p></div></div>` : ""}
+    <div class="mw mw-hero" data-mw="/" data-mw-audio="${MW.audio ? "/mw-welcome.mp3" : ""}" data-mw-cues="${MW.cues || ""}"><div class="mw-stage"><img src="/sm-mascot.webp" width="240" height="257" alt="Seedha Matlab clock mascot"></div><div class="mw-side"><div class="mw-ctl"><button type="button" class="mw-play">🔊 Listen</button><button type="button" class="mw-stop" hidden>⏹ Stop</button></div><p class="mw-line" lang="hi"><span>नमस्ते!</span> <span>सीधा मतलब पर आपका स्वागत है।</span> <span>पहले जाँचिए,</span> <span>फिर सही कदम उठाइए।</span></p><p class="mw-note" role="status" hidden></p></div></div>` : ""}
   </div>`;
 
   return head({
@@ -1205,40 +1232,40 @@ function renderIndex(posts, catalog, economyCards) {
   }) + `
 <main id="main">
   <section class="home-section" aria-labelledby="articles">
-    <h2 id="articles" tabindex="-1">सत्यापित नवीनतम</h2>
-    <a id="all-news" href="/news/">सारी खबरें →</a>
-    <div class="controls"><div class="cats" role="group" aria-label="लेखों की श्रेणियाँ">${chips}</div></div>
+    <h2 id="articles" tabindex="-1">Latest Verified</h2>
+    <a id="all-news" href="/news/">All News →</a>
+    <div class="controls"><div class="cats" role="group" aria-label="Article Categories">${chips}</div></div>
     <div id="sres"><div class="xres" id="xterms" hidden></div></div>
     <p id="listhead" role="status"></p>
     ${homePostList(latest.slice(0, previewCount))}
     ${remaining.length ? `<details class="home-more" id="home-more">
-      <summary>बाकी लेख देखें</summary>
+      <summary>All Articles</summary>
       ${homePostList(remaining)}
     </details>` : ""}
     <div class="xres" id="xpages" hidden></div>
-    <p class="empty" id="empty" hidden>कोई नतीजा नहीं मिला। दूसरी वर्तनी या श्रेणी आज़माएँ।</p>
+    <p class="empty" id="empty" hidden>No results. Try another spelling or category.</p>
   </section>
   ${economyCards.length ? `<section class="home-section" aria-labelledby="economy-title">
-    <h2 id="economy-title">अर्थव्यवस्था एक नज़र में</h2>
+    <h2 id="economy-title">Economy at a Glance</h2>
     <ul class="economy-cards">${economyCards.map(({ label, value }) => `<li class="economy-card"><strong>${esc(label)}</strong><span>${esc(value)}</span></li>`).join("")}</ul>
   </section>` : ""}
   ${koshBox()}
   <section class="home-section" aria-labelledby="home-groups">
-    <h2 id="home-groups">विषय समूह</h2>
+    <h2 id="home-groups">Topic Groups</h2>
     ${catalogLinks(catalog.groups.filter(({ count }) => count > 0), true)}
   </section>
   <section class="home-section" aria-labelledby="home-help-title">
-    <h2 id="home-help-title">उपयोगी मार्गदर्शक और सुरक्षा</h2>
-    <nav class="quickpaths" aria-label="मार्गदर्शक">
-      <a href="/how-to-check/"><strong>संदिग्ध संदेश मिला?</strong><span>लिंक, कॉल या ऑफ़र जाँचने का तरीका</span></a>
-      <a href="/p/online-fraud-kya-kare/"><strong>पैसा कट गया?</strong><span>बैंक और साइबर ठगी की शिकायत कैसे करें</span></a>
-      <a href="/scam-safety/"><strong>साइबर ठगी से सुरक्षा</strong><span>आम स्कैम पहचानें और सुरक्षित कदम जानें</span></a>
+    <h2 id="home-help-title">Guides &amp; Safety</h2>
+    <nav class="quickpaths" aria-label="Guides &amp; Safety">
+      <a href="/how-to-check/"><strong>Got a Suspicious Message?</strong><span>Link, Call या Offer जाँचने का तरीका</span></a>
+      <a href="/p/online-fraud-kya-kare/"><strong>Money Deducted?</strong><span>Bank और Cyber Fraud की शिकायत कैसे करें</span></a>
+      <a href="/scam-safety/"><strong>Cyber Fraud Safety</strong><span>आम Scam पहचानें और सुरक्षित कदम जानें</span></a>
     </nav>
-    <a class="asklink" href="/faq/">अक्सर पूछे जाने वाले सवाल</a>
+    <a class="asklink" href="/faq/">FAQ</a>
   </section>
   <section class="home-section" aria-labelledby="home-exams">
-    <h2 id="home-exams">परीक्षा</h2>
-    <p><a href="/pariksha/">UPSC, SSC, राज्य PSC और बैंकिंग परीक्षाओं की तैयारी</a></p>
+    <h2 id="home-exams">Exams</h2>
+    <p><a href="/pariksha/">UPSC, SSC, State PSC and Banking Exam Prep</a></p>
   </section>
 </main>
 ${jsonLD(ld)}
@@ -1264,9 +1291,9 @@ const CALCS = {
     rate: 0.004,     // 0.4%
     capFrom: 75000,  // is rakam se upar tay seema
     cap: 300,
-    payLabel: "आप देंगे",
-    feeLabel: "दुकानदार का MDR",
-    notes: { free: "₹2,000 तक MDR शून्य", rate: "0.4% की दर से", cap: "अधिकतम सीमा ₹300 लागू" },
+    payLabel: "You Pay",
+    feeLabel: "Merchant MDR",
+    notes: { free: "No MDR up to ₹2,000", rate: "0.4% rate", cap: "₹300 cap applies" },
     fine: "यह आम दुकान (P2M) का हिसाब है। छोटे दुकानदार (P2PM) पर MDR शून्य है, और रेलवे, बीमा, petrol pump जैसी श्रेणियों में दर अलग है। नतीजा पैसे तक (दशमलव के दो अंक तक) round करके दिखाया गया है।",
   },
 };
@@ -1288,12 +1315,12 @@ function koshBox() {
   if (!TERM_LINKS.re) return "";
   const picks = KOSH_PICKS.map((id) => Object.values(TERM_LINKS.map).find((m) => m.id === id))
     .filter(Boolean).map((m) => `<a href="${m.href}">${esc(m.name)}</a>`).join("");
-  return `<section class="koshbox" aria-label="शब्दकोश">
+  return `<section class="koshbox" aria-label="Shabdkosh">
     <h2><a href="/shabdkosh/"><img src="/shabdkosh-logo.webp" width="720" height="480" alt="सीधा मतलब शब्दकोश | Seedha Matlab Dictionary"></a></h2>
     <p>बैंक, UPI, क़र्ज़, साइबर ठगी और क़ानून के <b>${TERM_COUNT} ज़रूरी शब्द</b>, सीधी भाषा में। हर शब्द के नीचे उसका सरकारी या आधिकारिक स्रोत।</p>
     <div class="kx-ask"><img src="/sm-mascot.webp" width="240" height="257" alt="" loading="lazy"><span class="kx-bub">कोई शब्द समझ नहीं आया? यहाँ उसका सीधा मतलब मिलेगा।</span></div>
     ${picks ? `<div class="kx-picks">${picks}</div>` : ""}
-    <a class="kx-go" href="/shabdkosh/">पूरा शब्दकोश खोलिए →</a>
+    <a class="kx-go" href="/shabdkosh/">Open Full Shabdkosh →</a>
   </section>`;
 }
 let MW = null; // bolta hua mascot (data/mascot-welcome.json); file na ho to purana mascot
@@ -1350,7 +1377,7 @@ function blockHTML(p, spec, il, faq) {
     const r = calcFee(c, c.start);
     return `<div class="calc" data-calc='${esc(JSON.stringify({ free: c.free, rate: c.rate, capFrom: c.capFrom, cap: c.cap, notes: c.notes }))}'>
       <span class="l">${esc(c.label)}</span>
-      <label class="in"><span aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" maxlength="15" value="${c.start.toLocaleString("en-IN")}" aria-label="बिल की रक़म रुपये में"><span class="hint">बिल की रक़म डालिए</span></label>
+      <label class="in"><span aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" maxlength="15" value="${c.start.toLocaleString("en-IN")}" aria-label="Enter the bill amount in rupees"><span class="hint">Enter the bill amount in rupees</span></label>
       <div class="out" aria-live="polite">
         <div class="o"><small>${esc(c.payLabel)}</small><b data-o="pay">${inr(c.start)}</b></div>
         <div class="o y"><small>${esc(c.feeLabel)}</small><b data-o="fee">${inr(r.fee)}</b></div>
@@ -1362,7 +1389,7 @@ function blockHTML(p, spec, il, faq) {
 
   if (name === "myths") {
     return need(p.myths, "myths").map((m) =>
-      `<div class="mf"><div class="m"><b class="l">✕ ग़लतफ़हमी</b>${inline(m.m)}</div><div class="f"><b class="l">✓ सच</b>${il(m.f)}</div></div>`).join("");
+      `<div class="mf"><div class="m"><b class="l">✕ Myth</b>${inline(m.m)}</div><div class="f"><b class="l">✓ Fact</b>${il(m.f)}</div></div>`).join("");
   }
 
   if (name === "faq") {
@@ -1378,7 +1405,7 @@ function blockHTML(p, spec, il, faq) {
     // Jis jude shabd ka panna ban chuka hai, wo apne aap link ban jata hai; baaki par "जल्द".
     return `<div class="chips">${need(p.related, "related").map((r) => {
       const href = r.href || (termLink(r.t) || {}).href;
-      return href ? `<a href="${esc(href)}">${esc(r.t)}</a>` : `<span class="soon">${esc(r.t)} · जल्द</span>`;
+      return href ? `<a href="${esc(href)}">${esc(r.t)}</a>` : `<span class="soon">${esc(r.t)} · Coming Soon</span>`;
     }).join("")}</div>`;
   }
 
@@ -1430,14 +1457,14 @@ function sourceLink(source, label = source.label) {
 
 function answerSource(source) {
   if (!source?.label) return "";
-  return `<p class="answer-source">स्रोत: ${sourceLink(source, source.label.split(" — ")[0])}</p>`;
+  return `<p class="answer-source">Sources: ${sourceLink(source, source.label.split(" — ")[0])}</p>`;
 }
 
 function sourcesHTML(srcs) {
   return `<ol class="srclist">${srcs.map((s, i) => {
-    const dates = [s.issued ? `जारी: ${fmtDateLine(s.issued)}` : "", s.effective ? `लागू: ${fmtDateLine(s.effective)}` : ""].filter(Boolean).join(" · ");
+    const dates = [s.issued ? `Issued: ${fmtDateEn(s.issued)}` : "", s.effective ? `Effective: ${fmtDateEn(s.effective)}` : ""].filter(Boolean).join(" · ");
     const used = (s.used || []).map((u) => `<li><b>${esc(u.ref)}</b><span>${esc(u.c)}</span></li>`).join("");
-    return `<li id="src-${i + 1}">${sourceLink(s)}${dates ? `<span class="srcmeta">${dates}</span>` : ""}${used ? `<span class="srcusedh">किस बात के लिए, दस्तावेज़ का कौन-सा हिस्सा</span><ul class="srcused">${used}</ul>` : ""}</li>`;
+    return `<li id="src-${i + 1}">${sourceLink(s)}${dates ? `<span class="srcmeta">${dates}</span>` : ""}${used ? `<span class="srcusedh">Claims and Document References</span><ul class="srcused">${used}</ul>` : ""}</li>`;
   }).join("")}</ol>`;
 }
 
@@ -1448,17 +1475,17 @@ function historyHTML(no, rows) {
     .sort((a, b) => String(b.r.d).localeCompare(String(a.r.d)) || b.i - a.i)
     .map((x) => x.r);
   if (!items.length) return "";
-  return `<h2 id="hist"><i aria-hidden="true">${no}</i><span>सुधार का इतिहास</span></h2>
+  return `<h2 id="hist"><i aria-hidden="true">${no}</i><span>Update History</span></h2>
     <ul class="histlist">${items.map((r) => `<li><time datetime="${esc(r.d)}">${fmtDateLine(r.d)}</time><span>${inline(r.t)}</span></li>`).join("")}</ul>`;
 }
 
-const SELFCHECK = (what) => `<aside class="selfcheck"><b>एक बार ख़ुद भी जाँच लीजिए</b>यह ${what} ऊपर दिए स्रोतों से जाँचकर लिखा गया है। फिर भी कोई फ़ैसला लेने से पहले स्रोत खोलकर एक बार ख़ुद देख लीजिए। नियम बदलते रहते हैं, और चूक हमसे भी हो सकती है।</aside>`;
-const PDF_BTN = `<button class="btn pdf-btn" type="button">PDF / Print करें</button>`;
+const SELFCHECK = (what) => `<aside class="selfcheck"><b>Double-check Yourself</b>यह ${what} ऊपर दिए स्रोतों से जाँचकर लिखा गया है। फिर भी कोई फ़ैसला लेने से पहले स्रोत खोलकर एक बार ख़ुद देख लीजिए। नियम बदलते रहते हैं, और चूक हमसे भी हो सकती है।</aside>`;
+const PDF_BTN = `<button class="btn pdf-btn" type="button">PDF / Print</button>`;
 const PDF_STATUS = `<span class="pdf-status" role="status" aria-live="polite"></span>`;
-const PDF_JS = `(function(){var ps=document.querySelectorAll('.pdf-btn'),ts=document.querySelectorAll('.pdf-status');[].forEach.call(ps,function(p){p.addEventListener('click',function(){[].forEach.call(ts,function(t){t.textContent="खुलने वाली खिड़की में 'Save as PDF' चुनेंगे, तो PDF बन जाएगा। खिड़की न खुले, तो यह पन्ना Chrome या Safari में खोलकर दोबारा दबाइए।";});setTimeout(function(){window.print();},60);});});})();`;
-const printUrl = (url, checked) => `<p class="printurl">यह पन्ना: ${esc(url)} · आख़िरी जाँच: ${fmtDateLine(checked)}<br>छपी हुई प्रति पुरानी हो सकती है। ताज़ा पन्ना site पर देख लीजिए।</p>`;
+const PDF_JS = `(function(){var ps=document.querySelectorAll('.pdf-btn'),ts=document.querySelectorAll('.pdf-status');[].forEach.call(ps,function(p){p.addEventListener('click',function(){[].forEach.call(ts,function(t){t.textContent="Print dialog में 'Save as PDF' चुनिए। अगर dialog न खुले, तो यह page Chrome या Safari में खोलकर फिर कोशिश कीजिए।";});setTimeout(function(){window.print();},60);});});})();`;
+const printUrl = (url, checked) => `<p class="printurl">Page: ${esc(url)} · Last Verified: ${fmtDateEn(checked)}<br>छपी हुई copy पुरानी हो सकती है। Latest version site पर देख लीजिए।</p>`;
 
-const CALC_JS = `(function(){var boxes=document.querySelectorAll('.calc[data-calc]');[].forEach.call(boxes,function(box){var c=JSON.parse(box.getAttribute('data-calc')),inp=box.querySelector('input'),pay=box.querySelector('[data-o=pay]'),fee=box.querySelector('[data-o=fee]'),note=box.querySelector('[data-o=note]');function f(n){var r=Math.round(n*100)/100,w=r===Math.floor(r);return '₹'+r.toLocaleString('en-IN',{minimumFractionDigits:w?0:2,maximumFractionDigits:2});}function show(p,m,t,bad){pay.textContent=p;fee.textContent=m;note.textContent=t;if(bad){box.classList.add('bad');}else{box.classList.remove('bad');}}function run(){var raw=inp.value,v=raw.replace(/[ ,]/g,'').replace(/[०-९]/g,function(d){return String(d.charCodeAt(0)-2406);});if(!v){show('—','—','रक़म डालिए');return;}if(!/^[0-9]{1,9}([.][0-9]{0,2})?$/.test(v)){show('—','—',v.indexOf('-')>=0?'रक़म शून्य से कम नहीं हो सकती।':/^[0-9]{10,}([.][0-9]*)?$/.test(v)?'रक़म बहुत बड़ी है; ज़्यादा से ज़्यादा 99,99,99,999.99 तक डालिए।':'सिर्फ़ रक़म डालिए, जैसे 2000 या 2000.50 (दशमलव के बाद ज़्यादा से ज़्यादा दो अंक)।',1);return;}var parts=v.split('.'),fmt=Number(parts[0]).toLocaleString('en-IN')+(parts.length>1?'.'+parts[1]:'');if(fmt!==raw){inp.value=fmt;}var a=Number(v),paise=Math.round(a*100),m,t;if(a<=c.free){m=0;t=c.notes.free;}else if(a>=c.capFrom){m=c.cap;t=c.notes.cap;}else{m=Math.round(Number((paise*c.rate).toFixed(6)))/100;t=c.notes.rate;}show(f(paise/100),f(m),t);}inp.addEventListener('input',run);});})();`;
+const CALC_JS = `(function(){var boxes=document.querySelectorAll('.calc[data-calc]');[].forEach.call(boxes,function(box){var c=JSON.parse(box.getAttribute('data-calc')),inp=box.querySelector('input'),pay=box.querySelector('[data-o=pay]'),fee=box.querySelector('[data-o=fee]'),note=box.querySelector('[data-o=note]');function f(n){var r=Math.round(n*100)/100,w=r===Math.floor(r);return '₹'+r.toLocaleString('en-IN',{minimumFractionDigits:w?0:2,maximumFractionDigits:2});}function show(p,m,t,bad){pay.textContent=p;fee.textContent=m;note.textContent=t;if(bad){box.classList.add('bad');}else{box.classList.remove('bad');}}function run(){var raw=inp.value,v=raw.replace(/[ ,]/g,'').replace(/[०-९]/g,function(d){return String(d.charCodeAt(0)-2406);});if(!v){show('—','—','Enter an amount');return;}if(!/^[0-9]{1,9}([.][0-9]{0,2})?$/.test(v)){show('—','—',v.indexOf('-')>=0?'Amount cannot be negative.':/^[0-9]{10,}([.][0-9]*)?$/.test(v)?'Enter an amount up to 99,99,99,999.99.':'Enter an amount with up to two decimal places, such as 2000 or 2000.50.',1);return;}var parts=v.split('.'),fmt=Number(parts[0]).toLocaleString('en-IN')+(parts.length>1?'.'+parts[1]:'');if(fmt!==raw){inp.value=fmt;}var a=Number(v),paise=Math.round(a*100),m,t;if(a<=c.free){m=0;t=c.notes.free;}else if(a>=c.capFrom){m=c.cap;t=c.notes.cap;}else{m=Math.round(Number((paise*c.rate).toFixed(6)))/100;t=c.notes.rate;}show(f(paise/100),f(m),t);}inp.addEventListener('input',run);});})();`;
 
 function renderPost(p, all) {
   const hub = hubOf(p.cat);
@@ -1480,15 +1507,15 @@ function renderPost(p, all) {
 
   const body = renderBodyWiki(p);
   const srcNo = body.n + 1;
-  const toc = body.toc.concat(srcs.length ? [{ id: "src", t: "स्रोत" }] : []);
+  const toc = body.toc.concat(srcs.length ? [{ id: "src", t: "Sources" }] : []);
   const tocHTML = toc.length >= 3
-    ? `<nav class="toc" aria-label="इस पन्ने में">${toc.map((s) => `<a href="#${s.id}">${esc(s.t.split(" — ")[0])}</a>`).join("")}</nav>`
+    ? `<nav class="toc" aria-label="On this page">${toc.map((s) => `<a href="#${s.id}">${esc(s.id === "src" ? s.t : s.t.split(" — ")[0])}</a>`).join("")}</nav>`
     : "";
 
   const tiles = (p.facts && p.facts.length)
     ? `<div class="facts">${p.facts.map((f) => `<div class="fact${f.good ? " g" : ""}"><span class="k">${esc(f.k)}</span><span class="v">${esc(f.v)}</span><span class="s">${esc(f.s || "")}</span></div>`).join("")}</div>`
     : (points.length
-      ? `<div class="facts steps" aria-label="अभी क्या करें">${points.slice(0, 3).map((pt, i) => `<div class="fact${i === 0 ? " g" : ""}"><span class="k">अभी क्या करें · ${i + 1}</span><span class="v">${esc(pt)}</span></div>`).join("")}</div>`
+      ? `<div class="facts steps" aria-label="What to Do Now">${points.slice(0, 3).map((pt, i) => `<div class="fact${i === 0 ? " g" : ""}"><span class="k">What to Do Now · ${i + 1}</span><span class="v">${esc(pt)}</span></div>`).join("")}</div>`
       : "");
 
   const ld = {
@@ -1517,10 +1544,10 @@ function renderPost(p, all) {
   };
 
   const hero = `<header class="arthero">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.name)}</a> <span>›</span> ${hub ? `<a href="/${hub.slug}/">${esc(hub.title)}</a> <span>›</span> ` : ""}<span>${esc(catName(p.cat))}</span></nav>
-  <div class="kindrow"><span class="kind">${esc(catName(p.cat))} · ${esc(SEV[p.severity] || "जानकारी")}</span><span class="verified">✓ स्रोत से जाँचा · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.name)}</a> <span>›</span> ${hub ? `<a href="/${hub.slug}/">${esc(hub.label)}</a> <span>›</span> ` : ""}<span>${esc(catLabel(p.cat))}</span></nav>
+  <div class="kindrow"><span class="kind">${esc(catLabel(p.cat))} · ${esc(SEV[p.severity] || SEV.info)}</span><span class="verified">✓ Source Verified · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
   <h1>${esc(p.title)}</h1>
-  <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">एक लाइन में</span><p>${esc(p.one || p.summary)}</p></div>
+  <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">In One Line</span><p>${esc(p.one || p.summary)}</p></div>
   ${answerSource(srcs[0])}
 </header>`;
 
@@ -1541,28 +1568,28 @@ function renderPost(p, all) {
     ${tiles}
     ${tocHTML}
     <div class="prose wk">${body.html}
-    ${srcs.length ? `<h2 id="src"><i aria-hidden="true">${srcNo}</i><span>स्रोत — खुद जाँचिए</span></h2>
+    ${srcs.length ? `<h2 id="src"><i aria-hidden="true">${srcNo}</i><span>Sources — Check Yourself</span></h2>
     ${sourcesHTML(srcs)}` : ""}
     ${historyHTML(srcNo + (srcs.length ? 1 : 0), [{ d: p.date, t: "प्रकाशित" }].concat(checked !== p.date ? [{ d: checked, t: "स्रोत से आख़िरी जाँच" }] : [], p.history || []))}
     </div>
     ${tags ? `<div class="tagrow">${tags}</div>` : ""}
     ${SELFCHECK("लेख")}
     <div class="postfoot">
-      <a class="btn wa" href="${esc(waShare(p.title, url))}" target="_blank" rel="noopener">WhatsApp पर भेजें</a>
+      <a class="btn wa" href="${esc(waShare(p.title, url))}" target="_blank" rel="noopener">Share on WhatsApp</a>
       ${PDF_BTN}
-      <button class="btn copy-link" type="button" data-url="${esc(url)}">Link copy करें</button><span class="copy-status" role="status" aria-live="polite"></span>
-      <a class="btn" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(`Seedha Matlab correction: ${p.title}`)}">ग़लती दिखी? सुधार बताएं</a>
-      ${hub ? `<a class="btn" href="/${hub.slug}/">${esc(hub.title)} के सारे लेख</a>` : ""}
-      <a class="btn" href="/">और पोस्ट पढ़ें</a>
+      <button class="btn copy-link" type="button" data-url="${esc(url)}">Copy Link</button><span class="copy-status" role="status" aria-live="polite"></span>
+      <a class="btn" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(`Seedha Matlab correction: ${p.title}`)}">Found an Error? Report It</a>
+      ${hub ? `<a class="btn" href="/${hub.slug}/">All articles in ${esc(hub.label)}</a>` : ""}
+      <a class="btn" href="/">More Articles</a>
       ${PDF_STATUS}
     </div>
-    <p class="verline">प्रकाशित: ${fmtDateLine(p.date)}${checked !== p.date ? ` · आख़िरी जाँच: ${fmtDateLine(checked)}` : ""}<br>
+    <p class="verline">Published: ${fmtDateEn(p.date)}${checked !== p.date ? ` · Last Verified: ${fmtDateEn(checked)}` : ""}<br>
     यह सामान्य जानकारी है, कानूनी या वित्तीय सलाह नहीं।</p>
     ${printUrl(url, checked)}
   </article>
-  ${others.length ? `<div class="more"><div class="listhead">इसे भी पढ़ें</div>${others.map(entryHTML).join("\n")}</div>` : ""}
+  ${others.length ? `<div class="more"><div class="listhead">Also Read</div>${others.map(entryHTML).join("\n")}</div>` : ""}
 </main>
-<script>(function(){var b=document.querySelector('.copy-link'),s=document.querySelector('.copy-status');if(!b)return;b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.getAttribute('data-url'));s.textContent='Link copy हो गया';}catch(e){s.textContent='Copy नहीं हुआ—browser का Share विकल्प इस्तेमाल करें';}});})();</script>
+<script>(function(){var b=document.querySelector('.copy-link'),s=document.querySelector('.copy-status');if(!b)return;b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.getAttribute('data-url'));s.textContent='Link copied';}catch(e){s.textContent='Could not copy — please copy manually';}});})();</script>
 <script>${PDF_JS}</script>
 ${body.html.includes('class="calc"') ? `<script>${CALC_JS}</script>` : ""}
 ${jsonLD(crumbs)}
@@ -1575,7 +1602,7 @@ ${faqJSONLD(body.faq)}` + foot();
 function termParts(t) {
   const body = renderBodyWiki(t, t.id);
   const srcs = t.sources || [];
-  const toc = body.toc.concat(srcs.length ? [{ id: "src", t: "स्रोत" }] : []);
+  const toc = body.toc.concat(srcs.length ? [{ id: "src", t: "Sources" }] : []);
   return { body, srcs, toc, srcNo: body.n + 1 };
 }
 
@@ -1645,7 +1672,7 @@ function loadCatalog(terms) {
 }
 
 function breadcrumbHTML(trail) {
-  return `<nav class="crumbs" aria-label="पन्ने का रास्ता">${trail.map(({ name, url }, i) =>
+  return `<nav class="crumbs" aria-label="Breadcrumb">${trail.map(({ name, url }, i) =>
     i === trail.length - 1
       ? `<span aria-current="page">${esc(name)}</span>`
       : url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<span>${esc(name)}</span>`
@@ -1701,17 +1728,17 @@ function renderNews(posts) {
 `,
   }) + `
 <main id="main" aria-labelledby="news-title">
-  ${breadcrumbHTML(trail)}
-  <h1 id="news-title">${esc(name)}</h1>
+  ${breadcrumbHTML([trail[0], { name: "News", url }])}
+  <h1 id="news-title">News</h1>
   <p class="standfirst">${esc(desc)}</p>
   <ul id="news-list" class="home-posts home-section">
     ${articles.map(({ post, source, url }) => `<li class="economy-card">
       <a href="${esc(url)}"><strong>${esc(post.title)}</strong></a>
-      <time datetime="${esc(post.date)}">प्रकाशित: ${fmtDateLine(post.date)}</time>
-      <span>${esc(catName(post.cat))}</span>
+      <time datetime="${esc(post.date)}">Published: ${fmtDateEn(post.date)}</time>
+      <span>${esc(catLabel(post.cat))}</span>
       <p>${esc(post.summary)}</p>
-      <p class="news-source">स्रोत: <a href="${esc(source.url)}">${esc(source.label)}</a></p>
-      <time datetime="${esc(post.verified)}">✓ स्रोत से जाँचा · ${fmtDateEn(post.verified)}</time>
+      <p class="news-source">Sources: <a href="${esc(source.url)}">${esc(source.label)}</a></p>
+      <time datetime="${esc(post.verified)}">✓ Source Verified · ${fmtDateEn(post.verified)}</time>
     </li>`).join("\n    ")}
   </ul>
 </main>
@@ -1721,8 +1748,8 @@ ${breadcrumbJSONLD(trail)}` + foot();
 
 function catalogLinks(items, showCount = false) {
   return `<ul class="catalog-links">${items.map(({ name, url, count }) => count === 0
-    ? `<li><span class="catalog-pending">${esc(name)}<small>जल्द</small></span></li>`
-    : `<li><a href="${esc(url)}">${esc(name)}${showCount ? `<small>${count} तैयार विषय</small>` : ""}</a></li>`
+    ? `<li><span class="catalog-pending">${esc(name)}<small>Coming Soon</small></span></li>`
+    : `<li><a href="${esc(url)}">${esc(name)}${showCount ? `<small>${count} topics ready</small>` : ""}</a></li>`
   ).join("")}</ul>`;
 }
 
@@ -1735,9 +1762,9 @@ function renderCatalogHub(hub) {
     ${hub.group ? `<p class="full">${esc(hub.intro)}</p>` : ""}
   </header>`;
   const content = hub.categories
-    ? `<section class="catalog-section"><h2>श्रेणियाँ</h2>${catalogLinks(hub.categories, true)}</section>`
+    ? `<section class="catalog-section"><h2>Categories</h2>${catalogLinks(hub.categories, true)}</section>`
     : [...hub.topicsByModule].filter(([, topics]) => topics.length).map(([name, topics]) =>
-      `<section class="catalog-section"><h2>${esc(name === "मौजूदा शब्द-पृष्ठ" ? "तैयार शब्द" : name)}</h2>${catalogLinks(topics)}</section>`
+      `<section class="catalog-section"><h2>${esc(name === "मौजूदा शब्द-पृष्ठ" ? "Available Terms" : name)}</h2>${catalogLinks(topics)}</section>`
     ).join("");
   return head({
     title: `${hub.name} — शब्दकोश | ${SITE.name}`,
@@ -1748,9 +1775,9 @@ function renderCatalogHub(hub) {
   }) + `
 <main id="main">
   ${content}
-  ${hub.count ? "" : "<p>इस पन्ने पर अभी कोई विषय तैयार नहीं है।</p>"}
-  ${hub.prerequisites?.length ? `<section class="catalog-section"><h2>पहले ये श्रेणियाँ पढ़ें</h2>${catalogLinks(hub.prerequisites)}</section>` : ""}
-  <p><a href="/shabdkosh/#catalog-groups">सभी विषय समूह देखें</a></p>
+  ${hub.count ? "" : "<p>No topics ready on this page yet.</p>"}
+  ${hub.prerequisites?.length ? `<section class="catalog-section"><h2>Start with these Categories</h2>${catalogLinks(hub.prerequisites)}</section>` : ""}
+  <p><a href="/shabdkosh/#catalog-groups">All Topic Groups</a></p>
 </main>
 ${hub.count ? breadcrumbJSONLD(trail) : ""}` + foot();
 }
@@ -1764,12 +1791,10 @@ const CORRECTION_CSS = `
 `;
 
 function correctionHTML({ date, text, sources }) {
-  const formattedDate = new Intl.DateTimeFormat("hi-IN", {
-    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
-  }).format(new Date(date));
+  const formattedDate = fmtDateEn(date);
   return `
   <aside class="correction-note" role="note" aria-labelledby="correction-note-title">
-    <h2 id="correction-note-title">सुधार-सूचना — ${esc(formattedDate)}</h2>
+    <h2 id="correction-note-title">Correction Notice — ${esc(formattedDate)}</h2>
     <p>${esc(text)}</p>
     <ul>
       ${sources.map(({ label, url }) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join("\n      ")}
@@ -1805,10 +1830,10 @@ function renderTerm(t, posts, category) {
   const trail = [catalogHome, category.group, category, { name: t.term, url: termURL(t) }];
   const hero = `<header class="arthero">
   ${breadcrumbHTML(trail)}
-  <div class="kindrow"><span class="kind">शब्द · ${esc(t.group)}</span><span class="verified">✓ स्रोत से जाँचा · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
+  <div class="kindrow"><span class="kind">Term · ${esc(t.group)}</span><span class="verified">✓ Source Verified · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
   <h1 class="term${String(t.term).length > 10 ? " long" : ""}">${esc(t.term)}</h1>
   <p class="full">${esc(t.full)}</p>
-  <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">एक लाइन में</span><p>${esc(t.one)}</p></div>${t.correction ? correctionHTML(t.correction) : ""}
+  <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">In One Line</span><p>${esc(t.one)}</p></div>${t.correction ? correctionHTML(t.correction) : ""}
   ${answerSource(srcs[0])}
 </header>`;
 
@@ -1828,27 +1853,27 @@ function renderTerm(t, posts, category) {
 <main id="main">
   <article>
     <div class="facts">${(t.facts || []).map((f) => `<div class="fact${f.good ? " g" : ""}"><span class="k">${esc(f.k)}</span><span class="v">${esc(f.v)}</span><span class="s">${esc(f.s || "")}</span></div>`).join("")}</div>
-    <nav class="toc" aria-label="इस पन्ने में">${toc.map((s) => `<a href="#${s.id}">${esc(s.t)}</a>`).join("")}</nav>
+    <nav class="toc" aria-label="On this page">${toc.map((s) => `<a href="#${s.id}">${esc(s.t)}</a>`).join("")}</nav>
     <div class="prose wk">${body.html}
-    ${art ? `<p class="fullart">पूरा लेख: <a href="/p/${encodeURIComponent(art.id)}/">${esc(t.articleLabel || art.title)}</a></p>` : ""}
-    <h2 id="src"><i aria-hidden="true">${srcNo}</i><span>स्रोत</span></h2>
+    ${art ? `<p class="fullart">Full Article: <a href="/p/${encodeURIComponent(art.id)}/">${esc(t.articleLabel || art.title)}</a></p>` : ""}
+    <h2 id="src"><i aria-hidden="true">${srcNo}</i><span>Sources</span></h2>
     ${sourcesHTML(srcs)}
     ${historyHTML(srcNo + 1, (t.history && t.history.length) ? t.history : [{ d: t.created, t: "पन्ना बना" }])}
     </div>
     ${SELFCHECK("पन्ना")}
     <div class="postfoot">
-      <a class="btn wa" href="${esc(waShare(shareTitle, url))}" target="_blank" rel="noopener">WhatsApp पर भेजें</a>
+      <a class="btn wa" href="${esc(waShare(shareTitle, url))}" target="_blank" rel="noopener">Share on WhatsApp</a>
       ${PDF_BTN}
-      <button class="btn copy-link" type="button" data-url="${esc(url)}">Link copy करें</button><span class="copy-status" role="status" aria-live="polite"></span>
-      <a class="btn" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(`Seedha Matlab correction: ${t.term}`)}">ग़लती दिखी? सुधार बताएं</a>
+      <button class="btn copy-link" type="button" data-url="${esc(url)}">Copy Link</button><span class="copy-status" role="status" aria-live="polite"></span>
+      <a class="btn" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(`Seedha Matlab correction: ${t.term}`)}">Found an Error? Report It</a>
       ${PDF_STATUS}
     </div>
-    <p class="verline">पन्ना बना: ${fmtDateLine(t.created)} · आख़िरी जाँच: ${fmtDateLine(checked)}<br>
+    <p class="verline">Page Created: ${fmtDateEn(t.created)} · Last Verified: ${fmtDateEn(checked)}<br>
     यह सामान्य जानकारी है, कानूनी या वित्तीय सलाह नहीं।</p>
     ${printUrl(url, checked)}
   </article>
 </main>
-<script>(function(){var b=document.querySelector('.copy-link'),s=document.querySelector('.copy-status');if(!b)return;b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.getAttribute('data-url'));s.textContent='Link copy हो गया';}catch(e){s.textContent='Copy नहीं हुआ—browser का Share विकल्प इस्तेमाल करें';}});})();</script>
+<script>(function(){var b=document.querySelector('.copy-link'),s=document.querySelector('.copy-status');if(!b)return;b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.getAttribute('data-url'));s.textContent='Link copied';}catch(e){s.textContent='Could not copy — please copy manually';}});})();</script>
 <script>${PDF_JS}</script>
 ${body.html.includes('class="calc"') ? `<script>${CALC_JS}</script>` : ""}
 ${breadcrumbJSONLD(trail)}
@@ -1856,7 +1881,7 @@ ${jsonLD(ld)}
 ${faqJSONLD(body.faq)}` + foot();
 }
 
-const TERM_LIST_JS = `(function(){var q=document.getElementById('tq');if(!q)return;var cards=[].slice.call(document.querySelectorAll('.termcard')),groups=[].slice.call(document.querySelectorAll('.azgroup')),empty=document.getElementById('tempty'),count=document.getElementById('tcount'),bar=document.querySelector('.azbar'),xp=document.getElementById('xposts'),xs=document.getElementById('xpages');function run(){var v=q.value.trim().toLowerCase(),n=0,vs=SMX.vars(v);cards.forEach(function(c){var tx=c.getAttribute('data-text'),ok=!v||vs.some(function(w){return tx.indexOf(w)>-1;});c.hidden=!ok;if(ok)n++;});groups.forEach(function(g){g.hidden=!g.querySelector('.termcard:not([hidden])');});empty.hidden=n>0;bar.hidden=!!v;count.textContent=v?('नतीजे: '+n):('कुल शब्द: '+cards.length);SMX.fill(xp,v,'p','लेखों में',6,'/?q=','सारे # लेख देखिए →');SMX.fill(xs,v,'s','और पन्ने',20);}q.addEventListener('input',function(){if(SMX.pending())SMX.load(run);run();});q.addEventListener('focus',function(){SMX.load(run);});var uq=SMX.fromUrl();if(uq){q.value=uq;SMX.load(run);run();}})();`;
+const TERM_LIST_JS = `(function(){var q=document.getElementById('tq');if(!q)return;var cards=[].slice.call(document.querySelectorAll('.termcard')),groups=[].slice.call(document.querySelectorAll('.azgroup')),empty=document.getElementById('tempty'),count=document.getElementById('tcount'),bar=document.querySelector('.azbar'),xp=document.getElementById('xposts'),xs=document.getElementById('xpages');function run(){var v=q.value.trim().toLowerCase(),n=0,vs=SMX.vars(v);cards.forEach(function(c){var tx=c.getAttribute('data-text'),ok=!v||vs.some(function(w){return tx.indexOf(w)>-1;});c.hidden=!ok;if(ok)n++;});groups.forEach(function(g){g.hidden=!g.querySelector('.termcard:not([hidden])');});empty.hidden=n>0;bar.hidden=!!v;count.textContent=v?('Results: '+n):('Total terms: '+cards.length);SMX.fill(xp,v,'p','In Articles',6,'/?q=','See all # articles →');SMX.fill(xs,v,'s','More Pages',20);}q.addEventListener('input',function(){if(SMX.pending())SMX.load(run);run();});q.addEventListener('focus',function(){SMX.load(run);});var uq=SMX.fromUrl();if(uq){q.value=uq;SMX.load(run);run();}})();`;
 
 function renderTermIndex(terms, catalog) {
   const url = `${SITE.url}/shabdkosh/`;
@@ -1869,18 +1894,18 @@ function renderTermIndex(terms, catalog) {
   const idOf = (L) => (L === "अ" ? "az-hi" : L === "0–9" ? "az-09" : `az-${L}`);
   const bar = (groups["0–9"] ? ["0–9"] : []).concat(AZ, groups["अ"] ? ["अ"] : []).map((L) => groups[L] ? `<a href="#${idOf(L)}">${L}</a>` : `<span aria-hidden="true">${L}</span>`).join("");
   const card = (t) => `<a class="termcard" href="/shabdkosh/${encodeURIComponent(t.id)}/" data-text="${esc(termHay(t))}">
-    <span class="k">शब्द · ${esc(t.group)}</span>
+    <span class="k">Term · ${esc(t.group)}</span>
     <strong>${esc(t.term)}</strong>
     <span class="s">${esc(t.one)}</span>
   </a>`;
   const hero = `<header class="arthero">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.name)}</a> <span>›</span> <span>शब्दकोश</span></nav>
-  <h1 class="term idx">पैसे का शब्दकोश</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.name)}</a> <span>›</span> <span>Shabdkosh</span></nav>
+  <h1 class="term idx">Money Shabdkosh</h1>
   <p class="full">पैसे से जुड़े शब्द, सीधी भाषा में। हर पन्ने के नीचे सरकारी स्रोत।</p>
   <div class="herosearch" role="search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <label for="tq" class="skip">शब्द खोजिए</label>
-    <input id="tq" type="search" placeholder="शब्द खोजिए, जैसे MDR" autocomplete="off">
+    <label for="tq" class="skip">Search a term</label>
+    <input id="tq" type="search" placeholder="Search a term, e.g. MDR" autocomplete="off">
   </div>
 </header>`;
   return head({
@@ -1891,43 +1916,43 @@ function renderTermIndex(terms, catalog) {
   }) + `
 <main id="main">
   <section class="catalog-section" id="catalog-groups">
-    <h2>विषय समूह</h2>
+    <h2>Topic Groups</h2>
     ${catalogLinks(catalog.groups.filter(({ count }) => count > 0), true)}
   </section>
-  <nav class="azbar" aria-label="A से Z">${bar}</nav>
-  <p class="azcount" id="tcount" role="status" aria-live="polite">कुल शब्द: ${list.length}</p>
+  <nav class="azbar" aria-label="A to Z">${bar}</nav>
+  <p class="azcount" id="tcount" role="status" aria-live="polite">Total terms: ${list.length}</p>
   ${["0–9"].concat(AZ, ["अ"]).filter((L) => groups[L]).map((L) => `<section class="azgroup" id="${idOf(L)}" aria-label="${L}">
     <h2 class="azletter">${L}</h2>
     <div class="termlist">${groups[L].map(card).join("")}</div>
   </section>`).join("")}
-  <p class="empty" id="tempty" hidden>इस spelling से शब्दकोश में कोई शब्द नहीं मिला। दूसरी spelling आज़माइए (जैसे OTP या ओटीपी, UPI या यूपीआई)। फिर भी न मिले, तो <a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Seedha Matlab: yeh shabd jodiye")}">कौन-सा शब्द चाहिए, बताइए</a></p>
+  <p class="empty" id="tempty" hidden>No term found in Shabdkosh. Try another spelling. <a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Seedha Matlab: yeh shabd jodiye")}">Suggest a term</a></p>
   <div class="xres" id="xposts" hidden></div>
   <div class="xres" id="xpages" hidden></div>
 </main>
 <script>${XSEARCH_JS}${TERM_LIST_JS}</script>` + foot();
 }
-function renderPage({ slug, title, desc, body, cards, body2 }) {
+function renderPage({ slug, title, label = title, desc, body, cards, body2 }) {
   return head({
     title: `${title} — ${SITE.name}`,
     desc,
     canonical: `${SITE.url}/${slug}/`,
   }) + `
 <main id="main">
-  <a class="back" href="/">← सारे पोस्ट</a>
+  <a class="back" href="/">← All Articles</a>
   <article>
     <header>
-      <h1>${esc(title)}</h1>
+      <h1>${esc(label)}</h1>
       <p class="standfirst">${esc(desc)}</p>
     </header>
     <div class="prose">${renderBody(body)}</div>${cards ? `\n    ${cards}` : ""}${body2 ? `\n    <div class="prose">${renderBody(body2)}</div>` : ""}
-    <div class="postfoot"><a class="btn" href="/">सारे पोस्ट देखें</a></div>
+    <div class="postfoot"><a class="btn" href="/">All Articles</a></div>
   </article>
 </main>` + foot();
 }
 
 const ABOUT = {
   slug: "about",
-  title: "हमारे बारे में",
+  title: "हमारे बारे में", label: "About Us",
   desc: "संदिग्ध message, बैंक में कटा पैसा, बीमा या EPFO का अटका हक़ — हर जवाब के नीचे सरकारी स्रोत का लिंक, ताकि आप ख़ुद जाँच सकें।",
   body: `## यह डेस्क क्या करता है
 
@@ -1941,22 +1966,22 @@ const ABOUT = {
 
 - **डर नहीं बेचता।** घबराहट फैलाकर क्लिक बटोरना आसान है, पर उससे किसी का बचाव नहीं होता।
 - **सलाहकार नहीं है।** यहाँ जो है वह सामान्य जानकारी है — कानूनी या वित्तीय सलाह नहीं। अपने मामले में आधिकारिक स्रोत या पेशेवर से पुष्टि कीजिए।
-- **अभी कुछ बेचता नहीं।** इस समय साइट पर कोई विज्ञापन, प्रायोजित पोस्ट या बैंक/बीमा का रेफरल लिंक नहीं है। आगे अगर साइट चलाने का खर्च निकालने के लिए विज्ञापन जोड़े गए, तो वह इसी पन्ने पर और [निजता नीति](/privacy/) में साफ़ लिखा जाएगा — चुपचाप नहीं। और किसी भी पैसे वाले रिश्ते से यहाँ लिखी बात नहीं बदलेगी।
+- **अभी कुछ बेचता नहीं।** इस समय साइट पर कोई विज्ञापन, प्रायोजित पोस्ट या बैंक/बीमा का रेफरल लिंक नहीं है। आगे अगर साइट चलाने का खर्च निकालने के लिए विज्ञापन जोड़े गए, तो वह इसी पन्ने पर और [Privacy Policy](/privacy/) में साफ़ लिखा जाएगा — चुपचाप नहीं। और किसी भी पैसे वाले रिश्ते से यहाँ लिखी बात नहीं बदलेगी।
 
 ## नाम क्यों नहीं
 
 यह डेस्क बिना नाम के चलता है, और यह जान-बूझकर है। मक़सद यह है कि आप बात को उसके **स्रोत** से परखें, लिखने वाले के नाम या पद से नहीं। इसीलिए हर पोस्ट के नीचे सरकारी लिंक रहता है — ताकि आप हम पर भरोसा किए बिना भी खुद जाँच सकें।
 
-यहाँ किसी संस्था की अंदरूनी जानकारी नहीं आती। जो कुछ लिखा जाता है, वह सार्वजनिक रूप से उपलब्ध आधिकारिक दस्तावेज़ों से आता है। पूरा तरीका [स्रोत नीति](/source-policy/) में दर्ज है।
+यहाँ किसी संस्था की अंदरूनी जानकारी नहीं आती। जो कुछ लिखा जाता है, वह सार्वजनिक रूप से उपलब्ध आधिकारिक दस्तावेज़ों से आता है। पूरा तरीका [Source Policy](/source-policy/) में दर्ज है।
 
 ## कुछ कहना हो
 
-कोई तथ्य गलत लगे तो X पर @seedhamatlab को सार्वजनिक reply में बताइए। निजी जानकारी साझा न करें। सुधार की नीति भी स्रोत नीति वाले पन्ने पर लिखी है।`,
+कोई तथ्य गलत लगे तो X पर @seedhamatlab को सार्वजनिक reply में बताइए। निजी जानकारी साझा न करें। सुधार की नीति भी Source Policy वाले पन्ने पर लिखी है।`,
 };
 
 const SOURCE_POLICY = {
   slug: "source-policy",
-  title: "स्रोत नीति",
+  title: "स्रोत नीति", label: "Source Policy",
   desc: "हर पोस्ट के नीचे आधिकारिक स्रोत का लिंक क्यों रहता है, कौन से स्रोत इस्तेमाल होते हैं, और गलती होने पर क्या किया जाता है।",
   body: `## बुनियादी नियम
 
@@ -1982,7 +2007,7 @@ const SOURCE_POLICY = {
 - किसी बैंक, कंपनी या संस्था की **अंदरूनी या गोपनीय जानकारी**
 - किसी **व्यक्ति या ग्राहक** से जुड़ी कोई जानकारी
 - अफ़वाह, "सुना है", या फ़ॉरवर्ड मैसेज — बिना मूल दस्तावेज़ के
-- कोई विज्ञापन, प्रायोजित सामग्री या रेफरल लिंक — अभी इनमें से कुछ भी साइट पर नहीं है। आगे कभी जोड़ा गया तो [हमारे बारे में](/about/) और [निजता नीति](/privacy/) में पहले लिखा जाएगा, और वह कभी तय नहीं करेगा कि यहाँ क्या सही बताया जाए
+- कोई विज्ञापन, प्रायोजित सामग्री या रेफरल लिंक — अभी इनमें से कुछ भी साइट पर नहीं है। आगे कभी जोड़ा गया तो [About Us](/about/) और [Privacy Policy](/privacy/) में पहले लिखा जाएगा, और वह कभी तय नहीं करेगा कि यहाँ क्या सही बताया जाए
 
 ## नियम बदलते रहते हैं
 
@@ -2020,14 +2045,14 @@ Message में account बंद होने का डर, refund का �
 
 ## और जानें
 
-[UPI refund में PIN का नियम](/p/upi-pin-refund/) · [अक्सर पूछे सवाल](/faq/) · [हमारी source policy](/source-policy/)।
+[UPI refund में PIN का नियम](/p/upi-pin-refund/) · [FAQ](/faq/) · [Source Policy](/source-policy/)।
 
 स्रोत: [CERT-In screen-sharing advisory](https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02), [I4C National Cyber Crime Reporting Portal](https://cybercrime.gov.in), [DoT Chakshu](https://sancharsaathi.gov.in/sfc/)। आख़िरी जाँच: 23 सितम्बर 2026।`,
 };
 
 const CONTACT = {
   slug: "contact",
-  title: "संपर्क",
+  title: "संपर्क", label: "Contact",
   desc: "सुधार बताने, सवाल भेजने या किसी संदिग्ध message की जाँच माँगने के लिए सीधा रास्ता।",
   body: `## कहाँ लिखें
 
@@ -2045,7 +2070,7 @@ ${SITE.youtube ? `**YouTube — [@seedhamatlab](${SITE.youtube})**\nछोटे
 
 - **कोई तथ्य गलत लगे** — यही सबसे ज़रूरी है। स्रोत का लिंक साथ भेजिए तो सुधार जल्दी होगा
 - **कोई संदिग्ध message, link या call** मिला हो जिसकी जाँच यहाँ नहीं है
-- **कोई सवाल** जो [सवाल-जवाब](/faq/) पन्ने पर नहीं मिला
+- **कोई सवाल** जो [FAQ](/faq/) पन्ने पर नहीं मिला
 
 ## लिखने से पहले यह ज़रूर पढ़िए
 
@@ -2059,12 +2084,12 @@ ${SITE.youtube ? `**YouTube — [@seedhamatlab](${SITE.youtube})**\nछोटे
 
 ## जवाब के बारे में सच
 
-यह डेस्क एक छोटी सी कोशिश है। हर संदेश का जवाब देना हमेशा संभव नहीं होता, और कोई तय समय-सीमा नहीं है। पर **तथ्य की गलती बताने वाला हर संदेश पढ़ा जाता है** — और गलती मिलने पर सुधार उसी पोस्ट में किया जाता है, चुपचाप नहीं। तरीका [स्रोत नीति](/source-policy/) में लिखा है।`,
+यह डेस्क एक छोटी सी कोशिश है। हर संदेश का जवाब देना हमेशा संभव नहीं होता, और कोई तय समय-सीमा नहीं है। पर **तथ्य की गलती बताने वाला हर संदेश पढ़ा जाता है** — और गलती मिलने पर सुधार उसी पोस्ट में किया जाता है, चुपचाप नहीं। तरीका [Source Policy](/source-policy/) में लिखा है।`,
 };
 
 const PRIVACY = {
   slug: "privacy",
-  title: "निजता नीति",
+  title: "निजता नीति", label: "Privacy Policy",
   desc: "यह साइट आपसे क्या नहीं माँगती, क्या अपने आप दर्ज होता है, और कौन-सी बाहरी सेवाएँ इस्तेमाल होती हैं।",
   updated: "2026-09-25",
   body: `**आख़िरी बदलाव:** 25 सितम्बर 2026
@@ -2100,14 +2125,14 @@ const PRIVACY = {
 
 ## आगे अगर कुछ बदले
 
-अगर कभी साइट चलाने का खर्च निकालने के लिए विज्ञापन या कोई और सेवा जोड़ी गई, तो **पहले यह पन्ना बदला जाएगा** — और [हमारे बारे में](/about/) पन्ने पर भी साफ़ लिखा जाएगा। चुपचाप नहीं।
+अगर कभी साइट चलाने का खर्च निकालने के लिए विज्ञापन या कोई और सेवा जोड़ी गई, तो **पहले यह पन्ना बदला जाएगा** — और [About Us](/about/) पन्ने पर भी साफ़ लिखा जाएगा। चुपचाप नहीं।
 
-कोई सवाल हो तो [संपर्क](/contact/) कीजिए।`,
+कोई सवाल हो तो [Contact](/contact/) कीजिए।`,
 };
 
 const DISCLAIMER = {
   slug: "disclaimer",
-  title: "ज़रूरी सूचना",
+  title: "ज़रूरी सूचना", label: "Disclaimer",
   desc: "यह डेस्क क्या है और क्या नहीं — किस बात पर भरोसा कीजिए, और कहाँ अपने स्रोत से पुष्टि ज़रूरी है।",
   body: `## यह कोई आधिकारिक संस्था नहीं है
 
@@ -2123,7 +2148,7 @@ const DISCLAIMER = {
 
 ## गलती हो सकती है
 
-पूरी कोशिश के बाद भी गलती हो सकती है। गलती मिलने पर सुधार **उसी पोस्ट में** किया जाता है, चुपचाप हटाया नहीं जाता। कुछ गलत दिखे तो ज़रूर [बताइए](/contact/) — तरीका [स्रोत नीति](/source-policy/) में है।
+पूरी कोशिश के बाद भी गलती हो सकती है। गलती मिलने पर सुधार **उसी पोस्ट में** किया जाता है, चुपचाप हटाया नहीं जाता। कुछ गलत दिखे तो ज़रूर [बताइए](/contact/) — तरीका [Source Policy](/source-policy/) में है।
 
 इस जानकारी के आधार पर लिए गए फ़ैसलों और उनके नतीजों की ज़िम्मेदारी पाठक की अपनी है।
 
@@ -2236,7 +2261,7 @@ const PK_EXAMS = [
 const PK_CHIPS = (ids) => `<ul>${ids.map((id) => `<li><a href="/shabdkosh/${id}/">${esc(TERM_TITLE[id] || id)}</a></li>`).join("")}</ul>`;
 const PARIKSHA = {
   slug: "pariksha",
-  title: "परीक्षा के लिए: Economy और Banking",
+  title: "परीक्षा के लिए: Economy और Banking", label: "Exams",
   desc: "UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking हिस्से से जुड़े शब्द — हर syllabus पंक्ति official notification से, हर शब्द का अपना पन्ना।",
   body: `## यह पन्ना किसके लिए
 
@@ -2244,28 +2269,28 @@ const PARIKSHA = {
 
 यह coaching नहीं है, और हम परीक्षा में आने वाले सवालों का अनुमान नहीं लगाते। Syllabus हर साल बदल सकता है — अपनी परीक्षा का ताज़ा notification आयोग या संस्था की official website पर ज़रूर देखिए।
 
-## परीक्षा के हिसाब से`,
+## By Exam`,
   get cards() {
     return `<div class="exgrid">${PK_EXAMS.map((e) => `<section class="excard" data-c="${e.c}" aria-label="${esc(e.h)}">
 <span class="ex-eb">${esc(e.eb)}</span>
 <h3>${esc(e.h)}</h3>
 <p class="ex-sub">${esc(e.sub)}</p>
-${e.note ? `<p class="ex-note">${esc(e.note)}</p>` : ""}${e.lines.map((l) => `<div class="ex-line"><h4>${esc(l.h)}</h4>${l.q ? `<q lang="en">${esc(l.q)}</q>` : ""}${PK_CHIPS(l.ids)}</div>`).join("")}${PYQ.filter((p) => p.exam === e.c).map((p) => `<div class="ex-pyq"><h4>पिछले साल के सवाल (PYQ), उत्तर और आसान व्याख्या के साथ</h4><a href="/pariksha/pyq/${p.slug}/">${esc(p.short)} →</a></div>`).join("")}
-${e.psc ? `<details><summary>सभी ${PK_PSC.length} राज्य लोक सेवा आयोगों की official website</summary><ul>${PK_PSC.map(([st, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(st)}</a></li>`).join("")}</ul></details>` : ""}
-<small class="ex-src">स्रोत: <a href="${esc(e.src[1])}" rel="noopener" target="_blank">${esc(e.src[0])}</a> · 17 अक्टूबर 2026 को जाँचा</small>
+${e.note ? `<p class="ex-note">${esc(e.note)}</p>` : ""}${e.lines.map((l) => `<div class="ex-line"><h4>${esc(l.h)}</h4>${l.q ? `<q lang="en">${esc(l.q)}</q>` : ""}${PK_CHIPS(l.ids)}</div>`).join("")}${PYQ.filter((p) => p.exam === e.c).map((p) => `<div class="ex-pyq"><h4>Past Questions (PYQ) with Answers and Explanations</h4><a href="/pariksha/pyq/${p.slug}/">${esc(p.short)} →</a></div>`).join("")}
+${e.psc ? `<details><summary>Official websites of all ${PK_PSC.length} State Public Service Commissions</summary><ul>${PK_PSC.map(([st, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(st)}</a></li>`).join("")}</ul></details>` : ""}
+<small class="ex-src">Sources: <a href="${esc(e.src[1])}" rel="noopener" target="_blank">${esc(e.src[0])}</a> · Verified 17 Oct 2026</small>
 </section>`).join("\n")}</div>`;
   },
   get body2() {
-    return `## विषय के हिसाब से सारे शब्द
+    return `## All Terms by Topic
 
-${PK_GROUPS.map((g) => `### ${g.h}\n\n**Syllabus से मेल:** ${g.tag}\n\n${PK_T(g.ids)}`).join("\n\n")}
+${PK_GROUPS.map((g) => `### ${g.h}\n\n**Syllabus Match:** ${g.tag}\n\n${PK_T(g.ids)}`).join("\n\n")}
 
-## ध्यान रखें
+## Keep in Mind
 
 - हर box में syllabus की पंक्ति ऊपर लिखे official notification से ली गई है, 17 अक्टूबर 2026 को जाँची गई।
 - शब्दों को किसी परीक्षा या topic के box में रखना हमारी अपनी व्यवस्था है, आयोग या संस्था की नहीं।
 - राज्य लोक सेवा आयोगों की सूची UPSC के पन्ने से ली गई है; हर link खोलकर जाँचा गया, और जहाँ आयोग की site सुरक्षित (https) पते पर खुलती है, वही पता दिया है। कर्नाटक का UPSC सूची वाला पुराना पता नहीं खुला, इसलिए वहाँ आयोग की मौजूदा official site दी है।
-- नियम और दरें बदलती रहती हैं; हर शब्द-पन्ने पर "स्रोत से जाँचा" की तारीख़ देखिए।`;
+- नियम और दरें बदलती रहती हैं; हर शब्द-पन्ने पर "Source Verified" की तारीख़ देखिए।`;
   },
 };
 
@@ -2289,35 +2314,35 @@ function renderPYQ(p) {
     const ctx = { self: null, seen: new Set() };
     const il = (x) => autolink(inline(x), ctx);
     const L = "abcd";
-    return `<section class="pyq" id="q${q.n}" aria-label="प्रश्न ${q.n}">
-<div class="pyq-h"><span class="pyq-n">प्रश्न ${q.n}</span><span class="pyq-t">${esc(q.topic)}</span></div>
+    return `<section class="pyq" id="q${q.n}" aria-label="Question ${q.n}">
+<div class="pyq-h"><span class="pyq-n">Question ${q.n}</span><span class="pyq-t">${esc(q.topic)}</span></div>
 <div class="pyq-q" lang="en">${q.q.map((l) => l.startsWith("  ") ? `<p class="pyq-l">${il(l.trim())}</p>` : `<p>${il(l)}</p>`).join("")}<ol class="pyq-o" type="a">${q.o.map((o) => `<li>${inline(o)}</li>`).join("")}</ol></div>
-<details class="pyq-a"><summary>उत्तर और आसान व्याख्या देखें</summary>
-<p class="pyq-ans">UPSC की official answer key के मुताबिक़ सही उत्तर: <strong>(${q.a}) ${inline(q.o[L.indexOf(q.a)])}</strong></p>
-${q.ex.map((x) => `<p>${il(x)}</p>`).join("")}${q.chg ? `<p class="pyq-chg"><strong>परीक्षा के बाद क्या बदला:</strong> ${il(q.chg)}</p>` : ""}
+<details class="pyq-a"><summary>View Answer &amp; Explanation</summary>
+<p class="pyq-ans">Correct Answer (UPSC Official Answer Key): <strong>(${q.a}) ${inline(q.o[L.indexOf(q.a)])}</strong></p>
+${q.ex.map((x) => `<p>${il(x)}</p>`).join("")}${q.chg ? `<p class="pyq-chg"><strong>What Changed After the Exam:</strong> ${il(q.chg)}</p>` : ""}
 </details>
 </section>`;
   }).join("\n");
   return head({ title: `${p.title} — ${SITE.name}`, desc: p.desc, canonical: `${SITE.url}/pariksha/pyq/${p.slug}/` }) + `
 <main id="main">
-  <a class="back" href="/pariksha/">← परीक्षा के लिए</a>
+  <a class="back" href="/pariksha/">← Exams</a>
   <article>
     <header>
       <h1>${esc(p.title)}</h1>
       <p class="standfirst">${esc(p.desc)}</p>
     </header>
     <div class="pyqmeta">
-      <span>प्रश्न-पत्र: <a href="${esc(p.paper.url)}" target="_blank" rel="noopener">${esc(p.paper.label)} ↗</a></span>
-      <span>उत्तर: <a href="${esc(p.key.url)}" target="_blank" rel="noopener">${esc(p.key.label)} ↗</a></span>
+      <span>Question Paper: <a href="${esc(p.paper.url)}" target="_blank" rel="noopener">${esc(p.paper.label)} ↗</a></span>
+      <span>Answer: <a href="${esc(p.key.url)}" target="_blank" rel="noopener">${esc(p.key.label)} ↗</a></span>
       <span>${esc(p.credit)}</span>
     </div>
     <div class="prose">${(p.intro || []).map((x) => `<p>${inline(x)}</p>`).join("")}</div>
-    <ul class="pyqnav" aria-label="सवाल पर जाएँ">${p.qs.map((q) => `<li><a href="#q${q.n}">${q.n}</a></li>`).join("")}</ul>
+    <ul class="pyqnav" aria-label="Jump to a question">${p.qs.map((q) => `<li><a href="#q${q.n}">${q.n}</a></li>`).join("")}</ul>
     ${qs}
-    <div class="prose"><h2>स्रोत</h2></div>
+    <div class="prose"><h2>Sources</h2></div>
     ${sourcesHTML(p.sources)}
     <div class="prose"><p>हर स्रोत ${esc(p.checkedText)} को खोलकर जाँचा गया। नीला शब्द दबाइए, उसका अपना आसान पन्ना खुलेगा।</p></div>
-    <div class="postfoot"><a class="btn" href="/pariksha/">परीक्षा के लिए: सारे box</a></div>
+    <div class="postfoot"><a class="btn" href="/pariksha/">Exams</a></div>
   </article>
 </main>` + foot();
 }
@@ -2327,7 +2352,7 @@ ${q.ex.map((x) => `<p>${il(x)}</p>`).join("")}${q.chg ? `<p class="pyq-chg"><str
 const HUBS = [
   {
     slug: "scam-safety",
-    title: "संदिग्ध message और साइबर स्कैम",
+    title: "संदिग्ध message और साइबर स्कैम", label: "Suspicious Messages & Scams",
     desc: "WhatsApp/SMS पर आए संदिग्ध message, link, call और APK — पहचान, जाँच और fraud के बाद का पहला कदम। हर लेख में आधिकारिक स्रोत।",
     lead: "यहाँ वे सारे लेख एक जगह हैं जो संदिग्ध संदेश पहचानने, उसे स्रोत से जाँचने और धोखाधड़ी हो जाने पर तुरंत उठाए जाने वाले कदमों पर हैं।",
     cats: ["scam"],
@@ -2335,7 +2360,7 @@ const HUBS = [
   },
   {
     slug: "paise-ke-adhikar",
-    title: "आपके पैसे पर आपके अधिकार",
+    title: "आपके पैसे पर आपके अधिकार", label: "Your Money Rights",
     desc: "बैंक, बीमा, EPFO और उपभोक्ता नियम — नुकसान होने पर आपका हक़ क्या है, समय-सीमा क्या है और शिकायत कहाँ होती है।",
     lead: "नियम आपके पक्ष में तब काम करते हैं जब आप उन्हें समय पर इस्तेमाल करें। इन लेखों में हर बात के साथ समय-सीमा और आधिकारिक शिकायत का रास्ता दर्ज है।",
     cats: ["bank", "insurance", "epfo", "consumer"],
@@ -2378,20 +2403,20 @@ function renderHub(hub, posts) {
     canonical: `${SITE.url}/${hub.slug}/`,
   }) + `
 <main id="main">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.name)}</a> <span>›</span> <span>${esc(hub.title)}</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.name)}</a> <span>›</span> <span>${esc(hub.label)}</span></nav>
   <article>
     <header>
-      <h1>${esc(hub.title)}</h1>
+      <h1>${esc(hub.label)}</h1>
       <p class="standfirst">${esc(hub.lead)}</p>
     </header>
   </article>
-  <div class="listhead">${list.length} लेख</div>
+  <div class="listhead">${list.length} articles</div>
   ${list.map(entryHTML).join("\n")}
   <div class="hublinks">
-    <div class="listhead">दूसरे विषय</div>
+    <div class="listhead">Other Topics</div>
     <div class="links">
-      ${others.map((h) => `<a href="/${h.slug}/">${esc(h.title)}</a>`).join("\n      ")}
-      <a href="/faq/">सवाल-जवाब</a>
+      ${others.map((h) => `<a href="/${h.slug}/">${esc(h.label)}</a>`).join("\n      ")}
+      <a href="/faq/">FAQ</a>
     </div>
   </div>
 </main>
@@ -2505,11 +2530,13 @@ function renderFAQ() {
   const items = faq.map(({ question, answer }) =>
     `    <details>
       <summary>${question}</summary>
-      <div class="ans">${answer}</div>
+      <div class="ans">${answer
+        .replace('href="/about/">हमारे बारे में</a>', 'href="/about/">About Us</a>')
+        .replace('href="/source-policy/">स्रोत नीति</a>', 'href="/source-policy/">Source Policy</a>')}</div>
     </details>`
   ).join("\n");
 
-  const ask = `<a class="asklink" href="${esc(SITE.x)}" target="_blank" rel="noopener"><b>सुधार बताना है?</b> — X पर @seedhamatlab को सार्वजनिक reply में बताइए। निजी जानकारी साझा न करें।</a>`;
+  const ask = `<a class="asklink" href="${esc(SITE.x)}" target="_blank" rel="noopener"><b>Suggest a Correction?</b> — X पर @seedhamatlab को public reply में बताइए। निजी जानकारी share न करें।</a>`;
 
   return head({
     title: `सवाल-जवाब — ${SITE.name}`,
@@ -2517,10 +2544,10 @@ function renderFAQ() {
     canonical: `${SITE.url}/faq/`,
   }) + `
 <main id="main">
-  <a class="back" href="/">← सारे पोस्ट</a>
+  <a class="back" href="/">← All Articles</a>
   <article>
     <header>
-      <h1>सवाल-जवाब</h1>
+      <h1>FAQ</h1>
       <p class="standfirst">जो सवाल सबसे ज़्यादा आते हैं, उनके सीधे जवाब। हर जवाब उसी पोस्ट से जुड़ा है जहाँ स्रोत दर्ज है।</p>
     </header>
     <div class="qa">
@@ -2568,9 +2595,9 @@ function render404() {
   }) + `
 <main id="main">
   <div class="listhead">404</div>
-  <article><header><h1>यह पेज नहीं मिला</h1>
-  <p class="standfirst">हो सकता है लिंक पुराना हो या पता गलत टाइप हुआ हो।</p></header>
-  <div class="postfoot"><a class="btn" href="/">सारे पोस्ट देखें</a></div></article>
+  <article><header><h1>Page Not Found</h1>
+  <p class="standfirst">हो सकता है link पुराना हो या URL गलत type हुआ हो।</p></header>
+  <div class="postfoot"><a class="btn" href="/">All Articles</a></div></article>
 </main>` + foot();
 }
 
@@ -2742,7 +2769,24 @@ function main() {
     if (!brandImg[f]) throw new Error(`Missing brand image: ${f}`);
     fs.writeFileSync(path.join(__dirname, "dist", f), Buffer.from(brandImg[f], "base64"));
   }
-  if (MW) for (const f of Object.keys(MW.files)) fs.writeFileSync(path.join(__dirname, "dist", f), Buffer.from(MW.files[f], "base64"));
+  if (MW) for (const [file, encoded] of Object.entries(MW.files)) {
+    const asset = Buffer.from(encoded, "base64");
+    let output = asset;
+    if (file === "mascot-welcome.js") {
+      let script = asset.toString("utf8");
+      for (const [original, replacement] of [
+        ['btn.textContent = ss(true) ? "🔊 दोबारा सुनें" : "🔊 स्वागत सुनें";', 'btn.textContent = ss(true) ? "🔊 Listen Again" : "🔊 Listen";'],
+        ['>फिर कोशिश करें</button>', '>Try Again</button>'],
+        ['आवाज़ नहीं चल पाई। ऊपर लिखा संदेश पढ़ सकते हैं, या ', 'Audio नहीं चल पाया। ऊपर लिखा message पढ़ सकते हैं, या '],
+      ]) {
+        const updated = script.replace(original, replacement);
+        if (updated === script) throw new Error(`Missing expected text in ${file}: ${original}`);
+        script = updated;
+      }
+      output = script;
+    }
+    fs.writeFileSync(path.join(__dirname, "dist", file), output);
+  }
   for (const f of ["sm-192.png", "sm-512.png", "sm-maskable-512.png"]) {
     const src = path.join(__dirname, "icons", f);
     if (!fs.existsSync(src)) throw new Error(`Missing PWA icon: ${src}`);
