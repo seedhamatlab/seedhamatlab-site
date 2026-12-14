@@ -281,8 +281,11 @@ button{font:inherit;color:inherit}
 @media screen and (max-width:759px){.site-menu:not(.is-open){display:none}}
 @media print{.site-search{display:none}}
 .site-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px;margin:0 0 16px}
-@media screen and (min-width:760px){.site-menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.site-menu a{display:block;background:rgba(255,255,255,.06);border-radius:11px;padding:10px 13px;text-decoration:none;color:var(--on-dark);font-weight:600;font-size:14.5px}
+.site-menu a{display:block;min-height:44px;background:rgba(255,255,255,.06);border-radius:11px;padding:10px 13px;text-decoration:none;color:var(--on-dark);font-weight:600;font-size:14.5px}
+@media screen and (min-width:760px){
+  .site-menu{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .site-menu a{padding-inline:6px;text-align:center;white-space:nowrap}
+}
 .site-menu a:hover,.site-menu a:focus-visible{background:rgba(255,255,255,.15)}
 .bandpad{padding-bottom:18px}
 /* ---- Pariksha: menu ke neeche patti + exam boxes ---- */
@@ -398,7 +401,7 @@ button{font:inherit;color:inherit}
 .home-posts,.economy-cards{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .home-posts a,.economy-card{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}
 .home-posts time,.economy-card span{display:block;color:var(--ink-2);font-size:.9rem}
-#site-menu a[href="/news/"],#all-news,#news-list a{min-height:44px}
+#all-news,#news-list a{min-height:44px}
 #all-news,#main[aria-labelledby="news-title"] .crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 #all-news{margin-block:8px}
 #news-list .economy-card > a{background:transparent;border:0;padding:10px 0}
@@ -828,7 +831,7 @@ ${modified ? `<meta property="article:modified_time" content="${esc(modified)}">
       ${home ? `<h1 class="wordmark">${esc(SITE.name)} | ${esc(SITE.nameEn)}</h1>` : `<p class="wordmark">${esc(SITE.name)} | ${esc(SITE.nameEn)}</p>`}
     </span>
   </a>
-  <div class="header-actions"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span>मेनू</span></button></div>
+  <div class="header-actions"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span></button></div>
 </div>
 ${home ? `<p class="home-motto">सही जानकारी। सरल हिंदी। पक्का स्रोत।</p>
 <p class="home-intro">बैंकिंग, पैसा, कर और साइबर ठगी के शब्द और नियम।</p>` : ""}
@@ -839,7 +842,7 @@ ${home ? `<p class="home-motto">सही जानकारी। सरल ह
   <button type="submit">खोजें</button>
 </form>
 <nav id="site-menu" class="site-menu" aria-label="मुख्य मेनू">
-  <a href="/">होम</a><a href="/shabdkosh/">शब्दकोश</a><a href="/pariksha/">परीक्षा</a><a href="/#articles">लेख</a><a href="/news/">ताज़ा खबर</a><a href="/how-to-check/">अभी क्या करें</a><a href="/faq/">सवाल-जवाब</a><a href="/about/">हमारे बारे में</a><a href="/#contact">संपर्क</a>
+  <a href="/">Home</a><a href="/shabdkosh/">Shabdkosh</a><a href="/pariksha/">Exams</a><a href="/#articles">Articles</a><a href="/news/">News</a><a href="/how-to-check/">Help Now</a><a href="/faq/">FAQ</a>
 </nav>
 ${TERM_LINKS.re && !home && canonical !== `${SITE.url}/shabdkosh/` ? `<a class="koshbar" href="/shabdkosh/"><span class="kb-ic" aria-hidden="true"><img src="/shabdkosh-emblem.webp" width="96" height="75" alt=""></span><span class="kb-t"><b>शब्दकोश <i>|</i> Shabdkosh</b><span>पैसे के ज़रूरी शब्दों का सीधा मतलब</span></span><span class="kb-go">खोलिए →</span></a>` : ""}
 ${!home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>परीक्षा के लिए<i>।</i>For Examination</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">खोलिए →</span></a>` : ""}
