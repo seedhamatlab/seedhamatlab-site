@@ -1688,6 +1688,15 @@ function breadcrumbJSONLD(trail) {
   });
 }
 
+function pageJSONLD(type, name, url) {
+  return jsonLD({ "@context": "https://schema.org", "@type": type, name, url, inLanguage: "hi-IN" });
+}
+
+// These pages show a back link and H1 instead of a breadcrumb nav.
+function backLinkJSONLD(type, name, url, parent) {
+  return pageJSONLD(type, name, SITE.url + url) + breadcrumbJSONLD([parent, { name, url }]);
+}
+
 function newsArticles(posts) {
   return posts.filter((post) => {
     const source = post.sources?.[0];
@@ -1754,6 +1763,16 @@ function catalogLinks(items, showCount = false) {
 }
 
 function renderCatalogHub(hub) {
+  const items = hub.categories
+    ? hub.categories.filter(({ count }) => count !== 0)
+    : [...hub.topicsByModule.values()].flat();
+  const collection = hub.categories || hub.count ? pageJSONLD("CollectionPage", hub.name, SITE.url + hub.url) : "";
+  const itemList = items.length ? jsonLD({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map(({ url }, i) =>
+      ({ "@type": "ListItem", position: i + 1, url: SITE.url + url })),
+  }) : "";
   const parent = hub.group;
   const trail = [catalogHome, ...(parent ? [parent.count ? parent : { name: parent.name }] : []), hub];
   const hero = `<header class="arthero">
@@ -1779,7 +1798,7 @@ function renderCatalogHub(hub) {
   ${hub.prerequisites?.length ? `<section class="catalog-section"><h2>Start with these Categories</h2>${catalogLinks(hub.prerequisites)}</section>` : ""}
   <p><a href="/shabdkosh/#catalog-groups">All Topic Groups</a></p>
 </main>
-${hub.count ? breadcrumbJSONLD(trail) : ""}` + foot();
+${collection}${itemList}${hub.count ? breadcrumbJSONLD(trail) : ""}` + foot();
 }
 
 const CORRECTION_CSS = `
@@ -1929,9 +1948,12 @@ function renderTermIndex(terms, catalog) {
   <div class="xres" id="xposts" hidden></div>
   <div class="xres" id="xpages" hidden></div>
 </main>
-<script>${XSEARCH_JS}${TERM_LIST_JS}</script>` + foot();
+<script>${XSEARCH_JS}${TERM_LIST_JS}</script>${pageJSONLD("DefinedTermSet", "Money Shabdkosh", url)}${breadcrumbJSONLD([
+    { name: SITE.name, url: "/" }, { name: "Shabdkosh", url: "/shabdkosh/" },
+  ])}` + foot();
 }
 function renderPage({ slug, title, label = title, desc, body, cards, body2 }) {
+  const type = { about: "AboutPage", contact: "ContactPage", pariksha: "CollectionPage" }[slug] || "WebPage";
   return head({
     title: `${title} — ${SITE.name}`,
     desc,
@@ -1947,7 +1969,7 @@ function renderPage({ slug, title, label = title, desc, body, cards, body2 }) {
     <div class="prose">${renderBody(body)}</div>${cards ? `\n    ${cards}` : ""}${body2 ? `\n    <div class="prose">${renderBody(body2)}</div>` : ""}
     <div class="postfoot"><a class="btn" href="/">All Articles</a></div>
   </article>
-</main>` + foot();
+</main>${backLinkJSONLD(type, label, `/${slug}/`, { name: "All Articles", url: "/" })}` + foot();
 }
 
 const ABOUT = {
@@ -2344,7 +2366,7 @@ ${q.ex.map((x) => `<p>${il(x)}</p>`).join("")}${q.chg ? `<p class="pyq-chg"><str
     <div class="prose"><p>हर स्रोत ${esc(p.checkedText)} को खोलकर जाँचा गया। नीला शब्द दबाइए, उसका अपना आसान पन्ना खुलेगा।</p></div>
     <div class="postfoot"><a class="btn" href="/pariksha/">Exams</a></div>
   </article>
-</main>` + foot();
+</main>${backLinkJSONLD("WebPage", p.title, `/pariksha/pyq/${p.slug}/`, { name: "Exams", url: "/pariksha/" })}` + foot();
 }
 
 /* ------------------------------------------------------------------ hubs */
