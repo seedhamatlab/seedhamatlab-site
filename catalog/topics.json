@@ -2782,5 +2782,13 @@
     "title": "WTO",
     "status": "EXISTING",
     "canonical_url": "/shabdkosh/wto/"
+  },
+  {
+    "topic_id": "SM-EX-card-tokenisation",
+    "cat_id": "18",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Card Tokenisation",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/card-tokenisation/"
   }
 ]
