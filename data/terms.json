@@ -28,6 +28,10 @@
         {
           "d": "2026-10-14",
           "t": "सुधार: NPCI ने 13 अक्टूबर 2026 के press release में MDR लागू होने की तारीख़ बदली। अब यह 15 अक्टूबर से नहीं, दिवाली के तुरंत बाद लागू होगा, और तारीख़ NPCI अलग से बताएगा। तारीख़ वाली बातें और स्रोत इसी हिसाब से ठीक किए।"
+        },
+        {
+          "d": "2026-12-18",
+          "t": "Debit card पर MDR के बारे में RBI/DPSS/2026-27/477 पैरा O(b) की सलाह जोड़ी।"
         }
       ],
       "one": "Digital भुगतान लेने पर दुकानदार अपने bank को जो शुल्क देता है, उसे MDR कहते हैं। ग्राहक इसे नहीं देता।",
@@ -103,6 +107,10 @@
         {
           "q": "दुकानदार \"UPI charge\" माँगे तो?",
           "a": "यह नियम के ख़िलाफ़ है। मना कीजिए।"
+        },
+        {
+          "q": "Debit card से भुगतान पर दुकानदार MDR जोड़ सकता है?",
+          "a": "RBI के 27 नवंबर 2026 के Digital Payments – Card-based transaction Directions (पैरा O(b)) में RBI ने दुकानदारों को जोड़ने वाले bank और अन्य payment system participants को यह सुनिश्चित करने की सलाह दी है कि दुकानदार debit card से भुगतान लेते समय MDR का charge ग्राहक पर न डालें।"
         }
       ],
       "related": [
@@ -215,6 +223,21 @@
             {
               "ref": "पहला पैराग्राफ़",
               "c": "MDR 15 अक्टूबर 2026 से नहीं, दिवाली के तुरंत बाद लागू होगा; तारीख़ NPCI अलग से बताएगा"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Reserve Bank of India (Digital Payments – Card-based transaction) Directions, 2026 (RBI/DPSS/2026-27/477; CO.DPSS.POLC.No.S910/02-14-001/2026-2027; 27 नवंबर 2026; तुरंत लागू; 18 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13760&Mode=0",
+          "issued": "2026-11-27",
+          "used": [
+            {
+              "ref": "पैरा A(b), B(a)",
+              "c": "जारी होते ही लागू; bank और non-bank payment system providers / participants पर"
+            },
+            {
+              "ref": "पैरा O(b)",
+              "c": "दुकानदार debit card भुगतान पर MDR ग्राहक पर न डालें, यह सुनिश्चित करने की सलाह system participants को"
             }
           ]
         }
@@ -2094,7 +2117,7 @@
           ]
         },
         {
-          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (1 अक्टूबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
+          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (27 नवंबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.pdf",
           "issued": "2025-11-28",
           "used": [
@@ -6326,6 +6349,10 @@
         {
           "d": "2026-10-16",
           "t": "1 जनवरी 2027 से लागू RBI के Responsible Business Conduct Third Amendment Directions, 2026 (24 जून 2026) के नए नियम जोड़े; पुराने नियम 31 दिसंबर 2026 तक के लेनदेन के लिए चिह्नित किए।"
+        },
+        {
+          "d": "2026-12-18",
+          "t": "RBI के Digital Payments – Card-based transaction Directions, 2026 (RBI/DPSS/2026-27/477, 27 नवंबर 2026) के पैरा O(b) की सलाह जोड़ी: debit card भुगतान पर दुकानदार MDR का charge ग्राहक पर न डालें।"
         }
       ],
       "one": "Debit card एक payment card है, जो आपके Savings या Current खाते से जुड़ा होता है। इससे नक़द निकाला जा सकता है, online भुगतान किया जा सकता है, और दुकान की machine (PoS) या QR code पर भुगतान किया जा सकता है।",
@@ -6433,6 +6460,10 @@
         {
           "q": "Convenience fee क्या है?",
           "a": "RBI के निर्देशों के मुताबिक यह card से भुगतान करने पर लगने वाला तय या रकम के अनुपात वाला charge है। कोई convenience fee लगनी हो, तो वह आपको लेनदेन से पहले साफ़ बताई जानी चाहिए।"
+        },
+        {
+          "q": "Debit card से भुगतान पर दुकानदार MDR का पैसा मुझसे ले सकता है?",
+          "a": "RBI के Digital Payments – Card-based transaction Directions, 2026 (27 नवंबर 2026) के पैरा O(b) में RBI ने दुकानदारों को जोड़ने वाले bank और अन्य payment system participants को यह सुनिश्चित करने की सलाह दी है कि दुकानदार debit card से भुगतान लेते समय MDR का charge ग्राहक पर न डालें। यह निर्देश debit card के लिए है।"
         }
       ],
       "related": [
@@ -6555,6 +6586,21 @@
             {
               "ref": "नए पैरा 76T(1), (5); 76U",
               "c": "₹50,000 तक की bona fide ठगी (लापरवाही वाले मामले): 85% या ₹25,000, जो कम; व्यक्ति, जीवन में एक बार; 5 calendar दिन में NCRP / 1930 और bank; आवेदन के 5 दिन में भुगतान; 1.1.2027 से एक साल"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Reserve Bank of India (Digital Payments – Card-based transaction) Directions, 2026 (RBI/DPSS/2026-27/477; CO.DPSS.POLC.No.S910/02-14-001/2026-2027; 27 नवंबर 2026; तुरंत लागू; 18 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13760&Mode=0",
+          "issued": "2026-11-27",
+          "used": [
+            {
+              "ref": "पैरा A(b), B(a)",
+              "c": "जारी होते ही लागू; bank और non-bank payment system providers / participants पर"
+            },
+            {
+              "ref": "पैरा O(b)",
+              "c": "दुकानदार debit card भुगतान पर MDR ग्राहक पर न डालें, यह सुनिश्चित करने की सलाह system participants को"
             }
           ]
         }
@@ -11140,7 +11186,7 @@
       ],
       "sources": [
         {
-          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (1 अक्टूबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
+          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (27 नवंबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.pdf",
           "issued": "2025-11-28",
           "used": [
@@ -11340,7 +11386,7 @@
       ],
       "sources": [
         {
-          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (1 अक्टूबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
+          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (27 नवंबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.pdf",
           "issued": "2025-11-28",
           "used": [
@@ -11990,7 +12036,7 @@
       ],
       "sources": [
         {
-          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (1 अक्टूबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
+          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (27 नवंबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.pdf",
           "issued": "2025-11-28",
           "used": [
@@ -14372,7 +14418,7 @@
           ]
         },
         {
-          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (1 अक्टूबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
+          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (27 नवंबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.pdf",
           "issued": "2025-11-28",
           "used": [
@@ -14635,7 +14681,7 @@
           ]
         },
         {
-          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (1 अक्टूबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
+          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (27 नवंबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.pdf",
           "issued": "2025-11-28",
           "used": [
@@ -15221,7 +15267,7 @@
           ]
         },
         {
-          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (1 अक्टूबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
+          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (27 नवंबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.pdf",
           "issued": "2025-11-28",
           "used": [
@@ -17412,7 +17458,7 @@
           ]
         },
         {
-          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (1 अक्टूबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
+          "label": "RBI — Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025, RBI/DOR/2025-26/169 (27 नवंबर 2026 तक updated; सिर्फ़ commercial banks पर लागू)",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.pdf",
           "issued": "2025-11-28",
           "used": [
