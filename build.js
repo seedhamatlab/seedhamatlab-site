@@ -1698,9 +1698,37 @@ function backLinkJSONLD(type, name, url, parent) {
 }
 
 function newsArticles(posts) {
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Kolkata" });
+  const domains = ["rbi.org.in", "npci.org.in", "cert-in.org.in"];
+  // Both /news/ and the sitemap call this filter. Log each rejected post once.
+  newsArticles.logged ??= new WeakSet();
   return posts.filter((post) => {
+    function skip(reason) {
+      if (!newsArticles.logged.has(post)) {
+        console.warn(`news: chhoda ${post.id} — ${reason}`);
+        newsArticles.logged.add(post);
+      }
+      return false;
+    }
+
     const source = post.sources?.[0];
-    return source?.label?.trim() && source.url?.trim() && post.verified?.trim();
+    if (typeof source?.label !== "string" || !source.label.trim()) return skip("source label khaali");
+    let url;
+    try {
+      url = new URL(source.url);
+    } catch {
+      return skip("galat source URL");
+    }
+    if (url.protocol !== "https:") return skip("source URL HTTPS nahi hai");
+    if (url.username || url.password) return skip("source URL mein username ya password");
+    const host = url.hostname.toLowerCase();
+    if (!host.endsWith(".gov.in") && !host.endsWith(".nic.in") && !host.endsWith(".gov") &&
+        !domains.some((domain) => host === domain || host.endsWith("." + domain))) {
+      return skip("domain official nahi hai");
+    }
+    if (!isCalendarDate(post.verified)) return skip("galat verified tareekh");
+    if (post.verified > today) return skip("verified tareekh bhavishya mein hai");
+    return true;
   });
 }
 
