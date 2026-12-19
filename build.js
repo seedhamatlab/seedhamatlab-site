@@ -1761,14 +1761,16 @@ function renderNews(posts) {
     canonical,
     pageCSS: `
 #news-list .news-source{color:var(--ink-2);font-size:.9rem}
-#news-list .news-source a{display:inline-block;min-height:44px;max-width:100%;vertical-align:middle;background:transparent;border:0;padding:10px 0;font-size:1rem;overflow-wrap:anywhere}
+${articles.length ? "#news-list .news-source" : ".news-empty"} a{display:inline-block;min-height:44px;max-width:100%;vertical-align:middle;background:transparent;border:0;padding:10px 0;font-size:1rem;overflow-wrap:anywhere}
 `,
   }) + `
 <main id="main" aria-labelledby="news-title">
   ${breadcrumbHTML([trail[0], { name: "News", url }])}
   <h1 id="news-title">News</h1>
   <p class="standfirst">${esc(desc)}</p>
-  <ul id="news-list" class="home-posts home-section">
+  ${articles.length === 0
+    ? `<p class="news-empty">अभी यहाँ दिखाने लायक कोई सत्यापित खबर नहीं है। तब तक <a href="/shabdkosh/">शब्दकोश</a> में बैंकिंग और पैसों से जुड़े शब्द पढ़ें।</p>`
+    : `<ul id="news-list" class="home-posts home-section">
     ${articles.map(({ post, source, url }) => `<li class="economy-card">
       <a href="${esc(url)}"><strong>${esc(post.title)}</strong></a>
       <time datetime="${esc(post.date)}">Published: ${fmtDateEn(post.date)}</time>
@@ -1777,7 +1779,7 @@ function renderNews(posts) {
       <p class="news-source">Sources: <a href="${esc(source.url)}">${esc(source.label)}</a></p>
       <time datetime="${esc(post.verified)}">✓ Source Verified · ${fmtDateEn(post.verified)}</time>
     </li>`).join("\n    ")}
-  </ul>
+  </ul>`}
 </main>
 ${jsonLD(ld)}
 ${breadcrumbJSONLD(trail)}` + foot();
