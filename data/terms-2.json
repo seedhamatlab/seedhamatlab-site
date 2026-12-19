@@ -1716,7 +1716,7 @@
       ],
       "sources": [
         {
-          "label": "RBI — Reserve Bank of India (Local Area Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on September 11, 2026), PDF",
+          "label": "RBI — Reserve Bank of India (Local Area Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (RBI/DOR/2025-26/226; Updated as on November 27, 2026), PDF",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/226MD.PDF",
           "used": [
             {
@@ -1730,7 +1730,7 @@
           ]
         },
         {
-          "label": "RBI — Reserve Bank of India (Local Area Banks – Miscellaneous) Directions, 2025 (Updated as on October 05, 2026), PDF",
+          "label": "RBI — Reserve Bank of India (Local Area Banks – Miscellaneous) Directions, 2025 (RBI/DOR/2025-26/246; Updated as on December 07, 2026), PDF",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/246MD.PDF",
           "used": [
             {
@@ -1748,7 +1748,7 @@
           ]
         },
         {
-          "label": "RBI — Reserve Bank of India (Local Area Banks – Branch Authorisation) Directions, 2025 (Updated as on October 01, 2026), PDF",
+          "label": "RBI — Reserve Bank of India (Local Area Banks – Branch Authorisation) Directions, 2025 (RBI/DOR/2025-26/224; Updated as on October 01, 2026), PDF",
           "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/224MD.PDF",
           "used": [
             {
@@ -2534,7 +2534,7 @@
             "s": "धारा 42(3)"
           }
         ],
-        "note": "RBI Act की धारा 42 के मुताबिक scheduled bank को RBI के पास एक औसत रोज़ाना balance रखना होता है, जो उसकी demand और time liabilities का RBI द्वारा notify किया गया प्रतिशत हो। Commercial banks के लिए यह अभी 3% है। 1 दिसंबर 2026 से शुरू होने वाले पखवाड़े से हर दिन कम से कम ज़रूरी CRR का 90% रखना होता है (16 अक्टूबर से 30 नवंबर 2026 तक के पखवाड़ों में यह 99% था)।"
+        "note": "RBI Act की धारा 42 के मुताबिक scheduled bank को RBI के पास एक औसत रोज़ाना balance रखना होता है, जो उसकी demand और time liabilities का RBI द्वारा notify किया गया प्रतिशत हो। Commercial banks के लिए यह अभी 3% है। 1 दिसंबर 2026 से शुरू होने वाले पखवाड़े से हर दिन कम से कम ज़रूरी CRR का 90% रखना होता है (16 अक्टूबर से 30 नवंबर 2026 तक के पखवाड़ों में यह 99% था)। (स्रोत: RBI Act धारा 42; RBI 150MD पैरा 9, 10)"
       },
       "myths": [
         {
@@ -3021,7 +3021,7 @@
         {
           "k": "पूरा नाम",
           "v": "Net Demand and Time Liabilities",
-          "s": "पैरा 6(3)"
+          "s": "पैरा 6(3), 11"
         },
         {
           "k": "CRR (commercial banks)",
@@ -3135,7 +3135,7 @@
             },
             {
               "ref": "पैरा 6(3)",
-              "c": "पूरा नाम Net Demand and Time Liabilities (NDTL)"
+              "c": "SLR securities की परिभाषा में NDTL का पूरा नाम (Net Demand and Time Liabilities)"
             },
             {
               "ref": "पैरा 6(13), 6(26)",
