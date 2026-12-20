@@ -2109,6 +2109,10 @@
         {
           "d": "2026-10-09",
           "t": "पन्ना बना। India Code पर Aadhaar (Authentication and Offline Verification) Regulations, 2021 (\"Updated as on 09.12.2025\") के विनियम 2, 3, 3A, 4, 4A, 6 और 16, और RBI के Commercial Banks – KYC Directions, 2025 (Updated as on October 1, 2026) के पैरा 23, 25 और 42 से जाँचा।"
+        },
+        {
+          "d": "2026-12-20",
+          "t": "RBI के Commercial Banks – KYC Directions, 2025 का स्रोत 27 नवंबर 2026 वाले संस्करण से मिलाया; इस पन्ने में इस्तेमाल हुए पैरा नहीं बदले।"
         }
       ],
       "one": "e-KYC, UIDAI की e-KYC authentication facility से होने वाली पहचान की जाँच है। इसमें Aadhaar number के साथ OTP या biometric, Aadhaar number holder की सहमति से UIDAI के CIDR में मिलाए जाते हैं, और UIDAI डिजिटल हस्ताक्षर वाला जवाब लौटाता है, जिसमें e-KYC data होता है। Bank इसे KYC के एक तरीक़े के रूप में इस्तेमाल करते हैं।",
