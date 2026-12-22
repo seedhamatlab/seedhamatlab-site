@@ -553,6 +553,7 @@ footer{padding-top:38px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}
 footer h4{font-family:var(--sans);font-size:10px;letter-spacing:0;text-transform:uppercase;color:var(--gold);margin:0 0 9px;font-weight:500}
 footer p{margin:0;font-size:14px;color:var(--on-dark-2);line-height:1.66}
+footer a{min-height:44px;min-width:44px}
 .links{display:flex;flex-direction:column;gap:6px}
 .links a{font-size:14px;color:var(--on-dark);text-decoration:none;display:flex;gap:8px;align-items:baseline}
 .links a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -898,6 +899,8 @@ function foot() {
         ${TERM_LINKS.re ? `<a href="/shabdkosh/">Money Shabdkosh</a>` : ""}
         <a href="/about/">About Us</a>
         <a href="/source-policy/">Source Policy</a>
+        ${trustPageLink(HOW_WE_VERIFY)}
+        ${trustPageLink(CORRECTIONS)}
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/disclaimer/">Disclaimer</a>
@@ -1103,7 +1106,7 @@ function searchIndex(posts, terms, catalog) {
   });
   PAGES.forEach((pg) => {
     const body = [pg.body, pg.body2 || ""].join(" ");
-    const keywords = [pg.label];
+    const keywords = [pg.label, pg.linkLabel].filter(Boolean);
     let legacyBody = body;
     if (pg.slug === "how-to-check") {
       legacyBody = legacyBody.replaceAll("[FAQ](/faq/)", "[अक्सर पूछे सवाल](/faq/)")
@@ -1997,21 +2000,30 @@ function renderTermIndex(terms, catalog) {
     { name: SITE.name, url: "/" }, { name: "Shabdkosh", url: "/shabdkosh/" },
   ])}` + foot();
 }
-function renderPage({ slug, title, label = title, desc, body, cards, body2 }) {
-  const type = { about: "AboutPage", contact: "ContactPage", pariksha: "CollectionPage" }[slug] || "WebPage";
+const trustPageLink = ({ slug, linkLabel }) => `<a href="/${slug}/">${esc(linkLabel)}</a>`;
+const TRUST_LINK_CSS = `
+.trust-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:24px}
+.trust-links a,.trust-page .prose a,.trust-page .back,.trust-page .postfoot a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;max-width:100%;vertical-align:middle}
+`;
+
+function renderPage({ slug, title, label = title, desc, body, cards, body2, pageCSS = "" }) {
+  const type = { about: "AboutPage", contact: "ContactPage", pariksha: "CollectionPage", sudhaar: "CollectionPage" }[slug] || "WebPage";
+  const trustPage = slug === HOW_WE_VERIFY.slug || slug === CORRECTIONS.slug;
+  const related = slug === "about" || slug === "source-policy";
   return head({
     title: `${title} — ${SITE.name}`,
-    desc,
+    desc: trustPage ? `${title} — ${desc}` : desc,
     canonical: `${SITE.url}/${slug}/`,
+    pageCSS: (related || trustPage ? TRUST_LINK_CSS : "") + pageCSS,
   }) + `
-<main id="main">
+<main id="main"${trustPage ? ' class="trust-page"' : ""}>
   <a class="back" href="/">← All Articles</a>
   <article>
     <header>
       <h1>${esc(label)}</h1>
       <p class="standfirst">${esc(desc)}</p>
-    </header>
-    <div class="prose">${renderBody(body)}</div>${cards ? `\n    ${cards}` : ""}${body2 ? `\n    <div class="prose">${renderBody(body2)}</div>` : ""}
+    </header>${body ? `\n    <div class="prose">${renderBody(body)}</div>` : ""}${cards ? `\n    ${cards}` : ""}${body2 ? `\n    <div class="prose">${renderBody(body2)}</div>` : ""}${related ? `
+    <nav class="prose trust-links" aria-label="जाँच और सुधार">${trustPageLink(HOW_WE_VERIFY)}${trustPageLink(CORRECTIONS)}</nav>` : ""}
     <div class="postfoot"><a class="btn" href="/">All Articles</a></div>
   </article>
 </main>${backLinkJSONLD(type, label, `/${slug}/`, { name: "All Articles", url: "/" })}` + foot();
@@ -2090,6 +2102,94 @@ const SOURCE_POLICY = {
 
 भरोसा इसी से बनता है कि गलती मानी जाए, छुपाई न जाए।`,
 };
+
+const HOW_WE_VERIFY = {
+  slug: "how-we-verify",
+  title: "हम कैसे जाँचते हैं",
+  linkLabel: "How We Verify",
+  desc: "जानकारी छापने से पहले उसकी जाँच कैसे होती है और बाद के बदलाव कहाँ दर्ज होते हैं।",
+  body: `## मूल दस्तावेज़ से मिलान
+
+सरकारी नियम और अधिकार की बात के लिए पहली पसंद RBI, SEBI, IRDAI, EPFO, NPCI, PIB या India Code जैसे संबंधित स्रोत का मूल दस्तावेज़ है; कहीं-कहीं विभाग का आधिकारिक पोर्टल भी स्रोत होता है। मिलाते समय देखते हैं कि कौन-सा संस्करण और संशोधन लागू है।
+
+किसी App या सेवा की सुविधा के बारे में जानकारी उसके संचालक के आधिकारिक पन्ने या सरकारी advisory से मिलाते हैं। उससे जुड़े सरकारी नियमों के लिए संबंधित नियामक का मूल दस्तावेज़ देखते हैं। समाचार report को स्रोत नहीं मानते। [Source Policy](/source-policy/) में स्रोत चुनने का तरीका है।
+
+## छापने से पहले
+
+किसी बदलाव को प्रकाशित करने से पहले, उसे तैयार करने वाले से अलग जाँच कराई जाती है। इसमें ज़रूरत के अनुसार Software और AI की मदद ली जाती है। प्रकाशन का अंतिम निर्णय इंसान द्वारा तय नियमों और अनुमति के अनुसार होता है। पर्याप्त पुष्टि न मिलने पर जानकारी प्रकाशित नहीं की जाती।
+
+## छपने के बाद
+
+हर शब्द-पन्ने पर Source Verified में दर्ज तारीख़ देखिए। बाद की दर्ज जाँच और बदलाव Update History में देख सकते हैं। शब्दकोश के दर्ज बदलाव [सुधार सूची](/sudhaar/) में भी दिखते हैं।
+
+RBI या किसी सरकारी स्रोत का दस्तावेज़ बदलने का पता चलने पर उससे जुड़े पन्ने को फिर मिलाते हैं। नियम बदल सकते हैं, इसलिए कोई फ़ैसला लेने से पहले मूल स्रोत की ताज़ा स्थिति भी देखिए।
+
+## Calculator का हिसाब
+
+[Tools](/tools/) पन्ने पर दिए हर Calculator में formula खुला है, उसका स्रोत उसी Calculator के पन्ने पर लिखा है और साफ़ लिखा है कि नतीजा एक अनुमान है। इनमें पहले से भरे आँकड़े और दर सिर्फ़ उदाहरण हैं, ‘आज की दर’ नहीं; अपने आँकड़े और दर खुद डालिए।
+
+## गलती दिखे तो
+
+[Contact](/contact/) पन्ने पर दिए तरीके से बताइए। जिस बात में गलती दिखी, उसका स्रोत साथ भेज सकें तो भेजिए। अपनी निजी या गोपनीय जानकारी साझा न करें।
+
+यह डेस्क बिना नाम के चलता है। वजह [About Us](/about/) में है।`,
+};
+
+const CORRECTIONS = {
+  slug: "sudhaar",
+  title: "सुधार सूची (Corrections log)",
+  linkLabel: "Corrections",
+  desc: "शब्दकोश के बदलावों की सुधार सूची। हर दर्ज बदलाव यहाँ खुला दिखता है, नई तारीख़ पहले।",
+  pageCSS: `
+.corrections{max-width:72ch;overflow-wrap:anywhere}
+.corrections h2{margin:26px 0 6px}
+.corrections .histlist{padding:0}
+.corrections .histlist li{display:block;padding-bottom:12px}
+.corrections .histlist li:before{top:22px}
+.correction-byline{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.corrections .histlist time{min-width:0}
+.corrections .histlist p{margin:0}
+`,
+};
+
+function renderCorrections(historyTerms, termsById) {
+  const entries = [];
+  const seen = new Set();
+  for (const { id, history = [] } of historyTerms) {
+    const term = termsById.get(id);
+    if (!term) throw new Error(`Corrections: unknown term id ${id}`);
+    for (const { d, t } of history) {
+      if (!isCalendarDate(d) || typeof t !== "string" || !t.trim()) {
+        throw new Error(`Term ${id}: invalid history entry`);
+      }
+      const text = t.trim();
+      const key = JSON.stringify([id, d, text]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      entries.push({ d, t: text, term });
+    }
+  }
+  entries.sort((a, b) => b.d.localeCompare(a.d) || a.term.term.localeCompare(b.term.term, "en") ||
+    a.term.id.localeCompare(b.term.id, "en"));
+  const months = new Map();
+  for (const entry of entries) {
+    const month = entry.d.slice(0, 7);
+    if (!months.has(month)) months.set(month, []);
+    months.get(month).push(entry);
+  }
+  const monthLabel = new Intl.DateTimeFormat("hi-IN", { month: "long", year: "numeric", timeZone: "UTC" });
+  return `<div class="prose corrections">${[...months].map(([month, rows]) => `
+    <section aria-labelledby="month-${month}">
+      <h2 id="month-${month}">${monthLabel.format(new Date(`${month}-01`))}</h2>
+      <ul class="histlist">${rows.map(({ d, t, term }) => `
+        <li>
+          <div class="correction-byline"><time datetime="${d}">${fmtDateLine(d)}</time><a href="${termURL(term)}">${esc(term.term)}</a></div>
+          <p>${esc(t)}</p>
+        </li>`).join("")}
+      </ul>
+    </section>`).join("")}
+    </div>`;
+}
 
 const HOW_TO_CHECK = {
   slug: "how-to-check",
@@ -2361,7 +2461,7 @@ ${PK_GROUPS.map((g) => `### ${g.h}\n\n**Syllabus Match:** ${g.tag}\n\n${PK_T(g.i
   },
 };
 
-const PAGES = [ABOUT, SOURCE_POLICY, HOW_TO_CHECK, CONTACT, PRIVACY, DISCLAIMER, PARIKSHA];
+const PAGES = [ABOUT, SOURCE_POLICY, HOW_TO_CHECK, CONTACT, PRIVACY, DISCLAIMER, PARIKSHA, HOW_WE_VERIFY, CORRECTIONS];
 
 /* ---- PYQ: data/pyq.json -> /pariksha/pyq/<slug>/ ---- */
 let PYQ = [];
@@ -2720,10 +2820,16 @@ function main() {
   const readTerms = (f) => (fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, "utf8")).terms || []) : []);
   // Agli file me "replaces": true wala shabd pichhli file ke usi id wale shabd ki jagah leta hai (usi kram me),
   // taaki badi terms.json ko chhuye bina purane shabd sudhaare ja saken.
-  const terms = readTerms(path.join(__dirname, "data", "terms.json"));
+  const dataDir = path.join(__dirname, "data");
+  const terms = readTerms(path.join(dataDir, "terms.json"));
+  const historyTerms = terms.slice();
+  const termFiles = fs.readdirSync(dataDir).filter((file) => /^terms-[0-9]+\.json$/.test(file))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
   const replacedIds = new Set();
-  for (let n = 2; fs.existsSync(path.join(__dirname, "data", `terms-${n}.json`)); n++) {
-    for (const t of readTerms(path.join(__dirname, "data", `terms-${n}.json`))) {
+  for (const file of termFiles) {
+    for (const t of readTerms(path.join(dataDir, file))) {
+      // The log includes every stored history row, including those in superseded records.
+      historyTerms.push(t);
       if (!t.replaces) { terms.push(t); continue; }
       const { replaces, ...entry } = t;
       const i = terms.findIndex((x) => x.id === entry.id);
@@ -2768,7 +2874,12 @@ function main() {
   posts.forEach((p) => write(path.join("p", p.id, "index.html"), renderPost(p, posts)));
   fs.mkdirSync(path.join(__dirname, "dist", "post-og"), { recursive: true });
   posts.forEach((p) => fs.writeFileSync(path.join(__dirname, "dist", "post-og", `${p.id}.png`), Buffer.from(ogCards[p.id], "base64")));
-  PAGES.forEach((pg) => write(path.join(pg.slug, "index.html"), renderPage(pg)));
+  PAGES.forEach((pg) => {
+    const page = pg === CORRECTIONS
+      ? { ...pg, cards: renderCorrections(historyTerms, new Map(terms.map((t) => [t.id, t]))) }
+      : pg;
+    write(path.join(pg.slug, "index.html"), renderPage(page));
+  });
   PYQ.forEach((p) => write(path.join("pariksha", "pyq", p.slug, "index.html"), renderPYQ(p)));
   HUBS.forEach((h) => write(path.join(h.slug, "index.html"), renderHub(h, posts)));
   write(path.join("faq", "index.html"), renderFAQ());
