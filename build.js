@@ -20,6 +20,7 @@ const SITE = {
   // Cloudflare Web Analytics "automatic setup" se chalu hai — Cloudflare khud beacon
   // lagata hai. ISE KHAALI HI RAHNE DIJIYE, warna gintee do baar hogi.
   cfAnalytics: "",
+  ga4: "G-D69S4RQ299",
 };
 
 const HELP_URLS = {
@@ -788,6 +789,7 @@ function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", pub
   const d = esc(plain(desc));
   const brandedSeoTitle = seoTitle ? `${seoTitle} | ${SITE.name}` : "";
   const pageTitle = seoTitle ? esc([...brandedSeoTitle].length <= 65 ? brandedSeoTitle : seoTitle) : t;
+  const ga4 = esc(SITE.ga4);
   return `<!doctype html>
 <html lang="hi">
 <head>
@@ -819,7 +821,9 @@ ${modified ? `<meta property="article:modified_time" content="${esc(modified)}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>${CSS}${pageCSS}</style>
-</head>
+${ga4 ? `<meta name="referrer" content="strict-origin">
+<script>(function(){var p=new URLSearchParams(location.search);if(['q','s','search','query','keyword'].some(function(n){return p.has(n);}))return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','${ga4}',{allow_google_signals:false,allow_ad_personalization_signals:false});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${ga4}';document.head.appendChild(s);})();</script>
+` : ""}</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="topband">
@@ -2258,37 +2262,51 @@ const PRIVACY = {
   slug: "privacy",
   title: "निजता नीति", label: "Privacy Policy",
   desc: "यह साइट आपसे क्या नहीं माँगती, क्या अपने आप दर्ज होता है, और कौन-सी बाहरी सेवाएँ इस्तेमाल होती हैं।",
-  updated: "2026-09-25",
-  body: `**आख़िरी बदलाव:** 25 सितम्बर 2026
+  updated: "2026-12-22",
+  body: `**आख़िरी बदलाव:** 22 दिसंबर 2026
 
 ## सबसे पहले, छोटा जवाब
 
-**यह साइट आपसे कोई जानकारी नहीं माँगती।** यहाँ न कोई खाता बनता है, न login है, न कोई form भरना पड़ता है। पढ़ने के लिए आपको कुछ भी देना नहीं है।
+**इस साइट पर जानकारी पढ़ने के लिए आपको नाम, email, फ़ोन नंबर या कोई और निजी जानकारी देने की ज़रूरत नहीं है।** यहाँ न कोई खाता बनता है, न login है। साइट के इस्तेमाल से जुड़ी कुछ जानकारी अपने आप दर्ज होती है, जैसा नीचे बताया गया है।
 
 ## क्या अपने आप दर्ज होता है
 
-**पढ़ने की गिनती।** हम Cloudflare Web Analytics इस्तेमाल करते हैं — कौन-सा पन्ना कितनी बार खुला, बस इतना। Cloudflare की अपनी बात है कि वह **अलग-अलग visitors को track नहीं करता**, और इसके लिए **कोई cookie नहीं** लगती। हमें यह नहीं दिखता कि आप कौन हैं।
+### पढ़ने की गिनती — दो सेवाएँ
 
-**Server logs.** साइट Cloudflare पर है। हर website की तरह यहाँ भी तकनीकी और सुरक्षा logs बनते हैं (जैसे IP पता, browser का नाम)। ये Cloudflare के पास उसकी अपनी नीति के तहत रहते हैं, हम इन्हें अलग से इकट्ठा या इस्तेमाल नहीं करते।
+1. Cloudflare Web Analytics — इससे कुल visits, कौन-सा पन्ना कितनी बार खुला, पन्ना खुलने की गति, देश, device, browser और पाठक किस साइट से आए, इसका कुल हिसाब मिलता है। Cloudflare के अनुसार उसकी यह सेवा पाठकों की पहचान के लिए **cookie इस्तेमाल नहीं करती**। हमें इससे यह नहीं दिखता कि आप कौन हैं। [Cloudflare की Privacy Policy](https://www.cloudflare.com/privacypolicy/)
+
+2. Google Analytics 4 (GA4) — 22 दिसंबर 2026 से। इससे मोटे तौर पर पता चलता है कि कितने पाठक दोबारा लौटे, किस पन्ने पर कितनी देर रुके और किस रास्ते (Google, Bing, WhatsApp, सीधे) से आए। इसके लिए GA4 आपके browser में _ga और _ga_<ID> नाम की cookie रख सकता है। Google के अनुसार इनकी default अवधि 2 साल है; browser की अपनी सीमा से यह कम भी हो सकती है। इन्हें आप कभी भी मिटा सकते हैं।
+- क्या जाता है: खोले गए पन्ने का नाम और पता (URL), समय, cookie वाली पहचान संख्या, पन्ने पर बिताया अंदाज़न समय, scroll, बाहर के link पर click और उस link का पता, form शुरू या submit करने की सूचना (इसमें form या button का नाम और form का पता भी हो सकता है), अंदाज़न शहर/देश, भाषा, device, screen, browser और आने का रास्ता। अंदाज़न शहर/देश निकालने के लिए IP पता इस्तेमाल होता है, पर Google के अनुसार GA4 उसे न दर्ज करता है, न रखता है।
+- क्या नहीं भेजते: हम आपका नाम, email, फ़ोन नंबर या Search box और Calculator में लिखी बात GA4 को जानबूझकर नहीं भेजते। जिस पन्ने के पते (URL) में search का शब्द हो (q, s, search, query या keyword), उस पर GA4 को चलने से रोका गया है। फिर भी Search box या Calculator में निजी जानकारी मत लिखिए।
+- कितने दिन: GA4 में event और user data रखने की हमारी setting 2 महीने है (सबसे कम विकल्प)। जब GA4 उसी पहचान से जुड़ी नई गतिविधि दर्ज करता है, तो user data की 2 महीने की अवधि फिर से शुरू होती है। पुराने events की अवधि अपनी मूल तारीख से चलती रहती है। अवधि पूरी होने पर Google उसे अपनी मासिक प्रक्रिया में हटाता है। कुल गिनती (जैसे "इस हफ़्ते कितने पाठक") उसके बाद भी रह सकती है।
+- किसलिए: साइट को बेहतर बनाने के लिए — कौन-सी जानकारी काम की है, कौन-सा पन्ना अधूरा छूटता है। हम इसे विज्ञापन के लिए इस्तेमाल नहीं करते; Google Signals और ad personalisation बंद हैं, और कोई Google Ads खाता नहीं जुड़ा है।
+- मना कैसे करें: GA4 की गिनती रोकने के लिए Google का आधिकारिक [Google Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout) लगा सकते हैं, अगर वह आपके browser में चलता हो। Cookie मिटाने, बंद करने या private/incognito window में पढ़ने से पहचान सीमित होती है, पर गिनती पूरी तरह बंद होने की गारंटी नहीं है। यह add-on Cloudflare की गिनती नहीं रोकता। GA4 रोकने पर भी साइट वैसे ही पढ़ी जा सकती है।
+- Google इस जानकारी का क्या करता है: [Google का आधिकारिक पन्ना](https://policies.google.com/technologies/partner-sites) पढ़िए।
+
+**Server logs.** साइट Cloudflare पर है। साइट दिखाने और उसकी सुरक्षा के लिए Cloudflare IP पता, browser और request से जुड़ी तकनीकी जानकारी process कर सकता है। हम इन logs को अलग से इकट्ठा नहीं करते।
 
 ## बाहरी सेवाएँ — यह भी जान लीजिए
 
-**Google Fonts.** पन्ने के अक्षर Google के fonts server से आते हैं। इसका मतलब यह है कि पन्ना खुलते समय आपका browser Google से एक request करता है, और उसमें आपका IP पता Google तक जाता है। यह हर उस साइट पर होता है जो Google Fonts इस्तेमाल करती है, पर आपको पता होना चाहिए।
+**Google Fonts.** पन्ने के अक्षर Google के fonts server से आते हैं। पन्ना खुलते समय आपका browser Google से ये fonts माँगता है, तो आपका IP पता और request से जुड़ी तकनीकी जानकारी Google तक पहुँचती है।
 
-**बाहर के लिंक.** हर पोस्ट के नीचे सरकारी स्रोत के लिंक रहते हैं (RBI, EPFO, cybercrime.gov.in वग़ैरह)। उन पर जाने के बाद उनकी अपनी नीति लागू होती है, हमारी नहीं।
+**बाहर के लिंक.** हमारे लेखों में आधिकारिक स्रोत के लिंक रहते हैं (RBI, EPFO, cybercrime.gov.in वग़ैरह)। उन पर जाने के बाद उनकी अपनी नीति लागू होती है, हमारी नहीं।
 
 ## ईमेल
 
-आप हमें [ईमेल](/contact/) करते हैं तो आपका पता और संदेश हमें मिलता है — सिर्फ़ जवाब देने के लिए। हम उसे किसी को बेचते या साझा नहीं करते।
+आप हमें [ईमेल](/contact/) करते हैं तो आपका पता और संदेश हमें मिलता है। इसका इस्तेमाल जवाब देने और बताई गई गलती जाँचने के लिए होता है। हम आपकी जानकारी बेचते नहीं हैं। email पहुँचाने वाली सेवाएँ इसे अपने नियमों के अनुसार process करती हैं।
 
 **कृपया ईमेल में भी अपनी निजी जानकारी मत भेजिए** — खाता संख्या, कार्ड नंबर, OTP, PIN, पासवर्ड या आधार। इनकी कभी ज़रूरत नहीं पड़ेगी।
 
 ## जो यहाँ नहीं है
 
 - कोई विज्ञापन network नहीं
-- कोई tracking pixel, retargeting या advertising cookie नहीं
+- विज्ञापन के लिए कोई tracking pixel, retargeting या advertising cookie नहीं
 - कोई newsletter sign-up या mailing list नहीं
-- आपकी जानकारी किसी को बेची नहीं जाती — क्योंकि इकट्ठी ही नहीं होती
+- आपकी जानकारी किसी को बेची नहीं जाती
+
+## भारतीय कानून
+
+डिजिटल वैयक्तिक डेटा संरक्षण अधिनियम, 2023 और DPDP Rules, 2025 के प्रावधान अलग-अलग चरणों में लागू हो रहे हैं। हम लागू नियमों का पालन करने और पाठकों की जानकारी सुरक्षित रखने का प्रयास करते हैं। निजता से जुड़ा सवाल, शिकायत या अपनी जानकारी हटाने का अनुरोध hello@seedhamatlab.com पर भेजिए।
 
 ## आगे अगर कुछ बदले
 
