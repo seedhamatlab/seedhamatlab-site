@@ -1,0 +1,273 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { calculate, specs, calculator } = require('../tools.cjs');
+const dist = path.join(__dirname, '../dist');
+const read = file => fs.readFileSync(path.join(dist, file), 'utf8');
+const sitemap = read('sitemap.xml');
+const hub = read('tools/index.html');
+const annuities = 'https://openstax.org/books/principles-finance-2e/pages/8-2-annuities';
+const compoundInterest = 'https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-key-equations';
+const sourceUrls = {
+  emi: ['https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13140', annuities],
+  fd: [compoundInterest],
+  rd: [annuities],
+  sip: [annuities],
+  interest: ['https://openstax.org/books/prealgebra-2e/pages/6-4-solve-simple-interest-applications', compoundInterest]
+};
+for (const file of fs.readdirSync(dist, { recursive: true }).filter(file => file.endsWith('.html')))
+  assert.doesNotMatch(read(file), /Id=1266[3]|RBI\/2024-25\/18/, file);
+assert.match(sitemap, /\/tools\/<\/loc>/);
+const pages = JSON.parse(read('search.json')).filter(row => row.u.startsWith('/tools/'));
+assert.deepEqual(pages.map(row => row.u).sort(), ['/tools/', ...Object.keys(specs).map(id => '/tools/' + id + '/')].sort());
+assert.ok(pages.every(row => row.k === 's' && row.t && row.s));
+for (const { u } of pages) {
+  const html = read(u.slice(1) + 'index.html');
+  const href = u === '/tools/' ? '/' : '/tools/';
+  const label = u === '/tools/' ? 'Home' : 'Tools';
+  assert.ok(html.includes(`<a class="back tool-back" href="${href}">← ${label}</a>`), u);
+  assert.match(html, /\.tool-back\{min-width:44px\}/, u);
+}
+assert.doesNotMatch(read('shabdkosh/emi/index.html'), /tool-back/);
+for (const id of Object.keys(specs)) {
+  assert.doesNotMatch(calculator(id, []), /शब्दकोश में पढ़िए/);
+  const url = '/tools/' + id + '/';
+  assert.ok(hub.includes('href="' + url + '"') && sitemap.includes(url + '</loc>'));
+  const html = read('tools/' + id + '/index.html');
+  if (id === 'sip') {
+    assert.match(html, /NAV/);
+    assert.match(html, /Fund statement/);
+    assert.doesNotMatch(html, /FD receipt/);
+  } else if (['fd', 'rd', 'interest'].includes(id)) {
+    assert.doesNotMatch(html, /NAV/, id);
+  }
+  const recurring = id === 'rd' || id === 'sip';
+  for (const label of [recurring ? 'Monthly amount (₹)' : 'Amount (₹)',
+    id === 'sip' ? 'Estimated annual return (%)' : 'Annual interest rate (%)', 'Tenure (months)'])
+    assert.ok(html.includes('<label>' + label + '<span'), id);
+  assert.ok(html.includes('type="submit">Calculate</button>'));
+  assert.ok(hub.includes(specs[id][0] + ' · Open calculator →'));
+  assert.ok(html.includes(specs[id][4] + ' ' + (recurring ? '0% पर कुल रकम = P·n।' : '') + '</p>\n  <p>'));
+  const sourceSection = html.match(/<h2>हिसाब कैसे होता है\?<\/h2>([\s\S]*?)<p>सीमा:/)?.[1];
+  assert.ok(sourceSection, id);
+  const sourceLinks = [...sourceSection.matchAll(/<a href="([^"]+)" target="_blank" rel="noopener">/g)];
+  assert.deepEqual(sourceLinks.map(match => match[1]), sourceUrls[id], id);
+  if (id === 'emi') {
+    assert.match(sourceSection, /पैरा 348\(3\)/);
+  } else {
+    assert.ok(sourceSection.includes('किसी सरकारी circular का सूत्र नहीं।'), id);
+    const note = id === 'sip'
+      ? 'SIP में return तय नहीं होता; असली रकम Fund की NAV और हर किस्त की तारीख पर निर्भर करती है, इसलिए अपने Fund statement से मिलाइए।'
+      : 'Bank का असली हिसाब (compounding की अवधि, TDS) अलग हो सकता है, इसलिए अपनी FD/RD receipt या Bank की जानकारी से मिलाइए।';
+    assert.ok(sourceSection.includes(note), id);
+  }
+  assert.ok(html.includes('<p class="cfine">सभी रकम नज़दीकी रुपये तक round की जाती है, इसलिए मूलधन + ब्याज का जोड़ कभी-कभी ₹1 अलग दिख सकता है।</p>'));
+  for (const attrs of ['name="amount" min="1" max="10000000000" step="0.01"',
+    'name="rate" min="0" max="100" step="0.01"', 'name="months" min="1" max="600" step="1"'])
+    assert.ok(html.includes(attrs));
+  assert.ok(html.includes('सीमा: दर 0–100% (दो दशमलव तक), रकम ₹1,000 करोड़ तक और अवधि 600 महीने तक।'));
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map(m => m[1]).find(s => s.includes(calculate.toString()));
+  assert.ok(script, id);
+  const fields = { amount: { value: '123456' }, rate: { value: '0' }, months: { value: '1' } };
+  if (id === 'interest') fields.mode = { value: 'simple' };
+  const note = {}, result = { dataset: { value: 'total' } }, events = {};
+  const principal = { dataset: { value: 'principal' } };
+  const interest = { dataset: { value: 'interest' } };
+  const box = { elements: fields, dataset: { tool: id }, classList: { toggle() {} },
+    querySelector: () => note, querySelectorAll: () => [result, interest, principal],
+    addEventListener(key, fn) { events[key] = fn; } };
+  vm.runInNewContext(script, { document: { querySelector: () => box } });
+  assert.equal(result.textContent, '₹1,23,456');
+  if (id === 'interest') {
+    // Principal in paise, rate in basis points. Round only the final rupees.
+    function verify(paise, bp, months) {
+      fields.amount.value = String(paise / 100);
+      fields.rate.value = String(bp / 100);
+      fields.months.value = String(months);
+      events.input();
+      const denominator = 100n * 10000n * 12n;
+      const numerator = BigInt(paise) * BigInt(bp) * BigInt(months);
+      const format = x => '₹' + ((x + denominator / 2n) / denominator).toLocaleString('en-IN');
+      assert.equal(interest.textContent, format(numerator));
+      assert.equal(result.textContent, format(numerator + BigInt(paise) * 120000n));
+    }
+    assert.ok(html.includes('data-value="principal"'));
+    verify(149, 10000, 12);
+    assert.deepEqual([principal.textContent, interest.textContent, result.textContent], ['₹1', '₹1', '₹3']);
+    verify(100000, 900, 23);
+    assert.equal(interest.textContent, '₹173');
+    assert.equal(result.textContent, '₹1,173');
+    let seed = 837;
+    const random = limit => (seed = seed * 48271 % 2147483647) % limit;
+    for (let i = 0; i < 1000; i++) verify(100 + random(1e9), random(10001), 1 + random(600));
+    fields.amount.value = '1000';
+    fields.rate.value = '10';
+    fields.months.value = '24';
+    events.input();
+    assert.equal(result.textContent, '₹1,200');
+    fields.mode.value = 'compound';
+    events.input();
+    assert.equal(result.textContent, '₹1,210');
+  }
+  fields.amount.value = '';
+  events.input();
+  assert.ok(note.textContent && result.textContent === '—');
+}
+
+function check(kind, p, rate, months, expected, frequency) {
+  const result = calculate(kind, p, rate, months, frequency);
+  const actual = kind === 'emi' ? result.emi : result.total;
+  assert.ok(Math.abs(actual - expected) < 0.00001, kind + ': ' + actual);
+  assert.ok(Math.abs(result.interest - (result.total - result.principal)) < 0.00001);
+}
+// EMI: each month balance = old balance * 1.01 - payment.
+// 2010 * 1.01 - 1020.1 = 1010, then 1010 * 1.01 - 1020.1 = 0.
+check('emi', 2010, 12, 2, 1020.1);
+check('emi', 1000, 12, 1, 1010); // 1000 + 10
+check('emi', 12000, 0, 12, 1000); // 12000 / 12
+// FD: credit 2% per quarter, 1% per month or 5% per half-year.
+check('fd', 10000, 8, 12, 10824.3216); // 10200 -> 10404 -> 10612.08 -> 10824.3216
+check('fd', 1000, 12, 2, 1020.1, 12); // 1010 + 10.1
+check('fd', 2000, 10, 12, 2205, 2); // 2100 + 105
+// RD: value each deposit separately for 1..n months at 2% per quarter.
+for (const n of [1, 3, 12]) {
+  let value = 0;
+  for (let k = 1; k <= n; k++) value += 1000 * 1.02 ** (k / 3);
+  check('rd', 1000, 8, n, value);
+}
+// SIP: add 1000 before each month's 1% return.
+check('sip', 1000, 12, 1, 1010);
+check('sip', 1000, 12, 2, 2030.1); // 2010 * 1.01
+check('sip', 1000, 12, 3, 3060.401); // 3030.1 * 1.01
+// Simple: same rupee interest every month.
+check('simple', 1000, 12, 1, 1010); // +10
+check('simple', 2000, 6, 18, 2180); // +18 * 10
+check('simple', 3000, 8, 24, 3480); // +24 * 20
+// Compound: credit each year's interest to the next opening balance.
+check('compound', 1000, 10, 12, 1100); // +100
+check('compound', 1000, 10, 24, 1210); // 1100 + 110
+check('compound', 2000, 5, 36, 2315.25); // 2100 -> 2205 -> 2315.25
+for (const kind of ['emi', 'fd', 'rd', 'sip', 'simple', 'compound']) {
+  for (const r of [101, 100.01, 0.001, 7.125, '7.250', '100.000000000000001'])
+    assert.equal(calculate(kind, 100, r, 12).error, 'Rate must be 0% or 0.01%–100%, up to 2 decimals (e.g. 7.25)');
+  for (const p of [0, 0.99, 1.001, 10000000000.01, '10000000000.0000001'])
+    assert.match(calculate(kind, p, 8, 12).error, /₹1 to ₹1,000 crore/);
+  for (const n of [0, 601, 1.5, '600.00000000000001'])
+    assert.equal(calculate(kind, 100, 8, n).error, 'Tenure must be 1 to 600 months (50 years)');
+  for (const args of [['1e5', 8, 12], [100, '2e-57', 12], [100, 8, '1E2']])
+    assert.match(calculate(kind, ...args).error, /Scientific notation/);
+  assert.equal(calculate(kind, 100, 0, 1).total, 100);
+  assert.equal(calculate(kind, 100, 0, 12).total, ['rd', 'sip'].includes(kind) ? 1200 : 100);
+  for (const bad of ['', -1]) {
+    for (const args of [[bad, 8, 12], [100, bad, 12], [100, 8, bad], [100, 8, 1.5]]) {
+      const { error } = calculate(kind, ...args);
+      assert.ok(error && !error.includes('NaN'));
+    }
+  }
+}
+
+for (const [amount, months, m, expected] of [[1100, 1, 12, 6], [1300, 3, 4, 20]]) {
+  const { rounded } = calculate('fd', amount, 6, months, m);
+  assert.equal(rounded.interest, BigInt(expected));
+  assert.equal(rounded.total, BigInt(amount + expected));
+}
+
+// Independent oracle. Newton iteration for fractional periods, then use a geometric sum
+// for irrational RD and monthly accumulation for SIP. All rational paths retain exact denominators.
+const unit = 10n ** 90n;
+function monthlyFactor(x, y, span) {
+  const target = x * unit ** span / y;
+  let q = 2n * unit;
+  for (;;) {
+    const next = ((span - 1n) * q + target / q ** (span - 1n)) / span;
+    if (next >= q) return q;
+    q = next;
+  }
+}
+function verifyOracle(kind, paise, bp, months, m = 1) {
+  const args = [kind, paise / 100, bp / 100, months, m];
+  const { rounded } = calculate(...args);
+  const p = BigInt(paise), rate = BigInt(bp), n = BigInt(months);
+  let principal = p, total = p, den = 1n;
+  if (kind === 'simple') {
+    den = 120000n;
+    total = p * (den + n * rate);
+  } else if (kind === 'emi') {
+    if (rate) {
+      // Accumulate the future balance and the effect of one paise
+      // paid at each month end, both over the same denominator.
+      let payments = 0n;
+      for (let i = 0; i < months; i++) {
+        total *= 120000n + rate;
+        den *= 120000n;
+        payments = payments * (120000n + rate) + den;
+      }
+      total *= n;
+      den = payments;
+    }
+  } else if (kind === 'rd' || kind === 'sip') {
+    principal *= n;
+    total = 0n;
+    const rd = kind === 'rd';
+    const q = rd ? monthlyFactor(40000n + rate, 40000n, 3n) : 120000n + rate;
+    const exactRoot = rd && q ** 3n * 40000n === (40000n + rate) * unit ** 3n;
+    if (rd && !exactRoot) {
+      // q³ is exact. Only the final one or two months need a root.
+      const quarters = n / 3n, rest = n % 3n;
+      const num = (40000n + rate) ** quarters * q ** rest;
+      const div = 40000n ** quarters * unit ** rest;
+      den = (q - unit) * div;
+      total = p * q * (num - div);
+    } else {
+      for (let i = 0; i < months; i++) {
+        total = (total + p * den) * q;
+        den *= rd ? unit : 120000n;
+      }
+    }
+  } else {
+    const y = 10000n * BigInt(m), span = 12n / BigInt(m);
+    if (n % span === 0n) {
+      for (let i = 0n; i < n / span; i++) {
+        total *= y + rate;
+        den *= y;
+      }
+    } else {
+      const q = monthlyFactor(y + rate, y, span);
+      den = unit;
+      total *= unit;
+      for (let i = 0; i < months; i++) total = total * q / unit;
+    }
+  }
+  const round = (x, d) => x / d + (x % d * 2n >= d ? 1n : 0n);
+  const expected = { principal: round(principal, 100n), total: round(total, den * 100n),
+    interest: round(total - principal * den, den * 100n) };
+  if (kind === 'emi') expected.emi = round(total, den * 100n * n);
+  assert.deepEqual(rounded, expected, args.join(' '));
+}
+let seed = 621297;
+const random = max => (seed = seed * 48271 % 2147483647) % max;
+for (const kind of ['emi', 'fd', 'rd', 'sip', 'simple', 'compound']) {
+  for (const m of kind === 'fd' ? [1, 2, 4, 12] : [1]) {
+    for (let i = 0; i < 5000; i++) {
+      const paise = 100 + (random(1000000) * 1000000 + random(1000000)) % 999999999901;
+      verifyOracle(kind, paise, random(10001), 1 + random(600), m);
+    }
+    for (const p of [100, 1e12]) for (const r of [0, 1, 725, 10000])
+      for (const n of [1, 599, 600]) verifyOracle(kind, p, r, n, m);
+  }
+}
+assert.equal(calculate('compound', 10000, 10, 24).rounded.total, 12100n);
+assert.equal(calculate('fd', 50000, 13, 9, 4).rounded.total, 55035n);
+// 1.157625 = 1.05 cubed (63.05% annual).
+verifyOracle('rd', 11000, 6305, 1);
+for (const cents of [10, 40, 49, 50, 60, 90]) verifyOracle('simple', 999999999900 + cents, 0, 12);
+for (let i = 0; i < 2000; i++) verifyOracle("rd", 100 + random(1e9), 6305, 1 + random(60));
+for (const [kind, key, expected] of [["emi", "emi", 8885], ["fd", "total", 10824],
+  ["rd", "total", 12529], ["sip", "total", 12809], ["simple", "interest", 800], ["compound", "interest", 800]]) {
+  const [, , p, rate] = specs[kind] || specs.interest;
+  assert.equal(calculate(kind, p, rate, 12).rounded[key], BigInt(expected));
+}
+assert.match(read("tools/fd/index.html"), /\.prose a\{[^}]*justify-content:flex-start[^}]*min-height:44px/);
+console.log('Tools PASS');

@@ -284,7 +284,7 @@ button{font:inherit;color:inherit}
 .site-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px;margin:0 0 16px}
 .site-menu a{display:block;min-height:44px;background:rgba(255,255,255,.06);border-radius:11px;padding:10px 13px;text-decoration:none;color:var(--on-dark);font-weight:600;font-size:14.5px}
 @media screen and (min-width:760px){
-  .site-menu{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .site-menu{grid-template-columns:repeat(8,minmax(max-content,1fr))}
   .site-menu a{padding-inline:6px;text-align:center;white-space:nowrap}
 }
 .site-menu a:hover,.site-menu a:focus-visible{background:rgba(255,255,255,.15)}
@@ -843,7 +843,7 @@ ${home ? `<p class="home-motto">सही जानकारी। सरल ह
   <button type="submit">Search</button>
 </form>
 <nav id="site-menu" class="site-menu" aria-label="Main menu">
-  <a href="/">Home</a><a href="/shabdkosh/">Shabdkosh</a><a href="/pariksha/">Exams</a><a href="/#articles">Articles</a><a href="/news/">News</a><a href="/how-to-check/">Help Now</a><a href="/faq/">FAQ</a>
+  <a href="/">Home</a><a href="/shabdkosh/">Shabdkosh</a><a href="/pariksha/">Exams</a><a href="/tools/">Tools</a><a href="/#articles">Articles</a><a href="/news/">News</a><a href="/how-to-check/">Help Now</a><a href="/faq/">FAQ</a>
 </nav>
 ${TERM_LINKS.re && !home && canonical !== `${SITE.url}/shabdkosh/` ? `<a class="koshbar" href="/shabdkosh/"><span class="kb-ic" aria-hidden="true"><img src="/shabdkosh-emblem.webp" width="96" height="75" alt=""></span><span class="kb-t"><b>शब्दकोश <i>|</i> Shabdkosh</b><span>पैसे के ज़रूरी शब्दों का सीधा मतलब</span></span><span class="kb-go">Open →</span></a>` : ""}
 ${!home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>Exams</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">Open →</span></a>` : ""}
@@ -1119,6 +1119,7 @@ function searchIndex(posts, terms, catalog) {
     if (hub.count) page(hub.url.slice(1, -1), hub.name, hub.intro, "");
   }
   page("faq", "सवाल-जवाब", "जो सवाल सबसे ज़्यादा आते हैं, उनके सीधे जवाब।", FAQ.map((f) => `${f.q} ${f.a}`).join(" "), ["FAQ"]);
+  for (const { slug, title, desc } of toolPages) page(slug, title, desc, "");
   return idx;
 }
 
@@ -1487,6 +1488,18 @@ const printUrl = (url, checked) => `<p class="printurl">Page: ${esc(url)} · Las
 
 const CALC_JS = `(function(){var boxes=document.querySelectorAll('.calc[data-calc]');[].forEach.call(boxes,function(box){var c=JSON.parse(box.getAttribute('data-calc')),inp=box.querySelector('input'),pay=box.querySelector('[data-o=pay]'),fee=box.querySelector('[data-o=fee]'),note=box.querySelector('[data-o=note]');function f(n){var r=Math.round(n*100)/100,w=r===Math.floor(r);return '₹'+r.toLocaleString('en-IN',{minimumFractionDigits:w?0:2,maximumFractionDigits:2});}function show(p,m,t,bad){pay.textContent=p;fee.textContent=m;note.textContent=t;if(bad){box.classList.add('bad');}else{box.classList.remove('bad');}}function run(){var raw=inp.value,v=raw.replace(/[ ,]/g,'').replace(/[०-९]/g,function(d){return String(d.charCodeAt(0)-2406);});if(!v){show('—','—','Enter an amount');return;}if(!/^[0-9]{1,9}([.][0-9]{0,2})?$/.test(v)){show('—','—',v.indexOf('-')>=0?'Amount cannot be negative.':/^[0-9]{10,}([.][0-9]*)?$/.test(v)?'Enter an amount up to 99,99,99,999.99.':'Enter an amount with up to two decimal places, such as 2000 or 2000.50.',1);return;}var parts=v.split('.'),fmt=Number(parts[0]).toLocaleString('en-IN')+(parts.length>1?'.'+parts[1]:'');if(fmt!==raw){inp.value=fmt;}var a=Number(v),paise=Math.round(a*100),m,t;if(a<=c.free){m=0;t=c.notes.free;}else if(a>=c.capFrom){m=c.cap;t=c.notes.cap;}else{m=Math.round(Number((paise*c.rate).toFixed(6)))/100;t=c.notes.rate;}show(f(paise/100),f(m),t);}inp.addEventListener('input',run);});})();`;
 
+const tools = require("./tools.cjs");
+const toolPages = ["", ...Object.keys(tools.specs)].map(id => ({
+  id, slug: id ? `tools/${id}` : "tools",
+  title: id ? tools.specs[id][0] + " Calculator" : "Tools",
+  desc: id ? tools.specs[id][1] : "रकम, सालाना दर और अवधि डालकर हिसाब लगाइए।",
+}));
+const channelBox = `<a class="termcard" href="${esc(SITE.whatsapp)}" target="_blank" rel="noopener">Daily updates on WhatsApp — Follow the channel</a>`;
+function toolBox(term) {
+  const id = Object.keys(tools.related).find(key => tools.related[key].includes(term));
+  return id ? `<a class="termcard" href="/tools/${id}/">${tools.specs[id][0]} · Open calculator →</a>` : "";
+}
+
 function renderPost(p, all) {
   const hub = hubOf(p.cat);
   const url = `${SITE.url}/p/${encodeURIComponent(p.id)}/`;
@@ -1585,6 +1598,7 @@ function renderPost(p, all) {
     </div>
     <p class="verline">Published: ${fmtDateEn(p.date)}${checked !== p.date ? ` · Last Verified: ${fmtDateEn(checked)}` : ""}<br>
     यह सामान्य जानकारी है, कानूनी या वित्तीय सलाह नहीं।</p>
+    ${channelBox}
     ${printUrl(url, checked)}
   </article>
   ${others.length ? `<div class="more"><div class="listhead">Also Read</div>${others.map(entryHTML).join("\n")}</div>` : ""}
@@ -1909,7 +1923,7 @@ function renderTerm(t, posts, category) {
     ${sourcesHTML(srcs)}
     ${historyHTML(srcNo + 1, (t.history && t.history.length) ? t.history : [{ d: t.created, t: "पन्ना बना" }])}
     </div>
-    ${SELFCHECK("पन्ना")}
+    ${SELFCHECK("पन्ना")}${toolBox(t.id)}
     <div class="postfoot">
       <a class="btn wa" href="${esc(waShare(shareTitle, url))}" target="_blank" rel="noopener">Share on WhatsApp</a>
       ${PDF_BTN}
@@ -1919,6 +1933,7 @@ function renderTerm(t, posts, category) {
     </div>
     <p class="verline">Page Created: ${fmtDateEn(t.created)} · Last Verified: ${fmtDateEn(checked)}<br>
     यह सामान्य जानकारी है, कानूनी या वित्तीय सलाह नहीं।</p>
+    ${channelBox}
     ${printUrl(url, checked)}
   </article>
 </main>
@@ -2780,6 +2795,22 @@ function main() {
       { src: "/icons/sm-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   }));
+  const toolPaths = toolPages.map(({ id, slug: pathName, title, desc }) => {
+    const slug = pathName + "/";
+    write(slug + "index.html", head({
+      title: title + " — " + SITE.name, desc, canonical: SITE.url + "/" + slug,
+      pageCSS: `.tool-back{min-width:44px}
+      .prose a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;min-width:44px;max-width:100%;padding:4px;margin-block:3px}
+      .calc label,.calc select{display:block;margin-bottom:12px}
+      .calc input,.calc select,.calc button{min-height:44px;font-size:16px}
+      .calc select{width:100%;border-radius:10px;padding:6px}
+      .calc .out{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+      .calc .o,.prose{overflow-wrap:anywhere}.termcard{margin:10px 0}`
+    }) + `<main id="main"><a class="back tool-back" href="${id ? '/tools/' : '/'}">← ${id ? 'Tools' : 'Home'}</a>
+      <article><h1>${title}</h1><p class="standfirst">${desc}</p>
+      ${id ? tools.calculator(id, terms) : tools.hub()}</article></main>` + foot());
+    return { loc: SITE.url + "/" + slug };
+  });
   write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
   write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
@@ -2793,6 +2824,7 @@ function main() {
     { loc: `${SITE.url}/`, lastmod: latestDate([...posts, ...terms].map(itemDate)) },
     { loc: `${SITE.url}/news/`, lastmod: latestDate(newsArticles(posts).map(itemDate)) },
     ...posts.map((p) => ({ loc: `${SITE.url}/p/${encodeURIComponent(p.id)}/`, lastmod: itemDate(p) })),
+    ...toolPaths,
     { loc: `${SITE.url}/faq/` },
     ...(terms.length ? [{ loc: `${SITE.url}/shabdkosh/`, lastmod: latestDate(terms.map(itemDate)) }] : []),
     ...terms.map((t) => ({ loc: `${SITE.url}/shabdkosh/${encodeURIComponent(t.id)}/`, lastmod: itemDate(t) })),
