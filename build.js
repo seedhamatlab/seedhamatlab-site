@@ -1509,9 +1509,9 @@ const CALCS = {
     capFrom: 75000,  // is rakam se upar tay seema
     cap: 300,
     payLabel: "You Pay",
-    feeLabel: "Merchant MDR",
+    feeLabel: "Estimated Merchant MDR",
     notes: { free: "No MDR up to ₹2,000", rate: "0.4% rate", cap: "₹300 cap applies" },
-    fine: "यह आम दुकान (P2M) का हिसाब है। छोटे दुकानदार (P2PM) पर MDR शून्य है, और रेलवे, बीमा, petrol pump जैसी श्रेणियों में दर अलग है। नतीजा पैसे तक (दशमलव के दो अंक तक) round करके दिखाया गया है।",
+    fine: "यह NPCI के 15 सितंबर 2026 के FAQ में तय आम दुकान (P2M) की दर से अनुमानित हिसाब है। 22 दिसंबर 2026 की स्थिति में इसे लागू करना टला हुआ है। छोटे दुकानदार (P2PM) पर MDR शून्य है, और रेलवे, बीमा, petrol pump जैसी श्रेणियों में दर अलग है। नतीजा पैसे तक (दशमलव के दो अंक तक) round करके दिखाया गया है।",
   },
 };
 
