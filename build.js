@@ -38,6 +38,8 @@ const CATS = {
   consumer: { name: "उपभोक्ता अधिकार", label: "Consumer Rights", v: "--c-consumer" },
   insurance: { name: "बीमा / IRDAI", label: "Insurance / IRDAI", v: "--c-insurance" },
   epfo: { name: "EPFO / सैलरी", label: "EPFO / Salary", v: "--c-epfo" },
+  invest: { name: "निवेश / SEBI", label: "Investing / SEBI", v: "--c-invest" },
+  editorial: { name: "संपादकीय", label: "Editorial", v: "--c-editorial" },
 };
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
@@ -65,6 +67,10 @@ const CARDS = {
   "credit-report-kab-update": { label: "TIMELINE", icon: "◎", headline: "Loan चुकाया, report कब बदलेगी?", points: ["तारीख़ों से हिसाब लगाएं", "रसीद और NOC रखें", "देर हो तो शिकायत करें"] },
   "upi-mdr-15-october": { label: "FACT CHECK", icon: "₹", headline: "UPI पर charge लगेगा?", points: ["ग्राहक से शुल्क नहीं", "ग़लत forward न भेजें", "अलग fee माँगें तो मना करें"] },
   "purana-khata-udgam": { label: "UNCLAIMED MONEY", icon: "◎", headline: "पुराना खाता या FD?", points: ["UDGAM पर नाम से खोजें", "उसी bank की शाखा जाएं", "शुल्क माँगें तो मना करें"] },
+  "thagi-muaavza-aur-rok": { label: "EDITORIAL", icon: "✎", headline: "मुआवज़ा और रोकथाम", points: ["Bank को तुरंत बताएं", "1930 पर call करें", "UPI PIN न बताएं"] },
+  "upi-thagi-aankde-2026": { label: "DATA CHECK", icon: "₹", headline: "UPI ठगी के आँकड़े", points: ["1930 पर call करें", "Bank को तुरंत बताएं", "शिकायत नंबर लिखें"] },
+  "fractional-property-sebi-chetavni": { label: "SEBI ALERT", icon: "!", headline: "Property का छोटा हिस्सा?", points: ["SEBI की सूची देखें", "पक्की आमदनी के वादे से बचें", "कागज़ सँभालें"] },
+  "sme-ipo-1-lakh-sebi": { label: "RULE UPDATE", icon: "→", headline: "SME IPO: ₹1 लाख से?", points: ["अभी लागू नहीं", "Offer document पढ़ें", "जोखिम समझें"] },
   "ai-encryption-chetavni-sach": { label: "FACT CHECK", icon: "✓", headline: "अब कोई account safe नहीं?", points: ["अभी तत्काल ख़तरा नहीं", "ताला बदलना bank का काम", "OTP / PIN किसी को न दें"] },
   "khata-freeze-cyber": { label: "ACCOUNT FREEZE", icon: "!", headline: "खाता freeze हो गया?", points: ["Bank से लिखित ब्योरा माँगें", "उसी पुलिस इकाई से संपर्क", "अपने कागज़ संभालें"] },
 };
@@ -232,7 +238,7 @@ const CSS = `
 :root{
   --paper:#EDEFE9;--surface:#FBFBF7;--ink:#15202B;--ink-2:#4B5762;--ink-3:#77828B;
   --line:#D4D8CE;--line-soft:#E2E5DC;--stamp:#A62D1F;--verify:#0E5E57;
-  --c-scam:#A62D1F;--c-bank:#1F4FA6;--c-consumer:#8A5514;--c-insurance:#5B3E8C;--c-epfo:#0E5E57;
+  --c-scam:#A62D1F;--c-bank:#1F4FA6;--c-consumer:#8A5514;--c-insurance:#5B3E8C;--c-epfo:#0E5E57;--c-invest:#7A3B69;--c-editorial:#4A4F57;
   --accent:#0E5E57;--accent-soft:#E7F1EF;
   --band:#0E1116;--band-2:#171D25;--on-dark:#F4F5F2;--on-dark-2:#98A3AE;
   --gold:#E9B949;--gold-ink:#1A1205;
@@ -558,6 +564,7 @@ footer a{min-height:44px;min-width:44px}
 .links{display:flex;flex-direction:column;gap:6px}
 .links a{font-size:14px;color:var(--on-dark);text-decoration:none;display:flex;gap:8px;align-items:baseline}
 .links a:hover{text-decoration:underline;text-underline-offset:3px}
+.hublinks .links a{color:var(--verify);text-decoration:underline;text-underline-offset:3px}
 .links .handle{font-family:var(--mono);font-size:12px;color:var(--on-dark-2)}
 .footer-about .handle,.footer-hotline .handle{font-family:var(--sans)}
 .footer-mobile{display:none}
@@ -900,6 +907,7 @@ function foot(home = false) {
       <div class="links">
         <a href="/scam-safety/">Suspicious Messages &amp; Scams</a>
         <a href="/paise-ke-adhikar/">Your Money Rights</a>
+        <a href="/sampadakiya/">Editorial</a>
         <a href="/faq/">FAQ</a>
         <a href="/pariksha/">Exams</a>
         ${TERM_LINKS.re ? `<a href="/shabdkosh/">Money Shabdkosh</a>` : ""}
@@ -990,7 +998,8 @@ function entryHTML(p) {
 
 // ---- poori site ki khoj: home aur shabdkosh dono /search.json se ek-doosre ke natije dikhate hain ----
 const searchHay = (parts) => parts.join(" ").replace(/\[\^\d+\]/g, " ").replace(/\s+/g, " ").toLowerCase();
-const postHay = (p) => searchHay([p.title, p.summary, p.body, (p.tags || []).join(" "), catName(p.cat)]);
+// Sampadakiya khoj me sirf sheershak, saar aur tag se milta hai, taaki "otp" jaisi khoj me madad wale lekh peeche na jaayen.
+const postHay = (p) => searchHay([p.title, p.summary, p.cat === "editorial" ? "" : p.body, (p.tags || []).join(" "), catName(p.cat)]);
 const termHay = (t) => searchHay([t.term, t.full, t.fullEn, t.one, (t.aliases || []).join(" ")]);
 const XSEARCH_JS = `
 var SMX=(function(){
@@ -1677,8 +1686,9 @@ function sourceLink(source, label = source.label) {
 }
 
 function answerSource(source) {
-  if (!source?.label) return "";
-  return `<p class="answer-source">Sources: ${sourceLink(source, source.label.split(" — ")[0])}</p>`;
+  const list = [].concat(source || []).filter((s) => s?.label);
+  if (!list.length) return "";
+  return `<p class="answer-source">Sources: ${list.map((s) => sourceLink(s, s.label.split(" — ")[0] + (/^RBI — Draft/.test(s.label) ? " draft" : ""))).join(" · ")}</p>`;
 }
 
 function sourcesHTML(srcs) {
@@ -1753,7 +1763,7 @@ function renderPost(p, all) {
 
   const ld = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": p.cat === "editorial" ? "OpinionNewsArticle" : "Article",
     headline: plain(p.title),
     description: plain(p.summary),
     datePublished: published,
@@ -1781,7 +1791,7 @@ function renderPost(p, all) {
   <div class="kindrow"><span class="kind">${esc(catLabel(p.cat))} · ${esc(SEV[p.severity] || SEV.info)}</span><span class="verified">✓ Source Verified · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
   <h1>${esc(p.title)}</h1>
   <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">In One Line</span><p>${esc(p.one || p.summary)}</p></div>
-  ${answerSource(srcs[0])}
+  ${answerSource(p.oneSources ? p.oneSources.map((n) => srcs[n - 1]) : srcs[0])}
 </header>`;
 
   return head({
@@ -1933,7 +1943,7 @@ function backLinkJSONLD(type, name, url, parent) {
 
 function newsArticles(posts) {
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Kolkata" });
-  const domains = ["rbi.org.in", "npci.org.in", "cert-in.org.in"];
+  const domains = ["rbi.org.in", "npci.org.in", "cert-in.org.in", "sansad.in"];
   // Both /news/ and the sitemap call this filter. Log each rejected post once.
   newsArticles.logged ??= new WeakSet();
   return posts.filter((post) => {
@@ -1945,6 +1955,7 @@ function newsArticles(posts) {
       return false;
     }
 
+    if (post.cat === "editorial") return false; // sampadakiya khabar nahi hai; uska apna panna /sampadakiya/ hai
     const source = post.sources?.[0];
     if (typeof source?.label !== "string" || !source.label.trim()) return skip("source label khaali");
     let url;
@@ -2759,9 +2770,17 @@ const HUBS = [
   {
     slug: "paise-ke-adhikar",
     title: "आपके पैसे पर आपके अधिकार", label: "Your Money Rights",
-    desc: "बैंक, बीमा, EPFO और उपभोक्ता नियम — नुकसान होने पर आपका हक़ क्या है, समय-सीमा क्या है और शिकायत कहाँ होती है।",
-    lead: "नियम आपके पक्ष में तब काम करते हैं जब आप उन्हें समय पर इस्तेमाल करें। इन लेखों में हर बात के साथ समय-सीमा और आधिकारिक शिकायत का रास्ता दर्ज है।",
-    cats: ["bank", "insurance", "epfo", "consumer"],
+    desc: "बैंक, बीमा, निवेश, EPFO और उपभोक्ता नियम — नुकसान होने पर आपका हक़ क्या है, समय-सीमा क्या है और शिकायत कहाँ होती है।",
+    lead: "नियम आपके पक्ष में तब काम करते हैं जब आप उन्हें समय पर इस्तेमाल करें। इन लेखों में संबंधित नियम, आधिकारिक स्रोत और जहाँ लागू हो, समय-सीमा और शिकायत का रास्ता दिया गया है।",
+    cats: ["bank", "insurance", "epfo", "consumer", "invest"],
+    first: [],
+  },
+  {
+    slug: "sampadakiya",
+    title: "संपादकीय", label: "Editorial",
+    desc: "आर्थिक विषयों पर Seedha Matlab का संपादकीय। तथ्य, विश्लेषण और राय अलग-अलग, हर तथ्य के साथ आधिकारिक स्रोत।",
+    lead: "यहाँ किसी एक आर्थिक विषय को गहराई से समझाया जाता है। हर संपादकीय में तथ्य, विश्लेषण और हमारी राय अलग-अलग लिखे होते हैं, और तथ्य आधिकारिक दस्तावेज़ों से लिए जाते हैं। हम किसी राजनीतिक दल, सरकार, bank या कंपनी का प्रचार नहीं करते और निवेश की सलाह नहीं देते। गलती मिलने पर सुधार उसी पन्ने की Update History में लिखा जाता है।",
+    cats: ["editorial"],
     first: [],
   },
 ];

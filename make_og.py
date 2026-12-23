@@ -29,6 +29,10 @@ COPY={
 'report-suspect':('Suspicious message?','Official reporting route use karein.'),
 'screen-share-containment':('Screen share kiya tha?','Access band karein. Bank ko batayein.'),
 'sim-connections-check':('Aapke naam par unknown SIM?','Sanchar Saathi par khud check karein.'),
+'thagi-muaavza-aur-rok':('Rs 25,000 tak ka muaavza','Rahat hai. Par thagi rokne ke upaay kitne kaargar?'),
+'upi-thagi-aankde-2026':('UPI thagi: 19.45 lakh maamle','8 mahine mein Rs 1,701 crore. Sahi matlab samjhein.'),
+'fractional-property-sebi-chetavni':('Property ka chhota hissa?','SEBI: bina niyaman wale platform se saavdhan.'),
+'sme-ipo-1-lakh-sebi':('SME IPO mein Rs 1 lakh se?','SEBI ki manzoori mili. Abhi lagu nahi.'),
 'ai-encryption-chetavni-sach':('Bank account ab safe nahi?','Abhi turant khatra nahi. OTP kisi ko na dein.'),
 }
 font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -42,7 +46,7 @@ THEME={
  'right': dict(bg=(14,17,22),  deep=(18,48,44),  accent=(233,185,73),  pill=(26,36,41), rule=(46,58,64)),
  'alert': dict(bg=(20,14,13),  deep=(58,22,17),  accent=(240,160,140), pill=(38,24,22), rule=(70,44,40)),
 }
-LABEL={'scam':'SCAM CHECK','bank':'BANKING SAFETY','insurance':'INSURANCE','consumer':'CONSUMER HELP','epfo':'EPF SELF-CHECK'}
+LABEL={'scam':'SCAM CHECK','bank':'BANKING SAFETY','insurance':'INSURANCE','consumer':'CONSUMER HELP','epfo':'EPF SELF-CHECK','invest':'INVESTOR CHECK','editorial':'EDITORIAL'}
 WHITE=(244,245,242); MUTED=(152,163,174)
 
 def fit(draw,s,xmax,size=62,floor=32):
