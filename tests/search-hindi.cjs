@@ -93,8 +93,8 @@ const english = [
   ]],
   ['nominee', [
     ['/shabdkosh/nominee/', '/shabdkosh/legal-heir/', '/shabdkosh/indemnity-bond/'],
-    [],
-    [],
+    ['/p/epf-e-nomination/'],
+    ['/faq/'],
   ]],
   ['passport', [
     ['/shabdkosh/passport/'],

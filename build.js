@@ -1637,7 +1637,8 @@ function renderBodyWiki(p, self = null) {
   let html = "", list = null, para = [], n = 0;
   const toc = [];
   const faq = [];
-  const ctx = { self, seen: new Set() };
+  // noLinks: jin shabdon ka panna is lekh ke vishay par lagu nahi (jaise EPF lekh me bank wala nominee aur passbook), unka apne-aap link nahi banta.
+  const ctx = { self, seen: new Set(p.noLinks || []) };
   const il = (s) => autolink(inline(s), ctx);
   const flushPara = () => { if (para.length) { html += `<p>${il(para.join(" "))}</p>`; para = []; } };
   const flushList = () => { if (list) { html += `<ul>${list}</ul>`; list = null; } };
@@ -2838,11 +2839,11 @@ const FAQ = [
   },
   {
     q: "EPF में नॉमिनेशन नहीं भरा है तो क्या होगा?",
-    a: "पैसा डूबता नहीं, पर परिवार के दावे में अतिरिक्त कागज़ और देरी लग सकती है — उत्तराधिकार प्रमाणपत्र जैसी माँग आ सकती है। **e-nomination** सदस्य पोर्टल पर खुद लगभग 10 मिनट में हो जाता है। [तरीका यहाँ](/p/epf-e-nomination/)।",
+    a: "पैसा डूबता नहीं। सदस्य की मृत्यु पर वैध nomination न हो, तो PF की रक़म परिवार के पात्र सदस्यों को बराबर हिस्सों में मिलती है। ऐसा कोई सदस्य न हो, तो क़ानूनन हक़दार को मिलती है। Nominee जोड़ने के लिए सदस्य पोर्टल पर **e-nomination** भर सकते हैं। [तरीका यहाँ](/p/epf-e-nomination/)।",
   },
   {
     q: "सामान या सेवा खराब निकली — शिकायत कहाँ करूँ?",
-    a: "पहले **राष्ट्रीय उपभोक्ता हेल्पलाइन 1915** पर। बात न बने तो उपभोक्ता आयोग में ऑनलाइन — अब यह **e-Jagriti** पोर्टल से होता है, जो उपभोक्ता मामले मंत्रालय का मंच है। वकील और अदालत के चक्कर ज़रूरी नहीं। [पूरा तरीका](/p/consumer-1915/)।",
+    a: "**राष्ट्रीय उपभोक्ता हेल्पलाइन 1915** पर शिकायत करके मदद ले सकते हैं। उपभोक्ता आयोग में **e-Jagriti** पोर्टल से ऑनलाइन शिकायत भी दाखिल कर सकते हैं। सामान या सेवा के लिए चुकाई गई रक़म ₹5 लाख तक हो, तो शिकायत की फ़ीस नहीं लगती। शिकायत का कारण बनने की तारीख़ से सामान्य समय-सीमा दो साल है। [पूरा तरीका](/p/consumer-1915/)।",
   },
   {
     q: "WhatsApp पर आया कोई मैसेज या लिंक असली है या नकली — कैसे पहचानूँ?",
