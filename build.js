@@ -213,17 +213,21 @@ function faqJSONLD(items) {
   return jsonLD(ld);
 }
 
+// Soochi: "- " se <ul>, "1. " se <ol>. Ginti 1 se na shuru ho to start usi ank se.
+const LIST_MARK = /^(-|\d{1,2}\.) /;
+const openTag = (ln) => (ln.startsWith("-") ? "<ul>" : parseInt(ln, 10) === 1 ? "<ol>" : `<ol start="${parseInt(ln, 10)}">`);
+const nextTag = (ln, tag) => (ln.startsWith("-") === (tag === "<ul>") ? tag : ""); // usi tarah ki soochi chal rahi hai ya nahi
 function renderBody(text) {
   const lines = String(text || "").split("\n");
-  let html = "", list = null, para = [];
+  let html = "", list = null, listTag = "<ul>", para = [];
   const flushPara = () => { if (para.length) { html += `<p>${inline(para.join(" "))}</p>`; para = []; } };
-  const flushList = () => { if (list) { html += `<ul>${list}</ul>`; list = null; } };
+  const flushList = () => { if (list) { html += `${listTag}${list}</${listTag.slice(1, 3)}>`; list = null; } };
   for (const raw of lines) {
     const ln = raw.trim();
     if (!ln) { flushPara(); flushList(); continue; }
     if (ln.startsWith("## ")) { flushPara(); flushList(); html += `<h2>${esc(ln.slice(3))}</h2>`; }
     else if (ln.startsWith("### ")) { flushPara(); flushList(); html += `<h3>${esc(ln.slice(4))}</h3>`; }
-    else if (ln.startsWith("- ")) { flushPara(); list = (list || "") + `<li>${inline(ln.slice(2))}</li>`; }
+    else if (/^(-|\d{1,2}\.) /.test(ln)) { flushPara(); if (list && listTag !== nextTag(ln, listTag)) flushList(); if (!list) listTag = openTag(ln); list = (list || "") + `<li>${inline(ln.replace(LIST_MARK, ""))}</li>`; }
     else { flushList(); para.push(ln); }
   }
   flushPara(); flushList();
@@ -550,7 +554,7 @@ article h1{font-family:var(--serif);font-weight:400;font-size:clamp(25px,6.4vw,3
 @media(min-width:700px){.listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.listings .entry{margin:0}.listings .entry.pinned{grid-column:1/-1}.listings .entry.pinned .visual{min-height:210px}}
 .prose h2{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:0;text-transform:uppercase;color:var(--ink-3);margin:30px 0 6px}
 .prose p{margin:0 0 14px}
-.prose ul{margin:0 0 16px;padding-left:19px}
+.prose ul,.prose ol:not(.srclist){margin:0 0 16px;padding-left:19px}.prose ol:not(.srclist){padding-left:26px}.prose ol:not(.srclist)>li::marker{font-weight:700}
 .prose li{margin-bottom:7px}
 .prose strong{font-weight:600}
 .prose a{color:var(--verify);text-underline-offset:3px}
@@ -571,7 +575,7 @@ article h1{font-family:var(--serif);font-weight:400;font-size:clamp(25px,6.4vw,3
 .nextread a:focus-visible{outline-color:var(--gold)}
 .nextread small{font-size:13px;font-weight:700;color:#5EE6DC}
 .nextread b{font-size:16.5px;line-height:1.45;overflow-wrap:anywhere}
-.nextread .nr-main>span{font-size:15px;line-height:1.6}
+.nextread .nr-main>span{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
 .nextread .nr-more{display:grid;gap:2px}.nextread .nr-more a{display:flex;align-items:center;min-height:44px;padding:6px 0;border:0;border-bottom:1px solid #33405F;border-radius:0;background:none;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}.nextread .nr-more a:last-child{border-bottom:0}
 .nextread .nr-main{padding:18px 20px;gap:6px;background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
 .nextread .nr-main:hover{border-color:#fff}
@@ -1673,14 +1677,14 @@ function blockHTML(p, spec, il, faq) {
 
 function renderBodyWiki(p, self = null) {
   const lines = String(p.body || "").split("\n");
-  let html = "", list = null, para = [], n = 0;
+  let html = "", list = null, listTag = "<ul>", para = [], n = 0;
   const toc = [];
   const faq = [];
   // noLinks: jin shabdon ka panna is lekh ke vishay par lagu nahi (jaise EPF lekh me bank wala nominee aur passbook), unka apne-aap link nahi banta.
   const ctx = { self, seen: new Set(p.noLinks || []) };
   const il = (s) => autolink(inline(s), ctx);
   const flushPara = () => { if (para.length) { html += `<p>${il(para.join(" "))}</p>`; para = []; } };
-  const flushList = () => { if (list) { html += `<ul>${list}</ul>`; list = null; } };
+  const flushList = () => { if (list) { html += `${listTag}${list}</${listTag.slice(1, 3)}>`; list = null; } };
   const flush = () => { flushPara(); flushList(); };
   for (const raw of lines) {
     const ln = raw.trim();
@@ -1695,7 +1699,7 @@ function renderBodyWiki(p, self = null) {
     }
     else if (ln.startsWith("::")) { flush(); html += blockHTML(p, ln.slice(2).trim(), il, faq); }
     else if (ln.startsWith("> ")) { flush(); html += `<div class="rightbox">${il(ln.slice(2))}</div>`; }
-    else if (ln.startsWith("- ")) { flushPara(); list = (list || "") + `<li>${il(ln.slice(2))}</li>`; }
+    else if (/^(-|\d{1,2}\.) /.test(ln)) { flushPara(); if (list && listTag !== nextTag(ln, listTag)) flushList(); if (!list) listTag = openTag(ln); list = (list || "") + `<li>${il(ln.replace(LIST_MARK, ""))}</li>`; }
     else { flushList(); para.push(ln); }
   }
   flush();
@@ -1768,7 +1772,7 @@ function nextReadHTML(items, more = []) {
   if (!list.length) return "";
   const [main, ...rest] = list;
   // Chhote card me sirf naam: kata hua arth nahi. Baaki chune hue lekh neeche seedhe link.
-  const extra = more.filter((item) => !list.some((card) => card.href === item.href));
+  const extra = [...new Map(more.map((item) => [item.href, item])).values()].filter((item) => !list.some((card) => card.href === item.href));
   return `<section class="nextread" aria-labelledby="nextread"><h2 id="nextread">आगे पढ़िए</h2>
       <a class="nr-main" href="${esc(main.href)}"><small>${esc(main.k)}</small><b>${esc(main.t)}</b>${main.s ? `<span>${esc(main.s)}</span>` : ""}<i>${esc(main.go || "अभी पढ़िए")} →</i></a>${rest.length ? `
       <div class="nr-list">${rest.map((item) => `<a href="${esc(item.href)}"><small>${esc(item.k)}</small><b>${esc(item.t)}</b></a>`).join("")}</div>` : ""}${extra.length ? `
@@ -2306,7 +2310,7 @@ function renderPage({ slug, title, label = title, desc, body, cards, body2, page
       <h1>${esc(label)}</h1>
       <p class="standfirst">${esc(desc)}</p>
     </header>${body ? `\n    <div class="prose">${renderBody(body)}</div>` : ""}${cards ? `\n    ${cards}` : ""}${body2 ? `\n    <div class="prose">${renderBody(body2)}</div>` : ""}${related ? `
-    <nav class="prose trust-links" aria-label="जाँच और सुधार">${trustPageLink(HOW_WE_VERIFY)}${trustPageLink(CORRECTIONS)}</nav>` : ""}
+    <nav class="prose trust-links" aria-label="Verification and Corrections">${trustPageLink(HOW_WE_VERIFY)}${trustPageLink(CORRECTIONS)}</nav>` : ""}
     <div class="postfoot"><a class="btn" href="/">All Articles</a></div>
   </article>
 </main>${backLinkJSONLD(type, label, `/${slug}/`, { name: "All Articles", url: "/" })}` + foot();

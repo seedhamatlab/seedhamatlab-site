@@ -53,7 +53,9 @@ for (const url of [...posts.keys(), ...terms.keys()]) {
     const words = cardLinks.filter((link) => terms.has(link));
     assert.deepEqual(cardLinks, [...articles.slice(0, 2), ...words, ...articles.slice(2, 4 - words.length)], `Cards are out of order on ${url}`);
     // Shabd: lekh ki apni soochi, phir lekh ke paath me pehle aaye shabd-link.
-    const prose = html.slice(html.indexOf('<div class="prose'), html.indexOf('id="src"'));
+    const [from, to] = [html.indexOf('<div class="prose'), html.indexOf('id="src"')];
+    assert.ok(from > 0 && to > from, `Article body not found on ${url}`);
+    const prose = html.slice(from, to);
     const inBody = [...prose.matchAll(/href="(\/shabdkosh\/[^"/]+\/)"/g)].map((m) => m[1]).filter((link) => terms.has(link));
     assert.deepEqual(words, [...new Set([...relatedLinks(posts.get(url).related), ...inBody])].slice(0, 2), `Terms are out of order on ${url}`);
   } else {
