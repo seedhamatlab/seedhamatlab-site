@@ -45,6 +45,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "sebi-kyc-niyam-24-december": { label: "RULE UPDATE", icon: "✓", headline: "Demat KYC में क्या बदला?", points: ["PAN और Aadhaar में नाम मिलाएँ", "अनजान link से बचें", "OTP किसी को न दें"] },
   "call-par-otp": { label: "CALL ALERT", icon: "☎", headline: "Call पर OTP माँगा?", points: ["OTP न बताएं", "Call काटें", "Official number पर पुष्टि"] },
   "cibil-galat-entry": { label: "KNOW YOUR RIGHT", icon: "✓", headline: "Report में गलत entry?", points: ["30 दिन में निपटारा", "देरी पर ₹100 रोज़", "फिर RBI Ombudsman"] },
   "online-fraud-kya-kare": { label: "EMERGENCY GUIDE", icon: "!", headline: "Fraud ho gaya?", points: ["Bank को तुरंत बताएं", "वित्तीय ठगी में 1930 पर call करें", "लेन-देन का ब्योरा और सबूत रखें"] },
@@ -1031,7 +1032,7 @@ function entryHTML(p) {
 // ---- poori site ki khoj: home aur shabdkosh dono /search.json se ek-doosre ke natije dikhate hain ----
 const searchHay = (parts) => parts.join(" ").replace(/\[\^\d+\]/g, " ").replace(/\s+/g, " ").toLowerCase();
 // Sampadakiya aur bank karmchari ke lekh khoj me sirf sheershak, saar aur tag se milta hai, taaki "otp" jaisi khoj me madad wale lekh peeche na jaayen.
-const postHay = (p) => searchHay([p.title, p.summary, p.cat === "editorial" || p.cat === "staff" ? "" : p.body, (p.tags || []).join(" "), catName(p.cat)]);
+const postHay = (p) => searchHay([p.title, p.summary, p.cat === "editorial" || p.cat === "staff" || p.khabar ? "" : p.body, (p.tags || []).join(" "), catName(p.cat)]);
 const termHay = (t) => searchHay([t.term, t.full, t.fullEn, t.one, (t.aliases || []).join(" ")]);
 const XSEARCH_JS = `
 var SMX=(function(){
