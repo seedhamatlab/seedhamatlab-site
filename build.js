@@ -564,6 +564,22 @@ article h1{font-family:var(--serif);font-weight:400;font-size:clamp(25px,6.4vw,3
 .btn{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:7px 13px;font-size:13.5px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-block}
 .btn:hover{border-color:var(--ink-3)}
 .more{margin-top:34px;border-top:1px solid var(--line);padding-top:6px}
+.nextread{display:grid;gap:16px;margin:34px 0 0;padding:24px;border-radius:20px;background:linear-gradient(120deg,#0B1B3F,#0F1117);color:var(--on-dark)}
+.nextread h2{margin:0;font-size:24px;line-height:1.3;font-weight:800;color:var(--gold)}
+.nextread a{display:grid;gap:4px;align-content:start;text-decoration:none;border-radius:14px;padding:14px 16px;border:1px solid #33405F;background:rgba(255,255,255,.05);color:var(--on-dark)}
+.nextread a:hover{border-color:var(--gold)}
+.nextread a:focus-visible{outline-color:var(--gold)}
+.nextread small{font-size:13px;font-weight:700;color:#5EE6DC}
+.nextread b{font-size:16.5px;line-height:1.45;overflow-wrap:anywhere}
+.nextread .nr-main>span{font-size:15px;line-height:1.6}
+.nextread .nr-more{display:grid;gap:2px}.nextread .nr-more a{display:flex;align-items:center;min-height:44px;padding:6px 0;border:0;border-bottom:1px solid #33405F;border-radius:0;background:none;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}.nextread .nr-more a:last-child{border-bottom:0}
+.nextread .nr-main{padding:18px 20px;gap:6px;background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.nextread .nr-main:hover{border-color:#fff}
+.nextread .nr-main small,.nextread .nr-main>span{color:var(--gold-ink)}
+.nextread .nr-main b{font-size:20px;line-height:1.4}
+.nextread .nr-main i{font-style:normal;font-weight:700;font-size:15px}
+.nr-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+@media(max-width:640px){.nextread{padding:20px 16px}.nr-list{grid-template-columns:minmax(0,1fr)}}
 
 .footband{background:var(--band);color:var(--on-dark);margin-top:52px}
 .footband .wrap{padding-block:0 40px}
@@ -775,7 +791,7 @@ sup.ref a{color:var(--verify);text-decoration:none}
 @page{margin:14mm 13mm}
 html,body{background:#fff!important;color:#000!important}
 body{font-size:11.5pt;line-height:1.6}
-.skip,.header-actions,.site-menu,.koshbar,.crumbs,.toc,.postfoot,.copy-box,.tagrow,.more,.footband,.pdf-top,.pdf-status,.one .l img{display:none!important}
+.skip,.header-actions,.site-menu,.koshbar,.crumbs,.toc,.postfoot,.copy-box,.tagrow,.more,.nextread,.footband,.pdf-top,.pdf-status,.one .l img{display:none!important}
 .arthero:after{display:none!important}
 .wrap{max-width:none!important;padding:0!important}
 .topband{background:#fff!important;color:#000!important;overflow:visible}
@@ -1739,9 +1755,25 @@ const toolPages = ["", ...Object.keys(tools.specs)].map(id => ({
   desc: id ? tools.specs[id][1] : "रकम, सालाना दर और अवधि डालकर हिसाब लगाइए।",
 }));
 const channelBox = `<a class="termcard" href="${esc(SITE.whatsapp)}" target="_blank" rel="noopener">Daily updates on WhatsApp — Follow the channel</a>`;
-function toolBox(term) {
+// "आगे पढ़िए": ek bada card + zyada se zyada teen chhote card. Sab link site ke apne data se.
+const nextTool = (term) => {
   const id = Object.keys(tools.related).find(key => tools.related[key].includes(term));
-  return id ? `<a class="termcard" href="/tools/${id}/">${tools.specs[id][0]} · Open calculator →</a>` : "";
+  return id ? { href: `/tools/${id}/`, k: "हिसाब लगाइए", t: `${tools.specs[id][0]} Calculator`, s: plain(tools.specs[id][1]), go: "Calculator खोलिए" } : null;
+};
+const nextTerm = (hit, k) => ({ href: hit.href, k, t: hit.name, s: "" }); // sirf naam: arth apne panne par poori shart ke saath hai
+const nextPost = (post, k) => ({ href: `/p/${encodeURIComponent(post.id)}/`, k, t: plain(post.title), s: "" });
+const relatedTerms = (list, self) => [...new Map((list || []).map((r) => termLink(r.t)).filter((hit) => hit && hit.id !== self).map((hit) => [hit.id, hit])).values()];
+function nextReadHTML(items, more = []) {
+  const list = [...new Map(items.filter(Boolean).map((item) => [item.href, item])).values()].slice(0, 4);
+  if (!list.length) return "";
+  const [main, ...rest] = list;
+  // Chhote card me sirf naam: kata hua arth nahi. Baaki chune hue lekh neeche seedhe link.
+  const extra = more.filter((item) => !list.some((card) => card.href === item.href));
+  return `<section class="nextread" aria-labelledby="nextread"><h2 id="nextread">आगे पढ़िए</h2>
+      <a class="nr-main" href="${esc(main.href)}"><small>${esc(main.k)}</small><b>${esc(main.t)}</b>${main.s ? `<span>${esc(main.s)}</span>` : ""}<i>${esc(main.go || "अभी पढ़िए")} →</i></a>${rest.length ? `
+      <div class="nr-list">${rest.map((item) => `<a href="${esc(item.href)}"><small>${esc(item.k)}</small><b>${esc(item.t)}</b></a>`).join("")}</div>` : ""}${extra.length ? `
+      <div class="nr-more"><small>और लेख</small>${extra.map((item) => `<a href="${esc(item.href)}">${esc(item.t)}</a>`).join("")}</div>` : ""}
+    </section>`;
 }
 
 function renderPost(p, all) {
@@ -1764,6 +1796,10 @@ function renderPost(p, all) {
 
   const body = renderBodyWiki(p);
   const srcNo = body.n + 1;
+  // Lekh: pehla juda lekh, doosra juda lekh, phir do shabd (chuni soochi, warna lekh me pehle aaye shabd); kam hon to aur lekh.
+  const inBody = [...body.html.matchAll(/href="\/shabdkosh\/([^"\/]+)\/"/g)].map((m) => Object.values(TERM_LINKS.map).find((hit) => hit.id === decodeURIComponent(m[1])));
+  const words = relatedTerms((p.related || []).concat(inBody.filter(Boolean).map((hit) => ({ t: hit.name })))).slice(0, 2);
+  const next = [others[0] && nextPost(others[0], "अगला ज़रूरी लेख"), others[1] && nextPost(others[1], "और लेख"), ...words.map((hit) => nextTerm(hit, "शब्द समझिए")), ...others.slice(2).map((o) => nextPost(o, "और लेख"))];
   const toc = body.toc.concat(srcs.length ? [{ id: "src", t: "Sources" }] : []);
   const tocHTML = toc.length >= 3
     ? `<nav class="toc" aria-label="On this page">${toc.map((s) => `<a href="#${s.id}">${esc(s.id === "src" ? s.t : s.t.split(" — ")[0])}</a>`).join("")}</nav>`
@@ -1830,6 +1866,7 @@ function renderPost(p, all) {
     ${historyHTML(srcNo + (srcs.length ? 1 : 0), [{ d: p.date, t: "प्रकाशित" }].concat(checked !== p.date ? [{ d: checked, t: "स्रोत से आख़िरी जाँच" }] : [], p.history || []))}
     </div>
     ${tags ? `<div class="tagrow">${tags}</div>` : ""}
+    ${nextReadHTML(next, others.map((o) => nextPost(o, "और लेख")))}
     ${SELFCHECK("लेख")}
     <div class="postfoot">
       <a class="btn wa" href="${esc(waText(shareText(p, url, "whatsapp")))}" target="_blank" rel="noopener">Share on WhatsApp</a>
@@ -1846,7 +1883,6 @@ function renderPost(p, all) {
     ${channelBox}
     ${printUrl(url, checked)}
   </article>
-  ${others.length ? `<div class="more"><div class="listhead">Also Read</div>${others.map(entryHTML).join("\n")}</div>` : ""}
 </main>
 <script>(function(){var b=document.querySelector('.copy-link'),s=document.querySelector('.copy-status');if(!b)return;b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.getAttribute('data-url'));s.textContent='Link copied';}catch(e){s.textContent='Could not copy — please copy manually';}});})();</script>
 <script>${COPY_JS}</script>
@@ -2148,6 +2184,8 @@ function renderTerm(t, posts, category) {
 </header>`;
 
   const base = String(t.term).replace(/\s*\([^()]*\)\s*$/, "").trim() || t.term;
+  // Shabd: juda lekh (ho to), phir calculator (ho to), phir jude shabd. Lekh na ho to calculator hi bada card (malik ka manzoor namoona).
+  const next = [art && nextPost(art, "इससे जुड़ा लेख"), nextTool(t.id), ...relatedTerms(t.related, t.id).map((hit) => nextTerm(hit, "अगला शब्द"))];
 
   return head({
     title: `${base} meaning in Hindi — ${t.term} का मतलब क्या है? | ${SITE.name}`,
@@ -2170,7 +2208,8 @@ function renderTerm(t, posts, category) {
     ${sourcesHTML(srcs)}
     ${historyHTML(srcNo + 1, (t.history && t.history.length) ? t.history : [{ d: t.created, t: "पन्ना बना" }])}
     </div>
-    ${SELFCHECK("पन्ना")}${toolBox(t.id)}
+    ${nextReadHTML(next)}
+    ${SELFCHECK("पन्ना")}
     <div class="postfoot">
       <a class="btn wa" href="${esc(waShare(shareTitle, url))}" target="_blank" rel="noopener">Share on WhatsApp</a>
       ${PDF_BTN}
