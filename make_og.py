@@ -29,6 +29,11 @@ COPY={
 'report-suspect':('Suspicious message?','Official reporting route use karein.'),
 'screen-share-containment':('Screen share kiya tha?','Access band karein. Bank ko batayein.'),
 'sim-connections-check':('Aapke naam par unknown SIM?','Sanchar Saathi par khud check karein.'),
+'bank-pension-updation-supreme-court':('Bank pension updation','Bank ko kanooni kaam ke liye 3 mahine.'),
+'shakha-thagi-shikayat-niyam-2027':('Thagi ki shikayat: naye niyam','1 January 2027 se. Shakha ke liye saral saar.'),
+'bank-mitra-bc-niyam-2027':('Bank Mitra ke naye niyam','1 April 2027 se. Base branch aur certification.'),
+'bank-me-ai-rbi-guidance':('Bank mein AI: RBI guidance','Swaichhik hai. Karmchari aur grahak ke liye saar.'),
+'viksit-bharat-banking-samiti':('Banking samiti kya dekhegi?','6 mukhya vishay. Naya niyam ghoshit nahi.'),
 'thagi-muaavza-aur-rok':('Rs 25,000 tak ka muaavza','Rahat hai. Par thagi rokne ke upaay kitne kaargar?'),
 'upi-thagi-aankde-2026':('UPI thagi: 19.45 lakh maamle','8 mahine mein Rs 1,701 crore. Sahi matlab samjhein.'),
 'fractional-property-sebi-chetavni':('Property ka chhota hissa?','SEBI: bina niyaman wale platform se saavdhan.'),
@@ -46,7 +51,7 @@ THEME={
  'right': dict(bg=(14,17,22),  deep=(18,48,44),  accent=(233,185,73),  pill=(26,36,41), rule=(46,58,64)),
  'alert': dict(bg=(20,14,13),  deep=(58,22,17),  accent=(240,160,140), pill=(38,24,22), rule=(70,44,40)),
 }
-LABEL={'scam':'SCAM CHECK','bank':'BANKING SAFETY','insurance':'INSURANCE','consumer':'CONSUMER HELP','epfo':'EPF SELF-CHECK','invest':'INVESTOR CHECK','editorial':'EDITORIAL'}
+LABEL={'scam':'SCAM CHECK','bank':'BANKING SAFETY','insurance':'INSURANCE','consumer':'CONSUMER HELP','epfo':'EPF SELF-CHECK','invest':'INVESTOR CHECK','editorial':'EDITORIAL','staff':'BANK STAFF'}
 WHITE=(244,245,242); MUTED=(152,163,174)
 
 def fit(draw,s,xmax,size=62,floor=32):
@@ -79,6 +84,9 @@ for p in posts:
 
  source=(p.get('sources') or [{}])[0].get('label','Official source').split(' — ')[0]
  source=' '.join(source.split())
+ # DejaVu me Devanagari nahi: srot ka naam angrezi me, warna dabbe chhapte hain
+ source={'वित्त मंत्रालय (PIB)':'Ministry of Finance (PIB)','उपभोक्ता मामले विभाग (PIB)':'Department of Consumer Affairs (PIB)','भारत का राजपत्र':'Gazette of India'}.get(source,source)
+ assert source.isascii(),(key,source)
  if len(source)>55: source=source[:52]+'...'
  d.line((80,506,1120,506),fill=t['rule'],width=2)
  d.text((80,528),'Source: '+source,font=F(17),fill=MUTED)

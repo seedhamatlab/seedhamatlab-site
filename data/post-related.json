@@ -1,4 +1,9 @@
 {
+  "bank-pension-updation-supreme-court": ["shakha-thagi-shikayat-niyam-2027", "viksit-bharat-banking-samiti", "epf-e-nomination", "bank-mitra-bc-niyam-2027"],
+  "shakha-thagi-shikayat-niyam-2027": ["golden-hour-3-din", "thagi-muaavza-aur-rok", "khata-freeze-cyber", "bank-mitra-bc-niyam-2027"],
+  "bank-mitra-bc-niyam-2027": ["shakha-thagi-shikayat-niyam-2027", "viksit-bharat-banking-samiti", "bank-me-ai-rbi-guidance", "golden-hour-3-din"],
+  "bank-me-ai-rbi-guidance": ["shakha-thagi-shikayat-niyam-2027", "ai-encryption-chetavni-sach", "viksit-bharat-banking-samiti", "bank-mitra-bc-niyam-2027"],
+  "viksit-bharat-banking-samiti": ["bank-mitra-bc-niyam-2027", "bank-me-ai-rbi-guidance", "bank-pension-updation-supreme-court", "shakha-thagi-shikayat-niyam-2027"],
   "thagi-muaavza-aur-rok": ["upi-thagi-aankde-2026", "golden-hour-3-din", "online-fraud-kya-kare", "upi-pin-refund"],
   "upi-thagi-aankde-2026": ["online-fraud-kya-kare", "golden-hour-3-din", "upi-pin-refund", "khata-freeze-cyber"],
   "fractional-property-sebi-chetavni": ["sme-ipo-1-lakh-sebi", "task-job-scam", "online-fraud-kya-kare", "consumer-1915"],

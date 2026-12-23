@@ -40,6 +40,7 @@ const CATS = {
   epfo: { name: "EPFO / सैलरी", label: "EPFO / Salary", v: "--c-epfo" },
   invest: { name: "निवेश / SEBI", label: "Investing / SEBI", v: "--c-invest" },
   editorial: { name: "संपादकीय", label: "Editorial", v: "--c-editorial" },
+  staff: { name: "बैंक कर्मचारी", label: "Bank Staff", v: "--c-staff" },
 };
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
@@ -67,6 +68,11 @@ const CARDS = {
   "credit-report-kab-update": { label: "TIMELINE", icon: "◎", headline: "Loan चुकाया, report कब बदलेगी?", points: ["तारीख़ों से हिसाब लगाएं", "रसीद और NOC रखें", "देर हो तो शिकायत करें"] },
   "upi-mdr-15-october": { label: "FACT CHECK", icon: "₹", headline: "UPI पर charge लगेगा?", points: ["ग्राहक से शुल्क नहीं", "ग़लत forward न भेजें", "अलग fee माँगें तो मना करें"] },
   "purana-khata-udgam": { label: "UNCLAIMED MONEY", icon: "◎", headline: "पुराना खाता या FD?", points: ["UDGAM पर नाम से खोजें", "उसी bank की शाखा जाएं", "शुल्क माँगें तो मना करें"] },
+  "bank-pension-updation-supreme-court": { label: "PENSION", icon: "₹", headline: "Pension updation का फ़ैसला", points: ["क़ानूनी काम को 3 महीने", "अपने bank की सूचना देखें", "OTP या fees न दें"] },
+  "shakha-thagi-shikayat-niyam-2027": { label: "BRANCH", icon: "✓", headline: "ठगी की शिकायत: नए नियम", points: ["तुरंत पावती दें", "1930 बताएं", "घरेलू ठगी: 45 दिन तक"] },
+  "bank-mitra-bc-niyam-2027": { label: "RULE UPDATE", icon: "→", headline: "Bank Mitra के नए नियम", points: ["1 अप्रैल 2027 से", "Base branch से जुड़ाव", "मूल आदेश देखें"] },
+  "bank-me-ai-rbi-guidance": { label: "GUIDANCE", icon: "AI", headline: "Bank में AI: RBI की सलाह", points: ["स्वैच्छिक है", "ग्राहक की जानकारी बचाएं", "जवाब जाँचें"] },
+  "viksit-bharat-banking-samiti": { label: "GOVERNMENT", icon: "i", headline: "Banking समिति क्या देखेगी", points: ["6 मुख्य विषय", "नया नियम घोषित नहीं", "मूल आदेश देखें"] },
   "thagi-muaavza-aur-rok": { label: "EDITORIAL", icon: "✎", headline: "मुआवज़ा और रोकथाम", points: ["Bank को तुरंत बताएं", "1930 पर call करें", "UPI PIN न बताएं"] },
   "upi-thagi-aankde-2026": { label: "DATA CHECK", icon: "₹", headline: "UPI ठगी के आँकड़े", points: ["1930 पर call करें", "Bank को तुरंत बताएं", "शिकायत नंबर लिखें"] },
   "fractional-property-sebi-chetavni": { label: "SEBI ALERT", icon: "!", headline: "Property का छोटा हिस्सा?", points: ["SEBI की सूची देखें", "पक्की आमदनी के वादे से बचें", "कागज़ सँभालें"] },
@@ -224,9 +230,13 @@ function renderBody(text) {
   return html;
 }
 
-/* WhatsApp par bhejne ka link — shirshak + pata, dono encoded */
-const waShare = (title, url) =>
-  `https://wa.me/?text=${encodeURIComponent(`${plain(title)}\n\n${url}`)}`;
+/* Bhejne layak sandesh: shirshak, jaancha hua chhota saar (p.share) aur srot, phir link. p.share na ho to saar nahi jata — niyam ki shart kat kar na phaile. utm me sirf madhyam ka naam, paathak ki pehchan nahi. */
+const srcOrg = (p) => (p.sources?.[0]?.label || "").split(" — ")[0];
+const shareText = (p, url, source) => [plain(p.shareTitle || p.title), p.share ? plain(p.share).replace(/। (?=\S)/g, "।\n") : "पूरी शर्तें और आधिकारिक स्रोत इस पन्ने पर:", p.share && srcOrg(p) ? `स्रोत: ${srcOrg(p)}` : "", `${url}?utm_source=${source}&utm_medium=share`].filter(Boolean).join("\n\n");
+const waText = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;
+/* Shabd ka panna: shirshak + pata */
+const waShare = (title, url) => waText(`${plain(title)}\n\n${url}?utm_source=whatsapp&utm_medium=share`);
+const COPY_JS = `(function(){[].forEach.call(document.querySelectorAll('.copy-msg'),function(b){b.addEventListener('click',async function(){var s=b.parentNode.querySelector('.copy-status'),m;try{await navigator.clipboard.writeText(b.getAttribute('data-text'));m='संदेश copy हो गया';}catch(e){m='नीचे चुना हुआ संदेश copy कीजिए';var a=b.parentNode.nextElementSibling;if(!a||a.className!=='copy-box'){a=document.createElement('textarea');a.className='copy-box';a.readOnly=true;a.rows=7;a.setAttribute('aria-label','भेजने का संदेश');b.parentNode.insertAdjacentElement('afterend',a);}a.value=b.getAttribute('data-text');a.focus();a.select();}if(s)s.textContent=m;});});})();`;
 
 const catName = (c) => (CATS[c] ? CATS[c].name : c);
 const catLabel = (c) => CATS[c]?.label || c;
@@ -238,7 +248,7 @@ const CSS = `
 :root{
   --paper:#EDEFE9;--surface:#FBFBF7;--ink:#15202B;--ink-2:#4B5762;--ink-3:#77828B;
   --line:#D4D8CE;--line-soft:#E2E5DC;--stamp:#A62D1F;--verify:#0E5E57;
-  --c-scam:#A62D1F;--c-bank:#1F4FA6;--c-consumer:#8A5514;--c-insurance:#5B3E8C;--c-epfo:#0E5E57;--c-invest:#7A3B69;--c-editorial:#4A4F57;
+  --c-scam:#A62D1F;--c-bank:#1F4FA6;--c-consumer:#8A5514;--c-insurance:#5B3E8C;--c-epfo:#0E5E57;--c-invest:#7A3B69;--c-editorial:#4A4F57;--c-staff:#1F4FA6;
   --accent:#0E5E57;--accent-soft:#E7F1EF;
   --band:#0E1116;--band-2:#171D25;--on-dark:#F4F5F2;--on-dark-2:#98A3AE;
   --gold:#E9B949;--gold-ink:#1A1205;
@@ -453,6 +463,7 @@ button{font:inherit;color:inherit}
 .answerbox ul{margin:0;padding-left:20px;font-size:15px}
 .answerbox li{margin-bottom:3px}
 .copy-status{font-size:13px;color:#0e5e57;align-self:center}
+.copy-box{width:100%;box-sizing:border-box;margin-top:10px;padding:12px;border:1px solid #8a949e;border-radius:10px;background:#fff;color:#15202b;font:16px/1.6 var(--sans)}
 .sectionlabel{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:40px 0 9px}
 .articles-title{font-family:var(--sans);font-weight:800;font-size:clamp(25px,5.6vw,36px);line-height:1.18;margin:0 0 8px;letter-spacing:-.025em}
 @media(max-width:550px){.masthead{align-items:center}.stamp{display:none}.wordmark{font-size:27px}.mark{width:40px;height:40px}}
@@ -764,7 +775,7 @@ sup.ref a{color:var(--verify);text-decoration:none}
 @page{margin:14mm 13mm}
 html,body{background:#fff!important;color:#000!important}
 body{font-size:11.5pt;line-height:1.6}
-.skip,.header-actions,.site-menu,.koshbar,.crumbs,.toc,.postfoot,.tagrow,.more,.footband,.pdf-top,.pdf-status,.one .l img{display:none!important}
+.skip,.header-actions,.site-menu,.koshbar,.crumbs,.toc,.postfoot,.copy-box,.tagrow,.more,.footband,.pdf-top,.pdf-status,.one .l img{display:none!important}
 .arthero:after{display:none!important}
 .wrap{max-width:none!important;padding:0!important}
 .topband{background:#fff!important;color:#000!important;overflow:visible}
@@ -908,6 +919,7 @@ function foot(home = false) {
         <a href="/scam-safety/">Suspicious Messages &amp; Scams</a>
         <a href="/paise-ke-adhikar/">Your Money Rights</a>
         <a href="/sampadakiya/">Editorial</a>
+        <a href="/bank-karmchari/">Bank Staff</a>
         <a href="/faq/">FAQ</a>
         <a href="/pariksha/">Exams</a>
         ${TERM_LINKS.re ? `<a href="/shabdkosh/">Money Shabdkosh</a>` : ""}
@@ -998,8 +1010,8 @@ function entryHTML(p) {
 
 // ---- poori site ki khoj: home aur shabdkosh dono /search.json se ek-doosre ke natije dikhate hain ----
 const searchHay = (parts) => parts.join(" ").replace(/\[\^\d+\]/g, " ").replace(/\s+/g, " ").toLowerCase();
-// Sampadakiya khoj me sirf sheershak, saar aur tag se milta hai, taaki "otp" jaisi khoj me madad wale lekh peeche na jaayen.
-const postHay = (p) => searchHay([p.title, p.summary, p.cat === "editorial" ? "" : p.body, (p.tags || []).join(" "), catName(p.cat)]);
+// Sampadakiya aur bank karmchari ke lekh khoj me sirf sheershak, saar aur tag se milta hai, taaki "otp" jaisi khoj me madad wale lekh peeche na jaayen.
+const postHay = (p) => searchHay([p.title, p.summary, p.cat === "editorial" || p.cat === "staff" ? "" : p.body, (p.tags || []).join(" "), catName(p.cat)]);
 const termHay = (t) => searchHay([t.term, t.full, t.fullEn, t.one, (t.aliases || []).join(" ")]);
 const XSEARCH_JS = `
 var SMX=(function(){
@@ -1234,7 +1246,7 @@ const HOME_CSS = `
 .home-sos .home-rbi{grid-column:1/-1;border-top:1px solid #F0C7C0;padding-top:10px;font-size:13.5px}
 .home-sos .home-rbi+.home-consumer{border-top:0}
 .home-routes,.home-posts,.home-calculators,.home-trust,.home-section .economy-cards{display:grid;gap:16px}
-.home-routes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-routes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-routes a,.home-calculators a,.home-trust a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none}
 .home-routes a{gap:6px;padding:18px 16px}
 .home-route-top{display:flex;gap:6px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
@@ -1358,6 +1370,8 @@ function renderIndex(posts, catalog, economyCards) {
     ["/shabdkosh/", "📖", "शब्दकोश", "बैंक और पैसे के कठिन शब्द, सीधी भाषा में। हर शब्द के नीचे स्रोत।", "Open Shabdkosh", "--c-bank", "#E8EDF8", `${TERM_COUNT} शब्द`],
     ["/tools/", "🧮", "Tools", "EMI, FD, RD, SIP और ब्याज का हिसाब। इन सबमें formula और उसका स्रोत।", "Open Tools", "--verify", "#E7F1EF", `${calculators.length} calculator`],
     ["/news/", "📰", "ताज़ा खबर", "RBI, NPCI और PIB जैसे आधिकारिक स्रोतों से जाँची हुई खबरें।", "All News", "--c-consumer", "#F3ECDF"],
+    ["/sampadakiya/", "✍️", "संपादकीय", "एक आर्थिक विषय, गहराई से। तथ्य अलग, हमारी राय अलग।", "All Editorials", "--c-editorial", "#ECEDEF"],
+    ["/bank-karmchari/", "🏦", "बैंक कर्मचारी", "देश के हर बैंक के कर्मचारियों के लिए नए नियम और आदेश।", "Bank Staff", "--c-staff", "#E8EDF8"],
     ["/how-to-check/", "🛟", "मदद चाहिए", "संदिग्ध message, call या link जाँचिए। ठगी हुई हो तो अगला कदम जानिए।", "Help Now", "--stamp", "#F7E3E0"],
   ];
 
@@ -1818,7 +1832,8 @@ function renderPost(p, all) {
     ${tags ? `<div class="tagrow">${tags}</div>` : ""}
     ${SELFCHECK("लेख")}
     <div class="postfoot">
-      <a class="btn wa" href="${esc(waShare(p.title, url))}" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <a class="btn wa" href="${esc(waText(shareText(p, url, "whatsapp")))}" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <button class="btn copy-msg" type="button" data-text="${esc(shareText(p, url, "copy"))}">Copy Message</button>
       ${PDF_BTN}
       <button class="btn copy-link" type="button" data-url="${esc(url)}">Copy Link</button><span class="copy-status" role="status" aria-live="polite"></span>
       <a class="btn" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(`Seedha Matlab correction: ${p.title}`)}">Found an Error? Report It</a>
@@ -1834,6 +1849,7 @@ function renderPost(p, all) {
   ${others.length ? `<div class="more"><div class="listhead">Also Read</div>${others.map(entryHTML).join("\n")}</div>` : ""}
 </main>
 <script>(function(){var b=document.querySelector('.copy-link'),s=document.querySelector('.copy-status');if(!b)return;b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.getAttribute('data-url'));s.textContent='Link copied';}catch(e){s.textContent='Could not copy — please copy manually';}});})();</script>
+<script>${COPY_JS}</script>
 <script>${PDF_JS}</script>
 ${body.html.includes('class="calc"') ? `<script>${CALC_JS}</script>` : ""}
 ${jsonLD(crumbs)}
@@ -2783,6 +2799,15 @@ const HUBS = [
     cats: ["editorial"],
     first: [],
   },
+  {
+    slug: "bank-karmchari",
+    title: "बैंक कर्मचारी", label: "Bank Staff",
+    desc: "देश के हर बैंक के कर्मचारियों के लिए: नया नियम क्या है, शाखा के काम में क्या बदला और मूल आदेश कहाँ है। हर खबर आधिकारिक दस्तावेज़ से।",
+    lead: "देश के हर बैंक के कर्मचारी के लिए: नया नियम क्या है, शाखा के काम में क्या बदला और मूल आदेश कहाँ है।",
+    cats: ["staff"],
+    first: [],
+    staff: true,
+  },
 ];
 
 const hubOf = (cat) => HUBS.find((h) => h.cats.includes(cat));
@@ -2794,7 +2819,70 @@ function hubPosts(hub, posts) {
   return [...lead, ...rest];
 }
 
+const STAFF_TOPICS = { rbi: "RBI: निर्देश और सलाह", pension: "Pension", vetan: "वेतन और DA", adalat: "अदालत के आदेश", sarkar: "सरकार के फ़ैसले" };
+const STAFF_CSS = `
+.bk-hero{background:linear-gradient(125deg,#0B1B3F,#0E1116 62%,#0E3B37);color:#F4F5F2;border-radius:22px;padding:26px 24px 22px;margin:10px 0 16px}
+.bk-hero h1{font-family:var(--sans);font-weight:800;font-size:clamp(32px,6vw,46px);line-height:1.15;margin:0 0 8px;color:#fff}
+.bk-hero p{margin:0 0 16px;font-size:18px;line-height:1.6;max-width:52ch;color:#DCE2E8}
+.bk-who{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.bk-who li{font-size:14px;border:1px solid #3B4A68;border-radius:99px;padding:4px 12px;color:#E9B949}
+.bk-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.bk-tabs button{font:600 15px/1.3 var(--sans);min-height:44px;padding:8px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.bk-tabs button[aria-pressed=true]{background:var(--verify);border-color:var(--verify);color:#fff}
+.bk-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 16px;box-shadow:0 10px 26px rgba(21,32,43,.06)}
+.bk-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.bk-tag{background:#1F4FA6;color:#fff;font-weight:700;font-size:14px;border-radius:6px;padding:4px 10px}.bk-dt{font-weight:700;color:var(--stamp);font-size:15px}
+.bk-card h2{font-family:var(--sans);font-weight:800;font-size:clamp(21px,3.6vw,25px);line-height:1.38;margin:13px 0 13px;text-wrap:balance}.bk-card h2 a{color:var(--ink);text-decoration:none}.bk-card h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.bk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:0}.bk-g div{background:var(--accent-soft);border-radius:12px;padding:12px 14px;min-width:0}.bk-g dt{font-size:14px;color:var(--verify);font-weight:700}.bk-g dd{margin:2px 0 0;font-size:17px;font-weight:700;line-height:1.42;overflow-wrap:anywhere}.bk-g small{display:block;font-size:14px;font-weight:400;color:var(--ink-2)}
+.bk-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px;align-items:center}.bk-act a,.bk-act button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;padding:10px 17px;font:700 16px/1.3 var(--sans);text-decoration:none;cursor:pointer}
+.bk-wa{background:#0B7A3E;color:#fff}.bk-act .copy-msg{background:transparent;border:1.5px solid var(--ink-3);color:var(--ink)}.bk-act .bk-read{color:#1F4FA6;padding-inline:4px}
+.bk-sec h2{font-family:var(--sans);font-weight:800;font-size:23px;line-height:1.35;margin:26px 0 10px}
+.bk-tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}.bk-tw table{width:100%;border-collapse:collapse;background:var(--surface);font-size:16px}.bk-tw th{background:#0E1116;color:#fff;text-align:left;padding:10px 14px;font-weight:600;font-size:14px}.bk-tw td{padding:12px 14px;border-top:1px solid var(--line-soft);line-height:1.5}.bk-tw td:first-child{font-weight:700;color:var(--stamp)}
+.bk-tools{display:flex;flex-wrap:wrap;gap:10px}.bk-tools a{display:inline-flex;align-items:center;min-height:44px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 18px;font-weight:700;color:var(--ink);text-decoration:none}
+.bk-rule{background:#F6EED9;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 16px;margin:22px 0;font-size:16px;line-height:1.65}.bk-rule b{display:block}
+@media(max-width:640px){.bk-hero{padding:22px 18px}.bk-act a,.bk-act button{flex:1 1 auto}.bk-tw th,.bk-tw td{padding:10px}}
+`;
+const STAFF_JS = `(function(){var b=document.querySelectorAll('.bk-tabs button'),c=document.querySelectorAll('.bk-card');[].forEach.call(b,function(x){x.addEventListener('click',function(){[].forEach.call(b,function(y){y.setAttribute('aria-pressed',String(y===x));});var t=x.getAttribute('data-t');[].forEach.call(c,function(k){k.hidden=!!t&&k.getAttribute('data-t')!==t;});});});})();`;
+function staffCard(p) {
+  const s = p.staff, url = `${SITE.url}/p/${encodeURIComponent(p.id)}/`, href = `/p/${encodeURIComponent(p.id)}/`;
+  return `<article class="bk-card" data-t="${esc(s.t)}">
+    <div class="bk-top"><span class="bk-tag">${esc(s.k)}</span><time class="bk-dt" datetime="${esc(s.d)}">${esc(s.dl)}: ${esc(s.d2)}</time></div>
+    <h2><a href="${esc(href)}">${esc(p.title)}</a></h2>
+    <dl class="bk-g"><div><dt>मुख्य बात</dt><dd>${esc(s.c)}</dd></div><div><dt>किसके लिए</dt><dd>${esc(s.w)}<small>${esc(s.w2)}</small></dd></div><div><dt>मूल आदेश</dt><dd>${esc(s.o)}<small>${esc(s.o2)}</small></dd></div></dl>
+    <div class="bk-act"><a class="bk-wa" href="${esc(waText(shareText(p, url, "whatsapp")))}" target="_blank" rel="noopener">WhatsApp पर भेजें</a><button class="copy-msg" type="button" data-text="${esc(shareText(p, url, "copy"))}">Copy करें</button><a class="bk-read" href="${esc(href)}">पूरी खबर →</a>${s.cust ? `<a class="bk-read" href="${esc(s.cust)}">Commercial bank के ग्राहकों के लिए पन्ना →</a>` : ""}<span class="copy-status" role="status" aria-live="polite"></span></div>
+  </article>`;
+}
+function renderStaffHub(hub, posts) {
+  const list = hubPosts(hub, posts);
+  const url = `${SITE.url}/${hub.slug}/`;
+  const trail = [{ name: SITE.name, url: "/" }, { name: hub.label, url: `/${hub.slug}/` }];
+  const topics = Object.keys(STAFF_TOPICS).filter((t) => list.some((p) => p.staff.t === t));
+  const dates = [...list].sort((a, b) => a.staff.d.localeCompare(b.staff.d));
+  return head({ title: `${plain(hub.title)} — ${SITE.name}`, desc: hub.desc, canonical: url, pageCSS: STAFF_CSS }) + `
+<main id="main">
+  ${breadcrumbHTML(trail)}
+  <header class="bk-hero">
+    <h1>${esc(hub.title)}</h1>
+    <p>${esc(hub.lead)}</p>
+    <ul class="bk-who" aria-label="किनके लिए">${["सरकारी", "निजी", "ग्रामीण", "सहकारी", "Small Finance", "Payments Bank", "Local Area Bank", "सेवानिवृत्त"].map((x) => `<li>${x}</li>`).join("")}</ul>
+  </header>
+  <div class="bk-tabs" role="group" aria-label="विषय चुनिए"><button type="button" aria-pressed="true" data-t="">सभी</button>${topics.map((t) => `<button type="button" aria-pressed="false" data-t="${t}">${STAFF_TOPICS[t]}</button>`).join("")}</div>
+  ${list.map(staffCard).join("\n  ")}
+  <section class="bk-sec"><h2>तारीख़ के हिसाब से</h2>
+    <div class="bk-tw"><table><thead><tr><th scope="col">तारीख़</th><th scope="col">क्या है</th><th scope="col">किसके काम का</th></tr></thead><tbody>${dates.map((p) => `<tr><td>${esc(p.staff.d2)}</td><td><a href="/p/${encodeURIComponent(p.id)}/">${esc(p.staff.m)}</a></td><td>${esc(p.staff.f)}</td></tr>`).join("")}</tbody></table></div>
+  </section>
+  <section class="bk-sec"><h2>रोज़ के काम के calculator</h2><div class="bk-tools">${Object.keys(tools.specs).map((id) => `<a href="/tools/${id}/">${esc(tools.specs[id][0])}</a>`).join("")}</div></section>
+  <p class="bk-rule"><b>हमारा नियम</b>यहाँ सिर्फ़ सार्वजनिक मूल आदेश से लिखी खबरें आती हैं। किसी बैंक के अंदरूनी circular नहीं छापते और किसी संगठन या प्रबंधन का पक्ष नहीं लेते। अपने बैंक का निर्देश हमेशा देखिए।</p>
+  <div class="hublinks"><div class="listhead">Other Topics</div><div class="links">
+      ${HUBS.filter((h) => h.slug !== hub.slug).map((h) => `<a href="/${h.slug}/">${esc(h.label)}</a>`).join("\n      ")}
+      <a href="/faq/">FAQ</a>
+  </div></div>
+</main>
+<script>${COPY_JS}</script>
+<script>${STAFF_JS}</script>
+${pageJSONLD("CollectionPage", plain(hub.title), url)}
+${breadcrumbJSONLD(trail)}` + foot();
+}
+
 function renderHub(hub, posts) {
+  if (hub.staff) return renderStaffHub(hub, posts);
   const list = hubPosts(hub, posts);
   const others = HUBS.filter((h) => h.slug !== hub.slug);
   const crumbs = {

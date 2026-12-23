@@ -92,11 +92,14 @@ ${site}/
 
 if (process.argv[2]) {
   const baseline = fs.readFileSync(path.join(process.argv[2], 'index.html'), 'utf8');
-  assert.deepEqual(new Set(internalLinks(baseline)), new Set(headLinks), 'Captured HEAD links differ from baseline build');
+  const nowLinks = new Set(internalLinks(html));
+  assert.deepEqual([...new Set(internalLinks(baseline))].filter((href) => !nowLinks.has(href)), [], 'Baseline Home links missing from this build');
 }
 const homeLinks = new Set(internalLinks(html));
-assert.equal(new Set(headLinks).size, 62);
-assert.deepEqual(headLinks.filter((href) => !homeLinks.has(href)), [], 'Missing HEAD Home links');
+if (!process.argv[2]) { // baseline diya ho to wahi maanak hai
+  assert.equal(new Set(headLinks).size, 62);
+  assert.deepEqual(headLinks.filter((href) => !homeLinks.has(href)), [], 'Missing HEAD Home links');
+}
 
 assert.deepEqual([...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/g)].map(([, text]) => text),
   ['सही जानकारी। सरल हिंदी। पक्का स्रोत।']);
@@ -138,6 +141,7 @@ const dataDir = path.join(root, 'data');
 const termIds = new Set(fs.readdirSync(dataDir).filter((file) => /^terms(?:-\d+)?\.json$/.test(file))
   .flatMap((file) => JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8')).terms.map(({ id }) => id)));
 assert.match(section('home-routes-title'), new RegExp(`>${termIds.size} शब्द<`));
+assert.deepEqual(links(section('home-routes-title')), ['/shabdkosh/', '/tools/', '/news/', '/sampadakiya/', '/bank-karmchari/', '/how-to-check/']);
 assert.match(html, new RegExp(`<b>${termIds.size} ज़रूरी शब्द</b>`));
 
 const articleSection = section('articles');
