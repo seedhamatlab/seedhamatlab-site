@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'sahara-refund-december-2026':('Sahara refund: kitna mila, claim kahan','Sirf sarkari portal par, message ke link se nahi.'),
 'loan-vasooli-agent-naye-niyam-2027':('Loan vasooli ke naye niyam','1 January 2027 se: samay, phone lock aur shikayat.'),
 'america-gdp-july-september-2026':('America GDP: 4.3% ka matlab','Saalana dar hai, teen mahine ki badhotari nahi.'),
 'farzi-loan-app-shikayat-2026':('Loan app asli hai?','Install se pehle RBI ki list mein naam dekhein.'),
