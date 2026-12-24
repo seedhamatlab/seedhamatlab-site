@@ -45,6 +45,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "farzi-loan-app-shikayat-2026": { label: "SCAM ALERT", icon: "!", headline: "Loan app असली है या नहीं?", points: ["RBI की सूची में नाम देखें", "Contacts की पहुँच न दें", "धमकी मिले, तो शिकायत करें"] },
   "sebi-kyc-niyam-24-december": { label: "RULE UPDATE", icon: "✓", headline: "Demat KYC में क्या बदला?", points: ["PAN और Aadhaar में नाम मिलाएँ", "अनजान link से बचें", "OTP किसी को न दें"] },
   "call-par-otp": { label: "CALL ALERT", icon: "☎", headline: "Call पर OTP माँगा?", points: ["OTP न बताएं", "Call काटें", "Official number पर पुष्टि"] },
   "cibil-galat-entry": { label: "KNOW YOUR RIGHT", icon: "✓", headline: "Report में गलत entry?", points: ["30 दिन में निपटारा", "देरी पर ₹100 रोज़", "फिर RBI Ombudsman"] },

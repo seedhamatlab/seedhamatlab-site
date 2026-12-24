@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'farzi-loan-app-shikayat-2026':('Loan app asli hai?','Install se pehle RBI ki list mein naam dekhein.'),
 'sebi-kyc-niyam-24-december':('SEBI KYC: naye niyam lagu','Demat aur mutual fund mein kya aasan hua, samjhein.'),
 'call-par-otp':('Call par OTP maanga?','Bank kabhi OTP nahi maangta. Call kaat dein.'),
 'credit-report-muft-kaise':('Poori report muft mein','Saal mein ek baar, har bureau se.'),
