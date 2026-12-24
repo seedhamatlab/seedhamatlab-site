@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'america-gdp-july-september-2026':('America GDP: 4.3% ka matlab','Saalana dar hai, teen mahine ki badhotari nahi.'),
 'farzi-loan-app-shikayat-2026':('Loan app asli hai?','Install se pehle RBI ki list mein naam dekhein.'),
 'sebi-kyc-niyam-24-december':('SEBI KYC: naye niyam lagu','Demat aur mutual fund mein kya aasan hua, samjhein.'),
 'call-par-otp':('Call par OTP maanga?','Bank kabhi OTP nahi maangta. Call kaat dein.'),
@@ -53,7 +54,7 @@ THEME={
  'right': dict(bg=(14,17,22),  deep=(18,48,44),  accent=(233,185,73),  pill=(26,36,41), rule=(46,58,64)),
  'alert': dict(bg=(20,14,13),  deep=(58,22,17),  accent=(240,160,140), pill=(38,24,22), rule=(70,44,40)),
 }
-LABEL={'scam':'SCAM CHECK','bank':'BANKING SAFETY','insurance':'INSURANCE','consumer':'CONSUMER HELP','epfo':'EPF SELF-CHECK','invest':'INVESTOR CHECK','editorial':'EDITORIAL','staff':'BANK STAFF'}
+LABEL={'scam':'SCAM CHECK','bank':'BANKING SAFETY','insurance':'INSURANCE','consumer':'CONSUMER HELP','epfo':'EPF SELF-CHECK','invest':'INVESTOR CHECK','editorial':'EDITORIAL','staff':'BANK STAFF','world':'WORLD ECONOMY'}
 WHITE=(244,245,242); MUTED=(152,163,174)
 
 def fit(draw,s,xmax,size=62,floor=32):

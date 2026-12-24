@@ -41,10 +41,12 @@ const CATS = {
   invest: { name: "निवेश / SEBI", label: "Investing / SEBI", v: "--c-invest" },
   editorial: { name: "संपादकीय", label: "Editorial", v: "--c-editorial" },
   staff: { name: "बैंक कर्मचारी", label: "Bank Staff", v: "--c-staff" },
+  world: { name: "विश्व अर्थव्यवस्था", label: "World Economy", v: "--c-world" },
 };
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "america-gdp-july-september-2026": { label: "WORLD ECONOMY", icon: "↗", headline: "4.3% का सही मतलब", points: ["सालाना दर है", "तीन महीने में 1.0%", "भारत से सीधे न मिलाएँ"] },
   "farzi-loan-app-shikayat-2026": { label: "SCAM ALERT", icon: "!", headline: "Loan app असली है या नहीं?", points: ["RBI की सूची में नाम देखें", "Contacts की पहुँच न दें", "धमकी मिले, तो शिकायत करें"] },
   "sebi-kyc-niyam-24-december": { label: "RULE UPDATE", icon: "✓", headline: "Demat KYC में क्या बदला?", points: ["PAN और Aadhaar में नाम मिलाएँ", "अनजान link से बचें", "OTP किसी को न दें"] },
   "call-par-otp": { label: "CALL ALERT", icon: "☎", headline: "Call पर OTP माँगा?", points: ["OTP न बताएं", "Call काटें", "Official number पर पुष्टि"] },
@@ -254,7 +256,7 @@ const CSS = `
 :root{
   --paper:#EDEFE9;--surface:#FBFBF7;--ink:#15202B;--ink-2:#4B5762;--ink-3:#77828B;
   --line:#D4D8CE;--line-soft:#E2E5DC;--stamp:#A62D1F;--verify:#0E5E57;
-  --c-scam:#A62D1F;--c-bank:#1F4FA6;--c-consumer:#8A5514;--c-insurance:#5B3E8C;--c-epfo:#0E5E57;--c-invest:#7A3B69;--c-editorial:#4A4F57;--c-staff:#1F4FA6;
+  --c-scam:#A62D1F;--c-bank:#1F4FA6;--c-consumer:#8A5514;--c-insurance:#5B3E8C;--c-epfo:#0E5E57;--c-invest:#7A3B69;--c-editorial:#4A4F57;--c-staff:#1F4FA6;--c-world:#2F5D3A;
   --accent:#0E5E57;--accent-soft:#E7F1EF;
   --band:#0E1116;--band-2:#171D25;--on-dark:#F4F5F2;--on-dark-2:#98A3AE;
   --gold:#E9B949;--gold-ink:#1A1205;
