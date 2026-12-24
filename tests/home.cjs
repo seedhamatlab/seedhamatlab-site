@@ -131,7 +131,7 @@ assert.ok(emergency.includes('Online ठगी है तो तुरंत अ
 assert.ok(emergency.includes('Bank की सेवा से शिकायत? पहले bank में दर्ज कीजिए। जवाब संतोषजनक न हो, या 30 दिन अथवा नियमों में तय इससे ज़्यादा समय में न मिले, तो पात्र मामलों में RBI शिकायत।'));
 assert.doesNotMatch(html, /जितनी\s+जल्दी/);
 
-assert.equal(links(section('home-groups')).length, 7);
+assert.equal(links(section('home-groups')).length, 8);
 const guides = section('home-help-title').match(/<nav class="quickpaths"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
 assert.deepEqual(links(guides), ['/how-to-check/', '/p/online-fraud-kya-kare/', '/scam-safety/', '/faq/', '/pariksha/']);
 assert.match(guides, /<strong>FAQ<\/strong>/);

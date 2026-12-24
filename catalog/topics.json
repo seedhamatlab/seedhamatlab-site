@@ -2790,5 +2790,45 @@
     "title": "Card Tokenisation",
     "status": "EXISTING",
     "canonical_url": "/shabdkosh/card-tokenisation/"
+  },
+  {
+    "topic_id": "SM-EX-scarcity-and-choice",
+    "cat_id": "01",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Scarcity and Choice",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/scarcity-and-choice/"
+  },
+  {
+    "topic_id": "SM-EX-opportunity-cost",
+    "cat_id": "01",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Opportunity Cost",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/opportunity-cost/"
+  },
+  {
+    "topic_id": "SM-EX-demand",
+    "cat_id": "02",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Demand (माँग)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/demand/"
+  },
+  {
+    "topic_id": "SM-EX-market-equilibrium",
+    "cat_id": "02",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Market Equilibrium",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/market-equilibrium/"
+  },
+  {
+    "topic_id": "SM-EX-micro-macro",
+    "cat_id": "02",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Micro और Macro",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/micro-macro/"
   }
 ]
