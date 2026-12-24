@@ -185,6 +185,7 @@ async function sourceTarget(browser) {
     '<span>[^<]*</span>',
     '<p>[^<]*</p>',
     '<p class="news-source">Sources: <a href="(https://[^"<>\\s]+)">([^<]+)</a></p>',
+    '(?:<time class="news-issued" datetime="([^"<>]+)">Source Issued · [^<]+</time>)?',
     '<time datetime="[^"<>]+">[^<]*</time>',
     '</li>$',
   ].join('\\s*'));
@@ -194,7 +195,7 @@ async function sourceTarget(browser) {
   for (const card of cards) {
     const match = card.match(cardShape);
     assert.ok(match, 'Expected a visible card with one HTTPS source link');
-    const [, href, title, url, label] = match;
+    const [, href, title, url, label, issued] = match;
     const post = byPath.get(href);
     assert.ok(post, `Unknown or repeated news post: ${href}`);
     byPath.delete(href);
@@ -203,6 +204,7 @@ async function sourceTarget(browser) {
     assert.ok(label.trim(), 'Empty source label');
     assert.equal(label, escapeHTML(source.label), `Wrong source label for ${post.id}`);
     assert.equal(url, escapeHTML(source.url), `Wrong source for ${post.id}`);
+    assert.equal(issued, source.main ? source.issued : undefined, `Wrong source date for ${post.id}`);
   }
   await checkRender(browser, root, false);
   console.log('  35 cards and source links OK at both viewports');

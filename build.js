@@ -2035,7 +2035,19 @@ function newsArticles(posts) {
   });
 }
 
+// Khabar jis dastavej par hai, sirf wahi srot "main": true. Bina nishaan wale lekh me taareekh
+// nahi dikhti. Galat nishaan ya khaali `issued` par build ruk jata hai, chahe lekh News me dikhe ya nahi.
+function mainSource(post) {
+  const marked = (post.sources || []).filter((s) => s.main !== undefined);
+  if (!marked.length) return null;
+  const [s] = marked;
+  if (marked.length > 1 || s.main !== true || s !== post.sources[0]) throw new Error(`Post ${post.id}: mukhya srot ek hi, aur soochi me pehla hona chahiye`);
+  if (!isCalendarDate(s.issued) || !isCalendarDate(post.verified) || s.issued > post.verified) throw new Error(`Post ${post.id}: mukhya srot ki issued taareekh galat`);
+  return s;
+}
+
 function renderNews(posts) {
+  posts.forEach(mainSource); // News filter se pehle, har lekh par
   const name = "ताज़ा खबर";
   const desc = "यहाँ सिर्फ़ वे लेख हैं जिनके आधिकारिक स्रोत जाँचे गए हैं। नई खबरें जाँच के बाद ही जुड़ती हैं।";
   const url = "/news/";
@@ -2079,7 +2091,8 @@ ${articles.length ? "#news-list .news-source" : ".news-empty"} a{display:inline-
       <time datetime="${esc(post.date)}">Published: ${fmtDateEn(post.date)}</time>
       <span>${esc(catLabel(post.cat))}</span>
       <p>${esc(post.summary)}</p>
-      <p class="news-source">Sources: <a href="${esc(source.url)}">${esc(source.label)}</a></p>
+      <p class="news-source">Sources: <a href="${esc(source.url)}">${esc(source.label)}</a></p>${mainSource(post) ? `
+      <time class="news-issued" datetime="${esc(source.issued)}">Source Issued · ${fmtDateEn(source.issued)}</time>` : ""}
       <time datetime="${esc(post.verified)}">✓ Source Verified · ${fmtDateEn(post.verified)}</time>
     </li>`).join("\n    ")}
   </ul>`}

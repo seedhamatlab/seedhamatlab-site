@@ -55,6 +55,7 @@
           "label": "Ministry of Home Affairs (PIB) — Cybercrime complaints related to fraudulent digital money lending applications, राज्यसभा में लिखित जवाब, Release ID 2354044 (23 Dec 2026)",
           "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354044",
           "issued": "2026-12-23",
+          "main": true,
           "used": [
             {
               "ref": "Year-wise table",
@@ -150,6 +151,7 @@
           "label": "SEBI — Simplification of client on-boarding and rationalisation of risk management framework at KYC Registration Agencies, HO/38/14/(25)2026-MIRSD-POD3 (25 Nov 2026)",
           "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795605346389.pdf",
           "issued": "2026-11-25",
+          "main": true,
           "used": [
             {
               "ref": "3.2 और 3.3",
@@ -239,6 +241,7 @@
           "label": "Supreme Court — M.C. Singla & Ors. v. Union of India & Ors., Civil Appeal No. 7993 of 2023, 2026 INSC 1345 (11 Dec 2026)",
           "url": "https://api.sci.gov.in/supremecourt/2016/4295/4295_2016_2_1501_77172_Judgement_11-Dec-2026.pdf",
           "issued": "2026-12-11",
+          "main": true,
           "used": [
             {
               "ref": "पैरा 3.1, 19 और 20",
@@ -327,6 +330,7 @@
           "label": "RBI — (Commercial Banks – Responsible Business Conduct) Third Amendment Directions, 2026, RBI/2026-27/167 (24 June 2026)",
           "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13543&Mode=0",
           "issued": "2026-06-24",
+          "main": true,
           "used": [
             {
               "ref": "पैरा 3(2), 76G, 76I, 76J",
@@ -486,6 +490,7 @@
           "label": "RBI — (Commercial Banks – Branch Authorisation) Amendment Directions, 2026, RBI/2026-27/332 (15 Dec 2026)",
           "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13787&Mode=0",
           "issued": "2026-12-15",
+          "main": true,
           "used": [
             {
               "ref": "पैरा 4, 87J, 87L, 87M, 87N",
@@ -643,6 +648,7 @@
           "label": "RBI — Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026, RBI/2026-27/327 (10 Dec 2026)",
           "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0",
           "issued": "2026-12-10",
+          "main": true,
           "used": [
             {
               "ref": "पैरा 4, 5, 7, 8 और 13",
@@ -731,6 +737,7 @@
           "label": "वित्त मंत्रालय (PIB) — The Government of India Constitutes the 'High Level Committee on Banking for Viksit Bharat' (30 Oct 2026)",
           "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330598&reg=48&lang=2",
           "issued": "2026-10-30",
+          "main": true,
           "used": [
             {
               "ref": "पूरी विज्ञप्ति",
@@ -930,6 +937,7 @@
           "label": "Lok Sabha — अतारांकित प्रश्न 85: UPI ठगी पर वित्त मंत्रालय का जवाब (21 Dec 2026)",
           "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU85_UNXANq.pdf",
           "issued": "2026-12-21",
+          "main": true,
           "used": [
             {
               "ref": "अनुलग्नक-I",
@@ -1035,6 +1043,7 @@
           "label": "SEBI — Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate, PR No. 84/2026 (21 Dec 2026)",
           "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797848868907.pdf",
           "issued": "2026-12-21",
+          "main": true,
           "used": [
             {
               "ref": "पूरी सूचना",
@@ -1110,6 +1119,7 @@
           "label": "SEBI — Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026, PR No. 85/2026",
           "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797943932566.pdf",
           "issued": "2026-12-22",
+          "main": true,
           "used": [
             {
               "ref": "A, 1.2.3",
@@ -1474,6 +1484,7 @@
           "label": "भारत का राजपत्र — श्रम और रोज़गार मंत्रालय, G.S.R. 525(E), 29 जून 2026: Employees' Provident Funds Scheme, 2026",
           "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
           "issued": "2026-06-29",
+          "main": true,
           "used": [
             {
               "ref": "पैरा 44 (पन्ना 86–87)",
