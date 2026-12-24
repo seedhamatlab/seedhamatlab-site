@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "loan-app-block-karna-kaafi-nahi": { label: "EDITORIAL", icon: "✎", headline: "Store की जाँच और मज़बूत हो", points: ["Contacts की पहुँच न दें", "RBI की सूची में नाम मिलाएँ", "धमकी पर चुप न रहें"] },
   "sahara-refund-december-2026": { label: "REFUND", icon: "₹", headline: "दावा सिर्फ़ सरकारी portal पर", points: ["नया दावा: mocrefund", "अटका दावा: mocresubmit", "Link message से न खोलें"] },
   "loan-vasooli-agent-naye-niyam-2027": { label: "KNOW YOUR RIGHT", icon: "✓", headline: "Recovery agent आए तो?", points: ["सुबह 8 से शाम 7; बाहर सिर्फ़ आपकी साफ़ इजाज़त से", "पहचान पत्र और letter माँगें", "रसीद ज़रूर लें"] },
   "america-gdp-july-september-2026": { label: "WORLD ECONOMY", icon: "↗", headline: "4.3% का सही मतलब", points: ["सालाना दर है", "तीन महीने में 1.0%", "भारत से सीधे न मिलाएँ"] },
