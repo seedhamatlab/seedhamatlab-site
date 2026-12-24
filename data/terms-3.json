@@ -23677,7 +23677,7 @@
     },
     {
       "created": "2026-10-17",
-      "verified": "2026-10-17",
+      "verified": "2026-12-25",
       "id": "call-money",
       "term": "Call Money",
       "aliases": [
@@ -23695,9 +23695,13 @@
         {
           "d": "2026-10-17",
           "t": "पन्ना बना। RBI के Call, Notice and Term Money Markets Directions, 2021 और 30 सितंबर 2025 की press release (Revised Liquidity Management Framework) से जाँचा।"
+        },
+        {
+          "d": "2026-12-25",
+          "t": "सुधार: RBI ने 30 नवंबर 2026 को call, notice और term money के नए निर्देश जारी कर 2021 वाले हटाए। Term money के नए भागीदार और बाज़ार का समय जोड़ा।"
         }
       ],
-      "one": "Call Money का मतलब है banks और कुछ दूसरी संस्थाओं के बीच एक रात (overnight) के लिए बिना गिरवी (unsecured) पैसा उधार लेना या देना। 14 दिन तक का ऐसा उधार Notice Money और 14 दिन से एक साल तक का Term Money कहलाता है। इस बाज़ार की औसत दर, WACR, RBI की monetary policy का operating target है।",
+      "one": "Call Money का मतलब है banks और कुछ दूसरी संस्थाओं के बीच एक रात (overnight) के लिए बिना गिरवी (unsecured) पैसा उधार लेना या देना। Overnight से ज़्यादा और 14 दिन तक का ऐसा उधार Notice Money, और 14 दिन से ज़्यादा और एक साल तक का Term Money कहलाता है। इस बाज़ार की औसत दर, WACR, RBI की monetary policy का operating target है।",
       "facts": [
         {
           "k": "Call Money",
@@ -23711,8 +23715,8 @@
         },
         {
           "k": "Term Money",
-          "v": "14 दिन से 1 साल",
-          "s": ""
+          "v": "14 दिन से ज़्यादा",
+          "s": "1 साल तक"
         },
         {
           "k": "WACR",
@@ -23750,7 +23754,7 @@
       "myths": [
         {
           "m": "\"Call money में कोई भी व्यक्ति पैसा दे सकता है।\"",
-          "f": "नहीं। RBI के मुताबिक इस बाज़ार में scheduled commercial banks (Local Area Banks छोड़कर), Payments Banks, Small Finance Banks, RRB, co-operative banks और Primary Dealers ही borrower और lender दोनों बन सकते हैं।[^1]"
+          "f": "नहीं। RBI के 30 नवंबर 2026 के निर्देश के मुताबिक call money में scheduled commercial banks (Local Area Banks छोड़कर), Small Finance Banks, Payments Banks, RRB, co-operative banks और Standalone Primary Dealers ही उधार ले और दे सकते हैं।[^1]"
         },
         {
           "m": "\"Call money में गिरवी देनी होती है।\"",
@@ -23764,7 +23768,7 @@
         },
         {
           "q": "ब्याज दर कौन तय करता है?",
-          "a": "RBI के मुताबिक भाग लेने वाली संस्थाएँ call, notice और term money में ब्याज दर ख़ुद तय करने को स्वतंत्र हैं।[^1]"
+          "a": "सौदा करने वाली दोनों संस्थाएँ आपस में। RBI के निर्देश में सौदा उसी समय पूरा माना गया है, जब ब्याज दर पर सहमति हो जाए।[^1]"
         },
         {
           "q": "WACR क्यों अहम है?",
@@ -23790,18 +23794,26 @@
       ],
       "sources": [
         {
-          "label": "RBI — Master Direction: Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2021 (FMRD.DIRD.01/14.01.001/2021-22, 01.04.2021; 08.06.2023 तक updated) (17 अक्टूबर 2026 को पढ़ा)",
-          "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12061",
-          "issued": "2021-04-01",
-          "effective": "",
+          "label": "RBI — Call, Notice and Term Money Markets Directions, 2026, RBI/FMRD/2026-27/480, 30 नवंबर 2026",
+          "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13769",
+          "issued": "2026-11-30",
+          "effective": "2026-11-30",
           "used": [
             {
-              "ref": "पैरा 2(a)(ii), (ix), (xiv)",
-              "c": "Call = overnight unsecured; Notice = 14 दिन तक (overnight छोड़कर); Term = 14 दिन से 1 साल"
+              "ref": "पैरा 3(a)(iii), (xii), (xvii)",
+              "c": "Call = overnight unsecured; Notice = 14 दिन तक (overnight छोड़कर); Term = 14 दिन से ज़्यादा, 1 साल तक"
             },
             {
-              "ref": "पैरा 3, 5(a)",
-              "c": "participants: SCB (LAB छोड़कर), Payments Banks, SFB, RRB, co-op banks, Primary Dealers; ब्याज दर ख़ुद तय"
+              "ref": "पैरा 4",
+              "c": "कौन borrower, कौन lender; term money में AIFI, NBFC और company"
+            },
+            {
+              "ref": "पैरा 6(a), 6(b), 8(a)",
+              "c": "NDS-CALL और OTC; सुबह 9 से शाम 7; ब्याज दर सौदे में तय; NDS-CALL के बाहर हुए सौदे 15 मिनट में NDS-CALL पर report (NDS-CALL पर हुए सौदों की अलग report नहीं)"
+            },
+            {
+              "ref": "पैरा 12 और Annex I",
+              "c": "2021 के निर्देश हटे"
             }
           ]
         },
@@ -23818,7 +23830,7 @@
           ]
         }
       ],
-      "body": "## मतलब\n\nCall Money यानी overnight उधार। RBI के Directions के मुताबिक 'Call Money' का मतलब है overnight आधार पर unsecured funds उधार लेना या देना।[^1]\n\n## Call money market कैसे चलता है | कैसे\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## परीक्षा के लिए\n\n> याद रखने लायक़: Call = overnight; Notice = 14 दिन तक; Term = 14 दिन–1 साल; सब unsecured; WACR = monetary policy का operating target (30.9.2025 को दोहराया)।[^1][^2] इस तरह के बाक़ी शब्द [परीक्षा के लिए](/pariksha/) पन्ने पर हैं।\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nCall Money यानी overnight उधार। RBI के Directions के मुताबिक 'Call Money' का मतलब है overnight आधार पर unsecured funds उधार लेना या देना।[^1]\n\n## Call money market कैसे चलता है | कैसे\n\n::flow\n\n## 2026 के निर्देश में क्या बदला | क्या बदला\n\n- **Term money में नए भागीदार:** NABARD और SIDBI जैसी All India Financial Institutions और NBFC (Base Layer वाली छोड़कर) अब term money में उधार ले और दे सकती हैं। कंपनियाँ सिर्फ़ उधार दे सकती हैं।[^1]\n- **Payments Bank:** call और notice money में दोनों तरफ़, पर term money में सिर्फ़ उधार ले सकता है।[^1]\n- **समय:** हर कामकाजी दिन सुबह 9 से शाम 7 बजे तक, या जैसा RBI तय करे।[^1]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## परीक्षा के लिए\n\n> याद रखने लायक़: Call = overnight; Notice = overnight से ज़्यादा, 14 दिन तक; Term = 14 दिन से ज़्यादा, 1 साल तक; सब unsecured; WACR = monetary policy का operating target (30.9.2025 को दोहराया)।[^1][^2] इस तरह के बाक़ी शब्द [परीक्षा के लिए](/pariksha/) पन्ने पर हैं।\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "created": "2026-10-17",
