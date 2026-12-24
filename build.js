@@ -105,6 +105,9 @@ function isCalendarDate(date) {
 const latestDate = (dates) => dates.filter(isCalendarDate).sort().pop();
 const modifiedDate = (item) => latestDate([item.verified, ...(item.history || []).map((row) => row?.d)]);
 const itemDate = (item) => latestDate([item.created, item.date, item.checked, modifiedDate(item)]);
+// Shabd ka paath asal me kab badla, jab wo verified/history se baad ka ho. Sirf us shabd ke apne dateModified aur sitemap ke liye; soochi wale panne (jaise /pariksha/) aur "Source Verified" isse nahi badalte.
+const CONTENT_DATES = require("./data/content-dates.json");
+for (const [id, d] of Object.entries(CONTENT_DATES)) if (!isCalendarDate(d) || d > new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Kolkata" })) throw new Error(`content-dates.json: ${id} ki taareekh galat ya bhavishya ki: ${d}`);
 
 function fmtDateLine(iso) {
   const p = String(iso || "").split("-");
@@ -2192,7 +2195,7 @@ function renderTerm(t, posts, category) {
     url,
     inLanguage: "hi-IN",
     datePublished: latestDate([t.created]),
-    dateModified: modifiedDate(t),
+    dateModified: latestDate([modifiedDate(t), CONTENT_DATES[t.id]]),
     mainEntity: term,
   };
   const trail = [catalogHome, category.group, category, { name: t.term, url: termURL(t) }];
@@ -3337,7 +3340,7 @@ function main() {
     ...toolPaths,
     { loc: `${SITE.url}/faq/` },
     ...(terms.length ? [{ loc: `${SITE.url}/shabdkosh/`, lastmod: latestDate(terms.map(itemDate)) }] : []),
-    ...terms.map((t) => ({ loc: `${SITE.url}/shabdkosh/${encodeURIComponent(t.id)}/`, lastmod: itemDate(t) })),
+    ...terms.map((t) => ({ loc: `${SITE.url}/shabdkosh/${encodeURIComponent(t.id)}/`, lastmod: latestDate([itemDate(t), CONTENT_DATES[t.id]]) })),
     ...HUBS.map((h) => ({ loc: `${SITE.url}/${h.slug}/`, lastmod: latestDate(hubPosts(h, posts).map(itemDate)) })),
     ...PAGES.map((pg) => ({
       loc: `${SITE.url}/${pg.slug}/`,
