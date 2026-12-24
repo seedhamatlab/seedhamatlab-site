@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "loan-vasooli-agent-naye-niyam-2027": { label: "KNOW YOUR RIGHT", icon: "✓", headline: "Recovery agent आए तो?", points: ["सुबह 8 से शाम 7; बाहर सिर्फ़ आपकी साफ़ इजाज़त से", "पहचान पत्र और letter माँगें", "रसीद ज़रूर लें"] },
   "america-gdp-july-september-2026": { label: "WORLD ECONOMY", icon: "↗", headline: "4.3% का सही मतलब", points: ["सालाना दर है", "तीन महीने में 1.0%", "भारत से सीधे न मिलाएँ"] },
   "farzi-loan-app-shikayat-2026": { label: "SCAM ALERT", icon: "!", headline: "Loan app असली है या नहीं?", points: ["RBI की सूची में नाम देखें", "Contacts की पहुँच न दें", "धमकी मिले, तो शिकायत करें"] },
   "sebi-kyc-niyam-24-december": { label: "RULE UPDATE", icon: "✓", headline: "Demat KYC में क्या बदला?", points: ["PAN और Aadhaar में नाम मिलाएँ", "अनजान link से बचें", "OTP किसी को न दें"] },
