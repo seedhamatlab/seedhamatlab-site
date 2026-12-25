@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "bank-cyber-ghatna-december-2026": { label: "CYBER ALERT", icon: "!", headline: "5 बैंकों की cyber सुरक्षा संबंधी सूचनाएँ", points: ["खाते के लेनदेन देखिए", "अनजान लेनदेन: तुरंत bank और 1930", "OTP, PIN, CVV किसी को नहीं"] },
   "upi-atm-fail-100-rupaye-roz": { label: "\u20b9100 ROZ", icon: "₹", headline: "पैसा कटा, पर पहुँचा नहीं?", points: ["UPI, IMPS transfer: अगले दिन तक", "ATM, दुकान: 5 दिन तक", "उसके बाद ₹100 रोज़"] },
   "loan-app-block-karna-kaafi-nahi": { label: "EDITORIAL", icon: "✎", headline: "Store की जाँच और मज़बूत हो", points: ["Contacts की पहुँच न दें", "RBI की सूची में नाम मिलाएँ", "धमकी पर चुप न रहें"] },
   "sahara-refund-december-2026": { label: "REFUND", icon: "₹", headline: "दावा सिर्फ़ सरकारी portal पर", points: ["नया दावा: mocrefund", "अटका दावा: mocresubmit", "Link message से न खोलें"] },
@@ -2010,7 +2011,7 @@ function backLinkJSONLD(type, name, url, parent) {
 
 function newsArticles(posts) {
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Kolkata" });
-  const domains = ["rbi.org.in", "npci.org.in", "cert-in.org.in", "sansad.in"];
+  const domains = ["rbi.org.in", "npci.org.in", "cert-in.org.in", "sansad.in", "bseindia.com"]; // bseindia.com: stock exchange par companies ki aadhikarik soochna (SEBI LODR Regulation 30)
   // Both /news/ and the sitemap call this filter. Log each rejected post once.
   newsArticles.logged ??= new WeakSet();
   return posts.filter((post) => {

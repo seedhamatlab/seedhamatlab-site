@@ -2,6 +2,195 @@
   "updated": "2026-10-08",
   "posts": [
     {
+      "id": "bank-cyber-ghatna-december-2026",
+      "title": "दिसंबर में 5 बैंकों ने cyber घटना, कोशिश या संदिग्ध गतिविधि बताई: आपके लिए 7 काम",
+      "cat": "bank",
+      "date": "2026-12-25",
+      "pinned": false,
+      "severity": "info",
+      "tags": [
+        "Cyber सुरक्षा",
+        "Bank",
+        "UPI",
+        "Card",
+        "1930"
+      ],
+      "summary": "14 से 24 दिसंबर 2026 के बीच Kotak Mahindra Bank, Bank of Maharashtra, Punjab & Sind Bank, Bank of India और CSB Bank ने stock exchange को cyber घटना, उसकी कोशिश या संदिग्ध गतिविधि की सूचना दी। CSB Bank ने कुछ ग्राहक खातों में अनधिकृत लेनदेन की बात कही है। जानिए किसने क्या बताया, और आप अभी क्या करें।",
+      "one": "कम से कम पाँच बैंकों ने दिसंबर में cyber घटना, उसकी कोशिश या संदिग्ध गतिविधि की सूचना दी है। घबराने की जगह तीन काम कीजिए: खाते के लेनदेन देखिए, card की सिर्फ़ ज़रूरी सुविधाएँ चालू रखिए, और अनजान लेनदेन दिखे तो तुरंत bank और 1930 को बताइए।",
+      "facts": [
+        {
+          "k": "सूचना देने वाले bank",
+          "v": "कम से कम 5",
+          "s": "14 से 24 दिसंबर 2026"
+        },
+        {
+          "k": "अनधिकृत लेनदेन",
+          "v": "CSB Bank",
+          "s": "कुछ ग्राहक खातों में, bank के मुताबिक"
+        },
+        {
+          "k": "ठगी की सूचना",
+          "v": "5 दिन के अंदर",
+          "s": "1 जनवरी 2027 से; पूरा नियम नीचे"
+        },
+        {
+          "k": "Helpline",
+          "v": "1930",
+          "s": "या cybercrime.gov.in"
+        }
+      ],
+      "body": "दिसंबर 2026 में कम से कम पाँच बैंकों ने stock exchange को लिखकर बताया है कि उनके यहाँ cyber घटना हुई, उसकी कोशिश पकड़ी गई, या संदिग्ध गतिविधि दिखी। इनमें से एक, CSB Bank, ने कुछ ग्राहक खातों में अनधिकृत लेनदेन की बात कही है। अगले हिस्से में वही लिखा है, जो बैंकों ने अपनी सूचना में ख़ुद बताया है।\n\n## किस bank ने क्या बताया\n\n- **Kotak Mahindra Bank (14 दिसंबर):** cloud infrastructure के कुछ हिस्सों में संदिग्ध गतिविधि दिखी। 13 दिसंबर की देर रात से कुछ सेवाओं में रुकावट थी। एहतियात में कुछ banking सेवाएँ कुछ समय के लिए रोकी गईं। Net Banking, mobile banking apps और UPI समेत सभी प्रभावित सेवाएँ फिर चालू हो चुकी हैं। Bank के मुताबिक अब तक की जाँच में ग्राहकों के data में सेंध (compromise) या पैसे का नुक़सान नहीं मिला।[^1]\n- **Bank of Maharashtra (19 दिसंबर):** bank ने बताया कि उसके यहाँ एक cyber security घटना हुई है, और शुरुआती जाँच के आधार पर ज़रूरी कदम उठाए गए हैं। घटना क्या थी, यह सूचना में नहीं है। विस्तृत जाँच चल रही है और सुधार के कदम उठाए जा रहे हैं।[^2]\n- **Punjab & Sind Bank (22 दिसंबर):** cyber security घटना की एक कोशिश पकड़ी गई। शुरुआती जाँच में उस दिन तक bank या ग्राहकों का कोई आर्थिक नुक़सान सामने नहीं आया। विस्तृत जाँच चल रही है और सुधार के कदम उठाए जा रहे हैं।[^3]\n- **Bank of India (24 दिसंबर):** bank के Universal Application के लेनदेन वाले हिस्से में cyber घटना की कोशिश पकड़ी गई। कुछ ग्राहकों के credentials (login जैसी गोपनीय जानकारी) के ग़लत हाथ में जाने का शक है। Bank ने Retail Internet Banking, Retail Mobile Banking और Corporate Internet Banking में fund transfer और नया beneficiary जोड़ने की सेवा कुछ समय के लिए रोकी। विस्तृत जाँच चल रही है।[^4]\n- **CSB Bank (24 दिसंबर):** कुछ ग्राहक खातों में अनधिकृत लेनदेन पकड़े गए। Bank की जाँच के मुताबिक इनके पीछे cyber घटना का शक है। कुछ digital banking सेवाएँ कुछ समय के लिए रोकी गई थीं, जो फिर चालू हो चुकी हैं।[^5]\n\nBank of India और CSB Bank ने यह भी लिखा है कि प्रभावित ग्राहकों के हित बचाने के लिए कदम उठाए गए हैं।[^4][^5] Bank of Maharashtra, Punjab & Sind Bank और Bank of India ने लिखा है कि अब तक की जाँच से bank के कामकाज पर बड़ा असर नहीं है, या होने की उम्मीद नहीं है। Bank of India ने यह बात देश के अंदर के कामकाज और वित्तीय प्रदर्शन के बारे में लिखी है।[^2][^3][^4] CSB Bank ने लिखा है कि घटना का bank या उसकी वित्तीय स्थिति पर बड़ा असर नहीं है।[^5] Bank of Maharashtra, Punjab & Sind Bank और Bank of India ने लिखा है कि विस्तृत जाँच अभी चल रही है; CSB Bank ने जाँच पूरी होने या जारी रहने के बारे में कुछ नहीं लिखा।\n\n## जो बातें इन सूचनाओं में नहीं हैं\n\n- Bank of Maharashtra में घटना क्या थी और ग्राहकों पर असर हुआ या नहीं।\n- Bank of India और CSB Bank में कितने ग्राहक प्रभावित हुए।\n- CSB Bank में कितनी रक़म गई, और Bank of India में किसी ग्राहक का पैसा गया या नहीं।\n- इन पाँचों घटनाओं का आपस में कोई संबंध है या नहीं।\n- हमने ये पाँच सूचनाएँ BSE की website पर पढ़ी हैं। किसी और bank ने भी ऐसी सूचना दी हो, तो वह इस सूची में नहीं है।\n- Bank of India की रुकी सेवाएँ कब चालू होंगी; 24 दिसंबर के पत्र में बहाली का समय नहीं बताया गया। (हमारी सलाह: ताज़ा स्थिति bank की अपनी website या app पर देखिए।)\n\n## आप अभी क्या करें\n\nपहले 6 काम हर bank के ग्राहक के लिए हैं, सिर्फ़ इन पाँच के लिए नहीं। 7वाँ काम Bank of India के ग्राहकों के लिए है।\n\n1. **खाते के लेनदेन देखिए।** पिछले कुछ दिनों का statement एक बार देख लीजिए। Bank में आपका सही mobile number और email दर्ज रखिए, ताकि हर लेनदेन का alert आप तक पहुँचे। (हमारी सलाह)\n2. **अनजान लेनदेन दिखे, तो तुरंत बताइए।** Bank को बताइए। साथ ही 1930 पर call कीजिए या National Cyber Crime Reporting Portal (cybercrime.gov.in) पर शिकायत दर्ज कीजिए।[^11] शिकायत का number सँभालकर रखिए (हमारी सलाह)। 1 जनवरी 2027 से लागू होने वाला RBI का निर्देश भी यही कहता है: bank को बताने में जितनी देर होगी, ग्राहक और bank, दोनों के नुक़सान का जोखिम उतना बढ़ेगा।[^6]\n3. **Card की वही सुविधा चालू रखिए, जो काम आती है।** यह हमारी सलाह है; इसका रास्ता RBI का नियम देता है। नियम के मुताबिक नया या दोबारा जारी हुआ card शुरू में सिर्फ़ भारत के अंदर ATM और दुकान की machine पर, card लगाकर (contact से), चलता है। Online, international और contactless लेनदेन अलग से चालू करने होते हैं। Card जारी करने वाले को आपको यह सुविधा देनी है कि आप हर तरह के लेनदेन (देश के अंदर और international; दुकान की machine, ATM, online और contactless) ख़ुद चालू या बंद कर सकें और card की कुल सीमा के अंदर उनकी सीमा तय कर सकें। यह सुविधा mobile app, internet banking, ATM या IVR में से किसी एक या ज़्यादा रास्ते से 24 घंटे मिलनी चाहिए। Prepaid gift card और सार्वजनिक परिवहन में इस्तेमाल होने वाले cards पर शुरुआती स्थिति और 24 घंटे के card नियंत्रण के ये नियम अनिवार्य नहीं हैं।[^7]\n4. **OTP, PIN, CVV और password किसी को मत बताइए।** RBI की पुस्तिका के मुताबिक bank, RBI या कोई भी असली संस्था ग्राहक से username, password, card की जानकारी, CVV या OTP जैसी गोपनीय जानकारी कभी नहीं माँगती। यह जानकारी परिवार और दोस्तों को भी मत बताइए।[^8]\n5. **पैसा पाने के लिए PIN नहीं लगता।** NPCI के मुताबिक QR code scan करना और UPI PIN डालना सिर्फ़ भुगतान करने के लिए है, पैसा पाने के लिए नहीं।[^9]\n6. **किसी के कहने पर screen sharing app मत डालिए।** ऐसे app से ठग आपका mobile या laptop देख और चला सकता है।[^8] Customer care का number search engine से नहीं, कंपनी की अपनी website से लीजिए।[^10]\n7. **Bank of India के ग्राहक हैं, तो** अपना password और PIN बदल लीजिए, और खाते में जुड़े beneficiary एक बार देख लीजिए। जो सुविधा अभी बंद दिखे, वह चालू होने पर यह कर लीजिए। यह हमारी सलाह है। Bank ने अपने ग्राहकों को जो बताया हो, पहले उसे मानिए।\n\n## 1 जनवरी 2027 से बदल रहा नियम\n\n1 जनवरी 2027 या उसके बाद के electronic banking लेनदेन पर RBI के नए नियम लागू होंगे।[^6]\n\n- **Bank की लापरवाही या कमी से पैसा गया:** आपकी देनदारी शून्य और लेनदेन की वापसी, चाहे आप बताएँ या न बताएँ।\n- **कमी न bank की, न आपकी, बल्कि system की किसी और कड़ी की** (जैसे third-party payment app, payment aggregator, payment gateway या telecom कंपनी): ऐसी कमी से अनधिकृत, धोखाधड़ी वाला electronic banking लेनदेन हुआ हो और उसकी तारीख़ से 5 calendar दिन के अंदर bank को बता दिया हो, तो देनदारी शून्य और लेनदेन की वापसी। इसके बाद बताने पर देनदारी bank की नीति से तय होगी।\n- **आपकी लापरवाही से पैसा गया** (जैसे PIN, password या OTP किसी को दे देना, या नुक़सान पहुँचाने वाला app डाल लेना): bank को बताने तक का नुक़सान आपका। फिर भी मुआवज़े का एक रास्ता है। यह सिर्फ़ व्यक्ति (individual) के लिए है, जिसमें sole proprietor भी शामिल है। शिकायत में कुल नुक़सान ₹50,000 तक हो, तो जीवन में एक बार मुआवज़ा मिल सकता है: वसूली (मुआवज़े से पहले या बाद की) घटाने के बाद बचे नुक़सान का 85% या ₹25,000, जो कम हो। शर्तें: bank की नीति में तय प्रक्रिया से नुक़सान असली साबित हो, और लेनदेन के 5 calendar दिन के अंदर bank को भी बताया हो और 1930 या National Cyber Crime Reporting Portal पर भी। यह मुआवज़ा 1 जनवरी 2027 से एक साल तक के लेनदेन के लिए है।\n- **साबित करना bank का काम:** ग्राहक की देनदारी बनती है, यह साबित करने का भार bank पर है।\n\nऊपर की बातें commercial banks वाले निर्देश से हैं (Small Finance, Payments, Regional Rural और Local Area Banks के लिए अलग निर्देश हैं)। ये पाँचों bank इसी श्रेणी के हैं। पूरा नियम [zero liability](/shabdkosh/zero-liability/) वाले पन्ने पर है।\n\nठगी हो चुकी हो, तो [पहले ये कदम उठाइए](/p/online-fraud-kya-kare/)।",
+      "faq": [
+        {
+          "q": "WhatsApp पर घूम रहे 'Cyber Security Alert' वाले message पर भरोसा करें?",
+          "a": "जिस message में कोई link, app या phone number न हो और सिर्फ़ सावधानी की बातें हों, उसकी सलाह आधिकारिक स्रोत से मिलाकर मानिए, और उसे bank या RBI का आदेश मत मानिए। कोई message link खोलने, app डालने या किसी number पर call करने को कहे, तो वैसा मत कीजिए। यह हमारी सलाह है।"
+        }
+      ],
+      "sources": [
+        {
+          "label": "BSE corporate filings — Kotak Mahindra Bank: Media Statement, 14 दिसंबर 2026",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/53baa2c8-5c5b-4959-9138-207a1a581bb3.pdf",
+          "issued": "2026-12-14",
+          "used": [
+            {
+              "ref": "Media Statement",
+              "c": "cloud infrastructure में संदिग्ध गतिविधि; 13 दिसंबर की देर रात से रुकावट; कुछ सेवाएँ कुछ समय रोकीं; Net Banking, mobile banking apps और UPI समेत सब चालू; data compromise या आर्थिक नुक़सान नहीं मिला"
+            }
+          ]
+        },
+        {
+          "label": "BSE corporate filings — Bank of Maharashtra: Disclosure under Regulation 30, AX1/ISD/STEX/98/2026-27, 19 दिसंबर 2026",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/92b77236-e672-4982-8a49-67838904d29d.pdf",
+          "issued": "2026-12-19",
+          "used": [
+            {
+              "ref": "पैरा 1 और 2",
+              "c": "bank से जुड़ी cyber security घटना; ज़रूरी कदम; कामकाज पर बड़े असर की उम्मीद नहीं; विस्तृत जाँच जारी"
+            }
+          ]
+        },
+        {
+          "label": "BSE corporate filings — Punjab & Sind Bank: Disclosure under Regulation 30 – Cyber Security Incident, PSB/HO/Shares Cell/77/2026-27, 22 दिसंबर 2026",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/2f6802ad-6f8d-4824-8110-aec42109217e.pdf",
+          "issued": "2026-12-22",
+          "used": [
+            {
+              "ref": "पैरा 1 से 3",
+              "c": "cyber security घटना की कोशिश; उस दिन तक bank या ग्राहकों का आर्थिक नुक़सान नहीं; कामकाज पर बड़े असर की उम्मीद नहीं; विस्तृत जाँच जारी"
+            }
+          ]
+        },
+        {
+          "label": "BSE corporate filings — Bank of India: Disclosure under Regulation 30 – Cyber Security Incident, HO:IRC:SVM:2026-27:336, 24 दिसंबर 2026",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a8aa1535-fd51-4fc2-9651-989ffd36f43d.pdf",
+          "issued": "2026-12-24",
+          "used": [
+            {
+              "ref": "पैरा 1",
+              "c": "Universal Application (UA) के transaction flow में cyber घटना की कोशिश; कुछ ग्राहकों के credentials पर शक"
+            },
+            {
+              "ref": "पैरा 2 और 3",
+              "c": "तीन channel में fund transfer और beneficiary addition कुछ समय के लिए रोका; प्रभावित ग्राहकों के लिए कदम; जाँच जारी; देश के कामकाज पर बड़ा असर नहीं"
+            }
+          ]
+        },
+        {
+          "label": "BSE corporate filings — CSB Bank: Disclosure under Regulation 30 – Cyber Incident, SEC/319/2026, 24 दिसंबर 2026",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2b326275-3b10-4dc3-bf73-974688d7f6fa.pdf",
+          "issued": "2026-12-24",
+          "used": [
+            {
+              "ref": "पैरा 1 से 3",
+              "c": "कुछ ग्राहक खातों में अनधिकृत लेनदेन; cyber घटना का शक; कुछ digital सेवाएँ रोकीं, जो फिर चालू; प्रभावित ग्राहकों के लिए कदम; bank पर बड़ा असर नहीं"
+            }
+          ]
+        },
+        {
+          "label": "RBI — (Commercial Banks – Responsible Business Conduct) Third Amendment Directions, 2026, RBI/2026-27/167 (24 June 2026)",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0",
+          "issued": "2026-06-24",
+          "used": [
+            {
+              "ref": "पैरा 3(2), 4(20C), 4(26.1A)",
+              "c": "1 जनवरी 2027 या बाद के लेनदेन; ग्राहक की लापरवाही और third-party breach का मतलब"
+            },
+            {
+              "ref": "पैरा 76G, 76J",
+              "c": "bank और 1930 / portal पर जल्द से जल्द सूचना; देर का जोखिम"
+            },
+            {
+              "ref": "पैरा 76K से 76N",
+              "c": "साबित करने का भार bank पर; शून्य देनदारी के दो हालात; 5 calendar दिन; लापरवाही में नुक़सान"
+            },
+            {
+              "ref": "पैरा 76T, 76U",
+              "c": "individual (sole proprietor समेत); कुल नुक़सान ₹50,000 तक; बचे नुक़सान का 85% या ₹25,000; जीवन में एक बार; 5 दिन में सूचना; एक साल"
+            }
+          ]
+        },
+        {
+          "label": "RBI — Digital Payments – Card-based transaction Directions, 2026, RBI/DPSS/2026-27/477 (27 Nov 2026)",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13760&Mode=0",
+          "issued": "2026-11-27",
+          "used": [
+            {
+              "ref": "Chapter III, पैरा G(a)(i), (ii) और G(b)",
+              "c": "हर तरह के लेनदेन को चालू / बंद करने और सीमा तय करने की सुविधा; 24x7; mobile app, internet banking, ATM, IVR में से एक या ज़्यादा; prepaid gift card और mass transit cards पर G(a) अनिवार्य नहीं"
+            }
+          ]
+        },
+        {
+          "label": "RBI — BE(A)WARE: A Booklet on Modus Operandi of Financial Fraudsters (पुस्तिका पर तारीख़ नहीं है; पन्ना संख्या पुस्तिका की है)",
+          "url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/BEAWARE07032022.pdf",
+          "used": [
+            {
+              "ref": "Part A, 2: Vishing calls (पन्ना 4)",
+              "c": "ठग passwords, OTP, PIN, CVV माँगते हैं; bank, RBI या कोई असली संस्था username, password, card details, CVV, OTP नहीं माँगती; परिवार और दोस्तों को भी नहीं बताना"
+            },
+            {
+              "ref": "Part A, 6 (पन्ना 8)",
+              "c": "screen sharing app से ठग mobile / laptop देख और चला सकता है"
+            }
+          ]
+        },
+        {
+          "label": "NPCI — Fraud Awareness (पन्ने पर तारीख़ नहीं है)",
+          "url": "https://www.npci.org.in/fraud-awareness",
+          "used": [
+            {
+              "ref": "Online Scams",
+              "c": "QR scan करना और UPI PIN डालना सिर्फ़ भुगतान के लिए है, पैसा पाने के लिए नहीं"
+            }
+          ]
+        },
+        {
+          "label": "CERT-In — Advisory CIAD-2020-0003: Fraudulent Activity Using Screen Sharing Apps (30 जनवरी 2020)",
+          "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02",
+          "issued": "2020-01-30",
+          "used": [
+            {
+              "ref": "Best practices",
+              "c": "search engine पर मिले customer support number पर call नहीं; कंपनी की website का number"
+            }
+          ]
+        },
+        {
+          "label": "National Cyber Crime Reporting Portal (गृह मंत्रालय) — पहला पन्ना",
+          "url": "https://cybercrime.gov.in/",
+          "used": [
+            {
+              "ref": "पहला पन्ना",
+              "c": "National Cyber Crime Reporting Portal; Register a Complaint; ठगी का शिकार 1930 पर call कर सकता है"
+            }
+          ]
+        }
+      ],
+      "verified": "2026-12-25",
+      "seoTitle": "5 बैंकों की cyber सुरक्षा संबंधी सूचनाएँ: आप क्या करें",
+      "khabar": true
+    },
+    {
       "id": "upi-atm-fail-100-rupaye-roz",
       "title": "UPI या ATM में पैसा कटा, पर मिला नहीं? तय समय के बाद ₹100 रोज़ का मुआवज़ा, RBI ने नियम एक जगह किए",
       "cat": "bank",
