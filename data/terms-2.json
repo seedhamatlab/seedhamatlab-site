@@ -5025,7 +5025,7 @@
       "fullEn": "Card Verification Value",
       "group": "भुगतान",
       "created": "2026-10-07",
-      "verified": "2026-10-10",
+      "verified": "2026-12-25",
       "history": [
         {
           "d": "2026-10-07",
@@ -5038,6 +5038,10 @@
         {
           "d": "2026-10-10",
           "t": "जोड़ा गया: American Express card पर CVV 4 अंकों का होता है; guest checkout में card की जानकारी T+4 दिन तक रखने की सीमित छूट (RBI का 28 जुलाई 2022 का circular)। दो नए स्रोत जोड़े।"
+        },
+        {
+          "d": "2026-12-25",
+          "t": "सुधार: RBI के 27 नवंबर 2026 के नए निर्देश ने 2019, 2021 और 2022 के card circular हटा दिए। Guest checkout में merchant के card की जानकारी कुछ दिन रखने वाली पुरानी छूट हटाई, क्योंकि नए निर्देश में वह नहीं मिली।"
         }
       ],
       "one": "CVV आपके card पर छपा 3 अंकों का number है (American Express card पर 4 अंकों का), जो ज़्यादातर online भुगतान पूरा करने के लिए ज़रूरी होता है। इसे कभी किसी को नहीं बताना है; bank भी इसे नहीं माँगता।",
@@ -5124,11 +5128,11 @@
         },
         {
           "q": "Tokenisation क्या है?",
-          "a": "RBI के 8 जनवरी 2019 के निर्देश के मुताबिक इसमें card की असली जानकारी की जगह एक अलग code इस्तेमाल होता है, जिसे token कहते हैं। RBI के 7 सितंबर 2021 के निर्देश के मुताबिक card जारी करने वाले bank और card network के अलावा कोई भी card की असली जानकारी अपने पास नहीं रख सकता। RBI के 24 जून 2022 के press release के मुताबिक यह नियम 31 दिसंबर 2021 के बाद लागू होना था, और इसकी समय-सीमा पहले 30 जून 2022 और फिर 30 सितंबर 2022 तक बढ़ाई गई। RBI के 28 जुलाई 2022 के circular में guest checkout के लिए एक सीमित छूट है: merchant या उसका payment aggregator card की जानकारी सिर्फ़ settlement के लिए, ज़्यादा से ज़्यादा T+4 दिन तक रख सकता है, फिर उसे मिटाना होता है।"
+          "a": "इसमें card की असली जानकारी की जगह एक अलग code इस्तेमाल होता है, जिसे token कहते हैं। RBI के 27 नवंबर 2026 के निर्देश के मुताबिक card सामने न होने वाले लेनदेन में card जारी करने वाले bank और card network के अलावा कोई भी card की असली जानकारी अपने पास नहीं रख सकता। हिसाब मिलाने के लिए सिर्फ़ card number के आख़िरी चार अंक और card जारी करने वाले का नाम, लागू मानकों के अनुसार, रखा जा सकता है।"
         },
         {
           "q": "Tokenisation के बाद card की जानकारी कहाँ रहती है?",
-          "a": "RBI के 2019 के निर्देश के मुताबिक card की असली जानकारी, token और बाक़ी ज़रूरी ब्यौरा सुरक्षित तरीक़े से रखे जाते हैं, और token माँगने वाला (token requestor) card number या card की कोई और जानकारी अपने पास नहीं रख सकता। 2021 के निर्देश के मुताबिक card network के अलावा card जारी करने वाला bank भी token service provider बन सकता है, पर सिर्फ़ अपने जारी किए या अपने से जुड़े cards के लिए।"
+          "a": "RBI के 27 नवंबर 2026 के निर्देश के मुताबिक card की असली जानकारी, token और बाक़ी ज़रूरी ब्यौरा सुरक्षित तरीक़े से रखे जाते हैं। Token माँगने वाला (token requestor) card number या card का कोई और ब्यौरा अपने पास नहीं रख सकता। Token देने का काम card जारी करने वाला, card network या दोनों कर सकते हैं, पर सिर्फ़ अपने जारी किए या अपने से जुड़े cards के लिए।"
         },
         {
           "q": "CVV किसी को बता दिया, अब क्या करें?",
@@ -5204,44 +5208,26 @@
           ]
         },
         {
-          "label": "RBI — Tokenisation – Card transactions, circular RBI/2018-19/103 (DPSS.CO.PD No.1463/02.14.003/2018-19, 8 जनवरी 2019)",
-          "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT103FB1ACF7FF52B4F77BF82BDE43375F3AE.PDF",
-          "issued": "2019-01-08",
+          "label": "RBI — Digital Payments – Card-based transaction Directions, 2026, RBI/DPSS/2026-27/477, 27 नवंबर 2026",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13760&Mode=0",
+          "issued": "2026-11-27",
+          "effective": "2026-11-27",
           "used": [
             {
-              "ref": "Annex 1, पहला पैरा",
-              "c": "tokenisation: card की असली जानकारी की जगह एक अलग code (token)"
+              "ref": "Chapter I, पैरा C(g), C(i)",
+              "c": "token और tokenisation का मतलब"
             },
             {
-              "ref": "पैरा 5",
-              "c": "इस सेवा के लिए ग्राहक से कोई शुल्क नहीं"
+              "ref": "Chapter IV, पैरा H(a), (c), (f), L(c)",
+              "c": "card issuer, card network या दोनों token service provider बन सकते हैं, सिर्फ़ अपने जारी किए या अपने से जुड़े cards के लिए; token requestor card number या दूसरा ब्यौरा नहीं रखता; साफ़ सहमति और AFA; पहले से चुने box नहीं"
             },
             {
-              "ref": "Annex 1 (iii)",
-              "c": "card की असली जानकारी और token सुरक्षित तरीक़े से; token requestor card number या कोई और जानकारी नहीं रख सकता"
+              "ref": "Chapter V, पैरा N(a), (b)",
+              "c": "card सामने न होने वाले लेनदेन में card issuer और card network के अलावा कोई असली card data नहीं रख सकता; सिर्फ़ आख़िरी चार अंक और issuer का नाम"
             },
             {
-              "ref": "Annex 1 (vii)",
-              "c": "card registration सिर्फ़ ग्राहक की साफ़ सहमति और AFA से; पहले से टिक किए box या अपने-आप चुनाव से नहीं"
-            }
-          ]
-        },
-        {
-          "label": "RBI — Tokenisation – Card Transactions: Permitting Card-on-File Tokenisation (CoFT) Services, circular CO.DPSS.POLC.No.S-516/02-14-003/2021-22, 7 सितंबर 2021",
-          "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/DPSSCOFTBA69C3B5B8CC4025AD089456DD857C5F.PDF",
-          "issued": "2021-09-07",
-          "used": [
-            {
-              "ref": "पैरा 3 (b), (c)",
-              "c": "card जारी करने वाले bank भी token service provider; सिर्फ़ अपने जारी किए या जुड़े cards के लिए"
-            },
-            {
-              "ref": "पैरा 3 (e)",
-              "c": "token सिर्फ़ ग्राहक की साफ़ सहमति और card issuer के AFA से"
-            },
-            {
-              "ref": "पैरा 4 (a), (b)",
-              "c": "card issuer और card network के अलावा कोई card की असली जानकारी नहीं रख सकता; सिर्फ़ आख़िरी चार अंक और bank का नाम"
+              "ref": "Chapter V, पैरा P(b)",
+              "c": "ग्राहक से कोई शुल्क नहीं"
             }
           ]
         },
@@ -5270,24 +5256,9 @@
               "c": "American Express card पर 4 अंकों का code, card के सामने की तरफ़"
             }
           ]
-        },
-        {
-          "label": "RBI — Restriction on Storage of Actual Card Data [i.e. Card-on-File (CoF)], circular RBI/2022-2023/95 (CO.DPSS.POLC.No.S-760/02-14-003/2022-23, 28 जुलाई 2022)",
-          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12363&Mode=0",
-          "issued": "2022-07-28",
-          "used": [
-            {
-              "ref": "पैरा 2, 3(a)",
-              "c": "1 अक्टूबर 2022 से card issuer और card network के अलावा कोई CoF data नहीं रख सकता"
-            },
-            {
-              "ref": "पैरा 3(b)",
-              "c": "guest checkout: merchant या उसका PA settlement के लिए T+4 दिन या settlement की तारीख़ तक (जो पहले हो); फिर मिटाना; अंतरिम उपाय"
-            }
-          ]
         }
       ],
-      "body": "## मतलब\n\nCVV यानी Card Verification Value। RBI की जागरूकता पुस्तिका BE(A)WARE के मुताबिक यह card पर छपा 3 अंकों का number है, जो ज़्यादातर online लेनदेन पूरा करने के लिए ज़रूरी होता है। यह गोपनीय है, और इसे कभी किसी को नहीं बताना है।[^1]\n\nAmerican Express के मुताबिक उसके card पर यह code 4 अंकों का होता है और card के सामने की तरफ़ छपा होता है।[^6]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **CVV किसी को मत बताइए:** RBI ने कहा है कि Password, PIN, OTP, CVV और UPI-PIN किसी से साझा न करें।[^2]\n- **Bank भी नहीं माँगता:** RBI के मुताबिक bank और payment system operator password, PIN, OTP या CVV number जैसी जानकारी कभी नहीं माँगते।[^2]\n- **Card number भी सँभालकर:** RBI की पुस्तिका के मुताबिक card number भुगतान के लिए merchant को देना होता है; उसके अलावा किसी से साझा नहीं करना है।[^1]\n\n## CVV कहाँ काम आता है | कहाँ काम आता है\n\n::flow\n\n- RBI की पुस्तिका के मुताबिक पहचान के तीन तरह के factor होते हैं: जो user जानता है (जैसे password या PIN); जो user के पास है (जैसे card number, expiry date और card पर छपा CVV); और जो user ख़ुद है (जैसे fingerprint)।[^1]\n- Two-factor authentication में इनमें से दो अलग चीज़ें मिलाकर user की पहचान होती है, ताकि लेनदेन पूरा हो सके।[^1]\n- इस बँटवारे में CVV \"जो user के पास है\" वाले हिस्से में आता है।[^1]\n\n## Card की जानकारी कैसे बचाएँ | कैसे बचाएँ\n\nRBI की पुस्तिका की सलाह:[^1]\n\n- PIN, password, card number और CVV गोपनीय रखिए। इन्हें bank, वित्तीय संस्थाओं, दोस्तों और परिवार वालों से भी साझा मत कीजिए।\n- Card की जानकारी website, device या public laptop / desktop पर save करने से बचिए।\n- Online भुगतान से पहले देखिए कि payment gateway सुरक्षित है: URL https:// से शुरू हो और उसके साथ ताले (padlock) का निशान हो।\n- Card कुछ समय इस्तेमाल नहीं करना है, तो उसके online लेनदेन (देश के और विदेश के, दोनों) बंद कर दीजिए, और ज़रूरत पड़ने पर ही चालू कीजिए।\n- दुकान पर card swipe होते समय उसे अपनी नज़र से दूर मत जाने दीजिए।\n\n## Tokenisation: card की असली जानकारी दिए बिना भुगतान | Tokenisation\n\n- RBI के मुताबिक tokenisation में card की असली जानकारी की जगह एक अलग code इस्तेमाल होता है, जिसे token कहते हैं।[^3]\n- RBI के 7 सितंबर 2021 के निर्देश के मुताबिक card जारी करने वाले bank और card network के अलावा card लेनदेन की कड़ी में कोई भी (जैसे merchant) card की असली जानकारी अपने पास नहीं रख सकता; हिसाब मिलाने के लिए सिर्फ़ card number के आख़िरी चार अंक और bank का नाम रखे जा सकते हैं।[^4] RBI के 24 जून 2022 के press release के मुताबिक यह नियम 31 दिसंबर 2021 के बाद लागू होना था; इसकी समय-सीमा पहले 30 जून 2022 और फिर 30 सितंबर 2022 तक बढ़ाई गई।[^5]\n- RBI के निर्देश के मुताबिक इस सुविधा के लिए ग्राहक से कोई शुल्क नहीं लिया जाना चाहिए। Card का token सिर्फ़ ग्राहक की साफ़ सहमति से, AFA (Additional Factor of Authentication, यानी अतिरिक्त पुष्टि) के बाद बनता है; पहले से टिक किए box या अपने-आप हुए चुनाव से नहीं।[^3][^4] RBI के मुताबिक token बनवाना ग्राहक की मर्ज़ी है; जो token नहीं बनवाना चाहते, वे पहले की तरह भुगतान के समय card की जानकारी ख़ुद डालकर लेनदेन कर सकते हैं (guest checkout)।[^5]\n- **Guest checkout में सीमित छूट:** RBI के 28 जुलाई 2022 के circular के मुताबिक ऐसे लेनदेन में merchant या उसका payment aggregator card की जानकारी सिर्फ़ settlement के लिए, ज़्यादा से ज़्यादा T+4 दिन या settlement की तारीख़ तक (जो पहले हो) रख सकता है; उसके बाद उसे मिटाना होता है। RBI ने इसे अंतरिम उपाय कहा है।[^7]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Bank और payment system operator आपसे password, PIN, OTP या CVV number नहीं माँगते।[^2]\n\n- Card का token आपकी साफ़ सहमति से ही बनता है, और इसके लिए आपसे कोई शुल्क नहीं लिया जाना चाहिए।[^3][^4]\n\n## अभी क्या करें\n\n- CVV किसी call, message या email पर मत बताइए।[^2]\n- जिस card का इस्तेमाल अभी नहीं हो रहा, उसके online लेनदेन बंद कर दीजिए।[^1]\n- ठगी हो जाए, तो card block कराइए और उससे जुड़े खाते से debit भी रुकवाइए; फिर 1930 पर call कीजिए या cybercrime.gov.in पर report कीजिए।[^1]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nCVV यानी Card Verification Value। RBI की जागरूकता पुस्तिका BE(A)WARE के मुताबिक यह card पर छपा 3 अंकों का number है, जो ज़्यादातर online लेनदेन पूरा करने के लिए ज़रूरी होता है। यह गोपनीय है, और इसे कभी किसी को नहीं बताना है।[^1]\n\nAmerican Express के मुताबिक उसके card पर यह code 4 अंकों का होता है और card के सामने की तरफ़ छपा होता है।[^5]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **CVV किसी को मत बताइए:** RBI ने कहा है कि Password, PIN, OTP, CVV और UPI-PIN किसी से साझा न करें।[^2]\n- **Bank भी नहीं माँगता:** RBI के मुताबिक bank और payment system operator password, PIN, OTP या CVV number जैसी जानकारी कभी नहीं माँगते।[^2]\n- **Card number भी सँभालकर:** RBI की पुस्तिका के मुताबिक card number भुगतान के लिए merchant को देना होता है; उसके अलावा किसी से साझा नहीं करना है।[^1]\n\n## CVV कहाँ काम आता है | कहाँ काम आता है\n\n::flow\n\n- RBI की पुस्तिका के मुताबिक पहचान के तीन तरह के factor होते हैं: जो user जानता है (जैसे password या PIN); जो user के पास है (जैसे card number, expiry date और card पर छपा CVV); और जो user ख़ुद है (जैसे fingerprint)।[^1]\n- Two-factor authentication में इनमें से दो अलग चीज़ें मिलाकर user की पहचान होती है, ताकि लेनदेन पूरा हो सके।[^1]\n- इस बँटवारे में CVV \"जो user के पास है\" वाले हिस्से में आता है।[^1]\n\n## Card की जानकारी कैसे बचाएँ | कैसे बचाएँ\n\nRBI की पुस्तिका की सलाह:[^1]\n\n- PIN, password, card number और CVV गोपनीय रखिए। इन्हें bank, वित्तीय संस्थाओं, दोस्तों और परिवार वालों से भी साझा मत कीजिए।\n- Card की जानकारी website, device या public laptop / desktop पर save करने से बचिए।\n- Online भुगतान से पहले देखिए कि payment gateway सुरक्षित है: URL https:// से शुरू हो और उसके साथ ताले (padlock) का निशान हो।\n- Card कुछ समय इस्तेमाल नहीं करना है, तो उसके online लेनदेन (देश के और विदेश के, दोनों) बंद कर दीजिए, और ज़रूरत पड़ने पर ही चालू कीजिए।\n- दुकान पर card swipe होते समय उसे अपनी नज़र से दूर मत जाने दीजिए।\n\n## Tokenisation: card की असली जानकारी दिए बिना भुगतान | Tokenisation\n\n- RBI के मुताबिक tokenisation में card की असली जानकारी की जगह एक अलग code इस्तेमाल होता है, जिसे token कहते हैं।[^3]\n- RBI के 27 नवंबर 2026 के निर्देश के मुताबिक card जारी करने वाले bank और card network के अलावा card लेनदेन की कड़ी में कोई भी (जैसे merchant) card की असली जानकारी अपने पास नहीं रख सकता; हिसाब मिलाने के लिए सिर्फ़ card number के आख़िरी चार अंक और bank का नाम रखे जा सकते हैं।[^3] यह रोक online जैसे उन लेनदेन के लिए है, जिनमें card सामने नहीं होता।[^3]\n- RBI के निर्देश के मुताबिक इस सुविधा के लिए ग्राहक से कोई शुल्क नहीं लिया जाना चाहिए। Card का token सिर्फ़ ग्राहक की साफ़ सहमति से, AFA (Additional Factor of Authentication, यानी अतिरिक्त पुष्टि) के बाद बनता है; पहले से टिक किए box या अपने-आप हुए चुनाव से नहीं।[^3] RBI के मुताबिक token बनवाना ग्राहक की मर्ज़ी है; जो token नहीं बनवाना चाहते, वे पहले की तरह भुगतान के समय card की जानकारी ख़ुद डालकर लेनदेन कर सकते हैं (guest checkout)।[^4]\n- **पुरानी छूट अब नहीं दिखती:** RBI के 2022 के circular में guest checkout के लिए merchant को कुछ दिन card की जानकारी रखने की अंतरिम छूट थी। वह circular हट चुका है, और नए निर्देश में ऐसी छूट हमें नहीं मिली।[^3]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Bank और payment system operator आपसे password, PIN, OTP या CVV number नहीं माँगते।[^2]\n\n- Card का token आपकी साफ़ सहमति से ही बनता है, और इसके लिए आपसे कोई शुल्क नहीं लिया जाना चाहिए।[^3]\n\n## अभी क्या करें\n\n- CVV किसी call, message या email पर मत बताइए।[^2]\n- जिस card का इस्तेमाल अभी नहीं हो रहा, उसके online लेनदेन बंद कर दीजिए।[^1]\n- ठगी हो जाए, तो card block कराइए और उससे जुड़े खाते से debit भी रुकवाइए; फिर 1930 पर call कीजिए या cybercrime.gov.in पर report कीजिए।[^1]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "replaces": true,
