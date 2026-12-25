@@ -2830,5 +2830,45 @@
     "title": "Micro और Macro",
     "status": "EXISTING",
     "canonical_url": "/shabdkosh/micro-macro/"
+  },
+  {
+    "topic_id": "SM-EX-supply",
+    "cat_id": "02",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Supply (आपूर्ति)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/supply/"
+  },
+  {
+    "topic_id": "SM-EX-price-elasticity-of-demand",
+    "cat_id": "02",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Price Elasticity of Demand",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/price-elasticity-of-demand/"
+  },
+  {
+    "topic_id": "SM-EX-utility",
+    "cat_id": "02",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Utility (उपयोगिता)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/utility/"
+  },
+  {
+    "topic_id": "SM-EX-normal-inferior-goods",
+    "cat_id": "02",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Normal और Inferior Goods",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/normal-inferior-goods/"
+  },
+  {
+    "topic_id": "SM-EX-substitutes-complements",
+    "cat_id": "02",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Substitute और Complementary Goods",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/substitutes-complements/"
   }
 ]
