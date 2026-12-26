@@ -15819,11 +15819,15 @@
       "fullEn": "Income Tax Return (ITR)",
       "group": "बैंकिंग",
       "created": "2026-10-12",
-      "verified": "2026-10-12",
+      "verified": "2026-12-27",
       "history": [
         {
           "d": "2026-10-12",
           "t": "पन्ना बना। Income Tax Department के e-filing portal के AY 2026-27 वाले salaried individuals पन्ने, ITR-V FAQ (Notification 2/2024), e-Verify FAQ, ITR-1 (Sahaj) FAQ और सही ITR चुनने वाले FAQ से जाँचा। सारी बातें AY 2026-27 की return (Income-tax Act, 1961) के लिए हैं।"
+        },
+        {
+          "d": "2026-12-27",
+          "t": "सुधार: पहले लिखा था कि एक से ज़्यादा house property की आय हो तो ITR-1 नहीं भर सकते। AY 2026-27 के लिए यह ग़लत था: CBDT की 30 मार्च 2026 की अधिसूचना से सीमा दो house property है।"
         }
       ],
       "one": "ITR यानी Income Tax Return: वह form जिसमें आप साल की आमदनी, कटौतियाँ और जमा या कटा हुआ tax बताकर e-filing portal पर भरते हैं। भरने के बाद return को verify करना ज़रूरी है; verify न हुई return invalid मानी जाती है।",
@@ -16042,7 +16046,7 @@
           "used": [
             {
               "ref": "सवाल 1, 3",
-              "c": "एक से ज़्यादा house property की आय ITR-1 में नहीं; ITR-1 / ITR-2 में regime के लिए कोई form नहीं; Form 10-IEA business आय वालों के लिए"
+              "c": "ITR-1 / ITR-2 में regime के लिए कोई form नहीं; Form 10-IEA business आय वालों के लिए"
             },
             {
               "ref": "सवाल 4, 5",
@@ -16073,9 +16077,21 @@
               "c": "\"Help me decide which ITR form to file\"; आमदनी और residential status से form; online और offline utility में"
             }
           ]
+        },
+        {
+          "label": "CBDT — Income-tax (Second Amendment) Rules, 2026, Notification No. 45/2026, G.S.R. 226(E) (30 मार्च 2026; AY 2026-27 की return पर लागू)",
+          "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.45_2026.pdf",
+          "issued": "2026-03-30",
+          "effective": "2026-03-31",
+          "used": [
+            {
+              "ref": "नियम 2(a) और ITR-1 का शीर्षक",
+              "c": "\"one house property\" की जगह \"two house properties\""
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nITR यानी Income Tax Return।[^4] इसमें आप अपनी कुल आमदनी, कटौतियाँ (अगर हों), ब्याज और जमा या कटा हुआ tax बताते हैं, और इसे Income Tax Department के e-filing portal पर भरते हैं।[^4]\n\n**किस साल के लिए:** इस पन्ने की बातें AY 2026-27 की return के लिए हैं; portal का यह पन्ना Income-tax Act, 1961 के forms और rules देखने को कहता है।[^1] नए Income-tax Act, 2025 में return किसे और कब भरनी है, यह उसके अपने पन्ने पर है।\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **TDS कटा, फिर भी:** employer या bank ने TDS काटा हो, तब भी आमदनी return में दिखानी है और TDS का credit claim करना है।[^4]\n- **Refund:** ज़्यादा tax गया हो, तो return भरकर ही refund claim होता है।[^4]\n- **Regime का चुनाव:** काम-धंधे या पेशे की आय न हो, तो AY 2026-27 में old या new tax regime return में ही चुनते हैं।[^1]\n\n## Return कैसे भरें और पूरी करें | कैसे\n\n::flow\n\n- **सही form:** portal का \"Help me decide which ITR form to file\" विकल्प सवालों के जवाब से सही ITR और schedule बताता है।[^5]\n- **कोई काग़ज़ नहीं लगाना:** ITR annexure-less है; investment proof या TDS certificate साथ नहीं लगते, पर इन्हें सँभालकर रखना है।[^4]\n- **Verify ज़रूरी:** return भरने के 30 दिन के अंदर e-verify कीजिए या signed ITR-V भेजिए।[^2]\n\n## AY 2026-27 के ITR form | कौन-सा form\n\n- **ITR-1 (Sahaj):** resident individual (not ordinarily resident नहीं), जिसकी कुल आमदनी ₹50 लाख तक हो और जो salary / pension, एक house property, ब्याज-dividend जैसी other sources, ₹5,000 तक की खेती की आय, और धारा 112A के ₹1,25,000 तक के capital gain तक सीमित हो।[^1] एक से ज़्यादा house property की आय हो, तो ITR-1 नहीं।[^4]\n- **ITR-2:** individual और HUF, जिनकी काम-धंधे या पेशे की आय नहीं है और जो ITR-1 नहीं भर सकते।[^1]\n- **ITR-3:** individual और HUF, जिनकी काम-धंधे या पेशे की आय है और जो ITR-1, ITR-2 या ITR-4 नहीं भर सकते।[^1]\n- **ITR-4 (Sugam):** resident individual, HUF या firm (LLP नहीं), जिनकी काम-धंधे की आय धारा 44AD, 44ADA या 44AE के presumptive तरीक़े से है; यह विकल्प है, ज़रूरी नहीं।[^1]\n\n## Verify करना | Verify\n\n- **30 दिन:** CBDT की Notification 2/2024 (1 अप्रैल 2024 से) के हवाले से portal का FAQ कहता है कि e-verify या ITR-V भेजने की समय-सीमा return भरने की तारीख़ से 30 दिन है।[^2]\n- **देर हुई तो:** verify की तारीख़ ही return भरने की तारीख़ मानी जाती है, और देर से return भरने के नतीजे लागू होते हैं; verify न हुई return invalid है।[^2]\n- **तरीक़े:** Aadhaar OTP, bank या demat खाते से EVC, ATM से EVC, net banking, या DSC।[^3]\n- **ITR-V डाक से:** Centralised Processing Centre, Income Tax Department, Bengaluru - 560500, Karnataka।[^2]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> समय पर verify न हो पाई हो, तो आप कारण बताकर condonation (देर की माफ़ी) का अनुरोध दे सकते हैं; मंज़ूरी के बाद return valid मानी जाती है।[^3]\n\n## अभी क्या करें\n\n- Return से पहले AIS, Form 26AS और Form 16 जैसे काग़ज़ देख लीजिए।[^4]\n- सही ITR form चुनिए; उलझन हो, तो portal का \"Help me decide which ITR form to file\" विकल्प इस्तेमाल कीजिए।[^5]\n- Return भरते ही e-verify कीजिए; Aadhaar OTP के लिए आपका mobile नंबर Aadhaar से जुड़ा होना चाहिए।[^3]\n- Verify होने पर मिला Transaction ID और e-mail सँभालकर रखिए।[^3]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nITR यानी Income Tax Return।[^4] इसमें आप अपनी कुल आमदनी, कटौतियाँ (अगर हों), ब्याज और जमा या कटा हुआ tax बताते हैं, और इसे Income Tax Department के e-filing portal पर भरते हैं।[^4]\n\n**किस साल के लिए:** इस पन्ने की बातें AY 2026-27 की return के लिए हैं; portal का यह पन्ना Income-tax Act, 1961 के forms और rules देखने को कहता है।[^1] नए Income-tax Act, 2025 में return किसे और कब भरनी है, यह उसके अपने पन्ने पर है।\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **TDS कटा, फिर भी:** employer या bank ने TDS काटा हो, तब भी आमदनी return में दिखानी है और TDS का credit claim करना है।[^4]\n- **Refund:** ज़्यादा tax गया हो, तो return भरकर ही refund claim होता है।[^4]\n- **Regime का चुनाव:** काम-धंधे या पेशे की आय न हो, तो AY 2026-27 में old या new tax regime return में ही चुनते हैं।[^1]\n\n## Return कैसे भरें और पूरी करें | कैसे\n\n::flow\n\n- **सही form:** portal का \"Help me decide which ITR form to file\" विकल्प सवालों के जवाब से सही ITR और schedule बताता है।[^5]\n- **कोई काग़ज़ नहीं लगाना:** ITR annexure-less है; investment proof या TDS certificate साथ नहीं लगते, पर इन्हें सँभालकर रखना है।[^4]\n- **Verify ज़रूरी:** return भरने के 30 दिन के अंदर e-verify कीजिए या signed ITR-V भेजिए।[^2]\n\n## AY 2026-27 के ITR form | कौन-सा form\n\n- **ITR-1 (Sahaj):** resident individual (not ordinarily resident नहीं), जिसकी कुल आमदनी ₹50 लाख तक हो और जो salary / pension, ज़्यादा से ज़्यादा दो house property, ब्याज-dividend जैसी other sources, ₹5,000 तक की खेती की आय, और धारा 112A के ₹1,25,000 तक के capital gain तक सीमित हो।[^1][^6] दो से ज़्यादा house property की आय हो, तो ITR-1 नहीं। AY 2026-27 से यह सीमा एक से बढ़ाकर दो की गई है।[^6] Portal के कुछ help पन्नों पर अब भी \"एक\" लिखा मिल सकता है; यहाँ राजपत्र में छपा नियम लिया है।\n- **ITR-2:** individual और HUF, जिनकी काम-धंधे या पेशे की आय नहीं है और जो ITR-1 नहीं भर सकते।[^1]\n- **ITR-3:** individual और HUF, जिनकी काम-धंधे या पेशे की आय है और जो ITR-1, ITR-2 या ITR-4 नहीं भर सकते।[^1]\n- **ITR-4 (Sugam):** resident individual, HUF या firm (LLP नहीं), जिनकी काम-धंधे की आय धारा 44AD, 44ADA या 44AE के presumptive तरीक़े से है; यह विकल्प है, ज़रूरी नहीं।[^1]\n\n## Verify करना | Verify\n\n- **30 दिन:** CBDT की Notification 2/2024 (1 अप्रैल 2024 से) के हवाले से portal का FAQ कहता है कि e-verify या ITR-V भेजने की समय-सीमा return भरने की तारीख़ से 30 दिन है।[^2]\n- **देर हुई तो:** verify की तारीख़ ही return भरने की तारीख़ मानी जाती है, और देर से return भरने के नतीजे लागू होते हैं; verify न हुई return invalid है।[^2]\n- **तरीक़े:** Aadhaar OTP, bank या demat खाते से EVC, ATM से EVC, net banking, या DSC।[^3]\n- **ITR-V डाक से:** Centralised Processing Centre, Income Tax Department, Bengaluru - 560500, Karnataka।[^2]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> समय पर verify न हो पाई हो, तो आप कारण बताकर condonation (देर की माफ़ी) का अनुरोध दे सकते हैं; मंज़ूरी के बाद return valid मानी जाती है।[^3]\n\n## अभी क्या करें\n\n- Return से पहले AIS, Form 26AS और Form 16 जैसे काग़ज़ देख लीजिए।[^4]\n- सही ITR form चुनिए; उलझन हो, तो portal का \"Help me decide which ITR form to file\" विकल्प इस्तेमाल कीजिए।[^5]\n- Return भरते ही e-verify कीजिए; Aadhaar OTP के लिए आपका mobile नंबर Aadhaar से जुड़ा होना चाहिए।[^3]\n- Verify होने पर मिला Transaction ID और e-mail सँभालकर रखिए।[^3]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "tax-regime",
@@ -33360,38 +33376,42 @@
         "स्टैंड-अप इंडिया",
         "स्टैंडअप इंडिया"
       ],
-      "full": "Stand-Up India Scheme · SC/ST और महिला उद्यमियों के लिए bank loan की योजना (31.03.2025 को बंद)",
+      "full": "Stand-Up India Scheme · SC/ST और महिला उद्यमियों के लिए bank loan की योजना (5 साल और मंज़ूर, दोबारा शुरुआत जनवरी 2027 में प्रस्तावित)",
       "fullEn": "Stand-Up India Scheme (SUPI)",
       "group": "सरकारी योजनाएँ",
       "created": "2026-10-25",
-      "verified": "2026-10-25",
+      "verified": "2026-12-27",
       "history": [
         {
           "d": "2026-10-25",
           "t": "पन्ना बना। DFS के Stand Up India Scheme (SUPI) पन्ने, SIDBI के Stand-Up India portal (scheme features और FAQ), PIB की 5.4.2025 और 17.12.2025 की releases और Budget Speech 2025-26 से जाँचा। योजना 31.03.2025 को बंद होने की बात portal, DFS और Rajya Sabha जवाब, तीनों से मिलाई।"
+        },
+        {
+          "d": "2026-12-27",
+          "t": "स्थिति बदली: Cabinet की 11 नवंबर 2026 की मंज़ूरी (31 मार्च 2031 तक) और राज्यसभा का 22 दिसंबर 2026 का जवाब (launch जनवरी 2027 में प्रस्तावित) जोड़ा; पुरानी शर्तें पिछले दौर की बताईं।"
         }
       ],
-      "one": "Stand-Up India एक सरकारी योजना थी, जिसमें bank शाखाओं से SC/ST और महिला उद्यमियों को नया (greenfield) उद्यम लगाने के लिए ₹10 लाख से ₹1 करोड़ तक का loan मिलता था। यह 5 अप्रैल 2016 को शुरू हुई और 31 मार्च 2025 को बंद हो गई।",
+      "one": "Stand-Up India सरकारी योजना है, जिसमें SC/ST और महिला उद्यमियों को नया (greenfield) उद्यम लगाने के लिए ₹10 लाख से ऊपर और ₹1 करोड़ तक का loan देने की व्यवस्था है। यह 31 मार्च 2025 तक चली थी। Cabinet ने 11 नवंबर 2026 को इसे 31 मार्च 2031 तक जारी रखने की मंज़ूरी दी; सरकार ने launch जनवरी 2027 में प्रस्तावित बताया है।",
       "facts": [
         {
           "k": "Loan",
-          "v": "₹10 लाख–₹1 करोड़",
-          "s": "composite: term loan + working capital"
+          "v": "₹10 लाख से ऊपर, ₹1 करोड़ तक",
+          "s": "सिर्फ़ term loan, या term loan + working capital (नई मंज़ूरी)"
         },
         {
           "k": "कौन",
           "v": "SC/ST और/या महिला",
-          "s": "18 साल से ऊपर, सिर्फ़ नया (greenfield) उद्यम"
+          "s": "सिर्फ़ नया (greenfield) उद्यम; पिछले दौर में 18 साल से ऊपर"
         },
         {
           "k": "हर bank branch",
           "v": "कम से कम 1 SC/ST + 1 महिला",
-          "s": "borrower का लक्ष्य"
+          "s": "borrower का लक्ष्य, पिछले दौर में"
         },
         {
           "k": "स्थिति",
-          "v": "31.03.2025 को बंद",
-          "s": "SIDBI portal और DFS के मुताबिक"
+          "v": "2031 तक मंज़ूर",
+          "s": "launch जनवरी 2027 में प्रस्तावित (22 दिसंबर 2026 का जवाब)"
         }
       ],
       "flow": {
@@ -33419,12 +33439,12 @@
             "s": "₹10 लाख–₹1 करोड़"
           }
         ],
-        "note": "यह तरीक़ा 31.03.2025 तक का है; उसके बाद योजना बंद हो चुकी है।"
+        "note": "यह तरीक़ा 31.03.2025 तक का है। दोबारा शुरू होने पर आवेदन का तरीक़ा वही रहेगा या बदलेगा, यह नई सूचना से पक्का कीजिए।"
       },
       "myths": [
         {
-          "m": "\"Stand-Up India में आज भी नए loan के लिए आवेदन हो सकता है।\"",
-          "f": "नहीं। SIDBI का portal बताता है कि योजना 31.03.2025 को बंद हो चुकी है,[^2] और DFS के मुताबिक भी योजना 31.03.2025 तक ही थी।[^1]"
+          "m": "\"Cabinet की मंज़ूरी मिल गई, तो Stand-Up India में loan का आवेदन अभी से चालू है।\"",
+          "f": "ऐसा मानकर मत चलिए। वित्त मंत्रालय ने 22 दिसंबर 2026 को राज्यसभा में बताया कि योजना लागू करने का काम चल रहा है और launch जनवरी 2027 में प्रस्तावित है।[^8] आवेदन से पहले bank शाखा या DFS की ताज़ा सूचना से पक्का कीजिए।"
         },
         {
           "m": "\"पहले से चल रहे कारोबार को बढ़ाने के लिए भी यह loan मिलता था।\"",
@@ -33445,8 +33465,8 @@
           "a": "वित्त मंत्रालय की 5 अप्रैल 2025 की PIB release के मुताबिक शुरू से 17 मार्च 2025 तक कुल ₹61,020.41 करोड़ sanctioned हुए। इसी release के मुताबिक नवंबर 2024 तक महिला उद्यमियों के 1,90,844 खाते (₹43,984.10 करोड़), SC के 46,248 खाते (₹9,747.11 करोड़) और ST के 15,228 खाते (₹3,244.07 करोड़) थे।[^5]"
         },
         {
-          "q": "अब Stand-Up India की जगह क्या है?",
-          "a": "Budget 2025-26 के पैरा 32 में 5 लाख महिला, SC और ST पहली बार के उद्यमियों के लिए नई योजना की घोषणा हुई, जिसमें अगले 5 साल में ₹2 करोड़ तक के term loan मिलेंगे।[^6] DFS के पन्ने पर लिखा है कि इसका EFC note तैयार किया जा रहा है।[^1] नई योजना शुरू हुई या नहीं, यह DFS या PIB की ताज़ा सूचना से ही पक्का कीजिए।"
+          "q": "क्या Stand-Up India दोबारा शुरू हो रही है?",
+          "a": "Cabinet ने 11 नवंबर 2026 को योजना 5 साल के लिए, 31 मार्च 2031 तक, जारी रखने की मंज़ूरी दी।[^9] 22 दिसंबर 2026 को सरकार ने बताया कि launch जनवरी 2027 में प्रस्तावित है।[^8] Budget 2025-26 के पैरा 32 में पहली बार के 5 लाख महिला, SC और ST उद्यमियों के लिए ₹2 करोड़ तक के term loan की घोषणा थी।[^6] राज्यसभा में इसी घोषणा पर सवाल था, और जवाब में Stand-Up India को जारी रखने की मंज़ूरी बताई गई।[^8] ₹2 करोड़ वाली सीमा का क्या हुआ, यह जवाब में नहीं है; Cabinet की मंज़ूरी में सीमा ₹1 करोड़ है।[^9]"
         },
         {
           "q": "आवेदन कैसे होता था?",
@@ -33587,9 +33607,33 @@
               "c": "micro enterprises; Tarun Plus ₹10 लाख से ₹20 लाख, Tarun loan चुकाने वालों को; banks, NBFC, MFI"
             }
           ]
+        },
+        {
+          "label": "Rajya Sabha — Unstarred Question No. 237, Status of the Budget Loan Scheme for First-time Entrepreneurs (22 दिसंबर 2026), वित्त मंत्रालय का जवाब",
+          "url": "https://sansad.in/getFile/annex/272/AU237_cnvSjy.pdf?source=pqars",
+          "issued": "2026-12-22",
+          "effective": "",
+          "used": [
+            {
+              "ref": "भाग (a) से (c)",
+              "c": "11.11.2026 को Cabinet की मंज़ूरी; कम से कम 2.50 लाख लाभार्थी; launch जनवरी 2027 में प्रस्तावित"
+            }
+          ]
+        },
+        {
+          "label": "PIB — Cabinet approves Continuation of Stand-Up India Scheme (11 नवंबर 2026)",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978",
+          "issued": "2026-11-11",
+          "effective": "",
+          "used": [
+            {
+              "ref": "पूरी release",
+              "c": "31.03.2031 तक; ₹10 लाख से ऊपर ₹1 करोड़ तक, लागत का 85%; guarantee 85%, fee 0.50%; corpus ₹4,111 करोड़; 2.5 लाख और उद्यमी"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nStand-Up India एक सरकारी योजना थी, जिसमें Scheduled Commercial Banks (SCBs) से SC/ST और महिला उद्यमियों को नया उद्यम (greenfield project) लगाने के लिए ₹10 लाख से ₹1 करोड़ तक का loan मिलता था। यह 5 अप्रैल 2016 को शुरू हुई थी।[^1]\n\n**अभी की स्थिति:** यह योजना 31 मार्च 2025 को बंद हो चुकी है। SIDBI का Stand-Up India portal (standupmitra.in) खुलते ही यही सूचना देता है: \"Stand-Up India scheme has closed on 31.03.2025.\"[^2] वित्त मंत्रालय के Department of Financial Services (DFS) के पन्ने के मुताबिक यह योजना 15वें वित्त आयोग के हिसाब से 31.03.2025 तक थी।[^1] Rajya Sabha में 17 दिसंबर 2025 को दिए गए जवाब में भी कहा गया कि योजना मार्च 2025 तक valid/operational थी।[^4]\n\nUnion Budget 2025-26 (पैरा 32) में 5 लाख महिला, SC और ST पहली बार के उद्यमियों के लिए एक नई योजना की घोषणा हुई, जो अगले 5 साल में ₹2 करोड़ तक के term loan देगी और Stand-Up India के सबक़ अपनाएगी।[^6] DFS के पन्ने पर लिखा है कि इस नई योजना का EFC note तैयार किया जा रहा है; पन्ने पर इस बात की अलग तारीख़ नहीं है।[^1]\n\n## योजना कैसे चलती थी | कैसे\n\n::flow\n\n## रोज़ की ज़िंदगी का उदाहरण | उदाहरण\n\n> **उदाहरण (समझाने के लिए):** मान लीजिए 2023 में, जब योजना चल रही थी, सीमा पहली बार अपनी सिलाई की यूनिट लगाना चाहती थीं, जिसकी पूरी लागत ₹20 लाख थी। Stand-Up India में bank लागत का 85% यानी ₹17 लाख तक का loan दे सकता था। बचे ₹3 लाख (15% margin) में से कम से कम ₹2 लाख (10%) सीमा को ख़ुद लगाने होते; बाक़ी किसी पात्र सरकारी योजना की मदद से आ सकता था। (आँकड़े सिर्फ़ समझाने के लिए हैं; यह योजना 31.03.2025 को बंद हो चुकी है।)\n\n## योजना की मुख्य शर्तें | शर्तें\n\n- **कौन:** SC/ST और/या महिला उद्यमी, जिनकी उम्र 18 साल से ज़्यादा हो।[^2]\n- **सिर्फ़ नया उद्यम:** loan सिर्फ़ greenfield project के लिए था। Portal के मुताबिक greenfield का मतलब है लाभार्थी का manufacturing, services, agri-allied या trading में पहली बार उद्यम लगाना।[^2]\n- **Company या firm:** व्यक्ति के अलावा किसी उद्यम में 51% shareholding और controlling stake SC/ST और/या महिला उद्यमी के पास होना चाहिए था।[^2]\n- **Default नहीं:** उधार लेने वाला किसी bank या वित्तीय संस्था का defaulter न हो।[^2]\n- **Loan:** composite loan (term loan और working capital मिलाकर), ₹10 लाख से ₹100 लाख तक, परियोजना लागत का 85% तक। 85% वाली शर्त तब लागू नहीं होती थी, जब उधार लेने वाले का अपना पैसा और दूसरी योजनाओं की मदद मिलाकर लागत के 15% से ज़्यादा हो।[^2]\n- **Margin money:** 15%, जो पात्र केंद्र/राज्य योजनाओं से मिल सकता था; पर हर हाल में उधार लेने वाले को लागत का कम से कम 10% ख़ुद लगाना होता था।[^2]\n- **ब्याज:** उस rating श्रेणी के लिए bank की सबसे कम लागू दर, जो (base rate (MCLR) + 3% + tenor premium) से ज़्यादा न हो।[^2]\n- **चुकाना:** 7 साल में, जिसमें ज़्यादा से ज़्यादा 18 महीने की मोहलत (moratorium) शामिल थी।[^2]\n- **Security:** primary security के अलावा, bank के फ़ैसले के मुताबिक collateral या Stand-Up India loans की credit guarantee योजना की गारंटी।[^2]\n- **हर bank branch का लक्ष्य:** कम से कम एक SC या ST borrower और कम से कम एक महिला borrower।[^3]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## परीक्षा के लिए\n\n> याद रखने लायक़: Stand-Up India — 5 अप्रैल 2016 को शुरू; SC/ST और/या महिला उद्यमी (18 साल से ऊपर); सिर्फ़ greenfield project; ₹10 लाख से ₹1 करोड़ composite loan; हर branch कम से कम एक SC/ST और एक महिला borrower; 7 साल (18 महीने तक moratorium); 31.03.2025 को बंद; शुरू से 17 मार्च 2025 तक ₹61,020.41 करोड़ sanctioned। Budget 2025-26 पैरा 32: 5 लाख पहली बार के उद्यमियों के लिए नई योजना, ₹2 करोड़ तक term loan। इस तरह के बाक़ी शब्द [परीक्षा के लिए](/pariksha/) पन्ने पर हैं।[^1][^2][^3][^5][^6]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nStand-Up India एक सरकारी योजना है। इसके पिछले दौर में Scheduled Commercial Banks (SCBs) से SC/ST और महिला उद्यमियों को नया उद्यम (greenfield project) लगाने के लिए ₹10 लाख से ₹1 करोड़ तक का loan मिलता था। यह 5 अप्रैल 2016 को शुरू हुई थी।[^1]\n\n**अभी की स्थिति:** योजना का पिछला दौर 31 मार्च 2025 को ख़त्म हुआ था।[^1][^4] Cabinet ने **11 नवंबर 2026** को इसे 5 साल के लिए, **31 मार्च 2031 तक**, जारी रखने की मंज़ूरी दी।[^9] वित्त मंत्रालय ने **22 दिसंबर 2026** को राज्यसभा में बताया कि लागू करने का काम चल रहा है और **launch जनवरी 2027 में प्रस्तावित** है।[^8]\n\n**मंज़ूर हुए दौर की शर्तें:**[^9]\n\n- **कौन:** नया (greenfield) उद्यम लगाने वाली महिलाएँ, SC और ST उद्यमी।\n- **काम:** manufacturing, services, trading और खेती से जुड़े (agri-allied) काम।\n- **Loan:** ₹10 लाख से ऊपर, ₹1 करोड़ तक; परियोजना लागत का 85% तक। यह सिर्फ़ term loan, या term loan और working capital मिलाकर हो सकता है।\n- **Credit guarantee:** loan की रक़म के 85% पर; guarantee fee 0.50%। Guarantee bank के नुक़सान को सँभालती है; इससे loan माफ़ नहीं होता।\n- **लक्ष्य:** 5 साल में कम से कम 2.5 लाख और उद्यमी।\n\nउम्र, company या firm में 51% हिस्सेदारी, defaulter न होना, ब्याज, अपना हिस्सा (margin) और चुकाने का समय इस मंज़ूरी की सूचना में नहीं लिखे। नीचे दी गई ऐसी शर्तें पिछले दौर की हैं; नए दौर में ये वही रहेंगी या बदलेंगी, यह bank से पूछिए।\n\n## योजना कैसे चलती थी | कैसे\n\n::flow\n\n## रोज़ की ज़िंदगी का उदाहरण | उदाहरण\n\n> **उदाहरण (समझाने के लिए):** मान लीजिए 2023 में, जब योजना चल रही थी, सीमा पहली बार अपनी सिलाई की यूनिट लगाना चाहती थीं, जिसकी पूरी लागत ₹20 लाख थी। Stand-Up India में bank लागत का 85% यानी ₹17 लाख तक का loan दे सकता था। बचे ₹3 लाख (15% margin) में से कम से कम ₹2 लाख (10%) सीमा को ख़ुद लगाने होते; बाक़ी किसी पात्र सरकारी योजना की मदद से आ सकता था। (आँकड़े सिर्फ़ समझाने के लिए हैं और पिछले दौर की शर्तों पर हैं।)\n\n## पिछले दौर की शर्तें (31 मार्च 2025 तक) | शर्तें\n\n- **कौन:** SC/ST और/या महिला उद्यमी, जिनकी उम्र 18 साल से ज़्यादा हो।[^2]\n- **सिर्फ़ नया उद्यम:** loan सिर्फ़ greenfield project के लिए था। Portal के मुताबिक greenfield का मतलब है लाभार्थी का manufacturing, services, agri-allied या trading में पहली बार उद्यम लगाना।[^2]\n- **Company या firm:** व्यक्ति के अलावा किसी उद्यम में 51% shareholding और controlling stake SC/ST और/या महिला उद्यमी के पास होना चाहिए था।[^2]\n- **Default नहीं:** उधार लेने वाला किसी bank या वित्तीय संस्था का defaulter न हो।[^2]\n- **Loan:** composite loan (term loan और working capital मिलाकर), ₹10 लाख से ₹100 लाख तक, परियोजना लागत का 85% तक। 85% वाली शर्त तब लागू नहीं होती थी, जब उधार लेने वाले का अपना पैसा और दूसरी योजनाओं की मदद मिलाकर लागत के 15% से ज़्यादा हो।[^2]\n- **Margin money:** 15%, जो पात्र केंद्र/राज्य योजनाओं से मिल सकता था; पर हर हाल में उधार लेने वाले को लागत का कम से कम 10% ख़ुद लगाना होता था।[^2]\n- **ब्याज:** उस rating श्रेणी के लिए bank की सबसे कम लागू दर, जो (base rate (MCLR) + 3% + tenor premium) से ज़्यादा न हो।[^2]\n- **चुकाना:** 7 साल में, जिसमें ज़्यादा से ज़्यादा 18 महीने की मोहलत (moratorium) शामिल थी।[^2]\n- **Security:** primary security के अलावा, bank के फ़ैसले के मुताबिक collateral या Stand-Up India loans की credit guarantee योजना की गारंटी।[^2]\n- **हर bank branch का लक्ष्य:** कम से कम एक SC या ST borrower और कम से कम एक महिला borrower।[^3]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## परीक्षा के लिए\n\n> याद रखने लायक़: Stand-Up India — 5 अप्रैल 2016 को शुरू; SC/ST और/या महिला उद्यमी (18 साल से ऊपर); सिर्फ़ greenfield project; ₹10 लाख से ₹1 करोड़ composite loan; हर branch कम से कम एक SC/ST और एक महिला borrower; 7 साल (18 महीने तक moratorium); पिछला दौर 31.03.2025 तक; 11 नवंबर 2026 को Cabinet ने 31.03.2031 तक जारी रखने की मंज़ूरी दी, credit guarantee corpus ₹4,111 करोड़; शुरू से 17 मार्च 2025 तक ₹61,020.41 करोड़ sanctioned। Budget 2025-26 पैरा 32: 5 लाख पहली बार के उद्यमियों के लिए नई योजना, ₹2 करोड़ तक term loan। इस तरह के बाक़ी शब्द [परीक्षा के लिए](/pariksha/) पन्ने पर हैं।[^1][^2][^3][^5][^6][^9]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "customs-duty",
