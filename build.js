@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "paanch-din-banking-sthiti": { label: "STATUS", icon: "5", headline: "5-day banking कहाँ तक पहुँचा", points: ["2015 से: दूसरा और चौथा शनिवार छुट्टी", "सरकार (सितंबर 2026): माँग पर विचार जारी", "समिति की पहली बैठक: 12 नवंबर 2026"] },
   "videshi-sampatti-fast-ds-31-december": { label: "31 DEC", icon: "₹", headline: "विदेशी संपत्ति बताने का आख़िरी मौका", points: ["Tax से बाहर रही: कुल 60%", "बताना रह गया: ₹1 लाख fee", "Form 1, e-filing portal पर"] },
   "bank-cyber-ghatna-december-2026": { label: "CYBER ALERT", icon: "!", headline: "5 बैंकों की cyber सुरक्षा संबंधी सूचनाएँ", points: ["खाते के लेनदेन देखिए", "अनजान लेनदेन: तुरंत bank और 1930", "OTP, PIN, CVV किसी को नहीं"] },
   "upi-atm-fail-100-rupaye-roz": { label: "\u20b9100 ROZ", icon: "₹", headline: "पैसा कटा, पर पहुँचा नहीं?", points: ["UPI, IMPS transfer: अगले दिन तक", "ATM, दुकान: 5 दिन तक", "उसके बाद ₹100 रोज़"] },
