@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'videshi-sampatti-fast-ds-31-december':('Foreign asset not in ITR? 31 Dec last date','Form 1 sirf Income Tax e-filing portal par.'),
 'bank-cyber-ghatna-december-2026':('5 banks ki cyber suraksha soochnayein','Anjaan len-den dikhe to turant bank aur 1930.'),
 'upi-atm-fail-100-rupaye-roz':('UPI ya ATM fail? Rs 100 roz ka niyam','Tay samay ke baad muaavza apne aap aana chahiye.'),
 'loan-app-block-karna-kaafi-nahi':('Loan app block karna kaafi nahi','Hamari raay: store ki jaanch aur mazboot ho.'),
