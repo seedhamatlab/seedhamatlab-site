@@ -2910,5 +2910,45 @@
     "title": "Externality (बाहरी प्रभाव)",
     "status": "EXISTING",
     "canonical_url": "/shabdkosh/externality/"
+  },
+  {
+    "topic_id": "SM-EX-nav",
+    "cat_id": "13",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "NAV (Net Asset Value)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/nav/"
+  },
+  {
+    "topic_id": "SM-EX-expense-ratio",
+    "cat_id": "13",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Expense Ratio",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/expense-ratio/"
+  },
+  {
+    "topic_id": "SM-EX-index-fund",
+    "cat_id": "13",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Index Fund",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/index-fund/"
+  },
+  {
+    "topic_id": "SM-EX-etf",
+    "cat_id": "13",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "ETF (Exchange Traded Fund)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/etf/"
+  },
+  {
+    "topic_id": "SM-EX-demat-account",
+    "cat_id": "12",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Demat Account",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/demat-account/"
   }
 ]

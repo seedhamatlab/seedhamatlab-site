@@ -40621,6 +40621,495 @@
         }
       ],
       "body": "## मतलब\n\nकोई व्यक्ति या कंपनी अपना काम करते हुए दूसरे को फ़ायदा या नुक़सान पहुँचाए, और उसका पैसा न मिले या न भरना पड़े, तो यह externality है।[^1]\n\n- **सकारात्मक (positive):** दूसरे को फ़ायदा।\n- **नकारात्मक (negative):** दूसरे को नुक़सान।\n\n## GDP से इसका रिश्ता | GDP और यह\n\nNCERT की किताब में externality को उन वजहों में गिना गया है, जिनसे GDP लोगों की भलाई का पूरा पैमाना नहीं है।[^1] फ़ैक्ट्री का उत्पादन GDP में जुड़ता है, पर नदी गंदी होने का नुक़सान अपने-आप नहीं घटता। इसी तरह बिना दाम मिला फ़ायदा भी GDP में नहीं जुड़ता।\n\n## उदाहरण\n\nफ़ैक्ट्री ने गंदा पानी नदी में छोड़ा और मछुआरों की कमाई घट गई। फ़ैक्ट्री ने हर्जाना नहीं दिया। यह negative externality है। पड़ोसी ने बाग लगाया और आपके घर तक ठंडी हवा आने लगी, जिसके लिए आपने कुछ नहीं दिया। यह positive externality है।\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related\n\nयह जानकारी NCERT की किताब से जाँची गई है। उदाहरण हमारे हैं और सिर्फ़ समझाने के लिए हैं।"
+    },
+    {
+      "id": "nav",
+      "term": "NAV (Net Asset Value)",
+      "aliases": [
+        "Net Asset Value",
+        "नेट एसेट वैल्यू"
+      ],
+      "full": "शुद्ध संपत्ति मूल्य",
+      "fullEn": "Net Asset Value",
+      "group": "निवेश",
+      "created": "2026-12-28",
+      "verified": "2026-12-28",
+      "history": [
+        {
+          "d": "2026-12-28",
+          "t": "NAV (Net Asset Value): पन्ना बना। SEBI के दस्तावेज़ों से जाँचा।"
+        }
+      ],
+      "one": "Mutual fund की एक unit की क़ीमत NAV है। Scheme की कुल संपत्ति में से देनदारी घटाकर उसे units की संख्या से भाग देते हैं।",
+      "facts": [
+        {
+          "k": "हिसाब",
+          "v": "(संपत्ति − देनदारी) ÷ units",
+          "s": "एक unit की क़ीमत"
+        },
+        {
+          "k": "कब निकलता है",
+          "v": "हर दिन",
+          "s": "AMC निकालती है"
+        },
+        {
+          "k": "क्यों बदलता है",
+          "v": "बाज़ार भाव से",
+          "s": "fund ने जो ख़रीदा, उसके दाम बदलते हैं"
+        }
+      ],
+      "myths": [
+        {
+          "m": "\"कम NAV वाला fund सस्ता है, इसलिए बेहतर है।\"",
+          "f": "नहीं। कमाई इस पर टिकी है कि NAV कितने प्रतिशत बदला, इस पर नहीं कि NAV ₹10 है या ₹500। दोनों में 10% बढ़त हो, तो ₹10,000 पर बढ़त बराबर है।"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Direct और regular plan का NAV अलग क्यों होता है?",
+          "a": "Direct plan में distributor का commission नहीं होता, इसलिए उसका ख़र्च कम होता है और उसका NAV अलग निकलता है।[^2] कम ख़र्च की वजह से समय के साथ direct plan का NAV आम तौर पर regular से ज़्यादा रहता है।"
+        }
+      ],
+      "related": [
+        {
+          "t": "Mutual Fund"
+        },
+        {
+          "t": "SIP"
+        },
+        {
+          "t": "Expense Ratio"
+        }
+      ],
+      "sources": [
+        {
+          "label": "SEBI — Securities and Exchange Board of India (Mutual Funds) Regulations, 2026 (Amended upto July 7, 2026), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1783933012694.pdf",
+          "issued": "",
+          "effective": "2026-04-01",
+          "used": [
+            {
+              "ref": "Regulation 43",
+              "c": "NAV हर दिन; net assets ÷ units"
+            }
+          ]
+        },
+        {
+          "label": "SEBI — FAQs for Mutual Fund Investors (31 अगस्त 2024 तक updated; SEBI के मुताबिक यह क़ानूनी दस्तावेज़ नहीं है), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+          "issued": "",
+          "effective": "",
+          "used": [
+            {
+              "ref": "सवाल 4",
+              "c": "NAV का मतलब, उदाहरण, रोज़ बदलने की वजह"
+            },
+            {
+              "ref": "सवाल 24",
+              "c": "direct plan का अलग NAV"
+            }
+          ]
+        }
+      ],
+      "body": "## मतलब\n\nNAV mutual fund scheme की एक unit की क़ीमत है। सामान्य mutual fund में इसी के हिसाब से आप units ख़रीदते या बेचते हैं।[^2] ETF में सौदा stock exchange के बाज़ार भाव पर होता है, जो NAV से अलग हो सकता है। किस दिन का NAV लगेगा, यह scheme के प्रकार, अर्ज़ी के समय (cut-off time) और पैसा पहुँचने के नियम पर टिका है। यह अपनी scheme के document में देखिए। बेचते समय exit load हो, तो वह कटता है। हर scheme का NAV उसकी asset management company (AMC) को रोज़ निकालना होता है।[^1]\n\n## हिसाब कैसे होता है | हिसाब\n\nNAV = (scheme की कुल संपत्ति − देनदारी) ÷ units की संख्या।\n\nSEBI के FAQ का उदाहरण: कुल संपत्ति ₹200 लाख, देनदारी ₹10 लाख और units 10 लाख। बचे ₹190 लाख। इसे 10 लाख से भाग दिया, तो NAV ₹19 आया।[^2]\n\n## NAV रोज़ क्यों बदलता है | रोज़ बदलाव\n\nFund ने जो share, bond या दूसरी चीज़ें ख़रीदी हैं, उनके बाज़ार भाव बदलते रहते हैं। उसी से NAV भी बदलता है।[^2]\n\n## उदाहरण\n\nआपने ₹20 के NAV पर ₹10,000 लगाए। ख़र्च और stamp duty छोड़ दें, तो आपको 500 units मिलीं। NAV ₹22 हुआ, तो उनकी क़ीमत ₹11,000 हुई। NAV ₹18 हुआ, तो ₹9,000।\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related\n\nयह जानकारी SEBI के दस्तावेज़ों से जाँची गई है। यह निवेश की सलाह नहीं है। उदाहरण हमारे हैं और सिर्फ़ समझाने के लिए हैं।"
+    },
+    {
+      "id": "expense-ratio",
+      "term": "Expense Ratio",
+      "aliases": [
+        "Total Expense Ratio",
+        "TER",
+        "Base Expense Ratio",
+        "BER"
+      ],
+      "full": "व्यय अनुपात",
+      "fullEn": "Expense Ratio",
+      "group": "निवेश",
+      "created": "2026-12-28",
+      "verified": "2026-12-28",
+      "history": [
+        {
+          "d": "2026-12-28",
+          "t": "Expense Ratio: पन्ना बना। SEBI के दस्तावेज़ों से जाँचा।"
+        }
+      ],
+      "one": "Mutual fund चलाने का सालाना ख़र्च, जो scheme की संपत्ति के प्रतिशत में बताया जाता है। यह ख़र्च scheme के पैसे से ही कटता है, अलग से bill नहीं आता।",
+      "facts": [
+        {
+          "k": "मतलब",
+          "v": "सालाना ख़र्च, % में",
+          "s": "scheme की संपत्ति का"
+        },
+        {
+          "k": "कटता कहाँ से है",
+          "v": "scheme के पैसे से",
+          "s": "अलग bill नहीं"
+        },
+        {
+          "k": "Index fund और ETF",
+          "v": "base ख़र्च 0.90% तक",
+          "s": "SEBI की ऊपरी सीमा"
+        }
+      ],
+      "myths": [
+        {
+          "m": "\"Expense ratio सिर्फ़ मुनाफ़ा होने पर कटता है।\"",
+          "f": "नहीं। यह scheme की संपत्ति पर लगता है। Scheme घाटे में हो, तब भी ख़र्च कटता है।"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Direct plan में यह कम क्यों होता है?",
+          "a": "Direct plan में distributor का commission नहीं होता, इसलिए उसका expense ratio regular plan से कम होता है।[^2]"
+        },
+        {
+          "q": "क्या यह exit load जैसा है?",
+          "a": "नहीं। Exit load units बेचते समय लगने वाला शुल्क है, जो हर scheme में नहीं होता। Expense ratio साल भर लगता है।"
+        }
+      ],
+      "related": [
+        {
+          "t": "Mutual Fund"
+        },
+        {
+          "t": "NAV (Net Asset Value)"
+        },
+        {
+          "t": "Index Fund"
+        }
+      ],
+      "sources": [
+        {
+          "label": "SEBI — Securities and Exchange Board of India (Mutual Funds) Regulations, 2026 (Amended upto July 7, 2026), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1783933012694.pdf",
+          "issued": "",
+          "effective": "2026-04-01",
+          "used": [
+            {
+              "ref": "Regulation 2(1)(aaa) और 67",
+              "c": "TER में क्या-क्या जुड़ता है; दूसरा कोई शुल्क नहीं"
+            },
+            {
+              "ref": "Regulation 66",
+              "c": "ख़र्च scheme से; BER और उसकी सीमाएँ"
+            }
+          ]
+        },
+        {
+          "label": "SEBI — FAQs for Mutual Fund Investors (31 अगस्त 2024 तक updated; SEBI के मुताबिक यह क़ानूनी दस्तावेज़ नहीं है), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+          "issued": "",
+          "effective": "",
+          "used": [
+            {
+              "ref": "सवाल 15",
+              "c": "expense ratio का मतलब"
+            },
+            {
+              "ref": "सवाल 24",
+              "c": "direct plan का कम expense ratio"
+            }
+          ]
+        }
+      ],
+      "body": "## मतलब\n\nFund चलाने में manager की fee, distributor का commission, audit और दूसरे ख़र्च लगते हैं। ये ख़र्च scheme के पैसे से ही दिए जाते हैं।[^1] Expense ratio बताता है कि यह ख़र्च scheme की संपत्ति का कितना प्रतिशत है।\n\n## 1 अप्रैल 2026 से दो नाम | BER और TER\n\n- **Base Expense Ratio (BER):** fund चलाने का मुख्य ख़र्च। SEBI ने इसकी ऊपरी सीमा तय की है।\n- **Total Expense Ratio (TER):** इसमें base ख़र्च के साथ सौदों की brokerage, लेनदेन का ख़र्च और सरकारी शुल्क भी जुड़ते हैं।[^1]\n\nBase ख़र्च, brokerage, लेनदेन का ख़र्च, सरकारी शुल्क, exit load और SEBI के तय किए शुल्क के अलावा scheme निवेशक से कुछ और नहीं ले सकती।[^1]\n\n## ऊपरी सीमा कितनी है | सीमा\n\n- **Index fund और ETF:** base ख़र्च 0.90% तक।\n- **बाक़ी open-ended equity scheme:** पहले ₹500 करोड़ की संपत्ति पर 2.10% तक। संपत्ति बढ़ने पर आगे के हिस्से की सीमा घटती जाती है।\n- **Equity के अलावा दूसरी open-ended scheme:** पहले ₹500 करोड़ पर 1.85% तक, आगे के हिस्से पर कम।[^1]\n\nFund of Funds और close-ended scheme की सीमाएँ अलग हैं। यह ऊपरी सीमा है। आपकी scheme इससे कम भी ले सकती है।\n\n## उदाहरण\n\nसाल भर आपके निवेश की औसत क़ीमत ₹1,00,000 रही और कुल expense ratio 1% है। मोटे तौर पर इसका असर आपके निवेश पर ₹1,000 हुआ। 0.5% हो, तो ₹500। असल में ख़र्च पूरी scheme की संपत्ति से कटता है, और वह भी रोज़ थोड़ा-थोड़ा, इसलिए आपको NAV में ही दिखता है।\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related\n\nयह जानकारी SEBI के दस्तावेज़ों से जाँची गई है। यह निवेश की सलाह नहीं है। उदाहरण हमारे हैं और सिर्फ़ समझाने के लिए हैं।"
+    },
+    {
+      "id": "index-fund",
+      "term": "Index Fund",
+      "aliases": [
+        "इंडेक्स फंड",
+        "Tracking Error"
+      ],
+      "full": "इंडेक्स फंड",
+      "fullEn": "Index Fund",
+      "group": "निवेश",
+      "created": "2026-12-28",
+      "verified": "2026-12-28",
+      "history": [
+        {
+          "d": "2026-12-28",
+          "t": "Index Fund: पन्ना बना। SEBI के दस्तावेज़ों से जाँचा।"
+        }
+      ],
+      "one": "वह mutual fund, जो किसी index, जैसे Nifty 50 या Sensex, के share उसी अनुपात में ख़रीदता है। इसका मक़सद index के साथ चलना है, उसे हराना नहीं।",
+      "facts": [
+        {
+          "k": "ख़रीदता क्या है",
+          "v": "index वाले share",
+          "s": "उसी अनुपात में"
+        },
+        {
+          "k": "मक़सद",
+          "v": "index के साथ चलना",
+          "s": "हराना नहीं"
+        },
+        {
+          "k": "ख़र्च की सीमा",
+          "v": "base 0.90% तक",
+          "s": "SEBI की ऊपरी सीमा"
+        }
+      ],
+      "myths": [
+        {
+          "m": "\"Index fund में नुक़सान नहीं होता।\"",
+          "f": "हो सकता है। Index गिरेगा, तो fund भी गिरेगा।[^2] इसमें fund manager बाज़ार गिरने पर बचाव के लिए index से अलग share नहीं चुनता।"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Index fund और ETF में क्या फ़र्क़ है?",
+          "a": "Index fund की units आप fund से, सीधे या distributor के ज़रिए, लेते-बेचते हैं। ETF की units stock exchange पर ख़रीदी-बेची जाती हैं और उसके लिए demat और trading account चाहिए।[^2]"
+        }
+      ],
+      "related": [
+        {
+          "t": "ETF (Exchange Traded Fund)"
+        },
+        {
+          "t": "Sensex और Nifty"
+        },
+        {
+          "t": "Expense Ratio"
+        }
+      ],
+      "sources": [
+        {
+          "label": "SEBI — Securities and Exchange Board of India (Mutual Funds) Regulations, 2026 (Amended upto July 7, 2026), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1783933012694.pdf",
+          "issued": "",
+          "effective": "2026-04-01",
+          "used": [
+            {
+              "ref": "Regulation 2(1)(y)",
+              "c": "index fund scheme की परिभाषा"
+            },
+            {
+              "ref": "Regulation 66(7)(b)",
+              "c": "base ख़र्च 0.90% तक"
+            }
+          ]
+        },
+        {
+          "label": "SEBI — FAQs for Mutual Fund Investors (31 अगस्त 2024 तक updated; SEBI के मुताबिक यह क़ानूनी दस्तावेज़ नहीं है), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+          "issued": "",
+          "effective": "",
+          "used": [
+            {
+              "ref": "सवाल 6",
+              "c": "index के साथ NAV; tracking error"
+            },
+            {
+              "ref": "सवाल 10",
+              "c": "ETF और सामान्य unit का फ़र्क़"
+            }
+          ]
+        }
+      ],
+      "body": "## मतलब\n\nIndex fund वह mutual fund scheme है, जो किसी index की securities, जैसे share, में उसी अनुपात में पैसा लगाती है। इसका तरीक़ा SEBI तय करता है।[^1] यानी Nifty 50 में जिस company का जितना हिस्सा है, fund में भी लगभग उतना ही।\n\n## Index से फ़र्क़ क्यों रहता है | Tracking error\n\nIndex बढ़े, तो fund का NAV भी बढ़ता है, और घटे तो घटता है। पर प्रतिशत बिल्कुल बराबर नहीं होता। SEBI का FAQ इस फ़र्क़ को tracking error से जोड़ता है।[^2] एक साफ़ वजह ख़र्च है: index का कोई ख़र्च नहीं होता, fund का होता है।\n\n## उदाहरण\n\nकिसी साल index 10% बढ़ा और fund का ख़र्च 0.3% था। बाक़ी सब बराबर मानें, तो fund की बढ़त 10% से थोड़ी कम रहेगी। Index 10% गिरा, तो fund भी क़रीब उतना ही गिरेगा।\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related\n\nयह जानकारी SEBI के दस्तावेज़ों से जाँची गई है। यह निवेश की सलाह नहीं है। उदाहरण हमारे हैं और सिर्फ़ समझाने के लिए हैं।"
+    },
+    {
+      "id": "etf",
+      "term": "ETF (Exchange Traded Fund)",
+      "aliases": [
+        "Exchange Traded Fund",
+        "Gold ETF",
+        "एक्सचेंज ट्रेडेड फंड"
+      ],
+      "full": "एक्सचेंज ट्रेडेड फंड",
+      "fullEn": "Exchange Traded Fund",
+      "group": "निवेश",
+      "created": "2026-12-28",
+      "verified": "2026-12-28",
+      "history": [
+        {
+          "d": "2026-12-28",
+          "t": "ETF (Exchange Traded Fund): पन्ना बना। SEBI के दस्तावेज़ों से जाँचा।"
+        }
+      ],
+      "one": "वह mutual fund scheme, जिसकी units share की तरह stock exchange पर ख़रीदी और बेची जाती हैं। इसके लिए demat और trading account चाहिए।",
+      "facts": [
+        {
+          "k": "कहाँ मिलता है",
+          "v": "stock exchange पर",
+          "s": "share की तरह"
+        },
+        {
+          "k": "क्या चाहिए",
+          "v": "demat और trading account",
+          "s": "दोनों"
+        },
+        {
+          "k": "दाम",
+          "v": "दिन भर बदलता है",
+          "s": "बाज़ार खुला रहने तक"
+        }
+      ],
+      "myths": [
+        {
+          "m": "\"ETF share है।\"",
+          "f": "नहीं। ETF mutual fund scheme की unit है। वह share की तरह ख़रीदी-बेची जाती है, पर उससे आप किसी एक company के हिस्सेदार नहीं बनते।"
+        }
+      ],
+      "faq": [
+        {
+          "q": "बिना demat account के ETF ले सकते हैं?",
+          "a": "SEBI के FAQ के मुताबिक ETF ख़रीदने-बेचने के लिए demat और trading account चाहिए।[^2] Demat account न हो, तो index fund एक दूसरा रास्ता है।"
+        }
+      ],
+      "related": [
+        {
+          "t": "Index Fund"
+        },
+        {
+          "t": "Demat Account"
+        },
+        {
+          "t": "Mutual Fund"
+        }
+      ],
+      "sources": [
+        {
+          "label": "SEBI — Securities and Exchange Board of India (Mutual Funds) Regulations, 2026 (Amended upto July 7, 2026), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1783933012694.pdf",
+          "issued": "",
+          "effective": "2026-04-01",
+          "used": [
+            {
+              "ref": "Regulation 2(1)(p)",
+              "c": "exchange traded fund की परिभाषा"
+            },
+            {
+              "ref": "Regulation 2(1)(u) और 2(1)(uu)",
+              "c": "gold और silver ETF"
+            }
+          ]
+        },
+        {
+          "label": "SEBI — FAQs for Mutual Fund Investors (31 अगस्त 2024 तक updated; SEBI के मुताबिक यह क़ानूनी दस्तावेज़ नहीं है), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+          "issued": "",
+          "effective": "",
+          "used": [
+            {
+              "ref": "सवाल 10",
+              "c": "exchange पर ख़रीद-बिक्री; demat और trading account"
+            }
+          ]
+        }
+      ],
+      "body": "## मतलब\n\nETF एक mutual fund scheme है। SEBI के नियम में ETF वह scheme है, जो किसी index की securities में SEBI के बताए तरीक़े से उसी अनुपात में पैसा लगाए और जिसकी units का stock exchange पर list होना और वहीं ख़रीदा-बेचा जाना ज़रूरी हो।[^1]\n\nGold ETF और silver ETF को नियम में अलग से बताया गया है। वे मुख्य रूप से सोने या चाँदी में, या उनसे जुड़े साधनों में, पैसा लगाते हैं।[^1]\n\n## सामान्य mutual fund से फ़र्क़ | फ़र्क़\n\n- **सामान्य mutual fund:** units fund से, सीधे या distributor के ज़रिए, मिलती हैं।\n- **ETF:** units stock exchange पर दूसरे ख़रीदने-बेचने वालों के साथ सौदे से मिलती हैं। दाम दिन भर बदलता है।[^2]\n\n## उदाहरण\n\nसुबह किसी ETF की unit ₹100 पर थी और दोपहर में ₹102 पर। ETF में आपका सौदा उसी समय के बाज़ार भाव पर होगा, दिन के आख़िर के NAV पर नहीं।\n\n## ख़रीदने से पहले देखिए | पहले देखें\n\n- **दाम और NAV का फ़र्क़:** exchange पर दाम NAV से थोड़ा ऊपर या नीचे हो सकता है।\n- **ख़रीद-बिक्री कितनी होती है:** सौदे कम हों, तो सही दाम पर बेचना मुश्किल हो सकता है।\n- **Broker का शुल्क:** यह fund के expense ratio से अलग है।\n\nयह तीनों हमारी सलाह हैं।\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related\n\nयह जानकारी SEBI के दस्तावेज़ों से जाँची गई है। यह निवेश की सलाह नहीं है। उदाहरण हमारे हैं और सिर्फ़ समझाने के लिए हैं।"
+    },
+    {
+      "id": "demat-account",
+      "term": "Demat Account",
+      "aliases": [
+        "Demat",
+        "Depository Participant",
+        "NSDL",
+        "CDSL",
+        "डीमैट खाता"
+      ],
+      "full": "डीमैट खाता",
+      "fullEn": "Dematerialised Account",
+      "group": "निवेश",
+      "created": "2026-12-28",
+      "verified": "2026-12-28",
+      "history": [
+        {
+          "d": "2026-12-28",
+          "t": "Demat Account: पन्ना बना। SEBI के दस्तावेज़ों से जाँचा।"
+        }
+      ],
+      "one": "वह खाता, जिसमें आपके share, bond और दूसरी securities electronic रूप में रखी जाती हैं। जैसे bank खाते में पैसा रहता है, वैसे इसमें securities रहती हैं।",
+      "facts": [
+        {
+          "k": "क्या रहता है",
+          "v": "share, bond, units",
+          "s": "electronic रूप में"
+        },
+        {
+          "k": "कौन रखता है",
+          "v": "NSDL या CDSL",
+          "s": "DP के ज़रिए खाता खुलता है"
+        },
+        {
+          "k": "Nominee",
+          "v": "3 तक",
+          "s": "अकेले के नए खाते में nominee या मना करने की घोषणा ज़रूरी"
+        }
+      ],
+      "myths": [
+        {
+          "m": "\"Demat account में कम से कम कुछ share रखना ज़रूरी है।\"",
+          "f": "नहीं। SEBI के FAQ के मुताबिक securities का कोई minimum balance ज़रूरी नहीं है।[^1] पर DP सालाना maintenance शुल्क ले सकता है, इसलिए खोलने से पहले शुल्क पूछिए।"
+        }
+      ],
+      "faq": [
+        {
+          "q": "क्या एक से ज़्यादा demat account रख सकते हैं?",
+          "a": "हाँ। SEBI के FAQ के मुताबिक एक ही नाम से एक ही DP के पास या अलग-अलग DP के पास एक से ज़्यादा खाते खुल सकते हैं।[^1] हर खाते का सालाना शुल्क अलग लग सकता है।"
+        },
+        {
+          "q": "Dividend कहाँ आता है?",
+          "a": "Company तय तारीख़ पर आपके demat में मौजूद share देखती है और dividend का पैसा सीधे आपके दर्ज bank खाते में भेजा जाता है।[^1]"
+        }
+      ],
+      "related": [
+        {
+          "t": "Equity Share"
+        },
+        {
+          "t": "Nominee"
+        },
+        {
+          "t": "SEBI SCORES"
+        }
+      ],
+      "sources": [
+        {
+          "label": "SEBI — FAQs on Depository System (9 अप्रैल 2021 तक updated; SEBI के मुताबिक यह क़ानून की व्याख्या नहीं है), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2022/1663591135406.pdf",
+          "issued": "",
+          "effective": "",
+          "used": [
+            {
+              "ref": "सवाल 1, 4 और 5",
+              "c": "depository, NSDL और CDSL, DP"
+            },
+            {
+              "ref": "सवाल 9 और 13",
+              "c": "demat का मतलब; beneficial owner"
+            },
+            {
+              "ref": "सवाल 26, 29 और 35",
+              "c": "एक से ज़्यादा खाते, शुल्क, minimum balance"
+            },
+            {
+              "ref": "सवाल 45",
+              "c": "dividend bank खाते में"
+            }
+          ]
+        },
+        {
+          "label": "SEBI — Modified Norms for Nomination in Demat Accounts and Mutual Fund Folios (SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2026/12676; 29 मई 2026), PDF (26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780397706130.pdf",
+          "issued": "2026-05-29",
+          "effective": "2026-09-01",
+          "used": [
+            {
+              "ref": "पैरा 4 और 5",
+              "c": "अकेले के खाते में nominee या opt-out; joint में वैकल्पिक; 3 तक"
+            },
+            {
+              "ref": "पैरा 10.2 और 13",
+              "c": "साल में दो बार याद दिलाना; 1 सितंबर 2026 से लागू"
+            }
+          ]
+        }
+      ],
+      "body": "## मतलब\n\nDemat का मतलब है काग़ज़ के certificate की जगह electronic रूप।[^1] Demat account में आपकी securities, जैसे share, debenture, bond, सरकारी securities और mutual fund units, electronic रूप में रहती हैं।[^1]\n\n## इसमें कौन क्या करता है | कौन क्या\n\n- **Depository:** NSDL और CDSL। यही आपकी securities electronic रूप में रखती हैं।\n- **Depository Participant (DP):** depository का agent, जैसे कोई bank या broker। खाता इसी के पास खुलता है।\n- **आप (Beneficial Owner):** securities के असली मालिक।[^1]\n\n## Demat और trading account में फ़र्क़ | Trading से फ़र्क़\n\nTrading account से आप share ख़रीदने या बेचने का order देते हैं। ख़रीदे हुए share demat account में रखे जाते हैं। पैसा bank खाते से आता-जाता है।\n\n## Nominee का नियम | Nominee\n\n1 सितंबर 2026 से जो demat खाता या mutual fund folio **एक व्यक्ति के नाम** पर खुले, उसमें nominee देना ज़रूरी है, या nominee न देने का घोषणा form (opt-out) भरना है। Joint खाते या folio में यह ज़रूरी नहीं है। ज़्यादा से ज़्यादा 3 nominee दे सकते हैं।[^2]\n\nपुराने खाते में nominee नहीं है, तो इस circular में खाता रोकने की बात नहीं है। DP आपको साल में दो बार email और SMS से याद दिलाएगा, और app या website पर login करते समय भी message दिख सकता है।[^2]\n\n## अभी क्या करें\n\n- Statement में देखिए कि nominee का नाम दर्ज है या नहीं।\n- DP के पास mobile number और email सही रखिए।\n- OTP, password और PIN किसी को मत बताइए।\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related\n\nयह जानकारी SEBI के दस्तावेज़ों से जाँची गई है। यह निवेश की सलाह नहीं है। उदाहरण हमारे हैं और सिर्फ़ समझाने के लिए हैं।"
     }
   ]
 }
