@@ -938,7 +938,7 @@ function foot(home = false, lang = "hi") {
   <div class="fgrid">
     <div>
       <${heading}>What This Desk Is</${heading}>
-      <p>${en ? "Rules and warnings in plain language, with a link to the official source on every page." : `नियम और चेतावनियाँ सीधी भाषा में — बिना डर बेचे, बिना वायरल किए। हर पोस्ट के नीचे सरकारी स्रोत का लिंक रहता है ताकि आप खुद जाँच सकें।`}</p>
+      <p>${en ? "Rules and warnings in plain language, with a link to the official source in every article." : `नियम और चेतावनियाँ सीधी भाषा में — बिना डर बेचे, बिना वायरल किए। हर पोस्ट के नीचे सरकारी स्रोत का लिंक रहता है ताकि आप खुद जाँच सकें।`}</p>
     </div>
     <div class="footer-contacts">
       <${heading}>Find Us</${heading}>
@@ -1941,6 +1941,7 @@ function checkEn(p, posts) {
   if (!isCalendarDate(p.date) || (p.verified && !isCalendarDate(p.verified))) bad("tareekh");
   if (!p.sources?.length || p.sources.some((s) => !s.label || !/^https?:\/\//.test(s.url || ""))) bad("srot");
   if (p.hi && !posts.some((o) => o.id === p.hi)) bad(`hindi lekh nahi mila: ${p.hi}`);
+  if (p.hi && POSTS_EN.filter((o) => o.hi === p.hi).length > 1) bad(`ek hi hindi lekh se do english lekh: ${p.hi}`);
   // English panne par Devanagari na rahe.
   if (/[\u0900-\u097F]/.test(JSON.stringify(p))) bad("Devanagari akshar");
   for (const m of JSON.stringify(p).matchAll(/\[\^(\d+)\]/g)) if (+m[1] < 1 || +m[1] > p.sources.length) bad(`footnote ${m[1]}`);

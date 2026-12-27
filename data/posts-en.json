@@ -1,6 +1,66 @@
 {
  "posts": [
   {
+   "id": "cbi-63-officials-housing-chargesheets",
+   "hi": "cbi-builder-bank-63-adhikari-aaropatra",
+   "date": "2026-12-28",
+   "cat": "staff",
+   "title": "CBI has filed chargesheets against 63 bank and financial institution officials in housing cases",
+   "summary": "The CBI said on 24 December 2026 that chargesheets have been filed in 26 cases of alleged cheating of homebuyers. They name 63 officials of banks and financial institutions. A chargesheet is an allegation, not a finding of guilt.",
+   "one": "The CBI has filed chargesheets in 26 cases of alleged cheating of homebuyers. They name 63 bank and financial institution officials so far. These are allegations for the courts to decide.",
+   "facts": [
+    {
+     "k": "Cases with chargesheets",
+     "v": "26",
+     "s": "Registered on the directions of the Supreme Court"
+    },
+    {
+     "k": "Officials named",
+     "v": "63",
+     "s": "So far, in all these cases together"
+    },
+    {
+     "k": "By level",
+     "v": "30, 25 and 8",
+     "s": "Senior, middle and junior management"
+    },
+    {
+     "k": "What it means",
+     "v": "Allegation only",
+     "s": "A chargesheet does not establish guilt"
+    }
+   ],
+   "body": "## What the CBI said\n\nThe CBI press release of 24 December 2026 says:[^1]\n\n- The 26 cases were registered on the directions of the Supreme Court. They are about alleged cheating of homebuyers and alleged diversion of funds.\n- Chargesheets have been filed so far against 63 officials of banks and financial institutions: 30 in senior, 25 in middle and 8 in junior management.\n- They include officials who held key posts such as national head, business head, vice-president, zonal and regional manager, deputy general manager and chief manager.\n- They are from State Bank of India, UCO Bank, Bank of India, Punjab National Bank, Indian Bank, ICICI Bank, HDFC Bank, Sammaan Capital and PNB Housing Finance.\n\nThe release does not say how many officials are from each institution. Naming an institution here does not mean the whole institution is accused.\n\n## The two new chargesheets\n\nThe CBI announced two new chargesheets on the same day. Together they name 12 individuals and 4 companies:[^1]\n\n- **Bhiwadi, Rajasthan (Avalon Regal Court):** homebuyers were allegedly persuaded to invest their savings and take housing loans on a promise of timely possession. The CBI says that years after the promised date they had neither homes nor refunds.\n- **Zirakpur, Punjab (Sushma Grande NXT):** the allegation is that housing loans were obtained through misrepresentation. The CBI says flats already mortgaged to lenders were sold to homebuyers without disclosing the mortgages.\n\nThe release does not say whether any of these 12 are bank officials.\n\n## What the RBI rule says\n\nThese directions apply to commercial banks only. Not every institution named above is a commercial bank.[^2]\n\n- **Disbursal follows construction:** housing loans to individuals must be closely linked to the stages of construction. Banks must not pay the full loan upfront for an incomplete, under-construction or greenfield project.\n- **Government projects:** for projects sponsored by the government or a statutory authority, banks may follow that authority's payment stages, provided it has no history of leaving projects incomplete.\n- **Mortgage disclosure:** when a bank finances a project, the builder must disclose in pamphlets, brochures and newspaper or magazine advertisements the name of the bank to which the property is mortgaged.\n- **NOC:** the builder must also state in the pamphlets or brochures that it will provide the bank's no objection certificate (NOC) or permission for the sale of flats, if required.\n- **No compliance, no funds:** the bank must not release project funds unless the builder meets these conditions.\n\nThis is for information only. The CBI release does not mention a breach of any RBI rule.\n\n## If you work in a bank\n\nThese are our suggestions, not instructions from the RBI or the CBI:\n\n- Check the stage of construction before each disbursal and record it in the file.\n- Keep written proof of whether the project is mortgaged, and of the NOC if it is.\n- If you are asked to skip a rule, ask for the instruction in writing.",
+   "sources": [
+    {
+     "label": "CBI — Press Release, CBI Intensifies Crackdown on Housing Fraud",
+     "url": "https://cbi.gov.in/press-detail/ODIyMg==",
+     "issued": "2026-12-24",
+     "used": [
+      {
+       "ref": "Full release",
+       "c": "26 cases, 63 officials (30, 25, 8), names of institutions, two new chargesheets"
+      }
+     ]
+    },
+    {
+     "label": "RBI — Reserve Bank of India (Commercial Banks - Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, updated to 1 October 2026)",
+     "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+     "issued": "2025-11-28",
+     "used": [
+      {
+       "ref": "Paras 114, 116 and 117",
+       "c": "Disbursal linked to stages of construction"
+      },
+      {
+       "ref": "Para 119",
+       "c": "Mortgage disclosure, NOC and release of funds"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "bank-board-staff-directors-bill-2026",
    "hi": "bank-board-karmchari-director-bill-2026",
    "date": "2026-12-28",
@@ -30,7 +90,7 @@
      "s": "12 banks, as on 16 December 2026"
     }
    ],
-   "body": "## What the law says today\n\nThe Bill reprints the sections it would change. They provide for two staff seats on the board:[^1]\n\n- **Workman director:** an employee who is a \"workman\" under the Industrial Disputes Act, 1947.\n- **Officer director:** an employee who is not a workman under that Act.\n\n## Who sits on the new board\n\nFor the public sector banks other than SBI, the Bill lists:[^1]\n\n- a non-executive chairman\n- a managing director and CEO\n- up to four executive directors\n- one central government official\n- one director recommended by the RBI\n- up to five independent directors, at least one of them a woman\n- up to two directors elected by shareholders other than the central government\n\nSBI's list is similar, with three differences. Its chairman is whole-time. It has up to four managing directors, and no separate post of MD and CEO or executive director. Shareholders other than the central government elect up to three directors, not two.[^1]\n\n## Will sitting directors have to leave at once?\n\nNo. Under clause 36, a board stays valid even if it does not match the new list. It can continue until the directors who must leave finish their terms, or are removed under the Act, whichever comes first.[^1]\n\n## What the unions say\n\nThe United Forum of Bank Unions opposed the change in a circular dated 19 December 2026, before the Bill was introduced. It said employees would lose their voice on the board. The circular gives no strike date.[^2]\n\n## How many board posts are vacant\n\nThe finance ministry told the Lok Sabha that 106 of 186 posts were filled on 16 December 2026 and 80 were vacant. The reply does not say how many of the 80 are staff seats.[^3]\n\n## What happens next\n\nThe Bill has gone to a parliamentary standing committee.[^4] Both Houses of Parliament must pass it and the President must give assent. It can also be changed along the way. If it becomes law, it will take effect from a date notified by the central government. Different sections can have different dates.[^1]",
+   "body": "## What the law says today\n\nThe Bill reprints the sections it would change. They provide for two staff seats on the board:[^1]\n\n- **Workman director:** an employee who is a \"workman\" under the Industrial Disputes Act, 1947.\n- **Officer director:** an employee who is not a workman under that Act.\n\n## Who sits on the new board\n\nFor the public sector banks other than SBI, the Bill lists:[^1]\n\n- a non-executive chairman\n- a managing director and CEO\n- up to four executive directors\n- one central government official\n- one director recommended by the RBI\n- up to five independent directors, at least one of them a woman\n- up to two directors elected by shareholders other than the central government\n\nSBI's list is similar, with three differences. Its chairman is whole-time. It has up to four managing directors, and no separate post of MD and CEO or executive director. Shareholders other than the central government elect up to three directors, not two.[^1]\n\n## Will sitting directors have to leave at once?\n\nNo. Under clause 36, a board stays valid even if it does not match the new list. It can continue until the directors who must leave finish their terms, or are removed or have their appointments terminated under the Act, whichever comes first.[^1]\n\n## What the unions say\n\nThe United Forum of Bank Unions opposed the change in a circular dated 19 December 2026, before the Bill was introduced. It said employees would lose their voice on the board. The circular gives no strike date.[^2]\n\n## How many board posts are vacant\n\nThe finance ministry told the Lok Sabha that 106 of 186 posts were filled on 16 December 2026 and 80 were vacant. The reply does not say how many of the 80 are staff seats.[^3]\n\n## What happens next\n\nThe Bill has gone to a parliamentary standing committee.[^4] Both Houses of Parliament must pass it and the President must give assent. It can also be changed along the way. If it becomes law, it will take effect from a date notified by the central government. Different sections can have different dates.[^1]",
    "sources": [
     {
      "label": "Lok Sabha — The Banking Corporate Governance Reforms Bill, 2026, Bill No. 167 of 2026 (as introduced)",
