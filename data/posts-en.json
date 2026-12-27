@@ -1,0 +1,94 @@
+{
+ "posts": [
+  {
+   "id": "bank-board-staff-directors-bill-2026",
+   "hi": "bank-board-karmchari-director-bill-2026",
+   "date": "2026-12-28",
+   "cat": "staff",
+   "title": "New Bill leaves workman and officer directors out of public sector bank boards",
+   "summary": "The Banking Corporate Governance Reforms Bill, 2026 sets out a new list of board members for SBI and other public sector banks. The two staff seats are not on it. It is a Bill, not a law.",
+   "one": "A Bill introduced in the Lok Sabha on 24 December 2026 sets out a new list of board members for public sector banks. The two staff seats that exist today are not on it. It is still a Bill, so the current rules have not changed.",
+   "facts": [
+    {
+     "k": "The law today",
+     "v": "One seat each",
+     "s": "One workman director, one officer director"
+    },
+    {
+     "k": "The new list",
+     "v": "Neither seat",
+     "s": "For SBI and the other public sector banks"
+    },
+    {
+     "k": "Status",
+     "v": "A Bill, not a law",
+     "s": "Introduced on 24 December 2026"
+    },
+    {
+     "k": "Vacant board posts",
+     "v": "80 of 186",
+     "s": "12 banks, as on 16 December 2026"
+    }
+   ],
+   "body": "## What the law says today\n\nThe Bill reprints the sections it would change. They provide for two staff seats on the board:[^1]\n\n- **Workman director:** an employee who is a \"workman\" under the Industrial Disputes Act, 1947.\n- **Officer director:** an employee who is not a workman under that Act.\n\n## Who sits on the new board\n\nFor the public sector banks other than SBI, the Bill lists:[^1]\n\n- a non-executive chairman\n- a managing director and CEO\n- up to four executive directors\n- one central government official\n- one director recommended by the RBI\n- up to five independent directors, at least one of them a woman\n- up to two directors elected by shareholders other than the central government\n\nSBI's list is similar, with three differences. Its chairman is whole-time. It has up to four managing directors, and no separate post of MD and CEO or executive director. Shareholders other than the central government elect up to three directors, not two.[^1]\n\n## Will sitting directors have to leave at once?\n\nNo. Under clause 36, a board stays valid even if it does not match the new list. It can continue until the directors who must leave finish their terms, or are removed under the Act, whichever comes first.[^1]\n\n## What the unions say\n\nThe United Forum of Bank Unions opposed the change in a circular dated 19 December 2026, before the Bill was introduced. It said employees would lose their voice on the board. The circular gives no strike date.[^2]\n\n## How many board posts are vacant\n\nThe finance ministry told the Lok Sabha that 106 of 186 posts were filled on 16 December 2026 and 80 were vacant. The reply does not say how many of the 80 are staff seats.[^3]\n\n## What happens next\n\nThe Bill has gone to a parliamentary standing committee.[^4] Both Houses of Parliament must pass it and the President must give assent. It can also be changed along the way. If it becomes law, it will take effect from a date notified by the central government. Different sections can have different dates.[^1]",
+   "sources": [
+    {
+     "label": "Lok Sabha — The Banking Corporate Governance Reforms Bill, 2026, Bill No. 167 of 2026 (as introduced)",
+     "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/AS%20INTRO12242026122128PM.pdf?source=legislation",
+     "issued": "2026-12-24",
+     "used": [
+      {
+       "ref": "Clauses 5, 26 and 32",
+       "c": "New board lists for SBI and the other public sector banks"
+      },
+      {
+       "ref": "Clause 36",
+       "c": "How long the present boards can continue"
+      },
+      {
+       "ref": "Clause 1",
+       "c": "Date of effect to be notified"
+      },
+      {
+       "ref": "Annexure",
+       "c": "Section 19(ca) and (cb) of the SBI Act; section 9(3)(e) and (f) of the 1970 and 1980 Acts"
+      }
+     ]
+    },
+    {
+     "label": "United Forum of Bank Unions — Circular No. 2026/44, reproduced in AISBOF Circular No. 117/2026",
+     "url": "https://aisbof.org/rece/CIRCULAR%20NO-117-2026.pdf",
+     "issued": "2026-12-19",
+     "used": [
+      {
+       "ref": "Pages 2 and 3",
+       "c": "The unions' position and planned action"
+      }
+     ]
+    },
+    {
+     "label": "Lok Sabha — Unstarred Question No. 75, Vacant Posts on the Board of Directors of Public Sector Banks (Ministry of Finance reply)",
+     "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU75_g6ECjs.pdf?source=lsapps",
+     "issued": "2026-12-21",
+     "used": [
+      {
+       "ref": "Annexure-I",
+       "c": "Total, filled and vacant posts, bank by bank, on 16 December 2026"
+      }
+     ]
+    },
+    {
+     "label": "News On AIR — Banking Corporate Governance Reform Bill sent to the Parliamentary Standing Committee",
+     "url": "https://newsonair.gov.in/banking-corporate-governance-reform-bill-sent-to-the-parliamentary-standing-committee-for-further-scrutiny/",
+     "issued": "2026-12-24",
+     "used": [
+      {
+       "ref": "Full report",
+       "c": "The Bill was introduced and sent to the committee"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -848,21 +848,22 @@ function siteSearch(id, placeholder, label = "") {
 </form>`;
 }
 
-function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", published, modified, home = false, hero = "", pageCSS = "", ogImage = `${SITE.url}/og.png`, noindex = false }) {
+function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", published, modified, home = false, hero = "", pageCSS = "", ogImage = `${SITE.url}/og.png`, noindex = false, lang = "hi", alternates = [] }) {
+  const en = lang === "en";
   const t = esc(title);
   const d = esc(plain(desc));
   const brandedSeoTitle = seoTitle ? `${seoTitle} | ${SITE.name}` : "";
   const pageTitle = seoTitle ? esc([...brandedSeoTitle].length <= 65 ? brandedSeoTitle : seoTitle) : t;
   const ga4 = esc(SITE.ga4);
   return `<!doctype html>
-<html lang="hi">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${pageTitle}</title>
 <meta name="description" content="${seoDesc ? esc(plain(seoDesc)) : d}">
 ${noindex ? `<meta name="robots" content="${noindex === true ? "noindex" : noindex}">` : ""}
-<link rel="canonical" href="${esc(canonical)}">
+<link rel="canonical" href="${esc(canonical)}">${alternates.map((a) => `\n<link rel="alternate" hreflang="${a.lang}" href="${esc(a.url)}">`).join("")}
 <meta property="og:site_name" content="${esc(SITE.name)} | ${esc(SITE.nameEn)}">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${t}">
@@ -871,7 +872,7 @@ ${noindex ? `<meta name="robots" content="${noindex === true ? "noindex" : noind
 <meta property="og:image" content="${esc(ogImage)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="hi_IN">
+<meta property="og:locale" content="${en ? "en_IN" : "hi_IN"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${esc(ogImage)}">
 ${published ? `<meta property="article:published_time" content="${esc(published)}">` : ""}
@@ -905,10 +906,10 @@ ${ga4 ? `<meta name="referrer" content="strict-origin">
 </div>
 ${home ? "" : "\n"}</header>
 ${home ? "" : siteSearch("site-q", "e.g. OTP, fake link, CIBIL") + "\n"}<nav id="site-menu" class="site-menu" aria-label="Main menu">
-  <a href="/">Home</a><a href="/shabdkosh/">Shabdkosh</a><a href="/pariksha/">Exams</a><a href="/tools/">Tools</a><a href="/#articles">Articles</a><a href="/news/">News</a><a href="/how-to-check/">Help Now</a><a href="/faq/">FAQ</a>
+  <a href="/">Home</a><a href="/shabdkosh/">Shabdkosh</a><a href="/pariksha/">Exams</a><a href="/tools/">Tools</a><a href="/#articles">Articles</a><a href="/news/">News</a><a href="/en/">English</a><a href="/how-to-check/">Help Now</a><a href="/faq/">FAQ</a>
 </nav>
-${TERM_LINKS.re && !home && canonical !== `${SITE.url}/shabdkosh/` ? `<a class="koshbar" href="/shabdkosh/"><span class="kb-ic" aria-hidden="true"><img src="/shabdkosh-emblem.webp" width="96" height="75" alt=""></span><span class="kb-t"><b>शब्दकोश <i>|</i> Shabdkosh</b><span>पैसे के ज़रूरी शब्दों का सीधा मतलब</span></span><span class="kb-go">Open →</span></a>` : ""}
-${!home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>Exams</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">Open →</span></a>` : ""}
+${!en && TERM_LINKS.re && !home && canonical !== `${SITE.url}/shabdkosh/` ? `<a class="koshbar" href="/shabdkosh/"><span class="kb-ic" aria-hidden="true"><img src="/shabdkosh-emblem.webp" width="96" height="75" alt=""></span><span class="kb-t"><b>शब्दकोश <i>|</i> Shabdkosh</b><span>पैसे के ज़रूरी शब्दों का सीधा मतलब</span></span><span class="kb-go">Open →</span></a>` : ""}
+${!en && !home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>Exams</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">Open →</span></a>` : ""}
 ${hero}
 </div>
 </div>
@@ -916,7 +917,8 @@ ${hero}
 `;
 }
 
-function foot(home = false) {
+function foot(home = false, lang = "hi") {
+  const en = lang === "en";
   const heading = home ? "h2" : "h4";
   const wa = SITE.whatsapp
     ? `<a href="${esc(SITE.whatsapp)}" target="_blank" rel="noopener">WhatsApp <span class="handle">Seedha Matlab</span></a>`
@@ -935,7 +937,7 @@ function foot(home = false) {
   <div class="fgrid">
     <div>
       <${heading}>What This Desk Is</${heading}>
-      <p>नियम और चेतावनियाँ सीधी भाषा में — बिना डर बेचे, बिना वायरल किए। हर पोस्ट के नीचे सरकारी स्रोत का लिंक रहता है ताकि आप खुद जाँच सकें।</p>
+      <p>${en ? "Rules and warnings in plain language, with a link to the official source on every page." : `नियम और चेतावनियाँ सीधी भाषा में — बिना डर बेचे, बिना वायरल किए। हर पोस्ट के नीचे सरकारी स्रोत का लिंक रहता है ताकि आप खुद जाँच सकें।`}</p>
     </div>
     <div class="footer-contacts">
       <${heading}>Find Us</${heading}>
@@ -982,7 +984,7 @@ function foot(home = false) {
       </div>
     </div>
   </div>
-  <p class="fine">यह सामान्य जानकारी है, कानूनी या वित्तीय सलाह नहीं। अपने मामले में आधिकारिक स्रोत या पेशेवर से पुष्टि करें।</p>
+  <p class="fine">${en ? "This is general information, not legal or financial advice. For your own case, check the official source or ask a qualified professional." : `यह सामान्य जानकारी है, कानूनी या वित्तीय सलाह नहीं। अपने मामले में आधिकारिक स्रोत या पेशेवर से पुष्टि करें।`}</p>
   <div class="copyright"><img src="/icons/sm-192.png" alt="Seedha Matlab logo" width="27" height="27"><span>© ${new Date().getFullYear()} Seedha Matlab · Independent public-awareness content</span></div>
 </footer>
 </div>
@@ -1803,6 +1805,7 @@ function nextReadHTML(items, more = []) {
 function renderPost(p, all) {
   const hub = hubOf(p.cat);
   const url = `${SITE.url}/p/${encodeURIComponent(p.id)}/`;
+  const english = POSTS_EN.find((e) => e.hi === p.id);
   const points = CARDS[p.id]?.points || [];
   const srcs = p.sources || [];
   const tags = (p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
@@ -1863,7 +1866,7 @@ function renderPost(p, all) {
   const hero = `<header class="arthero">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.name)}</a> <span>›</span> ${hub ? `<a href="/${hub.slug}/">${esc(hub.label)}</a> <span>›</span> ` : ""}<span>${esc(catLabel(p.cat))}</span></nav>
   <div class="kindrow"><span class="kind">${esc(catLabel(p.cat))} · ${esc(SEV[p.severity] || SEV.info)}</span><span class="verified">✓ Source Verified · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
-  <h1>${esc(p.title)}</h1>
+  ${english ? langSwitch(p.id, english.id, "hi") : ""}<h1>${esc(p.title)}</h1>
   <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">In One Line</span><p>${esc(p.one || p.summary)}</p></div>
   ${answerSource(p.oneSources ? p.oneSources.map((n) => srcs[n - 1]) : srcs[0])}
 </header>`;
@@ -1878,6 +1881,7 @@ function renderPost(p, all) {
     published,
     modified,
     ogImage: `${SITE.url}/post-og/${encodeURIComponent(p.id)}.png`,
+    alternates: english ? langAlternates(p.id, english.id) : [],
     hero,
   }) + `
 <main id="main">
@@ -1915,6 +1919,115 @@ ${body.html.includes('class="calc"') ? `<script>${CALC_JS}</script>` : ""}
 ${jsonLD(crumbs)}
 ${jsonLD(ld)}
 ${faqJSONLD(body.faq)}` + foot();
+}
+
+/* ------------------------------------------------------- English hissa: data/posts-en.json -> /en/ */
+let POSTS_EN = [];
+const EN_CATS = { staff: "Bank Staff", bank: "Banking", insurance: "Insurance", invest: "Markets", world: "World Economy" };
+const enURL = (id) => `${SITE.url}/en/p/${encodeURIComponent(id)}/`;
+const langAlternates = (hi, en) => [
+  { lang: "hi", url: `${SITE.url}/p/${encodeURIComponent(hi)}/` },
+  { lang: "en", url: enURL(en) },
+  { lang: "x-default", url: `${SITE.url}/p/${encodeURIComponent(hi)}/` },
+];
+const langSwitch = (hi, en, now) => `<nav class="crumbs langs" aria-label="Language">${now === "hi" ? `<span aria-current="true" lang="hi">हिंदी</span>` : `<a href="/p/${encodeURIComponent(hi)}/" lang="hi" hreflang="hi">हिंदी</a>`} <span aria-hidden="true">|</span> ${now === "en" ? `<span aria-current="true" lang="en">English</span>` : `<a href="/en/p/${encodeURIComponent(en)}/" lang="en" hreflang="en">English</a>`}</nav>`;
+
+function checkEn(p, posts) {
+  const bad = (m) => { throw new Error(`posts-en.json ${p.id}: ${m}`); };
+  if (!/^[a-z0-9-]+$/.test(p.id || "")) bad("id");
+  if (!p.title || !p.summary || !p.one || !p.body) bad("title, summary, one ya body nahi");
+  if (!EN_CATS[p.cat]) bad(`cat ${p.cat}`);
+  if (!isCalendarDate(p.date) || (p.verified && !isCalendarDate(p.verified))) bad("tareekh");
+  if (!p.sources?.length || p.sources.some((s) => !s.label || !/^https?:\/\//.test(s.url || ""))) bad("srot");
+  if (p.hi && !posts.some((o) => o.id === p.hi)) bad(`hindi lekh nahi mila: ${p.hi}`);
+  // English panne par Devanagari na rahe.
+  if (/[\u0900-\u097F]/.test(JSON.stringify(p))) bad("Devanagari akshar");
+  for (const m of JSON.stringify(p).matchAll(/\[\^(\d+)\]/g)) if (+m[1] < 1 || +m[1] > p.sources.length) bad(`footnote ${m[1]}`);
+}
+
+function renderEnBody(p) {
+  let n = 0;
+  const toc = [];
+  const html = renderBody(p.body).replace(/<h2>(.*?)<\/h2>/g, (_m, t) => {
+    n += 1;
+    toc.push({ id: `s${n}`, t });
+    return `<h2 id="s${n}"><i aria-hidden="true">${n}</i><span>${t}</span></h2>`;
+  });
+  return { html, toc, n };
+}
+
+function renderEnPost(p, all) {
+  const url = enURL(p.id);
+  const checked = p.verified || p.date;
+  const body = renderEnBody(p);
+  const others = all.filter((o) => o.id !== p.id).slice(0, 3);
+  const rows = [{ d: p.date, t: "Published" }].concat(p.history || []).sort((a, b) => b.d.localeCompare(a.d));
+  const share = [p.title, p.share || p.one, `${url}?utm_source=whatsapp&utm_medium=share`].join("\n\n");
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: p.title,
+    description: p.summary,
+    datePublished: p.date,
+    dateModified: checked,
+    inLanguage: "en-IN",
+    articleSection: EN_CATS[p.cat],
+    mainEntityOfPage: url,
+    image: `${SITE.url}/og.png`,
+    publisher: { "@type": "Organization", name: SITE.nameEn, url: SITE.url, logo: { "@type": "ImageObject", url: LOGO } },
+    author: { "@type": "Organization", name: SITE.nameEn },
+  };
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE.nameEn, item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: "English", item: `${SITE.url}/en/` },
+      { "@type": "ListItem", position: 3, name: EN_CATS[p.cat] },
+    ],
+  };
+  const hero = `<header class="arthero">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.nameEn)}</a> <span>›</span> <a href="/en/">English</a> <span>›</span> <span>${esc(EN_CATS[p.cat])}</span></nav>
+  <div class="kindrow"><span class="kind">${esc(EN_CATS[p.cat])} · Info</span><span class="verified">✓ Source Verified · ${fmtDateEn(checked)}</span></div>
+  ${p.hi ? langSwitch(p.hi, p.id, "en") : ""}<h1>${esc(p.title)}</h1>
+  <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">In One Line</span><p>${esc(p.one)}</p></div>
+  ${answerSource(p.sources[0])}
+</header>`;
+  return head({
+    title: `${p.title} | ${SITE.nameEn}`, desc: p.summary, canonical: url, type: "article", published: p.date, modified: checked,
+    hero, lang: "en", alternates: p.hi ? langAlternates(p.hi, p.id) : [],
+  }) + `
+<main id="main">
+  <article>
+    ${p.facts?.length ? `<div class="facts">${p.facts.map((f) => `<div class="fact"><span class="k">${esc(f.k)}</span><span class="v">${esc(f.v)}</span><span class="s">${esc(f.s || "")}</span></div>`).join("")}</div>` : ""}
+    <nav class="toc" aria-label="On this page">${body.toc.concat([{ id: "src", t: "Sources" }]).map((s) => `<a href="#${s.id}">${s.t}</a>`).join("")}</nav>
+    <div class="prose wk">${body.html}
+    <h2 id="src"><i aria-hidden="true">${body.n + 1}</i><span>Sources: Check Yourself</span></h2>
+    ${sourcesHTML(p.sources)}
+    <h2 id="hist"><i aria-hidden="true">${body.n + 2}</i><span>Update History</span></h2>
+    <ul class="histlist">${rows.map((r) => `<li><time datetime="${esc(r.d)}">${fmtDateEn(r.d)}</time><span>${inline(r.t)}</span></li>`).join("")}</ul>
+    </div>
+    ${others.length ? `<section class="nextread" aria-labelledby="nextread"><h2 id="nextread">Read Next</h2><div class="nr-list">${others.map((o) => `<a href="/en/p/${encodeURIComponent(o.id)}/"><small>${esc(EN_CATS[o.cat])}</small><b>${esc(o.title)}</b></a>`).join("")}</div></section>` : ""}
+    <aside class="selfcheck"><b>Double-check Yourself</b>This article was checked against the sources above. Open them before you make a decision. Rules change, and we can make mistakes too.</aside>
+    <div class="postfoot">
+      <a class="btn wa" href="${esc(waText(share))}" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <a class="btn" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(`Seedha Matlab correction: ${p.title}`)}">Found an Error? Report It</a>
+      <a class="btn" href="/en/">All English Articles</a>
+    </div>
+    <p class="verline">Published: ${fmtDateEn(p.date)}${checked !== p.date ? ` · Last Verified: ${fmtDateEn(checked)}` : ""}</p>
+    ${channelBox}
+  </article>
+</main>
+${jsonLD(crumbs)}
+${jsonLD(ld)}` + foot(false, "en");
+}
+
+function renderEnIndex(all) {
+  const desc = "Banking, insurance and market updates in plain English, each checked against the official source.";
+  return head({ title: `English: Banking, Insurance and Market Updates | ${SITE.nameEn}`, desc, canonical: `${SITE.url}/en/`, lang: "en" }) + `<main id="main"><a class="back" href="/">← Home</a>
+  <article><h1>Seedha Matlab in English</h1><p class="standfirst">${desc}</p>
+  ${all.map((p) => `<a class="termcard" href="/en/p/${encodeURIComponent(p.id)}/"><b>${esc(p.title)}</b><br>${esc(EN_CATS[p.cat])} · ${fmtDateEn(p.date)}</a>`).join("\n  ")}
+  </article></main>` + foot(false, "en");
 }
 
 /* ---- shabdkosh: shabd ke panne (data/terms.json) ---- */
@@ -3217,6 +3330,10 @@ function main() {
       typeof value === "string" && value.trim());
   const raw = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "posts.json"), "utf8"));
   const posts = sorted((raw.posts || []).filter((p) => p && p.id && p.title));
+  POSTS_EN = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "posts-en.json"), "utf8")).posts
+    .slice().sort((a, b) => b.date.localeCompare(a.date));
+  if (new Set(POSTS_EN.map((p) => p.id)).size !== POSTS_EN.length) throw new Error("posts-en.json: ek id do baar");
+  POSTS_EN.forEach((p) => checkEn(p, posts));
   const ogCards = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "post-og.json"), "utf8"));
   const relPath = path.join(__dirname, "data", "post-related.json");
   POST_RELATED = fs.existsSync(relPath) ? JSON.parse(fs.readFileSync(relPath, "utf8")) : {};
@@ -3286,6 +3403,8 @@ function main() {
   write("news/index.html", renderNews(posts));
   write("404.html", render404());
   posts.forEach((p) => write(path.join("p", p.id, "index.html"), renderPost(p, posts)));
+  write("en/index.html", renderEnIndex(POSTS_EN));
+  POSTS_EN.forEach((p) => write(path.join("en", "p", p.id, "index.html"), renderEnPost(p, POSTS_EN)));
   fs.mkdirSync(path.join(__dirname, "dist", "post-og"), { recursive: true });
   posts.forEach((p) => fs.writeFileSync(path.join(__dirname, "dist", "post-og", `${p.id}.png`), Buffer.from(ogCards[p.id], "base64")));
   PAGES.forEach((pg) => {
@@ -3349,6 +3468,8 @@ function main() {
     { loc: `${SITE.url}/`, lastmod: latestDate([...posts, ...terms].map(itemDate)) },
     { loc: `${SITE.url}/news/`, lastmod: latestDate(newsArticles(posts).map(itemDate)) },
     ...posts.map((p) => ({ loc: `${SITE.url}/p/${encodeURIComponent(p.id)}/`, lastmod: itemDate(p) })),
+    { loc: `${SITE.url}/en/`, lastmod: latestDate(POSTS_EN.map(itemDate)) },
+    ...POSTS_EN.map((p) => ({ loc: enURL(p.id), lastmod: itemDate(p) })),
     ...toolPaths,
     { loc: `${SITE.url}/faq/` },
     ...(terms.length ? [{ loc: `${SITE.url}/shabdkosh/`, lastmod: latestDate(terms.map(itemDate)) }] : []),
