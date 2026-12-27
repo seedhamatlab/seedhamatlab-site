@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "swasthya-bima-claim-kharij-2026": { label: "HEALTH CLAIM", icon: "+", headline: "Claim ख़ारिज हो तो रुकिए मत", points: ["2025-26: करीब 31.08 लाख claim ख़ारिज", "कंपनी को 14 दिन में हल देना है", "बीमा लोकपाल: कोई फ़ीस नहीं"] },
   "duniya-byaj-dar-december-2026": { label: "EDITORIAL", icon: "✎", headline: "दुनिया में ब्याज क्यों बढ़ रहा है?", points: ["RBI: 6.00%", "अमेरिका, यूरोज़ोन, जापान: 0.25 बढ़ा", "EMI और FD पर असर"] },
   "bank-board-karmchari-director-bill-2026": { label: "BILL", icon: "B", headline: "Bank board: कर्मचारी director का पद", points: ["आज का क़ानून: कर्मचारी और अधिकारी director का एक-एक पद", "Bill की नई सूची: दोनों पद नहीं", "अभी Bill है, क़ानून नहीं"] },
   "paanch-din-banking-sthiti": { label: "STATUS", icon: "5", headline: "5-day banking कहाँ तक पहुँचा", points: ["2015 से: दूसरा और चौथा शनिवार छुट्टी", "सरकार (सितंबर 2026): माँग पर विचार जारी", "समिति की पहली बैठक: 12 नवंबर 2026"] },
