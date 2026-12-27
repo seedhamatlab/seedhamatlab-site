@@ -1694,7 +1694,9 @@ function blockHTML(p, spec, il, faq) {
 }
 
 function renderBodyWiki(p, self = null) {
-  const lines = String(p.body || "").split("\n");
+  // Likha hua FAQ kabhi chhoota na rahe: body me ::faq na ho, to ant me apne-aap.
+  const faqTail = p.faq?.length && !/^::\s*faq\s*$/m.test(p.body || "") ? "\n\n## सवाल-जवाब\n\n::faq" : "";
+  const lines = (String(p.body || "") + faqTail).split("\n");
   let html = "", list = null, listTag = "<ul>", para = [], n = 0;
   const toc = [];
   const faq = [];
@@ -2148,7 +2150,7 @@ function renderCatalogHub(hub) {
       `<section class="catalog-section"><h2>${esc(name === "मौजूदा शब्द-पृष्ठ" ? "Available Terms" : name)}</h2>${catalogLinks(topics)}</section>`
     ).join("");
   return head({
-    title: `${hub.name} — शब्दकोश | ${SITE.name}`,
+    title: `${hub.name}${hub.categories ? ": सभी विषय" : ""} — शब्दकोश | ${SITE.name}`,
     desc: hub.intro,
     canonical: SITE.url + hub.url,
     noindex: hub.count === 0 ? "noindex,follow" : false,
@@ -2350,7 +2352,7 @@ function renderPage({ slug, title, label = title, desc, body, cards, body2, page
 const ABOUT = {
   slug: "about",
   title: "हमारे बारे में", label: "About Us",
-  desc: "संदिग्ध message, बैंक में कटा पैसा, बीमा या EPFO का अटका हक़ — हर जवाब के नीचे सरकारी स्रोत का लिंक, ताकि आप ख़ुद जाँच सकें।",
+  desc: "सीधा मतलब क्या काम करता है, क्या नहीं करता, नाम क्यों नहीं लिखता और गलती दिखे तो कैसे बताएँ।",
   body: `## यह डेस्क क्या करता है
 
 अभी हमारा मुख्य काम है संदिग्ध WhatsApp/SMS संदेश, लिंक, कॉल और ऑफ़र की जाँच आसान बनाना। हर लेख में साफ़ verdict, तुरंत करने वाला कदम और आधिकारिक स्रोत मिलेगा।
