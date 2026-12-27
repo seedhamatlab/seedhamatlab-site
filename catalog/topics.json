@@ -2870,5 +2870,45 @@
     "title": "Substitute और Complementary Goods",
     "status": "EXISTING",
     "canonical_url": "/shabdkosh/substitutes-complements/"
+  },
+  {
+    "topic_id": "SM-EX-final-intermediate-goods",
+    "cat_id": "03",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Final और Intermediate Goods",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/final-intermediate-goods/"
+  },
+  {
+    "topic_id": "SM-EX-stock-and-flow",
+    "cat_id": "03",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Stock और Flow",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/stock-and-flow/"
+  },
+  {
+    "topic_id": "SM-EX-depreciation",
+    "cat_id": "03",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Depreciation (मूल्यह्रास)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/depreciation/"
+  },
+  {
+    "topic_id": "SM-EX-transfer-payment",
+    "cat_id": "03",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Transfer Payment",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/transfer-payment/"
+  },
+  {
+    "topic_id": "SM-EX-externality",
+    "cat_id": "03",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Externality (बाहरी प्रभाव)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/externality/"
   }
 ]
