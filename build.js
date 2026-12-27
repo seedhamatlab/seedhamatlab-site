@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "duniya-byaj-dar-december-2026": { label: "EDITORIAL", icon: "✎", headline: "दुनिया में ब्याज क्यों बढ़ रहा है?", points: ["RBI: 6.00%", "अमेरिका, यूरोज़ोन, जापान: 0.25 बढ़ा", "EMI और FD पर असर"] },
   "bank-board-karmchari-director-bill-2026": { label: "BILL", icon: "B", headline: "Bank board: कर्मचारी director का पद", points: ["आज का क़ानून: कर्मचारी और अधिकारी director का एक-एक पद", "Bill की नई सूची: दोनों पद नहीं", "अभी Bill है, क़ानून नहीं"] },
   "paanch-din-banking-sthiti": { label: "STATUS", icon: "5", headline: "5-day banking कहाँ तक पहुँचा", points: ["2015 से: दूसरा और चौथा शनिवार छुट्टी", "सरकार (सितंबर 2026): माँग पर विचार जारी", "समिति की पहली बैठक: 12 नवंबर 2026"] },
   "videshi-sampatti-fast-ds-31-december": { label: "31 DEC", icon: "₹", headline: "विदेशी संपत्ति बताने का आख़िरी मौका", points: ["Tax से बाहर रही: कुल 60%", "बताना रह गया: ₹1 लाख fee", "Form 1, e-filing portal पर"] },
