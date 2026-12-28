@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "gold-bond-samay-se-pehle-january-2027": { label: "GOLD BOND", icon: "SGB", headline: "समय से पहले लौटाने की आख़िरी तारीख़?", points: ["जनवरी 2027 में सात क़िस्तें", "पहली आख़िरी तारीख़ 28 दिसंबर", "लौटाने पर tax छूट नहीं"] },
   "gst-sanshodhan-bill-2026-chhote-dukandar": { label: "GST BILL", icon: "₹", headline: "₹10,000 से कम tax पर notice नहीं?", points: ["लोकसभा से पास, 24 दिसंबर", "अभी क़ानून नहीं", "1 अप्रैल 2027 से लागू होना है"] },
   "beema-karmchari-vetan-sanshodhan-2027": { label: "WAGE REVISION", icon: "₹", headline: "बीमा कर्मचारी: वेतन संशोधन", points: ["पिछला: 1 अगस्त 2022 से", "LIC 17%, छह कंपनियाँ 12.41%", "अगली तारीख़ की घोषणा नहीं मिली"] },
   "sarkari-bank-merger-sansad-jawab-2026": { label: "PSB MERGER", icon: "?", headline: "सरकारी bank का merger?", points: ["फ़िलहाल कोई प्रस्ताव नहीं", "राज्यसभा, 22 दिसंबर 2026", "गाँव-क़स्बे की शाखा: 96% staff"] },
