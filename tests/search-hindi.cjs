@@ -83,7 +83,7 @@ const english = [
   ]],
   ['gst', [
     ['/shabdkosh/gst/', '/shabdkosh/account-aggregator/', '/shabdkosh/direct-indirect-tax/'],
-    ['/p/upi-mdr-15-october/'],
+    ['/p/gst-sanshodhan-bill-2026-chhote-dukandar/', '/p/upi-mdr-15-october/'],
     ['/pariksha/', '/shabdkosh/group/budget-tax-law/', '/shabdkosh/category/tax-gst/'],
   ]],
   ['cibil', [
