@@ -12,7 +12,7 @@ COPY={
 'motor-vehicle-bill-2026-licence-points-challan':('Motor Vehicles Bill 2026','Licence points, challan, bima. Abhi kanoon nahi.'),
 'debit-hold-niyam-abhi-lagu-karein':('Debit hold: bank intezaar na karein','Hamari raay: niyam abhi se shuru ho.'),
 'gold-bond-samay-se-pehle-january-2027':('Gold bond: samay se pehle lautana','January 2027 ki saat kishten. Tareekh aur tax.'),
-'gst-sanshodhan-bill-2026-chhote-dukandar':('GST Bill: chhote dukandar','Lok Sabha se paas. Abhi kanoon nahi.'),
+'gst-sanshodhan-bill-2026-chhote-dukandar':('GST Bill: chhote dukandar','Sansad se paas. Abhi kanoon nahi.'),
 'beema-karmchari-vetan-sanshodhan-2027':('Beema karmchari: vetan sanshodhan','Pichhla 2022 se. Agla kab?'),
 'sarkari-bank-merger-sansad-jawab-2026':('Sarkari bank ka merger?','Sansad me sarkar ka jawab'),
 'debit-hold-rbi-niyam-2027':('Debit hold: RBI ka naya niyam','Grahak ko 7 din. 1 July 2027 se.'),
