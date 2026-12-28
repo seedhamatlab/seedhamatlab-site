@@ -15123,11 +15123,15 @@
       "fullEn": "Doorstep Banking (senior citizens and differently abled persons)",
       "group": "बैंकिंग",
       "created": "2026-10-16",
-      "verified": "2026-10-16",
+      "verified": "2026-12-28",
       "history": [
         {
           "d": "2026-10-16",
           "t": "पन्ना बना। RBI के Responsible Business Conduct Directions (170MD, 1 अक्टूबर 2026 तक updated), पैरा 81, 100–103, 109–120 से जाँचा।"
+        },
+        {
+          "d": "2026-12-28",
+          "t": "Form 15G / 15H की जगह Form 121 लिखा (Income Tax Department)।"
         }
       ],
       "one": "RBI के मुताबिक bank को 70 साल से ज़्यादा उम्र के senior citizens, दिव्यांगों और प्रमाणित पुरानी बीमारी वाले लोगों को कुछ बुनियादी सेवाएँ घर पर देने की पूरी कोशिश करनी है: cash और cheque घर से लेना, निकासी का cash घर पहुँचाना, demand draft पहुँचाना, और KYC काग़ज़ व Life certificate घर से लेना। Bank को यह भी बताना है कि किन शाखाओं में यह सेवा ज़रूरी तौर पर मिलेगी, और इसके charges क्या हैं।",
@@ -15204,8 +15208,8 @@
           "a": "RBI के मुताबिक senior citizens और दिव्यांगों के लिए अलग counter या प्राथमिकता वाला counter होना चाहिए; शाखाओं में pensioners, senior citizens और दिव्यांगों के लिए बैठने, पानी जैसी सुविधाओं पर ख़ास ध्यान देना है।[^1]"
         },
         {
-          "q": "Form 15G / 15H का क्या?",
-          "a": "RBI के मुताबिक bank senior citizens और दिव्यांगों को साल में एक बार, बेहतर हो तो अप्रैल में, Form 15G / H देगा, ताकि वे समय पर जमा कर सकें।[^1]"
+          "q": "Form 121 (पहले Form 15G / 15H) का क्या?",
+          "a": "ब्याज पर TDS न कटे, इसके लिए अब Form 121 भरा जाता है; यह तभी, जब ब्याज समेत उस साल की आपकी अनुमानित कुल आमदनी पर tax शून्य हो।[^2] पूरे tax year में आपकी उम्र 60 साल से कम रहे, तो इस form के दायरे वाली आमदनी (जैसे ब्याज) का कुल जोड़ भी basic exemption limit (rebate से पहले की वह सीमा, जहाँ तक tax लगता ही नहीं) से ज़्यादा नहीं होना चाहिए।[^3] Bank के ब्याज के लिए यह form भारत के निवासी (resident) ही दे सकते हैं, और PAN वैध व चालू होना ज़रूरी है। हर bank को अलग form देना है।[^4] RBI के मुताबिक bank senior citizens और दिव्यांगों को यह form साल में एक बार, बेहतर हो तो अप्रैल में, देगा। RBI के निर्देश में अभी पुराना नाम Form 15G / H लिखा है।[^1]"
         },
         {
           "q": "क्या बुज़ुर्गों से charges कम लिए जाते हैं?",
@@ -15253,9 +15257,57 @@
               "c": "70+ senior citizens, दिव्यांग, प्रमाणित पुरानी बीमारी वालों को घर पर बुनियादी सेवाएँ; pan-India; ज़रूरी / best-effort शाखाओं का ढाँचा और सूची website पर; charges brochure और website पर"
             }
           ]
+        },
+        {
+          "label": "Income Tax Department — FAQs on Tax Deducted at Source, सवाल 4 (पन्ने पर तारीख़ नहीं; 26 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-deducted-source",
+          "issued": "",
+          "effective": "",
+          "used": [
+            {
+              "ref": "सवाल 4",
+              "c": "TDS न कटे, इसकी declaration अब Form No. 121 में"
+            }
+          ]
+        },
+        {
+          "label": "Income Tax Department — Form No. 121 पर नोट (Income-tax Rules, 2026, नियम 211; पन्ने पर तारीख़ नहीं; 28 दिसंबर 2026 को पढ़ा)",
+          "url": "https://incometaxindia.gov.in/documents/d/guest/fn-121",
+          "issued": "",
+          "effective": "",
+          "used": [
+            {
+              "ref": "पात्रता",
+              "c": "पूरे tax year में 60 साल से कम: tax शून्य और ऐसी आमदनी का जोड़ basic exemption limit तक; tax year में कभी भी 60 या ज़्यादा: tax शून्य"
+            }
+          ]
+        },
+        {
+          "label": "Income Tax Department — Form No. 121 (Earlier Form Nos. 15G & 15H), FAQs (पन्ने पर तारीख़ नहीं; 28 दिसंबर 2026 को पढ़ा)",
+          "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-121-faqs",
+          "issued": "",
+          "effective": "",
+          "used": [
+            {
+              "ref": "शीर्षक",
+              "c": "Form 121 पहले के Form 15G और 15H की जगह"
+            },
+            {
+              "ref": "सवाल 4",
+              "c": "bank ब्याज: resident व्यक्ति"
+            },
+            {
+              "ref": "सवाल 10",
+              "c": "वैध और चालू PAN ज़रूरी"
+            },
+            {
+              "ref": "सवाल 14",
+              "c": "हर payer को अलग form"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nDoorstep banking का मतलब है bank की कुछ बुनियादी सेवाएँ ग्राहक के घर पर। RBI के मुताबिक bank को 70 साल से ज़्यादा उम्र के senior citizens, दिव्यांगों और प्रमाणित पुरानी बीमारी या disability वाले लोगों, दृष्टिहीनों समेत, को ये सेवाएँ देने की पूरी कोशिश करनी है।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **घर पर cash और काग़ज़:** निकासी का cash, DD, KYC और Life certificate घर पर।[^1]\n- **शाखा में प्राथमिकता:** अलग या प्राथमिकता वाला counter।[^1]\n- **Pension में देर नहीं:** Life certificate किसी भी शाखा में।[^1]\n\n## Doorstep banking कैसे मिलता है | कैसे\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> 70 साल से ज़्यादा उम्र के senior citizens और दिव्यांग ग्राहकों के लिए bank को doorstep banking की नीति बनानी है, शाखाओं की सूची और charges website पर देने हैं। Cheque book के लिए bank आपके ख़ुद आने पर ज़ोर नहीं दे सकता, और Life certificate pension वाले bank की किसी भी शाखा में जमा हो सकता है।[^1]\n\n## अभी क्या करें\n\n- अपने bank की website पर doorstep banking वाली शाखाओं की सूची और charges देखिए।[^1]\n- Life certificate pension वाले bank की नज़दीकी शाखा में भी जमा कर सकते हैं।[^1]\n- Form 15G / H अप्रैल में माँग लीजिए।[^1]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nDoorstep banking का मतलब है bank की कुछ बुनियादी सेवाएँ ग्राहक के घर पर। RBI के मुताबिक bank को 70 साल से ज़्यादा उम्र के senior citizens, दिव्यांगों और प्रमाणित पुरानी बीमारी या disability वाले लोगों, दृष्टिहीनों समेत, को ये सेवाएँ देने की पूरी कोशिश करनी है।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **घर पर cash और काग़ज़:** निकासी का cash, DD, KYC और Life certificate घर पर।[^1]\n- **शाखा में प्राथमिकता:** अलग या प्राथमिकता वाला counter।[^1]\n- **Pension में देर नहीं:** Life certificate किसी भी शाखा में।[^1]\n\n## Doorstep banking कैसे मिलता है | कैसे\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> 70 साल से ज़्यादा उम्र के senior citizens और दिव्यांग ग्राहकों के लिए bank को doorstep banking की नीति बनानी है, शाखाओं की सूची और charges website पर देने हैं। Cheque book के लिए bank आपके ख़ुद आने पर ज़ोर नहीं दे सकता, और Life certificate pension वाले bank की किसी भी शाखा में जमा हो सकता है।[^1]\n\n## अभी क्या करें\n\n- अपने bank की website पर doorstep banking वाली शाखाओं की सूची और charges देखिए।[^1]\n- Life certificate pension वाले bank की नज़दीकी शाखा में भी जमा कर सकते हैं।[^1]\n- ब्याज पर TDS न कटे, इसके लिए Form 121 तभी दीजिए, जब ब्याज समेत उस साल की आपकी अनुमानित कुल आमदनी पर tax शून्य हो।[^2] पूरे tax year में आपकी उम्र 60 साल से कम रहे, तो एक शर्त और है: इस form के दायरे वाली आमदनी (जैसे ब्याज) का कुल जोड़ भी basic exemption limit (rebate से पहले की वह सीमा, जहाँ तक tax लगता ही नहीं) से ज़्यादा न हो।[^3]\n- Bank के ब्याज के लिए यह form भारत के निवासी (resident) ही दे सकते हैं, और PAN वैध व चालू होना ज़रूरी है। हर bank को अलग form देना है।[^4]\n- Senior citizens और दिव्यांगों को bank यह form साल में एक बार, बेहतर हो तो अप्रैल में, देगा।[^1] पहले इसकी जगह Form 15G और 15H थे।[^4]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "minimum-balance",
