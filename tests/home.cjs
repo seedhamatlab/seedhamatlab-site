@@ -2,13 +2,16 @@ const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { specs } = require('../tools.cjs');
+const { specs, calculate } = require('../tools.cjs');
 const { posts } = require('../data/posts.json');
 
 const root = path.join(__dirname, '..');
 const dist = path.join(root, 'dist');
 const read = (file) => fs.readFileSync(path.join(dist, file), 'utf8');
 const html = read('index.html');
+assert.ok(html.includes("https://www.googletagmanager.com/gtag/js?id=G-D69S4RQ299"));
+assert.ok(html.includes("gtag('config','G-D69S4RQ299',{allow_google_signals:false,allow_ad_personalization_signals:false})"));
+assert.doesNotMatch(html, /<meta[^>]+http-equiv="Content-Security-Policy"/i);
 const logoHash = createHash('sha256').update(fs.readFileSync(path.join(dist, 'shabdkosh-logo.webp'))).digest('hex');
 assert.equal(logoHash, 'b4bf7a5f6f31d59eda2335434ea087bc703008e19b885548e7354a57b0c0e118', 'Unexpected Shabdkosh logo SHA-256');
 
@@ -92,6 +95,12 @@ ${site}/
 
 if (process.argv[2]) {
   const baseline = fs.readFileSync(path.join(process.argv[2], 'index.html'), 'utf8');
+  const allLinks = new Set(links(html));
+  assert.deepEqual(links(baseline).filter(href => !allLinks.has(href)), [], 'Missing baseline link');
+  for (const pattern of [/<title>.*?<\/title>/g, /<meta name="description"[^>]*>/g,
+    /<link rel="canonical"[^>]*>/g, /<script type="application\/ld\+json">[\s\S]*?<\/script>/g]) {
+    assert.deepEqual(html.match(pattern), baseline.match(pattern), String(pattern));
+  }
   const nowLinks = new Set(internalLinks(html));
   assert.deepEqual([...new Set(internalLinks(baseline))].filter((href) => !nowLinks.has(href)), [], 'Baseline Home links missing from this build');
 }
@@ -141,8 +150,116 @@ const dataDir = path.join(root, 'data');
 const termIds = new Set(fs.readdirSync(dataDir).filter((file) => /^terms(?:-\d+)?\.json$/.test(file))
   .flatMap((file) => JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8')).terms.map(({ id }) => id)));
 assert.match(section('home-routes-title'), new RegExp(`>${termIds.size} शब्द<`));
-assert.deepEqual(links(section('home-routes-title')), ['/shabdkosh/', '/tools/', '/news/', '/sampadakiya/', '/bank-karmchari/', '/how-to-check/']);
+assert.deepEqual(links(section('home-routes-title')), ['/shabdkosh/', '/tools/', '/bank-karmchari/', '#home-insurance-staff', '/pariksha/', '/sampadakiya/']);
 assert.match(html, new RegExp(`<b>${termIds.size} ज़रूरी शब्द</b>`));
+
+assert.equal((html.match(/ id="q"/g) || []).length, 1);
+const menu = html.match(/<nav id="site-menu"[^>]*>([\s\S]*?)<\/nav>/)[1];
+assert.deepEqual(links(menu), ['/', '/news/', '/bank-karmchari/', '/pariksha/', '/shabdkosh/', '/tools/', '/#articles', '/en/', '/faq/', '/how-to-check/']);
+assert.ok(html.includes('id="home-insurance-staff"'));
+assert.equal((section('home-routes-title').match(/<svg /g) || []).length, 6);
+
+const news = posts.filter(p => p.khabar === true);
+const top = html.match(/<section class="front"[^>]*>([\s\S]*?)<\/section>/)[1];
+const postLink = p => `/p/${encodeURIComponent(p.id)}/`;
+const topLinks = links(top);
+assert.equal(topLinks[0], postLink(news[0]));
+assert.equal(topLinks.length, 4);
+assert.equal(new Set(topLinks).size, 4);
+const topPosts = topLinks.map(href => news.find(p => postLink(p) === href));
+assert.equal(new Set(topPosts.map(p => p.cat)).size, Math.min(4, new Set(news.map(p => p.cat)).size));
+const distinct = news.filter((post, i) => news.findIndex(other => other.cat === post.cat) === i);
+assert.deepEqual(topPosts, [...distinct, ...news.filter(post => !distinct.includes(post))].slice(0, 4));
+const useful = section('useful-title');
+const otherNews = news.filter(p => !topPosts.includes(p)).slice(0, 2);
+const editorial = posts.filter(p => p.cat === 'editorial').sort((a, b) => b.date.localeCompare(a.date))[0];
+assert.deepEqual(links(useful), ['/news/', ...otherNews.map(postLink), postLink(editorial)]);
+const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+for (const post of [...topPosts, ...otherNews, editorial]) {
+  assert.ok((top + useful).includes('>' + escapeText(post.title) + '</h'), post.id);
+}
+
+assert.doesNotMatch(html, /class="story [^"]*no-photo/);
+assert.ok(!html.includes('/home-photos/lead-') || !html.includes('/home-photos/phone-'));
+const photos = require('../data/home-photos.json');
+const files = [...html.matchAll(/(?:src|srcset)="\/home-photos\/([^"]+)"/g)].map(m => m[1]);
+assert.deepEqual(files.sort(), fs.readdirSync(path.join(dist, 'home-photos')).sort());
+assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1);
+const imageUrls = [...html.matchAll(/<img\b[^>]* src="([^"]+)"/g)].map(m => m[1]);
+assert.equal(new Set(imageUrls).size, imageUrls.length);
+assert.ok(imageUrls.every(url => /^\/[^/]/.test(url)));
+const hashes = new Set();
+for (const file of files) {
+  const [, key, prefix] = file.match(/^([a-z-]+)-([0-9a-f]{8})\.webp$/);
+  const hash = createHash('sha256').update(fs.readFileSync(path.join(dist, 'home-photos', file))).digest('hex');
+  assert.equal(hash, photos[key].sha256);
+  assert.equal(prefix, hash.slice(0, 8));
+  assert.ok(html.includes(`"/home-photos/${file}" width="${photos[key].w}" height="${photos[key].h}"`));
+  assert.ok(!hashes.has(hash), `Repeated Home photo: ${file}`);
+  hashes.add(hash);
+}
+assert.match(top, /<img [^>]*fetchpriority="high"/);
+if (require('../data/home-photo-map.json').posts[news[0].id]?.key === 'lead') {
+  assert.match(top, /<picture><source [^>]*srcset="\/home-photos\/lead-mobile-[a-f0-9]{8}\.webp"[^>]*><img src="\/home-photos\/lead-[a-f0-9]{8}\.webp"/);
+}
+for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
+  assert.match(img, / width="\d+"/);
+  assert.match(img, / height="\d+"/);
+  assert.match(img, / alt="[^"]*"/);
+  if (!img.includes('fetchpriority="high"')) {
+    assert.match(img, / loading="lazy"/);
+    assert.match(img, / decoding="async"/);
+  }
+}
+const dictionary = section('dictionary-title');
+assert.match(dictionary, /action="\/shabdkosh\/"/);
+const terms = fs.readdirSync(dataDir).filter(file => /^terms(?:-\d+)?\.json$/.test(file))
+  .flatMap(file => JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8')).terms);
+for (const id of ['upi-pin', 'cibil', 'kyc', 'emi']) {
+  const term = terms.find(t => t.id === id);
+  assert.ok(dictionary.includes(`href="/shabdkosh/${id}/"><b>${escapeText(term.term)}</b>${escapeText(term.one.split('।')[0])}।</a>`), id);
+}
+
+const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const staff = section('staff-title');
+const [bank, insurance] = staff.split('id="home-insurance-staff"');
+assert.equal((html.match(/ id="home-insurance-staff"/g) || []).length, 1);
+const bankArticles = latest.filter(p => p.cat === 'staff').slice(0, 4);
+const pay = posts.find(p => p.id === 'beema-karmchari-vetan-sanshodhan-2027');
+const insuranceArticles = [pay, ...latest.filter(p => p.cat === 'insurance' && p !== pay).slice(0, 2)];
+assert.deepEqual(links(bank), [...bankArticles.map(postLink), '/bank-karmchari/']);
+assert.ok(bank.includes('सभी Bank Staff ख़बरें'));
+assert.deepEqual(links(insurance), insuranceArticles.map(postLink));
+assert.equal((insurance.match(/<span>Insurance<\/span>/g) || []).length, 2);
+for (const p of [...bankArticles, ...insuranceArticles]) assert.ok(staff.includes(escapeText(p.title)), p.id);
+
+const exams = section('exam-title');
+assert.deepEqual(links(exams), Array(4).fill('/pariksha/'));
+for (const phrase of ['Prelims, Mains GS-II और GS-III', 'CGL 2026', 'राज्य लोक सेवा आयोग', 'SBI, IBPS और RBI Grade B']) {
+  assert.ok(exams.includes(phrase), phrase);
+}
+const payment = calculate('emi', 1000000, 8.5, 240).rounded.emi;
+for (const label of ['₹10,00,000', '8.5%', '20 साल', 'उदाहरण', '₹' + payment.toLocaleString('en-IN')]) {
+  assert.ok(calculators.includes(label), label);
+}
+const claim = posts.find(p => p.id === 'swasthya-bima-claim-kharij-2026');
+const frontPage = html.split('<section class="home-section" aria-labelledby="articles">')[0];
+assert.equal(links(frontPage).filter(href => href === postLink(claim)).length, 1);
+assert.ok(frontPage.includes(escapeText(claim.title)));
+assert.ok(html.includes('ख़बरों की तस्वीरें प्रतीकात्मक हैं और AI से बनी हैं।'));
+assert.match(html, /data-mw="\/" data-mw-audio="\/mw-welcome.mp3" data-mw-cues="[\d,]+"/);
+assert.match(html, /<script src="\/mascot-welcome.js" defer><\/script>/);
+for (const asset of ['mw-welcome.mp3', 'mascot-welcome.js', 'mw-hand.webp', 'mw-body.webp', 'mw-l.webp', 'mw-r.webp']) {
+  assert.ok(fs.statSync(path.join(dist, asset)).size > 0, asset);
+}
+const order = ['home-routes-title', 'useful-title', 'dictionary-title', 'staff-title', 'exam-title',
+  'home-calculators-title', 'articles', 'home-trust-title', 'home-groups', 'home-help-title', 'contact'];
+let previous = -1;
+for (const id of order) {
+  const position = html.indexOf(' id="' + id + '"');
+  assert.ok(position > previous, id);
+  previous = position;
+}
 
 const articleSection = section('articles');
 const [preview, articleActions] = articleSection.split('<div class="home-article-actions">');

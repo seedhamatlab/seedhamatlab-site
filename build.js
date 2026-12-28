@@ -907,7 +907,7 @@ ${ga4 ? `<meta name="referrer" content="strict-origin">
 <a class="skip" href="#main">Skip to main content</a>
 <div class="topband">
 <div class="wrap${hero ? "" : " bandpad"}">
-<header>
+${home ? hero : `<header>
 <div class="masthead">
   <a class="brand" href="/">
     <img class="mark" src="/icons/sm-192.png" alt="" width="48" height="48">
@@ -918,13 +918,15 @@ ${ga4 ? `<meta name="referrer" content="strict-origin">
   </a>
   <div class="header-actions"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span></button></div>
 </div>
-${home ? "" : "\n"}</header>
-${home ? "" : siteSearch("site-q", "e.g. OTP, fake link, CIBIL") + "\n"}<nav id="site-menu" class="site-menu" aria-label="Main menu">
+
+</header>
+${siteSearch("site-q", "e.g. OTP, fake link, CIBIL")}
+<nav id="site-menu" class="site-menu" aria-label="Main menu">
   <a href="/">Home</a><a href="/shabdkosh/">Shabdkosh</a><a href="/pariksha/">Exams</a><a href="/tools/">Tools</a><a href="/#articles">Articles</a><a href="/news/">News</a><a href="/en/">English</a><a href="/how-to-check/">Help Now</a><a href="/faq/">FAQ</a>
 </nav>
 ${!en && TERM_LINKS.re && !home && canonical !== `${SITE.url}/shabdkosh/` ? `<a class="koshbar" href="/shabdkosh/"><span class="kb-ic" aria-hidden="true"><img src="/shabdkosh-emblem.webp" width="96" height="75" alt=""></span><span class="kb-t"><b>शब्दकोश <i>|</i> Shabdkosh</b><span>पैसे के ज़रूरी शब्दों का सीधा मतलब</span></span><span class="kb-go">Open →</span></a>` : ""}
 ${!en && !home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" href="/pariksha/"><span class="eb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><span class="eb-t"><b>Exams</b><span>UPSC, SSC, राज्य PSC और Banking परीक्षाओं के Economy / Banking शब्द</span></span><span class="eb-go">Open →</span></a>` : ""}
-${hero}
+${hero}`}
 </div>
 </div>
 <div class="wrap">
@@ -999,7 +1001,7 @@ function foot(home = false, lang = "hi") {
     </div>
   </div>
   <p class="fine">${en ? "This is general information, not legal or financial advice. For your own case, check the official source or ask a qualified professional." : `यह सामान्य जानकारी है, कानूनी या वित्तीय सलाह नहीं। अपने मामले में आधिकारिक स्रोत या पेशेवर से पुष्टि करें।`}</p>
-  <div class="copyright"><img src="/icons/sm-192.png" alt="Seedha Matlab logo" width="27" height="27"><span>© ${new Date().getFullYear()} Seedha Matlab · Independent public-awareness content</span></div>
+  ${home ? '<p class="photo-note">ख़बरों की तस्वीरें प्रतीकात्मक हैं और AI से बनी हैं।</p>\n  ' : ""}<div class="copyright">${home ? "" : '<img src="/icons/sm-192.png" alt="Seedha Matlab logo" width="27" height="27">'}<span>© ${new Date().getFullYear()} Seedha Matlab · Independent public-awareness content</span></div>
 </footer>
 </div>
 </div>
@@ -1258,60 +1260,182 @@ const LIST_JS = `
 
 
 const HOME_CSS = `
-.wrap{max-width:1080px}
-.home-hero,.home-main{overflow-wrap:anywhere}
-.home-hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:center;padding-block:28px 40px}
-.home-hero h1{font:400 clamp(32px,4vw,44px)/1.2 var(--serif);margin:0 0 6px;color:var(--gold)}
-.home-hero .home-intro{margin:0 0 20px;font-size:19px;max-width:48ch;color:#C9D3E3}
-.home-hero .site-search{gap:6px;background:#fff;border-radius:14px;padding:6px;max-width:620px;margin:0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-.home-hero .site-search:focus-within{outline:2px solid var(--gold);outline-offset:2px}
-.home-hero .site-search input{min-height:44px;border:0;background:#fff}
-.home-hero .site-search input:focus-visible{outline-color:var(--verify);outline-offset:-2px}
-.home-hero .site-search input::placeholder{color:#596671;opacity:1}
-.home-hero .site-search button{font-weight:700;border-radius:10px;padding-inline:20px}
-.home-hero .popular{margin-top:14px}
-.home-hero .popular a{min-width:44px;justify-content:center}
-.home-hero .mw-hero{display:flex;flex-direction:column;gap:8px;margin:0;text-align:center}
-.home-hero .mw-stage{width:220px;height:205px}
-.home-hero .mw-stage>img{width:170px;left:25px;top:10px}
-.home-hero .mw-ctl{justify-content:center}
-.home-hero .mw-ctl button,.home-hero .mw-note button{min-height:44px;min-width:44px}
-.home-hero .mw-line{color:var(--ink);background:var(--surface);border-radius:14px;padding:8px 12px;font-weight:600}
+.wrap{max-width:1274px}
+a.skip{min-height:44px}
+body{background:#f4f5f0}
+.topband{background:linear-gradient(var(--band) 30%,var(--band-2))}
+.topband,.home-main{overflow-wrap:anywhere}
+.masthead{padding:16px 0 0;gap:8px}
+.masthead .brand{display:flex;min-height:44px}
+.masthead .mark{width:50px;height:50px}
+.masthead .wordmark{font-size:36px}
+.masthead h1{font:500 15px/1.4 var(--sans);margin:5px 0;color:#cdd4db}
+.home-search{width:min(58%,560px)}
+.home-search form{margin:0;max-width:none}
+.home-search input,.home-search button{background:#ffffff12;border:1px solid #ffffff45;color:white;border-radius:10px}
+.home-search input::placeholder{color:#bcc5d0}
+.home-intro{font-size:14px;margin:6px 0 0;line-height:1.4;color:#cdd4db}
+.popular{margin:0;gap:6px}
+.popular a{padding:0 4px;background:none;border:0;min-width:44px;justify-content:center;font-size:13px}
+#site-menu{display:flex;gap:clamp(16px,2.2vw,34px);overflow-x:auto;margin:0;padding:0 0 6px;border:0;border-bottom:1px solid #ffffff26;border-radius:0;background:none}
+#site-menu a{flex:none;display:grid;place-items:center;min-width:44px;padding:0;background:none;font-size:16px;color:#d9dfe5}
+#site-menu a:first-child,.story small{color:var(--gold)}
+#site-menu a:last-child{color:#ffc1b5;margin-left:auto}
+#site-menu a:focus-visible{outline-offset:-2px}
+#site-menu a:hover,.story:hover :is(h2,h3),.dictionary a:hover{text-decoration:underline}
+.front{display:grid;grid-template-columns:1.75fr 1fr;gap:36px;padding:22px 0 44px}
+.story{display:block;text-decoration:none;line-height:1.45;min-width:0}
+.story small{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.story h3{margin:0;font:600 22px/1.42 var(--sans)}
+.story img,.book img{display:block;object-fit:cover;width:100%;height:100%}
+.headline,.opinion,.book{position:relative;border-radius:14px;overflow:hidden;background:var(--band)}
+.headline{display:flex;align-items:end;min-height:clamp(420px,39.5vw,540px);padding:clamp(22px,3vw,40px)}
+.headline img,.book img{position:absolute;inset:0}
+.headline.compact img{left:auto;width:auto;max-width:45%;height:auto;max-height:100%;top:50%;transform:translateY(-50%)}
+.headline:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080d14ef,#080d14bf 60%,transparent 80%)}
+.headline div{position:relative;z-index:1;width:59%}
+.headline.compact div{width:56%}
+.headline h2{font:400 clamp(32px,3.6vw,48px)/1.3 var(--serif);margin:0;color:white}
+.headline h2.long{font-size:clamp(27px,2.75vw,38px)}
+.headline p{font-size:18px;margin:12px 0 0;color:#edf1f5}
+.side-news{display:grid;grid-auto-rows:1fr}
+.brief{display:flex;align-items:center;gap:20px;padding:18px 0}
+.brief:first-child{padding-top:0}
+.brief+.brief{border-top:1px solid #ffffff26}
+.brief img{width:38%;height:auto;aspect-ratio:1.28;flex:none;border-radius:9px}
+.brief h3.long{font-size:19px}
+.home-sos{background:var(--stamp);color:white;box-shadow:0 0 0 100vmax var(--stamp);clip-path:inset(0 -100vmax)}
+.home-sos-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 24px;padding:20px 0 8px}
+.home-sos h2{font:400 25px/1.35 var(--serif);margin:0 0 4px}
+.home-sos p{font-size:14px;line-height:1.45;margin:0}
+.home-sos-actions{display:flex;flex-wrap:wrap;gap:9px}
+.home-sos a{display:inline-flex;align-items:center;justify-content:center}
+.home-sos a:focus-visible{outline-color:white}
+.home-sos-actions a{gap:4px;padding:8px 15px;border:1px solid #ffffff85;border-radius:9px;font-weight:600;text-decoration:none}
+.home-sos-actions .home-call{background:white;color:var(--stamp)}
+.home-sos-source{margin-block:-12px}
+.home-sos .home-consumer{text-align:right}
+.home-routes{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;margin:34px 0 54px;background:var(--line-soft);border-radius:14px;overflow:hidden;box-shadow:0 18px 32px -20px #13202c44}
+.home-routes a{display:block;background:white;padding:24px 20px;text-decoration:none}
+.home-routes a:focus-visible{outline-offset:-3px}
+.home-routes h3{font:700 19px/1.35 var(--sans);margin:10px 0 2px}
+.home-routes small{color:var(--ink-2);font-size:14px}
+.useful-head,.dict-name,.dict-links,.dict-links a{display:flex;align-items:center}
+.useful-head{justify-content:space-between;gap:8px;margin-bottom:20px}
+.useful-head a{display:grid;place-items:center;white-space:nowrap;color:var(--verify);text-decoration:none;font-weight:600}
+.useful h2,.dictionary h2{font:400 clamp(28px,2.6vw,36px)/1.3 var(--serif);margin:0}
+.useful-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start}
+.useful-grid img{height:auto;aspect-ratio:1.5;border-radius:14px}
+.feature small{margin-top:16px;color:var(--category)}
+.feature h3.long{font-size:20px}
+.feature.no-photo{padding:26px;background:white;border-radius:14px;border-top:5px solid var(--verify)}
+.feature.no-photo small{margin-top:0}
+.feature.no-photo p{font-size:17px;line-height:1.65;color:var(--ink-2);margin:18px 0 0}
+.opinion{background:var(--verify);color:white}
+.opinion img{border-radius:0}
+.opinion div{padding:20px 24px}
+.opinion small{color:#ffe19a}
+.opinion h3{font:400 25px/1.4 var(--serif)}
+.dictionary{display:grid;grid-template-columns:43% 1fr;gap:5%;margin:54px 0;padding-top:54px;border-top:1px solid var(--line)}
+.dict-name,.dict-links a,.meanings b{color:var(--c-bank);text-decoration:none;font-weight:600}
+.dict-name{gap:12px;width:fit-content;margin-bottom:8px}
+.dict-name img{width:58px;height:40px}
+.dictionary p{font-size:18px;color:var(--ink-2);margin:12px 0 18px}
+.dictionary form{padding:5px;max-width:none;background:white;border:1px solid var(--line);border-radius:12px}
+.dictionary input{border:0}
+.dictionary input::placeholder{color:var(--ink-2)}
+.dictionary button{background:var(--band);color:white;border:0;font-weight:600;padding:0 18px}
+.meanings{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.meanings a{padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink-2);text-decoration:none;line-height:1.5}
+.meanings b{display:block;font:400 23px/1.4 var(--serif)}
+.dict-links{margin-top:20px;gap:4px 18px;flex-wrap:wrap;font-size:14px}
+.dict-links a:first-child{background:var(--gold);color:var(--gold-ink);border-radius:10px;padding:10px 20px;font-size:17px;font-weight:700}
+.home-hero{border-top:1px solid var(--line);padding:26px 0 0}
+.home-hero .mw-line{color:var(--ink);font:400 clamp(19px,2vw,28px)/1.5 var(--serif)}
+.home-hero .mw-note,.home-hero .mw-note button,.home-hero .mw-stop{color:var(--ink);border-color:var(--ink-2)}
+.exam-links a:focus-visible,footer a:focus-visible{outline-color:var(--gold)}
+.home-hero button:focus-visible{outline-color:var(--verify)}
+.home-hero .mw-hero{margin:0}
+.home-hero button{min-height:44px;min-width:44px}
+.photo-note{font-size:14px;color:var(--on-dark-2)}
+@media(scripting:none){.menu-toggle,.home-main .controls,.mw-ctl{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:1050px){
+  .front{grid-template-columns:1.4fr 1fr;gap:22px}
+  .brief{gap:12px}
+  .brief h3.long{font-size:17px}
+  .home-routes{grid-template-columns:repeat(3,1fr)}
+  .useful-grid{gap:20px}
+  .headline img{object-position:79% center}
+  .headline div{width:74%}
+  .headline:after{background:linear-gradient(90deg,#080d14f0,#080d14bf 74%,transparent)}
+}
+@media(max-width:900px){
+  .home-sos .home-consumer{text-align:left}
+  .home-sos-actions{margin:8px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .home-sos-actions a{padding-inline:2px;font-size:14px}
+  .meanings{grid-template-columns:1fr}
+  .dictionary{grid-template-columns:36% 1fr;gap:24px}
+  .book{max-height:500px}
+}
+@media(min-width:380px) and (max-width:439px){
+  .home-sos-actions a{font-size:12px}
+}
+@media(max-width:379px){
+  .home-sos-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-sos-actions .home-call{grid-column:1/-1}
+}
+@media(max-width:759px){
+  .masthead{flex-wrap:wrap}
+  .masthead .wordmark{font-size:clamp(23px,7.5vw,29px)}
+  .masthead .mark{width:44px;height:44px}
+  .masthead h1{font-size:13px}
+  .home-search{width:100%}
+  .popular{gap:2px;justify-content:space-between}
+  .popular a{font-size:12px;padding:0}
+  #site-menu{gap:24px}
+  #site-menu.is-open{flex-wrap:wrap;gap:4px 22px}
+  #site-menu.is-open a:last-child{margin:0}
+  .front,.useful-grid,.dictionary{grid-template-columns:1fr}
+  .front{padding:20px 0 26px}
+  .headline{min-height:470px;padding:160px 20px 22px}
+  .headline img{object-position:10% center}
+  .headline div{width:100%}
+  .headline h2.long{font-size:clamp(24px,6.9vw,31px)}
+  .headline:after{background:linear-gradient(transparent 105px,#090d14c9 160px,#090d14f7 95%)}
+  .headline.compact img{object-position:center;top:0;transform:none;max-width:64%;max-height:230px}
+  .headline.compact div{width:100%}
+  .headline.no-photo{padding-top:22px;min-height:0}
+  .headline p{font-size:16px}
+  .brief,.brief:first-child{padding:14px 0;gap:16px;border-top:1px solid #ffffff26}
+  .brief img{width:33%;aspect-ratio:1.32}
+  .brief h3,.brief h3.long{font-size:17px}
+  .side-news{grid-auto-rows:auto}
+  .home-sos h2{font-size:22px}
+  .home-routes{grid-template-columns:1fr 1fr;margin:22px 0 36px}
+  .home-routes a{padding:20px 16px}
+  .home-routes h3{font-size:18px}
+  .useful-grid{gap:30px}
+  .opinion{background:#0a1616}
+  .opinion img{aspect-ratio:1.1}
+  .opinion:not(.no-photo) div{position:relative;margin-top:-140px;background:linear-gradient(transparent,#0a1616ed 110px,#0a1616);padding-top:108px}
+  .dictionary{margin:36px 0;padding-top:36px}
+  .book{height:clamp(240px,77vw,390px)}
+  .dictionary p{font-size:16px}
+}
+
 .home-section{margin-block:32px}
-.home-section h2,.koshbox h2{font-size:26px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+.home-section h2{font:400 clamp(26px,2.6vw,36px)/1.35 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
 .home-section h3{font-size:19px;line-height:1.35;margin:0}
 .home-section .home-lead{color:var(--ink-2);margin:0 0 12px}
 .home-main a{min-height:44px;min-width:44px}
-.home-sos{margin-top:22px}
-.home-sos-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 18px;border:1px solid #F0C7C0;border-left:6px solid var(--stamp);border-radius:16px;background:#FFF4F2;padding:16px 20px 6px;box-shadow:0 4px 18px rgba(166,45,31,.08)}
-.home-sos-copy{display:flex;align-items:center;gap:14px;min-width:0}
-.home-sos-icon{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--stamp);color:#fff;font-size:22px;font-weight:800}
-.home-sos h2{color:#5A1A12;font-size:20px;line-height:1.35;margin:0}
-.home-sos p{color:#7A4A43;font-size:14.5px;line-height:1.45;margin:0}
-.home-sos-actions{display:flex;flex-wrap:wrap;gap:8px}
-.home-sos-actions a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid #D9A39A;border-radius:12px;background:#fff;color:#5A1A12;font-size:15px;font-weight:700;text-decoration:none}
-.home-sos-actions .home-cyber{white-space:nowrap}
-.home-sos-actions .home-call{background:var(--stamp);border-color:var(--stamp);color:#fff}
-.home-call strong{font-size:18px;letter-spacing:.03em}
-.home-sos-source,.home-consumer a{display:inline-flex;align-items:center;color:#7A4A43;text-underline-offset:3px}
-.home-sos .home-consumer{grid-column:1/-1;border-top:1px solid #F0C7C0;font-size:14px}
-.home-consumer a{justify-content:center;white-space:nowrap}
-.home-sos-source{margin-block:-12px}
-.home-sos .home-rbi{grid-column:1/-1;border-top:1px solid #F0C7C0;padding-top:10px;font-size:13.5px}
-.home-sos .home-rbi+.home-consumer{border-top:0}
-.home-routes,.home-posts,.home-calculators,.home-trust,.home-section .economy-cards{display:grid;gap:16px}
-.home-routes{grid-template-columns:repeat(3,minmax(0,1fr))}
-.home-routes a,.home-calculators a,.home-trust a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none}
-.home-routes a{gap:6px;padding:18px 16px}
-.home-route-top{display:flex;gap:6px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.home-route-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--route-color);color:#fff;font-size:22px}
-.home-route-count{border-radius:999px;padding:2px 8px;background:var(--route-tint);color:var(--route-color);font-size:13px;font-weight:700}
-.home-routes p,.home-posts p,.home-trust p{font-size:15.5px;line-height:1.5;margin:0;color:var(--ink-2)}
-.home-route-go{margin-top:auto;padding-top:6px;color:var(--route-color);font-weight:700;font-size:15px}
+.home-posts,.home-trust,.home-section .economy-cards{display:grid;gap:16px}
+.home-trust a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none}
+.home-posts p,.home-trust p{font-size:15.5px;line-height:1.5;margin:0;color:var(--ink-2)}
 .home-posts,.home-trust{grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-posts a{display:flex;flex-direction:column;gap:8px;height:100%;padding:16px 18px;border-radius:16px;border-top:6px solid var(--post-category);text-decoration:none}
-.home-post-category{color:var(--post-category);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.home-post-meta{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:13.5px;color:var(--ink-2)}
+.home-post-category{color:var(--post-category);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.home-post-meta{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:14px;color:var(--ink-2)}
 .home-post-verified{background:var(--accent-soft);color:var(--verify);border-radius:999px;padding:2px 10px;font-weight:700}
 .home-main .cats{flex-wrap:wrap;overflow:visible}
 .home-main .listhead,.home-main .empty,.home-main .termcard .k{color:var(--ink-2)}
@@ -1324,65 +1448,114 @@ const HOME_CSS = `
 .home-main #all-news{grid-area:1/2;justify-self:start;white-space:nowrap}
 .home-more[hidden] + #all-news,.home-article-actions > #all-news:first-child{grid-column:1/-1}
 .home-more summary:hover,.home-main #all-news:hover{border-color:var(--verify);text-decoration:underline}
-.koshbox{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;margin-block:32px;padding:26px 30px;border:0;background:linear-gradient(135deg,#0A1A52,#0E1116 70%);box-shadow:none}
-.koshbox h2{color:var(--on-dark)}
-.koshbox .kx-logo{display:block;width:100%;max-width:300px}
-.kx-logo img{display:block;width:100%;height:auto}
-.koshbox .kx-ask{display:flex;align-items:center;margin-bottom:12px}
-.koshbox .kx-ask img{width:54px}
-.koshbox .kx-bub{margin:0;padding:6px 10px}
-.kx-content .kx-picks a{display:inline-flex;align-items:center;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
-.kx-content .kx-go{border-radius:12px}
-.koshbox :focus-visible{outline-color:var(--gold)}
-.home-calculators{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.home-calculators a{align-items:center;gap:4px;text-align:center;padding:16px 10px}
-.home-calculator-icon{font-size:26px;line-height:1.2}
-.home-percent{font-weight:900}
-.home-calculators small{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.staff-block,.money{margin:clamp(44px,7vw,96px) 0}
+.staff-block h2,.money h2,.exam-band h2{font:400 clamp(28px,2.6vw,36px)/1.35 var(--serif);margin:0 0 20px}
+.staff-grid,.exam-band,.money.with-claim,.home-calculators,.emi-example,.other-tools,.exam-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.staff-grid{gap:44px}
+.staff-column .staff-cover{display:flex;align-items:end;position:relative;isolation:isolate;overflow:hidden;border-radius:14px;background:var(--band);color:white;min-height:clamp(340px,32vw,440px)}
+.staff-cover img,.exam-band img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.staff-cover div{width:100%;padding:106px 28px 26px;background:linear-gradient(transparent,#0e1116ea 100px,var(--band))}
+.staff-cover h3{font-size:24px}
+.staff-link,.staff-more{display:block;padding:15px 2px;line-height:1.5;text-decoration:none;font-size:18px;font-weight:600}
+.staff-link{border-bottom:1px solid var(--line-soft)}
+.staff-link span{display:inline-block;color:var(--c-insurance);background:#eee8f6;border-radius:20px;font-size:14px;padding:2px 10px;margin-right:8px}
+.staff-more,.all-tools{color:var(--verify);font-weight:600}
+.staff-column a:hover,.all-tools:hover{text-decoration:underline}
+.exam-band{position:relative;isolation:isolate;align-items:center;gap:52px;min-height:450px;color:white;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding:52px 0}
+.exam-band img{left:auto;right:calc((100% - 100vw)/2);width:62vw;object-position:center 45%;mask-image:linear-gradient(90deg,transparent,#0003 23%,#0009 50%)}
+.exam-band strong{color:var(--gold);font-size:14px}
+.exam-band p{color:#e1e5ea;font-size:18px;margin:0}
+.exam-links a{border:1px solid #ffffff38;border-radius:14px;background:#0e1116e6;color:#e1e5ea;text-decoration:none;padding:20px 24px;line-height:1.45}
+.exam-links h3,.other-tools h3{margin:0 0 5px;font:400 25px/1.4 var(--serif);color:white}
+.money{margin-top:54px}
+.money.with-claim{grid-template-columns:1.25fr 1fr;gap:56px}
+.with-claim .home-calculators{grid-template-columns:1fr}
+.money img{height:auto;aspect-ratio:1.5;border-radius:14px}
+.home-calculators a{display:block;text-decoration:none}
+.home-calculators .emi-example{display:grid;gap:0;border-radius:14px;overflow:hidden;background:white;box-shadow:0 12px 22px #15202b12}
+.emi-inputs,.emi-result{display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,2.2vw,32px)}
+.emi-inputs{gap:20px;color:var(--ink-2)}
+.emi-inputs b{float:right;color:var(--ink);font-size:18px}
+.emi-inputs div:after{content:"";display:block;clear:both;height:5px;border-radius:6px;background:linear-gradient(90deg,var(--verify) var(--length,42%),var(--line-soft) 0);margin-top:6px}
+.emi-inputs div:nth-child(2){--length:35%}
+.emi-inputs div:last-child{--length:66%}
+.emi-result{color:white;background:var(--verify)}
+.emi-result b{font:400 clamp(40px,4.6vw,64px)/1.3 var(--serif)}
+.home-calculators small{display:block;line-height:1.5;font-size:15px}
+.other-tools a{padding:18px 22px;background:white;border-radius:12px;color:var(--ink-2)}
+.other-tools h3{color:var(--ink)}
+.home-percent{display:none}
+.all-tools{grid-column:1/-1;justify-self:end;text-align:right}
+.all-tools h3{font-size:17px;margin:0}
+.all-tools small{color:var(--ink-2)}
+@media(max-width:1050px){
+  .staff-grid,.money.with-claim,.exam-band{gap:24px}
+  .staff-cover div{padding:102px 18px 20px}
+  .staff-cover h3{font-size:20px}
+  .exam-links a,.other-tools a{padding:16px}
+  .home-calculators,.money.with-claim{grid-template-columns:1fr}
+}
+@media(max-width:759px){
+  .staff-grid,.exam-band,.emi-example{grid-template-columns:1fr}
+  .staff-column .staff-cover{min-height:clamp(330px,85vw,440px)}
+  .staff-link,.staff-more{font-size:17px}
+  .exam-band{padding:200px 0 36px}
+  .exam-band img{width:100vw;height:270px;mask-image:linear-gradient(#000 30%,transparent 84%)}
+  .exam-band p{font-size:16px}
+  .exam-links a{background:#ffffff14;font-size:15px}
+  .exam-links h3,.other-tools h3{font-size:22px}
+  .exam-links,.other-tools{gap:10px}
+  .money{margin-top:36px}
+  .emi-result b{font-size:52px}
+}
 .home-trust a{gap:4px;border-left:4px solid var(--verify);border-radius:0 12px 12px 0;padding:12px 16px}
 .home-trust h3{font-size:17px}
 .home-section .economy-card,.home-section .catalog-links a,.home-section .quickpaths a{height:100%;padding:14px 16px;border-radius:14px}
 .home-section .catalog-links,.home-section .quickpaths{margin:0;gap:12px}
 .home-section .catalog-links{grid-template-columns:repeat(4,minmax(0,1fr))}
 .home-section .catalog-links > li:last-child:nth-child(4n+3){grid-column:span 2}
-.home-section .catalog-links small{color:var(--ink-2)}
+.home-section .catalog-links a{text-decoration:none}
+.home-section .catalog-links a:is(:hover,:focus){text-decoration:underline;text-underline-offset:3px}
+.home-section .catalog-links small{color:#687380;font-size:14px}
 .home-section .quickpaths{grid-template-columns:repeat(5,minmax(0,1fr))}
 .home-section .quickpaths a:hover,.home-section .termcard:hover{transform:none}
-.home-main a:hover h3,.home-routes a:hover .home-route-go{text-decoration:underline;text-underline-offset:3px}
+.home-main a:hover h3{text-decoration:underline;text-underline-offset:3px}
 .home-main a:hover{border-color:var(--verify)}
 .home-main .home-posts a:hover{border-top-color:var(--post-category)}
 .home-sos-actions .home-call:hover{border-color:var(--stamp)}
 .home-sos-actions a:hover{text-decoration:underline}
-footer h2{font:500 10px var(--sans);text-transform:uppercase;color:var(--gold);margin:0 0 9px}
+@media(min-width:1051px){
+  .fgrid{grid-template-columns:1fr 1fr 2fr 1fr}
+  .footer-about .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-about a{flex-wrap:wrap;gap:0 4px}
+}
+.headline.no-photo,.staff-column .staff-cover.no-photo{min-height:0;align-self:start}
+.headline.no-photo div{width:100%}
+.staff-cover.no-photo div{padding:24px}
+body>.wrap{padding-bottom:64px}
+.home-main .home-section:last-child{margin-bottom:0}
+.footband{margin-top:0}
+.footer-contacts .handle{font-size:12px}
+.home-main .quickpaths span,.home-main .chip,.home-main .listhead,footer p,.links a{font-size:14px}
+@media(max-width:759px){
+  body>.wrap{padding-bottom:40px}
+  .home-posts p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+}
+footer h2{font:600 13px var(--sans);text-transform:uppercase;color:var(--gold);margin:0 0 9px}
 @media(max-width:900px){
   .home-sos-card{grid-template-columns:minmax(0,1fr)}
   .home-section .quickpaths{grid-template-columns:repeat(2,minmax(0,1fr))}
   .home-section .quickpaths > a:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media(max-width:700px){
-  .home-hero{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:20px 26px}
-  .home-hero .home-intro{font-size:16.5px;margin-bottom:14px}
-  .home-hero .site-search button{padding-inline:12px}
   .home-hero .mw-hero{display:grid;grid-template-columns:84px minmax(0,1fr);text-align:start}
   .home-hero .mw-stage{width:84px;height:82px}
   .home-hero .mw-stage>img{width:62px;left:11px;top:7px}
   .home-hero .mw-ctl{justify-content:flex-start}
   .home-hero .mw-line{display:inline-block;margin-top:5px}
-  .home-sos-card{padding:14px 14px 6px}
-  .home-sos-actions a{flex:1;padding-inline:8px}
-  .home-sos-actions .home-call{flex-basis:100%}
-  .home-sos-actions .home-cyber{font-size:13px}
-  .home-sos .home-consumer{font-size:13px}
-  .home-section,.koshbox{margin-block:24px}
-  .home-section h2,.koshbox h2{font-size:22px}
-  .home-routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .home-routes a{padding:14px 12px}
-  .home-routes p{font-size:14px}
-  .home-route-icon{width:40px;height:40px}
-  .home-posts,.home-trust,.koshbox{grid-template-columns:minmax(0,1fr)}
-  .koshbox{padding:20px;gap:12px}
-  .koshbox .kx-logo{max-width:220px}
-  .home-calculators{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-section{margin-block:24px}
+  .home-section h2{font-size:26px}
+  .home-posts,.home-trust{grid-template-columns:minmax(0,1fr)}
   .home-section .catalog-links{grid-template-columns:repeat(2,minmax(0,1fr))}
   .home-section .catalog-links > li:last-child:nth-child(odd){grid-column:1/-1}
   .home-section .economy-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1402,32 +1575,164 @@ function readingMinutes(post) {
 function homePostList(posts) {
   return `<ul class="home-posts">${posts.map((post) => `
     <li class="home-post" data-cat="${esc(post.cat)}" data-text="${esc(postHay(post))}">
-      <a href="/p/${encodeURIComponent(post.id)}/" style="--post-category:${catColor(post.cat)}">
+      <a href="/p/${esc(encodeURIComponent(post.id))}/" style="--post-category:${esc(catColor(post.cat))}">
         <span class="home-post-category">${esc(catLabel(post.cat))}</span>
         <h3>${esc(post.title)}</h3>
         <p>${esc(post.summary)}</p>
-        <div class="home-post-meta"><span class="home-post-verified">✓ स्रोत सहित</span><span>${readingMinutes(post)} मिनट पढ़ाई</span></div>
+        <div class="home-post-meta"><span class="home-post-verified">✓ स्रोत सहित</span><span>${esc(readingMinutes(post))} मिनट पढ़ाई</span></div>
       </a>
     </li>`).join("")}</ul>`;
 }
 
-function renderIndex(posts, catalog, economyCards) {
+function homePhotos() {
+  const { createHash } = require("node:crypto");
+  const photos = require("./data/home-photos.json");
+  const map = require("./data/home-photo-map.json");
+  const used = new Set();
+  const assets = new Map();
+  const keys = ["lead", "lead-mobile", "bank-queue", "sim", "sansad", "gold", "gaadi",
+    "editorial", "shabdkosh", "bank-staff", "insurance-staff", "library", "hospital",
+    "student", "ghar-hisab", "phone", "kosh-nishan"];
+  for (const key of new Set([...keys, ...Object.keys(photos), ...Object.values(map.categories).flat(),
+    ...Object.values(map.posts).map((entry) => entry.key)])) {
+    const photo = photos[key];
+    const bytes = Buffer.from(photo?.b64 || "", "base64");
+    if (!/^[a-z][a-z-]*$/.test(key) || !bytes.length || !Number.isSafeInteger(photo.w) || !Number.isSafeInteger(photo.h) || photo.w < 1 || photo.h < 1 ||
+        createHash("sha256").update(bytes).digest("hex") !== photo.sha256) {
+      throw new Error(`Missing or invalid Home photo: ${key}`);
+    }
+    assets.set(key, bytes);
+  }
+  function source(key) {
+    const { w, h, sha256 } = photos[key];
+    const file = `home-photos/${key}-${sha256.slice(0, 8)}.webp`;
+    used.add(sha256);
+    if (key === "lead") used.add(photos.phone.sha256);
+    write(file, assets.get(key));
+    return `"/${esc(file)}" width="${esc(w)}" height="${esc(h)}"`;
+  }
+  function image(key, alt, main = false) {
+    if (!alt || used.has(photos[key].sha256)) throw new Error(`Missing alt or duplicate Home photo: ${key}`);
+    const img = `<img src=${source(key)} alt="${esc(alt)}" ${main ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+    return main && key === "lead"
+      ? `<picture><source media="(max-width:759px)" srcset=${source("lead-mobile")}>${img}</picture>` : img;
+  }
+  function story(post, kind, sectionLabel) {
+    const entry = map.posts[post.id];
+    const candidates = [entry?.key, ...(map.categories[post.cat] || [])];
+    const key = candidates.find(k => {
+      if (!k || used.has(photos[k].sha256) || k === "library") return false;
+      if (k === "editorial") return kind === "opinion";
+      if (k === "insurance-staff") return kind === "staff-cover" && post.cat === "insurance";
+      return k !== "lead" || !used.has(photos.phone.sha256);
+    });
+    const main = kind === "headline";
+    const art = key ? image(key, key === entry?.key ? entry.alt : map.alt[key], main) : "";
+    const label = sectionLabel || (post.cat === "editorial" ? "संपादकीय" : catLabel(post.cat));
+    const tag = main ? "h2" : "h3";
+    return `<a class="story ${kind}${art ? "" : " no-photo"}${main && key !== "lead" ? " compact" : ""}" href="/p/${esc(encodeURIComponent(post.id))}/">
+      ${art}<div><small style="--category:${esc(catColor(post.cat))}">${esc(label)}</small>
+      <${tag}${post.title.length > 70 ? ' class="long"' : ""}>${esc(post.title)}</${tag}>
+      ${main || (!art && kind === "feature") ? `<p>${esc(firstSentence(post.summary))}</p>` : ""}</div></a>`;
+  }
+  return { image, story };
+}
+
+function firstSentence(text) {
+  return text.split(/(?<=[।?!])\s/)[0];
+}
+
+function staffColumn(items, story, insurance) {
+  const [first, ...others] = items;
+  if (!first) throw new Error("Missing Home staff article");
+  const label = insurance ? "Insurance Staff" : "Bank Staff";
+  return `<div class="staff-column"${insurance ? ' id="home-insurance-staff"' : ""}>
+    ${story(first, "staff-cover", label)}
+    ${others.map(post => `<a class="staff-link" href="/p/${esc(encodeURIComponent(post.id))}/">${insurance ? '<span>Insurance</span>' : ""}${esc(post.title)}</a>`).join("")}
+    ${insurance ? "" : '<a class="staff-more" href="/bank-karmchari/">सभी Bank Staff ख़बरें</a>'}
+  </div>`;
+}
+
+function homeExams(image) {
+  // The exam hub has no individual subject anchors.
+  const exams = [
+    ["UPSC", "Prelims, Mains GS-II और GS-III"],
+    ["SSC", "CGL 2026"],
+    ["राज्य PSC", "राज्य लोक सेवा आयोग"],
+    ["Banking", "SBI, IBPS और RBI Grade B"],
+  ];
+  return `<section class="exam-band" aria-labelledby="exam-title">
+    ${image("library", "पुस्तकालय में पढ़ते विद्यार्थी")}
+    <div><strong>Exams</strong>
+      <h2 id="exam-title">UPSC, SSC, राज्य PSC और Banking परीक्षा</h2>
+      <p>Economy और Banking वाला हिस्सा। हर syllabus पंक्ति official notification से, हर शब्द का अपना पन्ना।</p>
+    </div>
+    <div class="exam-links">${exams.map(([name, detail]) =>
+      `<a href="/pariksha/"><h3>${esc(name)}</h3>${esc(detail)}</a>`).join("")}</div>
+  </section>`;
+}
+
+function homeCalculators(calculators, claim, story) {
+  const loan = 1000000, rate = 8.5, years = 20;
+  const payment = tools.calculate("emi", loan, rate, years * 12).rounded.emi;
+  const rupees = amount => esc("₹" + amount.toLocaleString("en-IN"));
+  return `<div class="money${claim ? " with-claim" : ""}">
+    <section aria-labelledby="home-calculators-title">
+      <h2 id="home-calculators-title">EMI का हिसाब</h2>
+      <div class="home-calculators">
+        <a class="emi-example" href="/tools/emi/">
+          <div class="emi-inputs">
+            <div>Loan <b>${rupees(loan)}</b></div>
+            <div>ब्याज <b>${esc(rate)}%</b></div>
+            <div>समय <b>${esc(years)} साल</b></div>
+          </div>
+          <div class="emi-result">हर महीने की किस्त<b>${rupees(payment)}</b>
+            <small>उदाहरण का हिसाब। असली किस्त bank की शर्तों से तय होगी।</small>
+          </div>
+        </a>
+        <div class="other-tools">${calculators.filter(([id]) => id !== "emi").map(([id, [name, desc]]) => `
+          <a href="/tools/${esc(id)}/">${id === "interest" ? '<span class="home-calculator-icon home-percent" aria-hidden="true">%</span>' : ""}<h3>${esc(name)}</h3><small>${esc(desc)}</small></a>`).join("")}
+        </div>
+        <a href="/tools/" class="all-tools"><h3>All Tools</h3><small>सभी Calculator एक जगह</small></a>
+      </div>
+    </section>
+    ${claim ? `<section aria-labelledby="claim-title"><h2 id="claim-title">बीमा</h2>${story(claim, "feature")}</section>` : ""}
+  </div>`;
+}
+
+function renderIndex(posts, catalog, economyCards, terms) {
   const latest = posts.slice().sort((a, b) => b.date.localeCompare(a.date));
   const previewCount = 6;
   const remaining = latest.slice(previewCount);
   const chips =
     `<button class="chip" data-cat="all" aria-pressed="true">All</button>` +
-    Object.keys(CATS).map((k) => `<button class="chip" data-cat="${k}" aria-pressed="false">${esc(CATS[k].label)}</button>`).join("");
+    Object.keys(CATS).map((k) => `<button class="chip" data-cat="${esc(k)}" aria-pressed="false">${esc(CATS[k].label)}</button>`).join("");
   const calculators = Object.entries(tools.specs);
-  const calculatorIcons = { emi: "🏠", fd: "🏦", rd: "📅", sip: "📈", interest: "%" };
   const routes = [
-    ["/shabdkosh/", "📖", "शब्दकोश", "बैंक और पैसे के कठिन शब्द, सीधी भाषा में। हर शब्द के नीचे स्रोत।", "Open Shabdkosh", "--c-bank", "#E8EDF8", `${TERM_COUNT} शब्द`],
-    ["/tools/", "🧮", "Tools", "EMI, FD, RD, SIP और ब्याज का हिसाब। इन सबमें formula और उसका स्रोत।", "Open Tools", "--verify", "#E7F1EF", `${calculators.length} calculator`],
-    ["/news/", "📰", "ताज़ा खबर", "RBI, NPCI और PIB जैसे आधिकारिक स्रोतों से जाँची हुई खबरें।", "All News", "--c-consumer", "#F3ECDF"],
-    ["/sampadakiya/", "✍️", "संपादकीय", "एक आर्थिक विषय, गहराई से। तथ्य अलग, हमारी राय अलग।", "All Editorials", "--c-editorial", "#ECEDEF"],
-    ["/bank-karmchari/", "🏦", "बैंक कर्मचारी", "देश के हर बैंक के कर्मचारियों के लिए नए नियम और आदेश।", "Bank Staff", "--c-staff", "#E8EDF8"],
-    ["/how-to-check/", "🛟", "मदद चाहिए", "संदिग्ध message, call या link जाँचिए। ठगी हुई हो तो अगला कदम जानिए।", "Help Now", "--stamp", "#F7E3E0"],
+    ["/shabdkosh/", "शब्दकोश", `${TERM_COUNT} शब्द`, "bank", "M20 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14V3M4 19a2 2 0 0 1 2-2h14"],
+    ["/tools/", "Tools", `${calculators.length} calculator`, "epfo", "M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2M8 6h8M8 11h.1m4 0h.1m4 0h.1M8 15h.1m4 0h.1m4 0v3M8 18h.1m4 0h.1"],
+    ["/bank-karmchari/", "Bank कर्मचारी", "वेतन, पेंशन, नए नियम", "consumer", "M2 9l10-7 10 7H2m4 3v6m4-6v6m4-6v6m4-6v6M3 21h18"],
+    ["#home-insurance-staff", "बीमा कर्मचारी", "LIC, सरकारी कंपनियाँ", "scam", "M2 12a10 10 0 0 1 20 0H2m10 0v7a2.5 2.5 0 0 0 5 0"],
+    ["/pariksha/", "परीक्षा", "UPSC, SSC, Banking", "insurance", "M2 8l10-5 10 5-10 5zM6 10v7q6 4 12 0v-7m4-2v7"],
+    ["/sampadakiya/", "संपादकीय", "तथ्य और हमारी राय", "editorial", "M3 21l1-5L17 3q4-2 4 3L8 20zM15 5l4 4M13 21h8"],
   ];
+  const { image, story } = homePhotos();
+  const news = posts.filter((post) => post.khabar === true);
+  const lead = news.shift();
+  const categories = new Set(lead ? [lead.cat] : []);
+  const side = [];
+  while (side.length < 3 && news.length) {
+    const next = news.findIndex((post) => !categories.has(post.cat));
+    const [post] = news.splice(Math.max(0, next), 1);
+    categories.add(post.cat);
+    side.push(post);
+  }
+  const editorial = latest.find((post) => post.cat === "editorial");
+  const bankStaff = latest.filter(post => post.cat === "staff").slice(0, 4);
+  const pay = latest.find(post => post.id === "beema-karmchari-vetan-sanshodhan-2027");
+  const insuranceStaff = [pay, ...latest.filter(post => post.cat === "insurance" && post !== pay).slice(0, 2)];
+  const shown = new Set([lead, ...side, ...news.slice(0, 2), editorial, ...bankStaff, ...insuranceStaff]);
+  const claim = latest.find(post => post.id === "swasthya-bima-claim-kharij-2026" && !shown.has(post));
 
   const ld = {
     "@context": "https://schema.org",
@@ -1449,11 +1754,16 @@ function renderIndex(posts, catalog, economyCards) {
   };
 
   const hero = `
-  <div class="home-hero">
-    <div>
-      <h1>सही जानकारी। सरल हिंदी। पक्का स्रोत।</h1>
-      <p class="home-intro">Bank, UPI, loan, tax और cyber fraud — ज़रूरी जानकारी का सीधा मतलब, आधिकारिक स्रोतों के साथ।</p>
-      ${siteSearch("q", "जैसे CIBIL, OTP, EMI", "शब्द या सवाल लिखिए")}
+  <header>
+    <div class="masthead">
+      <div>
+        <a class="brand" href="/"><img class="mark" src="/icons/sm-192.png" alt="" width="48" height="48" loading="lazy" decoding="async"><span class="wordmark">${esc(SITE.name)}</span></a>
+        <h1>सही जानकारी। सरल हिंदी। पक्का स्रोत।</h1>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span></button>
+      <div class="home-search">
+        ${siteSearch("q", "जैसे CIBIL, OTP, EMI", "शब्द या सवाल लिखिए")}
+        <p class="home-intro">Bank, UPI, loan, tax और cyber fraud — ज़रूरी जानकारी का सीधा मतलब, आधिकारिक स्रोतों के साथ।</p>
       <div class="popular">
         <span class="plabel">Popular:</span>
         <a href="/?q=${encodeURIComponent("CIBIL")}#sres" data-q="CIBIL">CIBIL Report</a>
@@ -1461,16 +1771,16 @@ function renderIndex(posts, catalog, economyCards) {
         <a href="/?q=${encodeURIComponent("डिजिटल अरेस्ट")}#sres" data-q="डिजिटल अरेस्ट">Digital Arrest</a>
         <a href="/?q=${encodeURIComponent("EPFO")}#sres" data-q="EPFO">EPFO</a>
       </div>
-    </div>
-    <div class="mw mw-hero"${MW ? ` data-mw="/" data-mw-audio="${MW.audio ? "/mw-welcome.mp3" : ""}" data-mw-cues="${MW.cues || ""}"` : ""}>
-      <div class="mw-stage"><img src="/sm-mascot.webp" width="240" height="257" alt="Seedha Matlab clock mascot"></div>
-      <div class="mw-side">
-        ${MW ? `<div class="mw-ctl"><button type="button" class="mw-play">🔊 Listen</button><button type="button" class="mw-stop" hidden><span aria-hidden="true">⏹</span> Stop</button></div>` : ""}
-        <p class="mw-line" lang="hi"><span>नमस्ते!</span> <span>सीधा मतलब पर आपका स्वागत है।</span> <span>पहले जाँचिए,</span> <span>फिर सही कदम उठाइए।</span></p>
-        ${MW ? `<p class="mw-note" role="status" hidden></p>` : ""}
       </div>
     </div>
-  </div>`;
+    <nav id="site-menu" class="site-menu" aria-label="Main menu">
+      <a href="/" aria-current="page">Home</a><a href="/news/">News</a><a href="/bank-karmchari/">Bank Staff</a><a href="/pariksha/">Exams</a><a href="/shabdkosh/">Shabdkosh</a><a href="/tools/">Tools</a><a href="/#articles">Articles</a><a href="/en/">English</a><a href="/faq/">FAQ</a><a href="/how-to-check/">Help Now</a>
+    </nav>
+  </header>
+  ${lead ? `<section class="front" aria-label="मुख्य ख़बरें">
+    ${story(lead, "headline")}
+    <div class="side-news">${side.map((post) => story(post, "brief")).join("")}</div>
+  </section>` : ""}`;
 
   return head({
     title: `${SITE.name} | ${SITE.nameEn}`,
@@ -1484,32 +1794,45 @@ function renderIndex(posts, catalog, economyCards) {
   <section class="home-sos" aria-labelledby="home-sos-title">
     <div class="home-sos-card">
       <div class="home-sos-copy">
-        <span class="home-sos-icon" aria-hidden="true">!</span>
         <div>
           <h2 id="home-sos-title">पैसा कट गया या ठगी हुई?</h2>
           <p>Online ठगी है तो तुरंत अपने bank को बताइए, 1930 पर call कीजिए और cybercrime.gov.in पर शिकायत कीजिए। जल्दी शिकायत से पैसा खोजने और वापस पाने की संभावना बढ़ती है, गारंटी नहीं। <a class="home-sos-source" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2301973" target="_blank" rel="noopener">PIB</a></p>
         </div>
       </div>
       <div class="home-sos-actions">
-        <a class="home-call" href="tel:1930"><span aria-hidden="true">📞</span> Call <strong>1930</strong></a>
-        <a class="home-cyber" href="${HELP_URLS.cyber}" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> cybercrime.gov.in</a>
-        <a href="${HELP_URLS.bank}" target="_blank" rel="noopener"><span aria-hidden="true">🏦</span> RBI शिकायत</a>
+        <a class="home-call" href="tel:1930"> Call <strong>1930</strong></a>
+        <a class="home-cyber" href="${esc(HELP_URLS.cyber)}" target="_blank" rel="noopener"> cybercrime.gov.in</a>
+        <a href="${esc(HELP_URLS.bank)}" target="_blank" rel="noopener"> RBI शिकायत</a>
       </div>
       <p class="home-rbi">Bank की सेवा से शिकायत? पहले bank में दर्ज कीजिए। जवाब संतोषजनक न हो, या 30 दिन अथवा नियमों में तय इससे ज़्यादा समय में न मिले, तो पात्र मामलों में RBI शिकायत।</p>
-      <p class="home-consumer">सामान या सेवा की शिकायत? <a href="${HELP_URLS.consumer}" target="_blank" rel="noopener">Consumer Helpline</a> <a href="tel:1915">1915</a></p>
+      <p class="home-consumer">सामान या सेवा की शिकायत? <a href="${esc(HELP_URLS.consumer)}" target="_blank" rel="noopener">Consumer Helpline</a> <a href="tel:1915">1915</a></p>
     </div>
   </section>
-  <section class="home-section" aria-labelledby="home-routes-title">
-    <h2 id="home-routes-title">आप क्या ढूँढ रहे हैं?</h2>
-    <div class="home-routes">${routes.map(([href, icon, title, desc, go, color, tint, count]) => `
-      <a href="${href}" style="--route-color:var(${color});--route-tint:${tint}">
-        <div class="home-route-top"><span class="home-route-icon" aria-hidden="true">${icon}</span>${count ? `<span class="home-route-count">${count}</span>` : ""}</div>
-        <h3>${title}</h3>
-        <p>${desc}</p>
-        <span class="home-route-go">${go} →</span>
+  <section class="home-routes" aria-labelledby="home-routes-title">
+    <h2 id="home-routes-title" class="skip">आप क्या ढूँढ रहे हैं?</h2>
+    ${routes.map(([href, title, desc, cat, icon]) => `
+      <a href="${esc(href)}">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${esc(catColor(cat))}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${esc(icon)}"/></svg>
+        <h3>${esc(title)}</h3><small>${esc(desc)}</small>
       </a>`).join("")}
+  </section>
+  <section class="useful" aria-labelledby="useful-title">
+    <div class="useful-head"><h2 id="useful-title">आपके काम की ख़बर</h2><a href="/news/">All News</a></div>
+    <div class="useful-grid">
+      ${news.slice(0, 2).map((post) => story(post, "feature")).join("")}
+      ${editorial ? story(editorial, "opinion") : ""}
     </div>
   </section>
+  ${koshBox(terms, image)}
+  <section class="staff-block" aria-labelledby="staff-title">
+    <h2 id="staff-title">कर्मचारियों के लिए</h2>
+    <div class="staff-grid">
+      ${staffColumn(bankStaff, story, false)}
+      ${staffColumn(insuranceStaff, story, true)}
+    </div>
+  </section>
+  ${homeExams(image)}
+  ${homeCalculators(calculators, claim, story)}
   <section class="home-section" aria-labelledby="articles">
     <h2 id="articles" tabindex="-1">ताज़ा जाँचा हुआ</h2>
     <p class="home-lead">हर लेख के नीचे आधिकारिक स्रोत।</p>
@@ -1527,14 +1850,16 @@ function renderIndex(posts, catalog, economyCards) {
     <div class="xres" id="xpages" hidden></div>
     <p class="empty" id="empty" hidden>No results. Try another spelling or category.</p>
   </section>
-  ${koshBox()}
-  <section class="home-section" aria-labelledby="home-calculators-title">
-    <h2 id="home-calculators-title">हिसाब खुद लगाइए</h2>
-    <div class="home-calculators">${calculators.map(([id, [name, desc]]) => `
-      <a href="/tools/${id}/"><span class="home-calculator-icon${id === "interest" ? " home-percent" : ""}" aria-hidden="true">${calculatorIcons[id] || "🧮"}</span><h3>${esc(name)}</h3><small>${esc(desc)}</small></a>`).join("")}
-      <a href="/tools/"><span class="home-calculator-icon" aria-hidden="true">🧮</span><h3>All Tools</h3><small>सभी Calculator एक जगह</small></a>
+  <div class="home-hero">
+    <div class="mw mw-hero"${MW ? ` data-mw="/" data-mw-audio="${MW.audio ? "/mw-welcome.mp3" : ""}" data-mw-cues="${esc(MW.cues || "")}"` : ""}>
+      <div class="mw-stage"><img src="/sm-mascot.webp" width="240" height="257" alt="Seedha Matlab clock mascot" loading="lazy" decoding="async"></div>
+      <div class="mw-side">
+        ${MW ? `<div class="mw-ctl"><button type="button" class="mw-play">🔊 Listen</button><button type="button" class="mw-stop" hidden><span aria-hidden="true">⏹</span> Stop</button></div>` : ""}
+        <p class="mw-line" lang="hi"><span>नमस्ते!</span> <span>सीधा मतलब पर आपका स्वागत है।</span> <span>पहले जाँचिए,</span> <span>फिर सही कदम उठाइए।</span></p>
+        ${MW ? `<p class="mw-note" role="status" hidden></p>` : ""}
+      </div>
     </div>
-  </section>
+  </div>
   <section class="home-section" aria-labelledby="home-trust-title">
     <h2 id="home-trust-title">भरोसा क्यों करें?</h2>
     <nav class="home-trust" aria-label="Verification and Corrections">
@@ -1604,19 +1929,25 @@ let TERM_LINKS = { re: null, map: {} };
 let TERM_COUNT = 0;
 let POST_RELATED = {}; // data/post-related.json: lekh id -> "ise bhi padhen" ke lekh
 // Homepage ka bada Shabdkosh box: kuch zaroori shabd + poora shabdkosh kholne ka button.
-const KOSH_PICKS = ["upi-pin", "kyc", "cibil", "nominee", "fir", "repo-rate"];
-function koshBox() {
-  if (!TERM_LINKS.re) return "";
-  const picks = KOSH_PICKS.map((id) => Object.values(TERM_LINKS.map).find((m) => m.id === id))
-    .filter(Boolean).map((m) => `<a href="${m.href}">${esc(m.name)}</a>`).join("");
-  return `<section class="koshbox" aria-label="Shabdkosh">
-    <a class="kx-logo" href="/shabdkosh/"><img src="/shabdkosh-logo.webp" width="720" height="480" alt="सीधा मतलब शब्दकोश | Seedha Matlab Dictionary" loading="lazy"></a>
-    <div class="kx-content">
-      <h2>शब्दकोश</h2>
-      <p>बैंक, UPI, क़र्ज़, साइबर ठगी और क़ानून के <b>${TERM_COUNT} ज़रूरी शब्द</b>, सीधी भाषा में। हर शब्द के नीचे उसका सरकारी या आधिकारिक स्रोत।</p>
-      <div class="kx-ask"><img src="/sm-mascot.webp" width="240" height="257" alt="" loading="lazy"><span class="kx-bub">कोई शब्द समझ नहीं आया? यहाँ उसका सीधा मतलब मिलेगा।</span></div>
-      ${picks ? `<div class="kx-picks">${picks}</div>` : ""}
-      <a class="kx-go" href="/shabdkosh/">Open Full Shabdkosh →</a>
+function koshBox(terms, image) {
+  function pick(id, meaning) {
+    const term = terms.find((item) => item.id === id);
+    if (!term) throw new Error(`Missing Home term: ${id}`);
+    return `<a href="/shabdkosh/${esc(encodeURIComponent(id))}/">${meaning
+      ? `<b>${esc(term.term)}</b>${esc(firstSentence(term.one))}` : esc(term.term)}</a>`;
+  }
+  return `<section class="dictionary" aria-labelledby="dictionary-title">
+    <div class="book">${image("shabdkosh", "मेज़ पर खुला शब्दकोश और चश्मा")}</div>
+    <div>
+      <a class="dict-name" href="/shabdkosh/">${image("kosh-nishan", "सीधा मतलब")} शब्दकोश</a>
+      <h2 id="dictionary-title">कोई शब्द समझ नहीं आया?</h2>
+      <p>बैंक, UPI, क़र्ज़, साइबर ठगी और क़ानून के <b>${esc(TERM_COUNT)} ज़रूरी शब्द</b>, सीधी भाषा में। हर शब्द के नीचे उसका सरकारी या आधिकारिक स्रोत।</p>
+      <form class="site-search" role="search" aria-label="शब्दकोश में खोजें" action="/shabdkosh/" method="get">
+        <input type="search" name="q" aria-label="शब्द लिखिए" placeholder="शब्द लिखिए, जैसे Repo Rate">
+        <button type="submit">Search</button>
+      </form>
+      <div class="meanings">${["upi-pin", "cibil", "kyc", "emi"].map((id) => pick(id, true)).join("")}</div>
+      <div class="dict-links"><a href="/shabdkosh/">Open Full Shabdkosh</a>${["nominee", "fir", "repo-rate"].map((id) => pick(id, false)).join("")}</div>
     </div>
   </section>`;
 }
@@ -3344,7 +3675,9 @@ function main() {
     .filter(({ verified, label, value }) => verified === true && typeof label === "string" && label.trim() &&
       typeof value === "string" && value.trim());
   const raw = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "posts.json"), "utf8"));
-  const posts = sorted((raw.posts || []).filter((p) => p && p.id && p.title));
+  // Home news follows the input order, independently of pinned articles.
+  const sourcePosts = (raw.posts || []).filter((p) => p && p.id && p.title);
+  const posts = sorted(sourcePosts);
   POSTS_EN = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "posts-en.json"), "utf8")).posts
     .slice().sort((a, b) => b.date.localeCompare(a.date));
   if (new Set(POSTS_EN.map((p) => p.id)).size !== POSTS_EN.length) throw new Error("posts-en.json: ek id do baar");
@@ -3414,7 +3747,7 @@ function main() {
 
   fs.rmSync(path.join(__dirname, "dist"), { recursive: true, force: true });
 
-  write("index.html", renderIndex(posts, catalog, economyCards));
+  write("index.html", renderIndex(sourcePosts, catalog, economyCards, terms));
   write("news/index.html", renderNews(posts));
   write("404.html", render404());
   posts.forEach((p) => write(path.join("p", p.id, "index.html"), renderPost(p, posts)));

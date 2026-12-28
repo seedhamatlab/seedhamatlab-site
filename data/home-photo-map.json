@@ -1,0 +1,39 @@
+{
+  "posts": {
+    "loan-app-shikayat-2026-lok-sabha-jawab": { "key": "lead", "alt": "हाथ में स्मार्टफ़ोन" },
+    "sbi-data-dark-web-4280-grahak-lok-sabha-jawab": { "key": "bank-queue", "alt": "बैंक के काउंटर पर कतार में खड़े ग्राहक" },
+    "messaging-app-sim-binding-1-january-2027": { "key": "sim", "alt": "मोबाइल फ़ोन के पास सिम कार्ड" },
+    "sarkari-bank-merger-sansad-jawab-2026": { "key": "sansad", "alt": "संसद भवन की प्रतीकात्मक तस्वीर" },
+    "gold-bond-samay-se-pehle-january-2027": { "key": "gold", "alt": "सोने के सिक्के और सिल्लियाँ" },
+    "motor-vehicle-bill-2026-licence-points-challan": { "key": "gaadi", "alt": "सड़क पर सफ़ेद कार" },
+    "bank-cyber-ghatna-grahak-ko-suchna": { "key": "editorial", "alt": "कार्ड और फ़ोन देखते ग्राहक" },
+    "debit-hold-rbi-niyam-2027": { "key": "bank-staff", "alt": "कंप्यूटर पर काम करते बैंक कर्मचारी" },
+    "beema-karmchari-vetan-sanshodhan-2027": { "key": "insurance-staff", "alt": "बीमा कार्यालय में काम करती कर्मचारी" },
+    "swasthya-bima-claim-kharij-2026": { "key": "hospital", "alt": "अस्पताल में परिवार" }
+  },
+  "categories": {
+    "scam": ["phone", "sim", "ghar-hisab"],
+    "bank": ["bank-queue", "bank-staff", "ghar-hisab"],
+    "staff": ["bank-staff", "bank-queue"],
+    "insurance": ["hospital", "insurance-staff"],
+    "consumer": ["ghar-hisab", "sim", "gaadi"],
+    "invest": ["gold", "ghar-hisab"],
+    "epfo": ["ghar-hisab", "gold"],
+    "world": ["student", "library"],
+    "editorial": ["editorial"]
+  },
+  "alt": {
+    "phone": "मोबाइल फ़ोन",
+    "sim": "मोबाइल फ़ोन के पास सिम कार्ड",
+    "gaadi": "सड़क पर सफ़ेद कार",
+    "library": "पुस्तकालय में पढ़ते विद्यार्थी",
+    "insurance-staff": "बीमा कार्यालय में काम करती कर्मचारी",
+    "bank-queue": "बैंक में ग्राहकों की कतार",
+    "bank-staff": "बैंक में काम करते कर्मचारी",
+    "hospital": "अस्पताल में परिवार",
+    "ghar-hisab": "घर का हिसाब",
+    "gold": "सोने के सिक्के और सिल्लियाँ",
+    "student": "पढ़ाई करते विद्यार्थी",
+    "editorial": "कार्ड और फ़ोन देखते ग्राहक"
+  }
+}
