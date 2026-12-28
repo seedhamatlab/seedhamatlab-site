@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'loan-app-shikayat-2026-lok-sabha-jawab':('Illegal loan apps','66,772 complaints by 31 Oct 2026'),
 'sbi-data-dark-web-4280-grahak-lok-sabha-jawab':('SBI records on the dark web','SBI says 4,280 customers affected'),
 'cyber-thagi-ruka-paisa-money-restoration-portal':('Cyber fraud: funds on hold','Where to apply for a refund?'),
 'messaging-app-sim-binding-1-january-2027':('SIM binding from 1 Jan 2027','Which SIM will the app check?'),
