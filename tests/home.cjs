@@ -159,8 +159,12 @@ assert.deepEqual(links(menu), ['/', '/news/', '/bank-karmchari/', '/pariksha/', 
 assert.ok(html.includes('id="home-insurance-staff"'));
 assert.equal((section('home-routes-title').match(/<svg /g) || []).length, 6);
 
+assert.ok(section('home-routes-title').includes('<h3>Bank कर्मचारी</h3><small>विलय, पेंशन, नए नियम</small>'));
+assert.ok(html.includes('href="#main">Skip to main content</a>'));
+const main = html.match(/<main id="main"[^>]*>([\s\S]*?)<\/main>/)?.[1] || '';
+assert.doesNotMatch(main, /<header\b/);
 const news = posts.filter(p => p.khabar === true);
-const top = html.match(/<section class="front"[^>]*>([\s\S]*?)<\/section>/)[1];
+const top = main.match(/<section class="front"[^>]*>([\s\S]*?)<\/section>/)[1];
 const postLink = p => `/p/${encodeURIComponent(p.id)}/`;
 const topLinks = links(top);
 assert.equal(topLinks[0], postLink(news[0]));
@@ -236,6 +240,7 @@ for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
   }
 }
 const dictionary = section('dictionary-title');
+assert.match(dictionary, /<img src="\/home-photos\/kosh-nishan-[a-f0-9]{8}\.webp"[^>]* alt=""/);
 assert.match(dictionary, /action="\/shabdkosh\/"/);
 const terms = fs.readdirSync(dataDir).filter(file => /^terms(?:-\d+)?\.json$/.test(file))
   .flatMap(file => JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8')).terms);
@@ -258,6 +263,8 @@ assert.equal((insurance.match(/<span>Insurance<\/span>/g) || []).length, 2);
 for (const p of [...bankArticles, ...insuranceArticles]) assert.ok(staff.includes(escapeText(p.title)), p.id);
 
 const exams = section('exam-title');
+const examHub = read('pariksha/index.html');
+assert.doesNotMatch(examHub, /<section class="excard"[^>]*\sid=/, 'Update Home links when exam cards have IDs');
 assert.deepEqual(links(exams), Array(4).fill('/pariksha/'));
 for (const phrase of ['Prelims, Mains GS-II और GS-III', 'CGL 2026', 'राज्य लोक सेवा आयोग', 'SBI, IBPS और RBI Grade B']) {
   assert.ok(exams.includes(phrase), phrase);

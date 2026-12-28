@@ -931,7 +931,7 @@ ${!en && !home && canonical !== `${SITE.url}/pariksha/` ? `<a class="exambar" hr
 ${hero}`}
 </div>
 </div>
-<div class="wrap">
+${home ? "" : '<div class="wrap">'}
 `;
 }
 
@@ -948,7 +948,7 @@ function foot(home = false, lang = "hi") {
     ? `<a href="${esc(SITE.youtube)}" target="_blank" rel="noopener">YouTube <span class="handle">@seedhamatlab</span></a>`
     : "";
   return `
-</div>
+${home ? "" : "</div>"}
 <div class="footband">
 <div class="wrap">
 <footer id="contact">
@@ -1265,7 +1265,7 @@ const HOME_CSS = `
 .wrap{max-width:1274px}
 a.skip{min-height:44px}
 body{background:#f4f5f0}
-.topband{background:linear-gradient(var(--band) 30%,var(--band-2))}
+main .topband{background:linear-gradient(var(--band) 8%,var(--band-2))}
 .topband,.home-main{overflow-wrap:anywhere}
 .masthead{padding:16px 0 0;gap:8px}
 .masthead .brand{display:flex;min-height:44px}
@@ -1537,13 +1537,13 @@ body{background:#f4f5f0}
 .headline.no-photo,.staff-column .staff-cover.no-photo{min-height:0;align-self:start}
 .headline.no-photo div{width:100%}
 .staff-cover.no-photo div{padding:24px}
-body>.wrap{padding-bottom:64px}
+.home-main{padding-bottom:64px}
 .home-main .home-section:last-child{margin-bottom:0}
 .footband{margin-top:0}
 .footer-contacts .handle{font-size:12px}
 .home-main .quickpaths span,.home-main .chip,.home-main .listhead,footer p,.links a{font-size:14px}
 @media(max-width:759px){
-  body>.wrap{padding-bottom:40px}
+  .home-main{padding-bottom:40px}
   .home-posts p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 }
 footer h2{font:600 13px var(--sans);text-transform:uppercase;color:var(--gold);margin:0 0 9px}
@@ -1626,7 +1626,8 @@ function homePhotos(stories) {
     return `"/${esc(file)}" width="${esc(w)}" height="${esc(h)}"`;
   }
   function image(key, alt, main = false) {
-    if (!alt || used.has(photos[key].sha256)) throw new Error(`Missing alt or duplicate Home photo: ${key}`);
+    const decorative = key === "kosh-nishan" && alt === "";
+    if ((!alt && !decorative) || used.has(photos[key].sha256)) throw new Error(`Missing alt or duplicate Home photo: ${key}`);
     const img = `<img src=${source(key)} alt="${esc(alt)}" ${main ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
     return main && key === "lead"
       ? `<picture><source media="(max-width:759px)" srcset=${source("lead-mobile")}>${img}</picture>` : img;
@@ -1727,7 +1728,7 @@ function renderIndex(posts, catalog, economyCards, terms) {
   const routes = [
     ["/shabdkosh/", "शब्दकोश", `${TERM_COUNT} शब्द`, "bank", "M20 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14V3M4 19a2 2 0 0 1 2-2h14"],
     ["/tools/", "Tools", `${calculators.length} calculator`, "epfo", "M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2M8 6h8M8 11h.1m4 0h.1m4 0h.1M8 15h.1m4 0h.1m4 0v3M8 18h.1m4 0h.1"],
-    ["/bank-karmchari/", "Bank कर्मचारी", "वेतन, पेंशन, नए नियम", "consumer", "M2 9l10-7 10 7H2m4 3v6m4-6v6m4-6v6m4-6v6M3 21h18"],
+    ["/bank-karmchari/", "Bank कर्मचारी", "विलय, पेंशन, नए नियम", "consumer", "M2 9l10-7 10 7H2m4 3v6m4-6v6m4-6v6m4-6v6M3 21h18"],
     ["#home-insurance-staff", "बीमा कर्मचारी", "LIC, सरकारी कंपनियाँ", "scam", "M2 12a10 10 0 0 1 20 0H2m10 0v7a2.5 2.5 0 0 0 5 0"],
     ["/pariksha/", "परीक्षा", "UPSC, SSC, Banking", "insurance", "M2 8l10-5 10 5-10 5zM6 10v7q6 4 12 0v-7m4-2v7"],
     ["/sampadakiya/", "संपादकीय", "तथ्य और हमारी राय", "editorial", "M3 21l1-5L17 3q4-2 4 3L8 20zM15 5l4 4M13 21h8"],
@@ -1792,11 +1793,11 @@ function renderIndex(posts, catalog, economyCards, terms) {
     <nav id="site-menu" class="site-menu" aria-label="Main menu">
       <a href="/" aria-current="page">Home</a><a href="/news/">News</a><a href="/bank-karmchari/">Bank Staff</a><a href="/pariksha/">Exams</a><a href="/shabdkosh/">Shabdkosh</a><a href="/tools/">Tools</a><a href="/#articles">Articles</a><a href="/en/">English</a><a href="/faq/">FAQ</a><a href="/how-to-check/">Help Now</a>
     </nav>
-  </header>
-  ${lead ? `<section class="front" aria-label="मुख्य ख़बरें">
+  </header>`;
+  const front = lead ? `<section class="front" aria-label="मुख्य ख़बरें">
     ${story(lead, "headline")}
     <div class="side-news">${side.map((post) => story(post, "brief")).join("")}</div>
-  </section>` : ""}`;
+  </section>` : "";
 
   return head({
     title: `${SITE.name} | ${SITE.nameEn}`,
@@ -1806,7 +1807,9 @@ function renderIndex(posts, catalog, economyCards, terms) {
     hero,
     pageCSS: HOME_CSS,
   }) + `
-<main id="main" class="home-main">
+<main id="main">
+  <div class="topband"><div class="wrap">${front}</div></div>
+  <div class="wrap home-main">
   <section class="home-sos" aria-labelledby="home-sos-title">
     <div class="home-sos-card">
       <div class="home-sos-copy">
@@ -1902,6 +1905,7 @@ function renderIndex(posts, catalog, economyCards, terms) {
       <a href="/pariksha/"><strong>Exams</strong><span>UPSC, SSC, State PSC and Banking Exam Prep</span></a>
     </nav>
   </section>
+  </div>
 </main>
 ${jsonLD(ld)}
 ${jsonLD(org)}
@@ -1955,7 +1959,7 @@ function koshBox(terms, image) {
   return `<section class="dictionary" aria-labelledby="dictionary-title">
     <div class="book">${image("shabdkosh", "मेज़ पर खुला शब्दकोश और चश्मा")}</div>
     <div>
-      <a class="dict-name" href="/shabdkosh/">${image("kosh-nishan", "सीधा मतलब")} शब्दकोश</a>
+      <a class="dict-name" href="/shabdkosh/">${image("kosh-nishan", "")} शब्दकोश</a>
       <h2 id="dictionary-title">कोई शब्द समझ नहीं आया?</h2>
       <p>बैंक, UPI, क़र्ज़, साइबर ठगी और क़ानून के <b>${esc(TERM_COUNT)} ज़रूरी शब्द</b>, सीधी भाषा में। हर शब्द के नीचे उसका सरकारी या आधिकारिक स्रोत।</p>
       <form class="site-search" role="search" aria-label="शब्दकोश में खोजें" action="/shabdkosh/" method="get">
