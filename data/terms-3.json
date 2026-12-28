@@ -537,11 +537,15 @@
       "fullEn": "Mutual Fund (SEBI (Mutual Funds) Regulations, 2026)",
       "group": "निवेश",
       "created": "2026-10-10",
-      "verified": "2026-10-10",
+      "verified": "2026-12-28",
       "history": [
         {
           "d": "2026-10-10",
           "t": "पन्ना बना। SEBI (Mutual Funds) Regulations, 2026 (7 जुलाई 2026 तक संशोधित), SEBI के Master Circular for Mutual Funds (20 मार्च 2026) और SEBI के निवेशक FAQ से जाँचा। 20 मार्च 2026 के बाद के SEBI circulars में इन बातों को बदलने वाला कोई नहीं मिला।"
+        },
+        {
+          "d": "2026-12-28",
+          "t": "1 नवंबर 2026 से AMC की website और app पर direct plan पहले से चुना होने की बात जोड़ी।"
         }
       ],
       "one": "SEBI के नियमों के मुताबिक mutual fund trust के रूप में बना और SEBI में registered fund है, जो units बेचकर लोगों से पैसा जुटाता है और उसे securities, money market instruments, gold या silver से जुड़े instruments जैसे assets में लगाता है। Mutual fund का निवेश market के जोखिम के अधीन है।",
@@ -734,9 +738,21 @@
               "c": "शिकायत पहले mutual fund से; न सुलझे तो SEBI के SCORES पर"
             }
           ]
+        },
+        {
+          "label": "SEBI — Address by Chairman at NDTV Profit Ignite (28 अक्टूबर 2026), पन्ना 4, PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793194286661.pdf",
+          "issued": "2026-10-28",
+          "effective": "",
+          "used": [
+            {
+              "ref": "पन्ना 4",
+              "c": "1 नवंबर 2026 से AMC के digital platform पर direct plan default"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nSEBI (Mutual Funds) Regulations, 2026 के मुताबिक mutual fund trust के रूप में बना fund है, जिसे SEBI से registration मिला हो। यह एक या ज़्यादा schemes के तहत जनता को units बेचकर पैसा जुटाता है, और उसे securities, money market instruments, gold या silver से जुड़े instruments और SEBI के तय किए दूसरे assets में लगाता है।[^1]\n\n- **Unit:** scheme की संपत्ति में निवेशक का एक अविभाजित हिस्सा।[^1]\n- **AMC:** SEBI से मंज़ूर company, जो fund का पैसा सँभालती है।[^1]\n- **नए नियम:** ये regulations 1 अप्रैल 2026 से लागू हैं।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- आपको units मिलती हैं, और उनकी कीमत scheme के NAV से तय होती है। NAV ऊपर-नीचे होता है, क्योंकि mutual fund का निवेश market के जोखिम के अधीन है।[^1]\n- निवेश एक साथ भी किया जा सकता है, और SIP से थोड़ा-थोड़ा भी।[^3]\n\n## कैसे काम करता है | कैसे\n\n::flow\n\n- **NAV:** AMC हर scheme का NAV हर दिन निकालती है।[^1]\n- **Redemption:** units बेचने पर पैसा 3 working days में आना चाहिए; जिन schemes का कम से कम 80% निवेश विदेश में है, उनमें 5 working days।[^2]\n- **Exit load:** open-ended scheme में NAV के 3% से ज़्यादा नहीं, और यह scheme में ही जमा होता है।[^1]\n- **Direct plan:** बिना distributor वाला plan; इसका expense ratio कम और NAV अलग होता है।[^2]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Redemption का पैसा तय समय में न आए, तो AMC को देरी की अवधि के लिए 15% सालाना ब्याज देना होता है।[^1]\n\n- AMC को आपकी शिकायत 21 calendar days के अंदर सुलझानी होती है।[^1]\n- जिस महीने आपके folio में लेनदेन हो, उस महीने का consolidated account statement आपको मिलना चाहिए।[^1]\n\n## अभी क्या करें\n\n- निवेश से पहले scheme के सारे दस्तावेज़ ध्यान से पढ़िए; SEBI की मानक चेतावनी भी यही कहती है।[^1]\n- हर महीने का consolidated account statement देखिए और अपने लेनदेन मिलाइए।[^1]\n- शिकायत हो, तो पहले AMC से कीजिए; 21 दिन में न सुलझे, तो SEBI के SCORES पर।[^1][^3]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nSEBI (Mutual Funds) Regulations, 2026 के मुताबिक mutual fund trust के रूप में बना fund है, जिसे SEBI से registration मिला हो। यह एक या ज़्यादा schemes के तहत जनता को units बेचकर पैसा जुटाता है, और उसे securities, money market instruments, gold या silver से जुड़े instruments और SEBI के तय किए दूसरे assets में लगाता है।[^1]\n\n- **Unit:** scheme की संपत्ति में निवेशक का एक अविभाजित हिस्सा।[^1]\n- **AMC:** SEBI से मंज़ूर company, जो fund का पैसा सँभालती है।[^1]\n- **नए नियम:** ये regulations 1 अप्रैल 2026 से लागू हैं।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- आपको units मिलती हैं, और उनकी कीमत scheme के NAV से तय होती है। NAV ऊपर-नीचे होता है, क्योंकि mutual fund का निवेश market के जोखिम के अधीन है।[^1]\n- निवेश एक साथ भी किया जा सकता है, और SIP से थोड़ा-थोड़ा भी।[^3]\n\n## कैसे काम करता है | कैसे\n\n::flow\n\n- **NAV:** AMC हर scheme का NAV हर दिन निकालती है।[^1]\n- **Redemption:** units बेचने पर पैसा 3 working days में आना चाहिए; जिन schemes का कम से कम 80% निवेश विदेश में है, उनमें 5 working days।[^2]\n- **Exit load:** open-ended scheme में NAV के 3% से ज़्यादा नहीं, और यह scheme में ही जमा होता है।[^1]\n- **Direct plan:** बिना distributor वाला plan; इसका expense ratio कम और NAV अलग होता है।[^2] SEBI के अध्यक्ष ने 28 अक्टूबर 2026 को बताया कि 1 नवंबर 2026 से AMC की अपनी website और app पर direct plan ही पहले से चुना हुआ मिलेगा, और regular plan चुनने वाले को उसका ज़्यादा expense ratio बताना होगा।[^4] दूसरे app या distributor के ज़रिए निवेश करें, तो plan का नाम ख़ुद देखिए।\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Redemption का पैसा तय समय में न आए, तो AMC को देरी की अवधि के लिए 15% सालाना ब्याज देना होता है।[^1]\n\n- AMC को आपकी शिकायत 21 calendar days के अंदर सुलझानी होती है।[^1]\n- जिस महीने आपके folio में लेनदेन हो, उस महीने का consolidated account statement आपको मिलना चाहिए।[^1]\n\n## अभी क्या करें\n\n- निवेश से पहले scheme के सारे दस्तावेज़ ध्यान से पढ़िए; SEBI की मानक चेतावनी भी यही कहती है।[^1]\n- हर महीने का consolidated account statement देखिए और अपने लेनदेन मिलाइए।[^1]\n- शिकायत हो, तो पहले AMC से कीजिए; 21 दिन में न सुलझे, तो SEBI के SCORES पर।[^1][^3]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "sip",
@@ -15154,7 +15170,7 @@
         {
           "k": "Senior Citizen Account",
           "v": "अपने-आप",
-          "s": "जन्मतिथि के हिसाब से"
+          "s": "पूरी KYC वाले खाते में, दर्ज जन्मतिथि से"
         }
       ],
       "flow": {
@@ -15209,7 +15225,7 @@
         },
         {
           "q": "Form 121 (पहले Form 15G / 15H) का क्या?",
-          "a": "ब्याज पर TDS न कटे, इसके लिए अब Form 121 भरा जाता है; यह तभी, जब ब्याज समेत उस साल की आपकी अनुमानित कुल आमदनी पर tax शून्य हो।[^2] पूरे tax year में आपकी उम्र 60 साल से कम रहे, तो इस form के दायरे वाली आमदनी (जैसे ब्याज) का कुल जोड़ भी basic exemption limit (rebate से पहले की वह सीमा, जहाँ तक tax लगता ही नहीं) से ज़्यादा नहीं होना चाहिए।[^3] Bank के ब्याज के लिए यह form भारत के निवासी (resident) ही दे सकते हैं, और PAN वैध व चालू होना ज़रूरी है। हर bank को अलग form देना है।[^4] RBI के मुताबिक bank senior citizens और दिव्यांगों को यह form साल में एक बार, बेहतर हो तो अप्रैल में, देगा। RBI के निर्देश में अभी पुराना नाम Form 15G / H लिखा है।[^1]"
+          "a": "ब्याज पर TDS न कटे, इसके लिए अब Form 121 भरा जाता है; यह तभी, जब ब्याज समेत उस साल की आपकी अनुमानित कुल आमदनी पर tax शून्य हो।[^2] पूरे tax year में आपकी उम्र 60 साल से कम रहे, तो इस form के दायरे वाली आमदनी (जैसे ब्याज) का कुल जोड़ भी basic exemption limit (rebate से पहले की वह सीमा, जहाँ तक tax लगता ही नहीं) से ज़्यादा नहीं होना चाहिए।[^3] Bank के ब्याज के लिए यह form भारत के निवासी (resident) ही दे सकते हैं, company या firm नहीं, और PAN वैध व चालू होना ज़रूरी है। हर bank को अलग form देना है।[^4] RBI के मुताबिक bank senior citizens और दिव्यांगों को यह form साल में एक बार, बेहतर हो तो अप्रैल में, देगा। RBI के निर्देश में अभी पुराना नाम Form 15G / H लिखा है।[^1]"
         },
         {
           "q": "क्या बुज़ुर्गों से charges कम लिए जाते हैं?",
@@ -15307,7 +15323,7 @@
           ]
         }
       ],
-      "body": "## मतलब\n\nDoorstep banking का मतलब है bank की कुछ बुनियादी सेवाएँ ग्राहक के घर पर। RBI के मुताबिक bank को 70 साल से ज़्यादा उम्र के senior citizens, दिव्यांगों और प्रमाणित पुरानी बीमारी या disability वाले लोगों, दृष्टिहीनों समेत, को ये सेवाएँ देने की पूरी कोशिश करनी है।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **घर पर cash और काग़ज़:** निकासी का cash, DD, KYC और Life certificate घर पर।[^1]\n- **शाखा में प्राथमिकता:** अलग या प्राथमिकता वाला counter।[^1]\n- **Pension में देर नहीं:** Life certificate किसी भी शाखा में।[^1]\n\n## Doorstep banking कैसे मिलता है | कैसे\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> 70 साल से ज़्यादा उम्र के senior citizens और दिव्यांग ग्राहकों के लिए bank को doorstep banking की नीति बनानी है, शाखाओं की सूची और charges website पर देने हैं। Cheque book के लिए bank आपके ख़ुद आने पर ज़ोर नहीं दे सकता, और Life certificate pension वाले bank की किसी भी शाखा में जमा हो सकता है।[^1]\n\n## अभी क्या करें\n\n- अपने bank की website पर doorstep banking वाली शाखाओं की सूची और charges देखिए।[^1]\n- Life certificate pension वाले bank की नज़दीकी शाखा में भी जमा कर सकते हैं।[^1]\n- ब्याज पर TDS न कटे, इसके लिए Form 121 तभी दीजिए, जब ब्याज समेत उस साल की आपकी अनुमानित कुल आमदनी पर tax शून्य हो।[^2] पूरे tax year में आपकी उम्र 60 साल से कम रहे, तो एक शर्त और है: इस form के दायरे वाली आमदनी (जैसे ब्याज) का कुल जोड़ भी basic exemption limit (rebate से पहले की वह सीमा, जहाँ तक tax लगता ही नहीं) से ज़्यादा न हो।[^3]\n- Bank के ब्याज के लिए यह form भारत के निवासी (resident) ही दे सकते हैं, और PAN वैध व चालू होना ज़रूरी है। हर bank को अलग form देना है।[^4]\n- Senior citizens और दिव्यांगों को bank यह form साल में एक बार, बेहतर हो तो अप्रैल में, देगा।[^1] पहले इसकी जगह Form 15G और 15H थे।[^4]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nDoorstep banking का मतलब है bank की कुछ बुनियादी सेवाएँ ग्राहक के घर पर। RBI के मुताबिक bank को 70 साल से ज़्यादा उम्र के senior citizens, दिव्यांगों और प्रमाणित पुरानी बीमारी या disability वाले लोगों, दृष्टिहीनों समेत, को ये सेवाएँ देने की पूरी कोशिश करनी है।[^1]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **घर पर cash और काग़ज़:** निकासी का cash, DD, KYC और Life certificate घर पर।[^1]\n- **शाखा में प्राथमिकता:** अलग या प्राथमिकता वाला counter।[^1]\n- **Pension में देर नहीं:** Life certificate किसी भी शाखा में।[^1]\n\n## Doorstep banking कैसे मिलता है | कैसे\n\n::flow\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> 70 साल से ज़्यादा उम्र के senior citizens और दिव्यांग ग्राहकों के लिए bank को doorstep banking की नीति बनानी है, शाखाओं की सूची और charges website पर देने हैं। Cheque book के लिए bank आपके ख़ुद आने पर ज़ोर नहीं दे सकता, और Life certificate pension वाले bank की किसी भी शाखा में जमा हो सकता है।[^1]\n\n## अभी क्या करें\n\n- अपने bank की website पर doorstep banking वाली शाखाओं की सूची और charges देखिए।[^1]\n- Life certificate pension वाले bank की नज़दीकी शाखा में भी जमा कर सकते हैं।[^1]\n- ब्याज पर TDS न कटे, इसके लिए Form 121 तभी दीजिए, जब ब्याज समेत उस साल की आपकी अनुमानित कुल आमदनी पर tax शून्य हो।[^2] पूरे tax year में आपकी उम्र 60 साल से कम रहे, तो एक शर्त और है: इस form के दायरे वाली आमदनी (जैसे ब्याज) का कुल जोड़ भी basic exemption limit (rebate से पहले की वह सीमा, जहाँ तक tax लगता ही नहीं) से ज़्यादा न हो।[^3]\n- Bank के ब्याज के लिए यह form भारत के निवासी (resident) ही दे सकते हैं, company या firm नहीं, और PAN वैध व चालू होना ज़रूरी है। हर bank को अलग form देना है।[^4]\n- Senior citizens और दिव्यांगों को bank यह form साल में एक बार, बेहतर हो तो अप्रैल में, देगा।[^1] पहले इसकी जगह Form 15G और 15H थे।[^4]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "minimum-balance",
