@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "rbi-report-2025-26-bank-npa": { label: "RBI", icon: "₹", headline: "बैंकों के कुल कर्ज़ में कितना पैसा फँसा था?", points: ["अनुसूचित वाणिज्यिक बैंकों का GNPA", "मार्च 2026 के अंत में 1.7 प्रतिशत", "सितंबर 2026 के अंत में 1.5 प्रतिशत"] },
   "purani-gaadi-dealer-naye-niyam-2027": { label: "FORM 29C", icon: "?", headline: "डीलर से गाड़ी कब तक वापस ले सकेंगे?", points: ["1 जनवरी 2027 से नए नियम", "फ़ॉर्म 29C जमा करने से 10 दिन तक", "इस बीच डीलर भी नहीं बदल सकेगा"] },
   "loan-app-shikayat-2026-lok-sabha-jawab": { label: "LOAN APP", icon: "?", headline: "लोन ऐप किस संस्था से जुड़ा है?", points: ["आरबीआई की सूची में जाँचें", "संपर्कों की सूची की अनुमति न दें", "साइबर अपराध की शिकायत के लिए 1930"] },
   "sbi-data-dark-web-4280-grahak-lok-sabha-jawab": { label: "SBI", icon: "?", headline: "डार्क वेब पर रिकॉर्ड मिलने से कितने ग्राहक प्रभावित हुए?", points: ["एसबीआई के मुताबिक़ 4,280 ग्राहक", "बैंक ने उन्हें सीधे सूचना दी", "कौन सी जानकारी मिली, जवाब में नहीं बताया गया"] },
