@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'cyber-thagi-ruka-paisa-money-restoration-portal':('Cyber fraud: funds on hold','Where to apply for a refund?'),
 'messaging-app-sim-binding-1-january-2027':('SIM binding from 1 Jan 2027','Which SIM will the app check?'),
 'innovative-co-operative-bank-delhi-rok-april-2027':('Innovative Bank, Delhi','Withdrawal limit stays at Rs 35,000.'),
 'motor-vehicle-bill-2026-licence-points-challan':('Motor Vehicles Bill 2026','Licence points, challan, bima. Abhi kanoon nahi.'),
