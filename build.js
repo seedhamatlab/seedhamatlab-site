@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "motor-vehicle-bill-2026-licence-points-challan": { label: "ROAD LAW BILL", icon: "!", headline: "Licence पर points, challan की online सुनवाई?", points: ["लोकसभा में पेश, 28 दिसंबर", "अभी क़ानून नहीं", "Medical certificate 60 से"] },
   "debit-hold-niyam-abhi-lagu-karein": { label: "EDITORIAL", icon: "✎", headline: "खाता रुका तो वजह बताइए", points: ["नियम 1 जुलाई 2027 से", "bank चाहे तो पहले भी", "हमारी राय: अभी से शुरू हो"] },
   "gold-bond-samay-se-pehle-january-2027": { label: "GOLD BOND", icon: "SGB", headline: "समय से पहले लौटाने की आख़िरी तारीख़?", points: ["जनवरी 2027 में सात क़िस्तें", "पहली आख़िरी तारीख़ 28 दिसंबर", "लौटाने पर tax छूट नहीं"] },
   "gst-sanshodhan-bill-2026-chhote-dukandar": { label: "GST BILL", icon: "₹", headline: "₹10,000 से कम tax पर notice नहीं?", points: ["लोकसभा से पास, 24 दिसंबर", "अभी क़ानून नहीं", "1 अप्रैल 2027 से लागू होना है"] },
