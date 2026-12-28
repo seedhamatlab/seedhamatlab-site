@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "sbi-data-dark-web-4280-grahak-lok-sabha-jawab": { label: "SBI", icon: "?", headline: "डार्क वेब पर रिकॉर्ड मिलने से कितने ग्राहक प्रभावित हुए?", points: ["एसबीआई के मुताबिक़ 4,280 ग्राहक", "बैंक ने उन्हें सीधे सूचना दी", "कौन सी जानकारी मिली, जवाब में नहीं बताया गया"] },
   "cyber-thagi-ruka-paisa-money-restoration-portal": { label: "CYBER FRAUD", icon: "₹", headline: "ठगी का रुका पैसा वापस कैसे माँगें?", points: ["रकम पर रोक और वापसी अलग हैं", "मनी रेस्टोरेशन पोर्टल पर आवेदन करें", "वापसी का औसत समय नहीं बताया गया"] },
   "messaging-app-sim-binding-1-january-2027": { label: "SIM BINDING", icon: "?", headline: "मैसेजिंग ऐप किस SIM की जाँच करेगा?", points: ["खाते में दर्ज नंबर की SIM", "1 जनवरी से नए खाते में बाइंडिंग ज़रूरी", "कंप्यूटर में SIM की ज़रूरत नहीं"] },
   "innovative-co-operative-bank-delhi-rok-april-2027": { label: "RBI", icon: "₹", headline: "दिल्ली के इनोवेटिव बैंक से कितने पैसे निकाल सकते हैं?", points: ["सभी खाते मिलाकर ₹35,000 तक", "पाबंदियाँ तीन महीने बढ़ीं, समीक्षा संभव", "लाइसेंस रद्द नहीं हुआ"] },
