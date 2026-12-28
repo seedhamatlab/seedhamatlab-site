@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "sarkari-bank-merger-sansad-jawab-2026": { label: "PSB MERGER", icon: "?", headline: "सरकारी bank का merger?", points: ["फ़िलहाल कोई प्रस्ताव नहीं", "राज्यसभा, 22 दिसंबर 2026", "गाँव-क़स्बे की शाखा: 96% staff"] },
   "debit-hold-rbi-niyam-2027": { label: "DEBIT HOLD", icon: "7", headline: "Debit hold का नया नियम", points: ["ग्राहक को जवाब के लिए 7 दिन", "जवाब मिलने के 7 दिन में फ़ैसला", "1 जुलाई 2027 से लागू"] },
   "bank-cyber-ghatna-grahak-ko-suchna": { label: "EDITORIAL", icon: "✎", headline: "ग्राहक को सबसे पहले पता चले", points: ["RBI को 6 घंटे में सूचना", "ग्राहक के लिए समय-सीमा नहीं मिली", "link नहीं, app ख़ुद खोलें"] },
   "cbi-builder-bank-63-adhikari-aaropatra": { label: "CBI", icon: "63", headline: "Home loan मामले: 63 अधिकारियों पर आरोपपत्र", points: ["26 मामलों में आरोपपत्र", "30 वरिष्ठ, 25 मध्यम, 8 कनिष्ठ", "आरोप है, दोष साबित नहीं"] },
