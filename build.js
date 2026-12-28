@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "innovative-co-operative-bank-delhi-rok-april-2027": { label: "RBI", icon: "₹", headline: "दिल्ली के इनोवेटिव बैंक से कितने पैसे निकाल सकते हैं?", points: ["सभी खाते मिलाकर ₹35,000 तक", "पाबंदियाँ तीन महीने बढ़ीं, समीक्षा संभव", "लाइसेंस रद्द नहीं हुआ"] },
   "motor-vehicle-bill-2026-licence-points-challan": { label: "ROAD LAW BILL", icon: "!", headline: "Licence पर points, challan की online सुनवाई?", points: ["लोकसभा में पेश, 28 दिसंबर", "अभी क़ानून नहीं", "Medical certificate 60 से"] },
   "debit-hold-niyam-abhi-lagu-karein": { label: "EDITORIAL", icon: "✎", headline: "खाता रुका तो वजह बताइए", points: ["नियम 1 जुलाई 2027 से", "bank चाहे तो पहले भी", "हमारी राय: अभी से शुरू हो"] },
   "gold-bond-samay-se-pehle-january-2027": { label: "GOLD BOND", icon: "SGB", headline: "समय से पहले लौटाने की आख़िरी तारीख़?", points: ["जनवरी 2027 में सात क़िस्तें", "पहली आख़िरी तारीख़ 28 दिसंबर", "लौटाने पर tax छूट नहीं"] },
