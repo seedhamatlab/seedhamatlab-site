@@ -182,6 +182,30 @@ for (const post of [...topPosts, ...otherNews, editorial]) {
 assert.doesNotMatch(html, /class="story [^"]*no-photo/);
 assert.ok(!html.includes('/home-photos/lead-') || !html.includes('/home-photos/phone-'));
 const photos = require('../data/home-photos.json');
+const photoMap = require('../data/home-photo-map.json');
+const cards = [...html.matchAll(/<a class="story [^"]+" href="\/p\/([^/]+)\/">([\s\S]*?)<\/a>/g)]
+  .map(([, slug, body]) => {
+    const id = decodeURIComponent(slug);
+    const [, key, alt] = body.match(/<img src="\/home-photos\/([a-z-]+)-[a-f0-9]{8}\.webp"[^>]* alt="([^"]*)"/);
+    return { id, key, alt, entry: photoMap.posts[id] };
+  });
+assert.ok(cards.length >= topPosts.length + otherNews.length);
+const taken = new Set();
+for (const { id, key, alt, entry } of cards) {
+  if (!entry || taken.has(entry.key)) continue;
+  assert.equal(key, entry.key, `Reserved Home photo for ${id}`);
+  assert.equal(alt, escapeText(entry.alt), id);
+  taken.add(key);
+}
+if (taken.has('lead')) taken.add('phone');
+for (const { id, key, alt, entry } of cards) {
+  if (entry?.key === key) continue;
+  const { cat } = posts.find(post => post.id === id);
+  const available = photoMap.categories[cat].find(k => k !== 'library' && !taken.has(k));
+  assert.equal(key, available, `First remaining category photo for ${id}`);
+  assert.equal(alt, escapeText(photoMap.alt[key]), id);
+  taken.add(key);
+}
 const files = [...html.matchAll(/(?:src|srcset)="\/home-photos\/([^"]+)"/g)].map(m => m[1]);
 assert.deepEqual(files.sort(), fs.readdirSync(path.join(dist, 'home-photos')).sort());
 assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1);
@@ -239,7 +263,7 @@ for (const phrase of ['Prelims, Mains GS-II और GS-III', 'CGL 2026', 'रा�
   assert.ok(exams.includes(phrase), phrase);
 }
 const payment = calculate('emi', 1000000, 8.5, 240).rounded.emi;
-for (const label of ['₹10,00,000', '8.5%', '20 साल', 'उदाहरण', '₹' + payment.toLocaleString('en-IN')]) {
+for (const label of ['₹10,00,000', '8.5% सालाना', '20 साल', 'उदाहरण', '₹' + payment.toLocaleString('en-IN')]) {
   assert.ok(calculators.includes(label), label);
 }
 const claim = posts.find(p => p.id === 'swasthya-bima-claim-kharij-2026');

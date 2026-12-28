@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "purani-gaadi-dealer-naye-niyam-2027": { label: "FORM 29C", icon: "?", headline: "डीलर से गाड़ी कब तक वापस ले सकेंगे?", points: ["1 जनवरी 2027 से नए नियम", "फ़ॉर्म 29C जमा करने से 10 दिन तक", "इस बीच डीलर भी नहीं बदल सकेगा"] },
   "loan-app-shikayat-2026-lok-sabha-jawab": { label: "LOAN APP", icon: "?", headline: "लोन ऐप किस संस्था से जुड़ा है?", points: ["आरबीआई की सूची में जाँचें", "संपर्कों की सूची की अनुमति न दें", "साइबर अपराध की शिकायत के लिए 1930"] },
   "sbi-data-dark-web-4280-grahak-lok-sabha-jawab": { label: "SBI", icon: "?", headline: "डार्क वेब पर रिकॉर्ड मिलने से कितने ग्राहक प्रभावित हुए?", points: ["एसबीआई के मुताबिक़ 4,280 ग्राहक", "बैंक ने उन्हें सीधे सूचना दी", "कौन सी जानकारी मिली, जवाब में नहीं बताया गया"] },
   "cyber-thagi-ruka-paisa-money-restoration-portal": { label: "CYBER FRAUD", icon: "₹", headline: "ठगी का रुका पैसा वापस कैसे माँगें?", points: ["रकम पर रोक और वापसी अलग हैं", "मनी रेस्टोरेशन पोर्टल पर आवेदन करें", "वापसी का औसत समय नहीं बताया गया"] },
@@ -1291,10 +1292,11 @@ body{background:#f4f5f0}
 .headline,.opinion,.book{position:relative;border-radius:14px;overflow:hidden;background:var(--band)}
 .headline{display:flex;align-items:end;min-height:clamp(420px,39.5vw,540px);padding:clamp(22px,3vw,40px)}
 .headline img,.book img{position:absolute;inset:0}
-.headline.compact img{left:auto;width:auto;max-width:45%;height:auto;max-height:100%;top:50%;transform:translateY(-50%)}
+.headline.compact img{left:auto;width:58%;height:100%;object-position:center}
+.headline.compact:after{background:linear-gradient(90deg,var(--band) 43%,#0e1116ed 48%,transparent 76%)}
 .headline:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080d14ef,#080d14bf 60%,transparent 80%)}
 .headline div{position:relative;z-index:1;width:59%}
-.headline.compact div{width:56%}
+.headline.compact div{width:46%;overflow-wrap:anywhere}
 .headline h2{font:400 clamp(32px,3.6vw,48px)/1.3 var(--serif);margin:0;color:white}
 .headline h2.long{font-size:clamp(27px,2.75vw,38px)}
 .headline p{font-size:18px;margin:12px 0 0;color:#edf1f5}
@@ -1403,8 +1405,10 @@ body{background:#f4f5f0}
   .headline div{width:100%}
   .headline h2.long{font-size:clamp(24px,6.9vw,31px)}
   .headline:after{background:linear-gradient(transparent 105px,#090d14c9 160px,#090d14f7 95%)}
-  .headline.compact img{object-position:center;top:0;transform:none;max-width:64%;max-height:230px}
-  .headline.compact div{width:100%}
+  .headline.compact{display:grid;grid-template-rows:1fr 1fr;padding:0}
+  .headline.compact img{width:100%;height:58%}
+  .headline.compact:after{background:linear-gradient(transparent 30%,#0e1116ed 50%,var(--band) 58%)}
+  .headline.compact div{grid-row:2;width:100%;padding:0 20px 22px}
   .headline.no-photo{padding-top:22px;min-height:0}
   .headline p{font-size:16px}
   .brief,.brief:first-child{padding:14px 0;gap:16px;border-top:1px solid #ffffff26}
@@ -1584,7 +1588,7 @@ function homePostList(posts) {
     </li>`).join("")}</ul>`;
 }
 
-function homePhotos() {
+function homePhotos(stories) {
   const { createHash } = require("node:crypto");
   const photos = require("./data/home-photos.json");
   const map = require("./data/home-photo-map.json");
@@ -1602,6 +1606,15 @@ function homePhotos() {
       throw new Error(`Missing or invalid Home photo: ${key}`);
     }
     assets.set(key, bytes);
+  }
+  // Reserve only pictured stories. A text-only staff link needs no photo.
+  const reserved = new Map();
+  for (const post of stories) {
+    const entry = post && map.posts[post.id];
+    if (!entry) continue;
+    const hash = photos[entry.key].sha256;
+    if (!reserved.has(hash)) reserved.set(hash, post.id);
+    if (entry.key === "lead") reserved.set(photos.phone.sha256, post.id);
   }
   function source(key) {
     const { w, h, sha256 } = photos[key];
@@ -1622,6 +1635,8 @@ function homePhotos() {
     const candidates = [entry?.key, ...(map.categories[post.cat] || [])];
     const key = candidates.find(k => {
       if (!k || used.has(photos[k].sha256) || k === "library") return false;
+      const owner = reserved.get(photos[k].sha256);
+      if (owner) return owner === post.id && k === entry?.key;
       if (k === "editorial") return kind === "opinion";
       if (k === "insurance-staff") return kind === "staff-cover" && post.cat === "insurance";
       return k !== "lead" || !used.has(photos.phone.sha256);
@@ -1683,7 +1698,7 @@ function homeCalculators(calculators, claim, story) {
         <a class="emi-example" href="/tools/emi/">
           <div class="emi-inputs">
             <div>Loan <b>${rupees(loan)}</b></div>
-            <div>ब्याज <b>${esc(rate)}%</b></div>
+            <div>ब्याज <b>${esc(rate)}% सालाना</b></div>
             <div>समय <b>${esc(years)} साल</b></div>
           </div>
           <div class="emi-result">हर महीने की किस्त<b>${rupees(payment)}</b>
@@ -1716,7 +1731,6 @@ function renderIndex(posts, catalog, economyCards, terms) {
     ["/pariksha/", "परीक्षा", "UPSC, SSC, Banking", "insurance", "M2 8l10-5 10 5-10 5zM6 10v7q6 4 12 0v-7m4-2v7"],
     ["/sampadakiya/", "संपादकीय", "तथ्य और हमारी राय", "editorial", "M3 21l1-5L17 3q4-2 4 3L8 20zM15 5l4 4M13 21h8"],
   ];
-  const { image, story } = homePhotos();
   const news = posts.filter((post) => post.khabar === true);
   const lead = news.shift();
   const categories = new Set(lead ? [lead.cat] : []);
@@ -1733,6 +1747,7 @@ function renderIndex(posts, catalog, economyCards, terms) {
   const insuranceStaff = [pay, ...latest.filter(post => post.cat === "insurance" && post !== pay).slice(0, 2)];
   const shown = new Set([lead, ...side, ...news.slice(0, 2), editorial, ...bankStaff, ...insuranceStaff]);
   const claim = latest.find(post => post.id === "swasthya-bima-claim-kharij-2026" && !shown.has(post));
+  const { image, story } = homePhotos([lead, ...side, ...news.slice(0, 2), editorial, bankStaff[0], insuranceStaff[0], claim]);
 
   const ld = {
     "@context": "https://schema.org",
