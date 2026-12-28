@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "messaging-app-sim-binding-1-january-2027": { label: "SIM BINDING", icon: "?", headline: "मैसेजिंग ऐप किस SIM की जाँच करेगा?", points: ["खाते में दर्ज नंबर की SIM", "1 जनवरी से नए खाते में बाइंडिंग ज़रूरी", "कंप्यूटर में SIM की ज़रूरत नहीं"] },
   "innovative-co-operative-bank-delhi-rok-april-2027": { label: "RBI", icon: "₹", headline: "दिल्ली के इनोवेटिव बैंक से कितने पैसे निकाल सकते हैं?", points: ["सभी खाते मिलाकर ₹35,000 तक", "पाबंदियाँ तीन महीने बढ़ीं, समीक्षा संभव", "लाइसेंस रद्द नहीं हुआ"] },
   "motor-vehicle-bill-2026-licence-points-challan": { label: "ROAD LAW BILL", icon: "!", headline: "Licence पर points, challan की online सुनवाई?", points: ["लोकसभा में पेश, 28 दिसंबर", "अभी क़ानून नहीं", "Medical certificate 60 से"] },
   "debit-hold-niyam-abhi-lagu-karein": { label: "EDITORIAL", icon: "✎", headline: "खाता रुका तो वजह बताइए", points: ["नियम 1 जुलाई 2027 से", "bank चाहे तो पहले भी", "हमारी राय: अभी से शुरू हो"] },
