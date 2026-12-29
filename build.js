@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "ibps-clerk-csa-xvi-riktiyan-23-december-2026": { label: "IBPS", icon: "i", headline: "क्लर्क भर्ती की अनुमानित रिक्तियाँ", points: ["देश भर में 14,353", "उत्तर प्रदेश में 2,299", "बिहार में 655"] },
   "avaidh-loan-app-shikayat-lok-sabha-jawab-december-2026": { label: "LOK SABHA", icon: "!", headline: "अवैध लोन ऐप की शिकायतें", points: ["31 अक्टूबर 2026 तक 66,772", "पूरे 2025 में 54,771", "साइबर हेल्पलाइन 1930"] },
   "edli-daave-2025-26-lok-sabha-jawab": { label: "EDLI", icon: "₹", headline: "पीएफ़ के बीमे के दावे 2025-26 में", points: ["97,339 दावे आए", "78,511 दावे निपटे", "19,426 दावे खारिज हुए"] },
   "beema-company-guarantee-fund-lok-sabha-jawab-2026": { label: "LOK SABHA", icon: "?", headline: "बीमा कंपनी बंद हो तो क्या सुरक्षा है?", points: ["अलग गारंटी फंड का फ़िलहाल कोई प्रस्ताव नहीं", "जीवन बीमा की रकम अलग कोष में", "हर हाल में पूरी रकम मिलने की गारंटी नहीं दी गई"] },
@@ -2563,6 +2564,7 @@ function newsArticles(posts) {
     if (url.username || url.password) return skip("source URL mein username ya password");
     const host = url.hostname.toLowerCase();
     if (!host.endsWith(".gov.in") && !host.endsWith(".nic.in") && !host.endsWith(".gov") &&
+        url.href !== "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-CSA_XVI_23.12.2026.pdf" && // IBPS CRP-CSA-XVI, 23 Dec 2026
         url.href !== "https://nsearchives.nseindia.in/corporate/BANDHANBNK_28122026233042_SE_Disclosure_CyberAttack_28122026_sd.pdf" && // Bandhan Bank, 28 Dec 2026
         url.href !== "https://aisbof.org/rece/CIRCULAR%20NO-120-2026.pdf" && // AISBOF Circular 120, UFBU letter 2026/14
         !domains.some((domain) => host === domain || host.endsWith("." + domain))) {
