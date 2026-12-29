@@ -1439,6 +1439,8 @@ main .topband{background:linear-gradient(var(--band) 8%,var(--band-2))}
 .home-posts p,.home-trust p{font-size:15.5px;line-height:1.5;margin:0;color:var(--ink-2)}
 .home-posts,.home-trust{grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-posts a{display:flex;flex-direction:column;gap:8px;height:100%;padding:16px 18px;border-radius:16px;border-top:6px solid var(--post-category);text-decoration:none}
+.home-post a:has(>img){overflow:hidden}
+.home-post a>img{flex:none;width:calc(100% + 36px);height:auto;aspect-ratio:16/9;object-fit:cover;margin:-16px -18px 4px}
 .home-post-category{color:var(--post-category);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .home-post-meta{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:14px;color:var(--ink-2)}
 .home-post-verified{background:var(--accent-soft);color:var(--verify);border-radius:999px;padding:2px 10px;font-weight:700}
@@ -1577,10 +1579,32 @@ function readingMinutes(post) {
   return Math.max(1, Math.ceil(words.length / 180));
 }
 
+const photos = require("./data/home-photos.json");
+const photoMap = require("./data/home-photo-map.json");
+const writtenPhotos = new Set();
+
+function photoSource(key) {
+  const { w, h, sha256, b64 } = photos[key];
+  const file = `home-photos/${key}-${sha256.slice(0, 8)}.webp`;
+  if (!writtenPhotos.has(file)) {
+    write(file, Buffer.from(b64, "base64"));
+    writtenPhotos.add(file);
+  }
+  return `"/${esc(file)}" width="${esc(w)}" height="${esc(h)}"`;
+}
+
+// Only explicit assignments may repeat outside the front-page stories.
+function postPhoto(post) {
+  const entry = photoMap.posts[post.id];
+  if (!entry) return "";
+  if (!entry.alt?.trim()) throw new Error(`Missing photo alt: ${post.id}`);
+  return `<img src=${photoSource(entry.key)} alt="${esc(entry.alt)}" loading="lazy" decoding="async">`;
+}
+
 function homePostList(posts) {
   return `<ul class="home-posts">${posts.map((post) => `
     <li class="home-post" data-cat="${esc(post.cat)}" data-text="${esc(postHay(post))}">
-      <a href="/p/${esc(encodeURIComponent(post.id))}/" style="--post-category:${esc(catColor(post.cat))}">
+      <a href="/p/${esc(encodeURIComponent(post.id))}/" style="--post-category:${esc(catColor(post.cat))}">${postPhoto(post)}
         <span class="home-post-category">${esc(catLabel(post.cat))}</span>
         <h3>${esc(post.title)}</h3>
         <p>${esc(post.summary)}</p>
@@ -1591,10 +1615,8 @@ function homePostList(posts) {
 
 function homePhotos(stories) {
   const { createHash } = require("node:crypto");
-  const photos = require("./data/home-photos.json");
-  const map = require("./data/home-photo-map.json");
+  const map = photoMap;
   const used = new Set();
-  const assets = new Map();
   const keys = ["lead", "lead-mobile", "bank-queue", "sim", "sansad", "gold", "gaadi",
     "editorial", "shabdkosh", "bank-staff", "insurance-staff", "library", "hospital",
     "student", "ghar-hisab", "phone", "kosh-nishan"];
@@ -1606,7 +1628,6 @@ function homePhotos(stories) {
         createHash("sha256").update(bytes).digest("hex") !== photo.sha256) {
       throw new Error(`Missing or invalid Home photo: ${key}`);
     }
-    assets.set(key, bytes);
   }
   // Reserve only pictured stories. A text-only staff link needs no photo.
   const reserved = new Map();
@@ -1618,12 +1639,9 @@ function homePhotos(stories) {
     if (entry.key === "lead") reserved.set(photos.phone.sha256, post.id);
   }
   function source(key) {
-    const { w, h, sha256 } = photos[key];
-    const file = `home-photos/${key}-${sha256.slice(0, 8)}.webp`;
-    used.add(sha256);
+    used.add(photos[key].sha256);
     if (key === "lead") used.add(photos.phone.sha256);
-    write(file, assets.get(key));
-    return `"/${esc(file)}" width="${esc(w)}" height="${esc(h)}"`;
+    return photoSource(key);
   }
   function image(key, alt, main = false) {
     const decorative = key === "kosh-nishan" && alt === "";
@@ -2186,6 +2204,7 @@ function renderPost(p, all) {
   const published = isCalendarDate(p.date) ? p.date : undefined;
   const modified = isCalendarDate(checked) ? checked : undefined;
 
+  const photo = postPhoto(p);
   const body = renderBodyWiki(p);
   const srcNo = body.n + 1;
   // Lekh: pehla juda lekh, doosra juda lekh, phir do shabd (chuni soochi, warna lekh me pehle aaye shabd); kam hon to aur lekh.
@@ -2248,10 +2267,11 @@ function renderPost(p, all) {
     ogImage: `${SITE.url}/post-og/${encodeURIComponent(p.id)}.png`,
     alternates: english ? langAlternates(p.id, english.id) : [],
     hero,
+    pageCSS: photo ? "article>figure{max-width:760px;margin:18px 0 20px}@media(min-width:760px){article>figure{margin-top:28px}}article>figure>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px}" : "",
   }) + `
 <main id="main">
   <article>
-    ${tiles}
+    ${photo ? `<figure>${photo}<figcaption style="font-size:13px;margin-top:6px">${esc("तस्वीर प्रतीकात्मक है, AI से बनी")}</figcaption></figure>` : ""}${tiles}
     ${tocHTML}
     <div class="prose wk">${body.html}
     ${srcs.length ? `<h2 id="src"><i aria-hidden="true">${srcNo}</i><span>Sources — Check Yourself</span></h2>
@@ -2572,6 +2592,13 @@ function renderNews(posts) {
     desc,
     canonical,
     pageCSS: `
+#news-list .economy-card:has(>img){min-width:0}
+#news-list .economy-card>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+@media(min-width:760px){
+  #news-list .economy-card:has(>img){display:grid;grid-template-columns:minmax(0,1fr) 200px;column-gap:18px}
+  #news-list .economy-card>img{grid-column:2;grid-row:1/span 7;height:112px;align-self:start}
+  #news-list .economy-card>img+a{padding-top:0}
+}
 #news-list .news-source{color:var(--ink-2);font-size:.9rem}
 ${articles.length ? "#news-list .news-source" : ".news-empty"} a{display:inline-block;min-height:44px;max-width:100%;vertical-align:middle;background:transparent;border:0;padding:10px 0;font-size:1rem;overflow-wrap:anywhere}
 `,
@@ -2583,7 +2610,7 @@ ${articles.length ? "#news-list .news-source" : ".news-empty"} a{display:inline-
   ${articles.length === 0
     ? `<p class="news-empty">अभी यहाँ दिखाने लायक कोई सत्यापित खबर नहीं है। तब तक <a href="/shabdkosh/">शब्दकोश</a> में बैंकिंग और पैसों से जुड़े शब्द पढ़ें।</p>`
     : `<ul id="news-list" class="home-posts home-section">
-    ${articles.map(({ post, source, url }) => `<li class="economy-card">
+    ${articles.map(({ post, source, url }) => `<li class="economy-card">${postPhoto(post)}
       <a href="${esc(url)}"><strong>${esc(post.title)}</strong></a>
       <time datetime="${esc(post.date)}">Published: ${fmtDateEn(post.date)}</time>
       <span>${esc(catLabel(post.cat))}</span>
@@ -3695,6 +3722,11 @@ function main() {
     .filter(({ verified, label, value }) => verified === true && typeof label === "string" && label.trim() &&
       typeof value === "string" && value.trim());
   const raw = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "posts.json"), "utf8"));
+  for (const post of raw.posts || []) {
+    if (post?.khabar === true && post.date >= "2026-12-29" && !photoMap.posts[post.id]?.key) {
+      throw new Error(`Khabar ki tasveer nahi: ${post.id}`);
+    }
+  }
   // Home news follows the input order, independently of pinned articles.
   const sourcePosts = (raw.posts || []).filter((p) => p && p.id && p.title);
   const posts = sorted(sourcePosts);

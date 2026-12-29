@@ -30,7 +30,7 @@ function newsMain(dir) {
 async function checkRender(browser, dir, empty) {
   const dist = fs.realpathSync(path.join(dir, 'dist'));
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
-    '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
+    '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
   const server = http.createServer((req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
@@ -54,7 +54,7 @@ async function checkRender(browser, dir, empty) {
     const groups = empty ? [['.news-empty a', 1]] : [
       ['#news-list .news-source a', 59], ['#news-list .economy-card > a', 59], ['.crumbs a', 1],
     ];
-    for (const [width, height] of [[390, 844], [1280, 800]]) {
+    for (const [width, height] of [[320, 720], [390, 844], [768, 1024], [1280, 800], [1366, 900]]) {
       const page = await browser.newPage({ viewport: { width, height }, serviceWorkers: 'block' });
       try {
         await page.context().route('**/*', route =>
@@ -193,12 +193,21 @@ async function sourceTarget(browser) {
   const posts = (raw.posts || []).filter(p => p && p.id && p.title);
   const byPath = new Map(posts.map(p => [`/p/${encodeURIComponent(p.id)}/`, p]));
   for (const card of cards) {
-    const match = card.match(cardShape);
+    const img = card.match(/^<li class="economy-card">(<img [^>]+>)/)?.[1] || '';
+    const match = card.replace(img, '').match(cardShape);
     assert.ok(match, 'Expected a visible card with one HTTPS source link');
     const [, href, title, url, label, issued] = match;
     const post = byPath.get(href);
     assert.ok(post, `Unknown or repeated news post: ${href}`);
     byPath.delete(href);
+    const entry = require('../data/home-photo-map.json').posts[post.id];
+    if (entry) {
+      const { w, h, sha256 } = require('../data/home-photos.json')[entry.key];
+      const file = `${entry.key}-${sha256.slice(0, 8)}.webp`;
+      assert.equal(img, `<img src="/home-photos/${file}" width="${w}" height="${h}" alt="${escapeHTML(entry.alt)}" loading="lazy" decoding="async">`, post.id);
+    } else {
+      assert.equal(img, '', post.id);
+    }
     const source = post.sources[0];
     assert.equal(title, escapeHTML(post.title), `Wrong title for ${post.id}`);
     assert.ok(label.trim(), 'Empty source label');
@@ -207,7 +216,7 @@ async function sourceTarget(browser) {
     assert.equal(issued, source.main ? source.issued : undefined, `Wrong source date for ${post.id}`);
   }
   await checkRender(browser, root, false);
-  console.log('  59 cards and source links OK at both viewports');
+  console.log('  59 cards and source links OK at all viewports');
 }
 
 async function run() {

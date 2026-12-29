@@ -184,7 +184,11 @@ for (const post of [...topPosts, ...otherNews, editorial]) {
 }
 
 assert.doesNotMatch(html, /class="story [^"]*no-photo/);
-assert.ok(!html.includes('/home-photos/lead-') || !html.includes('/home-photos/phone-'));
+// Only article thumbnails may repeat. Keep the rest of the section and page in scope.
+const articleSection = section('articles');
+const outsideCards = html.replace(articleSection, () =>
+  articleSection.replace(/<li class="home-post"[^>]*>[\s\S]*?<\/li>/g, ''));
+assert.ok(!outsideCards.includes('/home-photos/lead-') || !outsideCards.includes('/home-photos/phone-'));
 const photos = require('../data/home-photos.json');
 const photoMap = require('../data/home-photo-map.json');
 const cards = [...html.matchAll(/<a class="story [^"]+" href="\/p\/([^/]+)\/">([\s\S]*?)<\/a>/g)]
@@ -210,19 +214,24 @@ for (const { id, key, alt, entry } of cards) {
   assert.equal(alt, escapeText(photoMap.alt[key]), id);
   taken.add(key);
 }
-const files = [...html.matchAll(/(?:src|srcset)="\/home-photos\/([^"]+)"/g)].map(m => m[1]);
+const photoFiles = markup => [...markup.matchAll(/(?:src|srcset)="\/home-photos\/([^"]+)"/g)].map(m => m[1]);
+const files = [...new Set(photoFiles(html))];
 assert.deepEqual(files.sort(), fs.readdirSync(path.join(dist, 'home-photos')).sort());
 assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1);
-const imageUrls = [...html.matchAll(/<img\b[^>]* src="([^"]+)"/g)].map(m => m[1]);
-assert.equal(new Set(imageUrls).size, imageUrls.length);
-assert.ok(imageUrls.every(url => /^\/[^/]/.test(url)));
+const imageUrls = [...outsideCards.matchAll(/<img\b[^>]* src="([^"]+)"/g)].map(m => m[1]);
+assert.equal(new Set(imageUrls).size, imageUrls.length, 'Repeated Home image outside article cards');
+for (const [, url] of html.matchAll(/<img\b[^>]* src="([^"]+)"/g)) assert.match(url, /^\/[^/]/);
 const hashes = new Set();
+const outsideFiles = photoFiles(outsideCards);
+const uniqueOutsideFiles = new Set(outsideFiles);
+assert.equal(uniqueOutsideFiles.size, outsideFiles.length, 'Repeated Home photo outside article cards');
 for (const file of files) {
   const [, key, prefix] = file.match(/^([a-z-]+)-([0-9a-f]{8})\.webp$/);
   const hash = createHash('sha256').update(fs.readFileSync(path.join(dist, 'home-photos', file))).digest('hex');
   assert.equal(hash, photos[key].sha256);
   assert.equal(prefix, hash.slice(0, 8));
   assert.ok(html.includes(`"/home-photos/${file}" width="${photos[key].w}" height="${photos[key].h}"`));
+  if (!uniqueOutsideFiles.has(file)) continue;
   assert.ok(!hashes.has(hash), `Repeated Home photo: ${file}`);
   hashes.add(hash);
 }
@@ -292,7 +301,6 @@ for (const id of order) {
   previous = position;
 }
 
-const articleSection = section('articles');
 const [preview, articleActions] = articleSection.split('<div class="home-article-actions">');
 const more = articleActions?.match(/^\s*<details class="home-more" id="home-more">\s*<summary>All Articles<\/summary>([\s\S]*?)<\/details>\s*<a id="all-news" href="\/news\/">All News →<\/a>\s*<\/div>/)?.[1];
 assert.ok(more, 'All Articles and All News must share the article actions row');
@@ -302,9 +310,33 @@ assert.deepEqual(links(more), latestLinks.slice(6));
 const articles = [...articleSection.matchAll(/<li class="home-post"[^>]*>\s*<a href="\/p\/([^/]+)\/"[^>]*>[\s\S]*?✓ स्रोत सहित<\/span><span>(\d+) मिनट पढ़ाई<\/span>[\s\S]*?<\/li>/g)];
 assert.deepEqual(articles.map(([, id]) => decodeURIComponent(id)).sort(), posts.map(({ id }) => id).sort());
 
-for (const [, id, minutes] of articles) {
+for (const post of posts) {
+  if (post.khabar === true && post.date >= '2026-12-29') {
+    assert.ok(photoMap.posts[post.id]?.key, `Khabar ki tasveer nahi: ${post.id}`);
+  }
+}
+
+// Check both the six preview cards and every card inside All Articles.
+for (const [card, id, minutes] of articles) {
+  const slug = decodeURIComponent(id);
+  const entry = photoMap.posts[slug];
+  const page = read(`p/${slug}/index.html`);
+  const caption = 'तस्वीर प्रतीकात्मक है, AI से बनी';
+  if (entry) {
+    assert.equal(card.match(/<img\b/g)?.length, 1, slug);
+    const { w, h, sha256 } = photos[entry.key];
+    const file = `${entry.key}-${sha256.slice(0, 8)}.webp`;
+    const img = `<img src="/home-photos/${file}" width="${w}" height="${h}" alt="${escapeText(entry.alt)}"`;
+    assert.ok(fs.statSync(path.join(dist, 'home-photos', file)).size > 0, slug);
+    assert.ok(card.includes('>' + img) && card.indexOf(img) < card.indexOf('home-post-category'), slug);
+    assert.ok(page.indexOf(img) > page.indexOf('</h1>') && page.indexOf(caption) > page.indexOf(img) &&
+      page.indexOf(caption) < page.indexOf('<div class="prose wk">'), slug);
+  } else {
+    assert.doesNotMatch(card, /<img\b/, slug);
+    assert.ok(!page.includes('/home-photos/') && !page.includes(caption), slug);
+  }
   // Count the text shown on the article page up to its source/history section.
-  const body = read(`p/${decodeURIComponent(id)}/index.html`).split('<div class="prose wk">')[1]?.split(/<h2 id="(?:src|hist)">/)[0];
+  const body = page.split('<div class="prose wk">')[1]?.split(/<h2 id="(?:src|hist)">/)[0];
   assert.ok(body, `Missing published body for ${id}`);
   const text = body.replace(/<sup class="ref">[\s\S]*?<\/sup>/g, '')
     .replace(/<(i|span) aria-hidden="true">[^<]*<\/\1>/g, '')
