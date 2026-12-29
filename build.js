@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "sarkari-bank-cyber-taiyari-dfs-baithak-28-december-2026": { label: "DFS", icon: "₹", headline: "सरकारी बैंकों को वित्त मंत्रालय की सलाह", points: ["साइबर सुरक्षा की तैयारी जाँचें", "गारंटी के लंबित दावों के कागज़ पूरे करें", "सभी क्षेत्रों में कर्ज़ का प्रवाह सामान्य रखें"] },
   "iip-november-2026-udyog-utpadan": { label: "IIP", icon: "%", headline: "नवंबर 2026 में औद्योगिक उत्पादन 2.8% बढ़ा", points: ["नवंबर 2025 से तुलना", "विनिर्माण में 2.8% की बढ़त", "खनन में 4.7% की गिरावट"] },
   "bank-shikayat-rbi-masauda-sujhav-1-january-2027": { label: "RBI", icon: "?", headline: "बैंक में शिकायत पर आरबीआई का मसौदा", points: ["अभी नया नियम नहीं", "फ़ोन पर तुरंत पावती का प्रस्ताव", "1 जनवरी 2027 तक सुझाव दें"] },
   "beema-agent-commission-irdai-samiti-31-december-2026": { label: "IRDAI", icon: "₹", headline: "बीमा एजेंट के कमीशन पर सीमा का प्रस्ताव", points: ["अभी नया नियम नहीं बना है", "समिति को 31 दिसंबर तक रिपोर्ट देनी है", "प्रीमियम पर असर तय नहीं है"] },

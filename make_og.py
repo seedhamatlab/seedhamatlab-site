@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'sarkari-bank-cyber-taiyari-dfs-baithak-28-december-2026':('Public sector bank review','Cyber readiness and credit'),
 'iip-november-2026-udyog-utpadan':('Industrial output up 2.8%','India | November 2026'),
 'bank-shikayat-rbi-masauda-sujhav-1-january-2027':('RBI draft on bank complaints','Feedback by 1 Jan 2027'),
 'beema-agent-commission-irdai-samiti-31-december-2026':('Proposed agent commission caps','Panel report due 31 Dec'),
