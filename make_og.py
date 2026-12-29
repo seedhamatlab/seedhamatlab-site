@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'purani-pension-aathva-vetan-aayog-lok-sabha-jawab-2026':('Central staff pensions','No OPS revival plan under review'),
 'rbi-report-2025-26-bank-npa':('RBI banking report 2025-26','GNPA at 1.5% in Sep 2026'),
 'purani-gaadi-dealer-naye-niyam-2027':('Used car rules from 1 Jan 2027','10 days to take your car back'),
 'loan-app-shikayat-2026-lok-sabha-jawab':('Illegal loan apps','66,772 complaints by 31 Oct 2026'),
@@ -82,6 +83,7 @@ THEME={
  'alert': dict(bg=(20,14,13),  deep=(58,22,17),  accent=(240,160,140), pill=(38,24,22), rule=(70,44,40)),
 }
 LABEL={'scam':'SCAM CHECK','bank':'BANKING SAFETY','insurance':'INSURANCE','consumer':'CONSUMER HELP','epfo':'EPF SELF-CHECK','invest':'INVESTOR CHECK','editorial':'EDITORIAL','staff':'BANK STAFF','world':'WORLD ECONOMY'}
+LABEL_ID={'purani-pension-aathva-vetan-aayog-lok-sabha-jawab-2026':'PENSION NEWS'}
 WHITE=(244,245,242); MUTED=(152,163,174)
 
 def fit(draw,s,xmax,size=62,floor=32):
@@ -102,7 +104,7 @@ for p in posts:
  d.text((162,72),'SEEDHA MATLAB',font=F(25,True),fill=WHITE)
  d.text((163,105),'VERIFIED HELP  /  SOURCE LINKED',font=F(14,True),fill=t['accent'])
 
- lbl=LABEL.get(p['cat'],'SAFETY')
+ lbl=LABEL_ID.get(key,LABEL.get(p['cat'],'SAFETY'))
  lw=d.textbbox((0,0),lbl,font=F(17,True))[2]
  d.rounded_rectangle((80,180,80+lw+44,224),radius=22,fill=t['pill'],outline=t['rule'],width=1)
  d.text((102,192),lbl,font=F(17,True),fill=t['accent'])
