@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "mule-khaata-cyber-thagi-lok-sabha-jawab-december-2026": { label: "LOK SABHA", icon: "!", headline: "36.13 लाख म्यूल खातों की जानकारी", points: ["पहले स्तर के खाते", "30 नवंबर 2026 तक", "साइबर ठगी की हेल्पलाइन 1930"] },
   "ibps-clerk-csa-xvi-riktiyan-23-december-2026": { label: "IBPS", icon: "i", headline: "क्लर्क भर्ती की अनुमानित रिक्तियाँ", points: ["देश भर में 14,353", "उत्तर प्रदेश में 2,299", "बिहार में 655"] },
   "avaidh-loan-app-shikayat-lok-sabha-jawab-december-2026": { label: "LOK SABHA", icon: "!", headline: "अवैध लोन ऐप की शिकायतें", points: ["31 अक्टूबर 2026 तक 66,772", "पूरे 2025 में 54,771", "साइबर हेल्पलाइन 1930"] },
   "edli-daave-2025-26-lok-sabha-jawab": { label: "EDLI", icon: "₹", headline: "पीएफ़ के बीमे के दावे 2025-26 में", points: ["97,339 दावे आए", "78,511 दावे निपटे", "19,426 दावे खारिज हुए"] },
