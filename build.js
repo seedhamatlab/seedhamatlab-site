@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "27-september-gairhaazri-leave-ufbu-iba-2026": { label: "BANK STAFF", icon: "₹", headline: "27 सितंबर की ग़ैरहाज़िरी पर विवाद", points: ["उस दिन रविवार था", "बिना वेतन की छुट्टी पर यूएफ़बीयू को आपत्ति", "फ़ैसला वापस लेने की माँग"] },
   "purani-pension-aathva-vetan-aayog-lok-sabha-jawab-2026": { label: "PENSION", icon: "₹", headline: "पुरानी पेंशन पर केंद्र का जवाब", points: ["केंद्रीय कर्मचारियों के लिए बहाली का प्रस्ताव विचार में नहीं", "आठवाँ वेतन आयोग पेंशन पर भी सिफ़ारिशें देगा", "पहले से रिटायर लोगों के लाभ पर जवाब साफ़ नहीं"] },
   "rbi-report-2025-26-bank-npa": { label: "RBI", icon: "₹", headline: "बैंकों के कुल कर्ज़ में कितना पैसा फँसा था?", points: ["अनुसूचित वाणिज्यिक बैंकों का GNPA", "मार्च 2026 के अंत में 1.7 प्रतिशत", "सितंबर 2026 के अंत में 1.5 प्रतिशत"] },
   "purani-gaadi-dealer-naye-niyam-2027": { label: "FORM 29C", icon: "?", headline: "डीलर से गाड़ी कब तक वापस ले सकेंगे?", points: ["1 जनवरी 2027 से नए नियम", "फ़ॉर्म 29C जमा करने से 10 दिन तक", "इस बीच डीलर भी नहीं बदल सकेगा"] },
@@ -2544,6 +2545,7 @@ function newsArticles(posts) {
     if (url.username || url.password) return skip("source URL mein username ya password");
     const host = url.hostname.toLowerCase();
     if (!host.endsWith(".gov.in") && !host.endsWith(".nic.in") && !host.endsWith(".gov") &&
+        url.href !== "https://aisbof.org/rece/CIRCULAR%20NO-120-2026.pdf" && // AISBOF Circular 120, UFBU letter 2026/14
         !domains.some((domain) => host === domain || host.endsWith("." + domain))) {
       return skip("domain official nahi hai");
     }
