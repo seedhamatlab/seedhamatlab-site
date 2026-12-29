@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "sarkari-karz-yojana-rbi-ek-paripatra-29-december-2026": { label: "RBI", icon: "₹", headline: "चार सरकारी कर्ज़ योजनाओं का एक परिपत्र", points: ["24 पुराने परिपत्र वापस", "R139 हर तिमाही", "R007 हर वित्त वर्ष"] },
   "videshi-mudra-shulk-website-rbi-15-january-2027": { label: "RBI", icon: "₹", headline: "विदेश पैसा भेजने समेत सीमा पार लेनदेन का शुल्क", points: ["15 जनवरी 2027 तक वेबसाइट पर", "ज़रूरी कागज़ और समय भी देखें", "शिकायत कहाँ करें"] },
   "mule-khaata-cyber-thagi-lok-sabha-jawab-december-2026": { label: "LOK SABHA", icon: "!", headline: "36.13 लाख म्यूल खातों की जानकारी", points: ["पहले स्तर के खाते", "30 नवंबर 2026 तक", "साइबर ठगी की हेल्पलाइन 1930"] },
   "ibps-clerk-csa-xvi-riktiyan-23-december-2026": { label: "IBPS", icon: "i", headline: "क्लर्क भर्ती की अनुमानित रिक्तियाँ", points: ["देश भर में 14,353", "उत्तर प्रदेश में 2,299", "बिहार में 655"] },

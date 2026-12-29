@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'sarkari-karz-yojana-rbi-ek-paripatra-29-december-2026':('Four schemes, one RBI circular','24 old circulars withdrawn'),
 'videshi-mudra-shulk-website-rbi-15-january-2027':('Cross-border transaction fees','On websites by 15 January 2027'),
 'mule-khaata-cyber-thagi-lok-sabha-jawab-december-2026':('36.13 lakh mule accounts','Details shared by 30 Nov 2026'),
 'ibps-clerk-csa-xvi-riktiyan-23-december-2026':('IBPS Clerk (CSA-XVI)','14,353 estimated vacancies'),
