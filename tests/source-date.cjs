@@ -19,6 +19,22 @@ function cards(dir) {
 }
 
 const live = cards(root);
+const alias = 'avaidh-loan-app-shikayat-lok-sabha-jawab-december-2026';
+const target = 'loan-app-shikayat-2026-lok-sabha-jawab';
+const url = `https://seedhamatlab.com/p/${target}/`;
+assert.ok(!live.has(alias) && live.has(target));
+const page = fs.readFileSync(path.join(root, 'dist/p', alias, 'index.html'), 'utf8');
+for (const tag of [
+  `<link rel="canonical" href="${url}">`,
+  '<meta name="robots" content="noindex, follow">',
+  `<meta http-equiv="refresh" content="5; url=${url}">`,
+  `<a href="/p/${target}/">`,
+]) assert.ok(page.includes(tag), tag);
+for (const file of fs.readdirSync(path.join(root, 'dist'), { recursive: true })) {
+  if (/\.(html|xml|json)$/.test(file)) {
+    assert.ok(!fs.readFileSync(path.join(root, 'dist', file), 'utf8').includes(alias), file);
+  }
+}
 let shown = 0;
 for (const [id, dates] of live) {
   const main = posts.find((p) => p.id === id).sources.filter((s) => s.main);
@@ -38,8 +54,8 @@ try {
   for (const f of fs.readdirSync(root)) if (!['.git', 'dist', 'node_modules'].includes(f)) fs.cpSync(path.join(root, f), path.join(tmp, f), { recursive: true });
   const build = (change) => {
     const data = { posts: structuredClone(posts) };
-    const post = data.posts.find((p) => p.sources?.[0]?.main && p.sources.length > 1);
-    change(post);
+    const post = data.posts.find((p) => !p.mergedInto && p.sources?.[0]?.main && p.sources.length > 1);
+    change(post, data.posts);
     const all = JSON.parse(fs.readFileSync(path.join(root, 'data/posts.json'), 'utf8'));
     fs.writeFileSync(path.join(tmp, 'data/posts.json'), JSON.stringify({ ...all, posts: data.posts }));
     const run = spawnSync(process.execPath, ['build.js'], { cwd: tmp, encoding: 'utf8' });
@@ -60,6 +76,19 @@ try {
     assert.equal(status, 1, `${name}: build nahi ruka`);
     assert.match(err, /mukhya srot/, `${name}: galat karan`);
   }
+  const duplicate = build((_, records) => {
+    const copy = records.find(p => p.id === alias);
+    delete copy.mergedInto;
+    copy.sources[0].url = copy.sources[0].url.replace(/_.*$/, '_other.pdf');
+    copy.sameSourceOk = '  ';
+  });
+  assert.equal(duplicate.status, 1);
+  assert.match(duplicate.err, /Duplicate Sansad question ANNEX\/189\/AS83/);
+  const unexplained = build((_, records) => {
+    delete records.find(p => p.id.startsWith('mule-khaata-')).sameSourceOk;
+  });
+  assert.equal(unexplained.status, 1);
+  assert.match(unexplained.err, /Duplicate Sansad question ANNEX\/189\/AU943/);
   const ok = build((p) => { delete p.sources[0].main; });
   assert.equal(ok.status, 0, 'Bina nishaan build ruka');
   assert.deepEqual(cards(tmp).get(ok.id), [], 'Nishaan hatane par bhi taareekh dikhi');

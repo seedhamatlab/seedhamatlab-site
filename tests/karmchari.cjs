@@ -5,7 +5,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, 'dist', p, 'index.html'), 'utf8');
 const un = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const posts = JSON.parse(fs.readFileSync(path.join(root, 'data/posts.json'), 'utf8')).posts;
+const posts = JSON.parse(fs.readFileSync(path.join(root, 'data/posts.json'), 'utf8')).posts.filter(p => !p.mergedInto);
 const staff = posts.filter((p) => p.cat === 'staff');
 assert.ok(staff.length >= 1, 'staff lekh nahi');
 const hub = read('bank-karmchari');

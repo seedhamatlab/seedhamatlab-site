@@ -879,7 +879,7 @@ function siteSearch(id, placeholder, label = "") {
 </form>`;
 }
 
-function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", published, modified, home = false, hero = "", pageCSS = "", ogImage = `${SITE.url}/og.png`, noindex = false, lang = "hi", alternates = [] }) {
+function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", published, modified, home = false, hero = "", pageCSS = "", ogImage = `${SITE.url}/og.png`, noindex = false, refresh = false, lang = "hi", alternates = [] }) {
   const en = lang === "en";
   const t = esc(title);
   const d = esc(plain(desc));
@@ -893,7 +893,7 @@ function head({ title, desc, seoTitle, seoDesc, canonical, type = "website", pub
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${pageTitle}</title>
 <meta name="description" content="${seoDesc ? esc(plain(seoDesc)) : d}">
-${noindex ? `<meta name="robots" content="${noindex === true ? "noindex" : noindex}">` : ""}
+${noindex ? `<meta name="robots" content="${noindex === true ? "noindex" : noindex}">` : ""}${refresh ? `\n<meta http-equiv="refresh" content="5; url=${esc(canonical)}">` : ""}
 <link rel="canonical" href="${esc(canonical)}">${alternates.map((a) => `\n<link rel="alternate" hreflang="${a.lang}" href="${esc(a.url)}">`).join("")}
 <meta property="og:site_name" content="${esc(SITE.name)} | ${esc(SITE.nameEn)}">
 <meta property="og:type" content="${type}">
@@ -2589,7 +2589,16 @@ function mainSource(post) {
 }
 
 function renderNews(posts) {
-  posts.forEach(mainSource); // News filter se pehle, har lekh par
+  const questions = new Map();
+  for (const post of posts) {
+    const source = mainSource(post);
+    const question = source?.url?.match(/annex\/\d+\/A[SU]\d+/i)?.[0].toUpperCase();
+    if (!question || (typeof post.sameSourceOk === "string" && post.sameSourceOk.trim())) continue;
+    if (questions.has(question)) {
+      throw new Error(`Duplicate Sansad question ${question}: ${questions.get(question)}, ${post.id}. Alag khabar ho to sameSourceOk me karan likhen.`);
+    }
+    questions.set(question, post.id);
+  }
   const name = "ताज़ा खबर";
   const desc = "यहाँ सिर्फ़ वे लेख हैं जिनके आधिकारिक स्रोत जाँचे गए हैं। नई खबरें जाँच के बाद ही जुड़ती हैं।";
   const url = "/news/";
@@ -3698,6 +3707,20 @@ ${items}
 `;
 }
 
+function renderMergedPost(target) {
+  const title = "यह खबर अब एक ही पन्ने पर है";
+  const url = `/p/${encodeURIComponent(target.id)}/`;
+  return head({
+    title: `${title} — ${SITE.name}`, desc: target.title, canonical: SITE.url + url,
+    noindex: "noindex, follow", refresh: true,
+  }) + `
+<main id="main">
+  <article><header><h1>${title}</h1>
+  <p class="standfirst">पूरी खबर 5 सेकंड में अपने आप खुल जाएगी।</p></header>
+  <p><a href="${url}">${esc(target.title)}</a></p></article>
+</main>` + foot();
+}
+
 function render404() {
   return head({
     title: `पेज नहीं मिला — ${SITE.name}`,
@@ -3753,7 +3776,15 @@ function main() {
     }
   }
   // Home news follows the input order, independently of pinned articles.
-  const sourcePosts = (raw.posts || []).filter((p) => p && p.id && p.title);
+  const allPosts = (raw.posts || []).filter((p) => p && p.id && p.title);
+  const sourcePosts = allPosts.filter((p) => p.mergedInto === undefined);
+  const merged = new Map();
+  for (const p of allPosts) {
+    if (p.mergedInto === undefined) continue;
+    const target = sourcePosts.find((candidate) => candidate.id === p.mergedInto);
+    if (!target) throw new Error(`Post ${p.id}: invalid mergedInto target ${p.mergedInto}`);
+    merged.set(p.id, target);
+  }
   const posts = sorted(sourcePosts);
   POSTS_EN = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "posts-en.json"), "utf8")).posts
     .slice().sort((a, b) => b.date.localeCompare(a.date));
@@ -3763,6 +3794,7 @@ function main() {
   const relPath = path.join(__dirname, "data", "post-related.json");
   POST_RELATED = fs.existsSync(relPath) ? JSON.parse(fs.readFileSync(relPath, "utf8")) : {};
   for (const [id, list] of Object.entries(POST_RELATED)) {
+    if (merged.has(id)) continue;
     for (const x of [id, ...list]) if (!posts.some((p) => p.id === x)) throw new Error(`post-related.json: lekh nahi mila: ${x}`);
   }
   for (const p of posts) {
@@ -3828,6 +3860,7 @@ function main() {
   write("news/index.html", renderNews(posts));
   write("404.html", render404());
   posts.forEach((p) => write(path.join("p", p.id, "index.html"), renderPost(p, posts)));
+  for (const [id, target] of merged) write(path.join("p", id, "index.html"), renderMergedPost(target));
   write("en/index.html", renderEnIndex(POSTS_EN));
   POSTS_EN.forEach((p) => write(path.join("en", "p", p.id, "index.html"), renderEnPost(p, POSTS_EN)));
   fs.mkdirSync(path.join(__dirname, "dist", "post-og"), { recursive: true });
@@ -3949,7 +3982,8 @@ function main() {
     fs.copyFileSync(src, path.join(__dirname, "dist", "icons", f));
   }
 
-  write("page-manifest.json", JSON.stringify([...pageManifest].sort(), null, 2) + "\n");
+  const redirects = new Set([...merged.keys()].map((id) => `/p/${id}/`));
+  write("page-manifest.json", JSON.stringify([...pageManifest].filter((url) => !redirects.has(url)).sort(), null, 2) + "\n");
   console.log(`बन गया: ${posts.length} पोस्ट + होम + 404 → dist/`);
 }
 

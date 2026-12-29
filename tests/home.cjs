@@ -3,7 +3,7 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { specs, calculate } = require('../tools.cjs');
-const { posts } = require('../data/posts.json');
+const posts = require('../data/posts.json').posts.filter(p => !p.mergedInto);
 
 const root = path.join(__dirname, '..');
 const dist = path.join(root, 'dist');

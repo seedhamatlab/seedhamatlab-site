@@ -9,7 +9,7 @@ const dist = path.join(root, 'dist');
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, 'data', file), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const plain = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
-const posts = new Map(read('posts.json').posts.map((post) => [`/p/${post.id}/`, post]));
+const posts = new Map(read('posts.json').posts.filter(p => !p.mergedInto).map((post) => [`/p/${post.id}/`, post]));
 const terms = new Map(fs.readdirSync(path.join(root, 'data')).filter((file) => /^terms(-\d+)?\.json$/.test(file))
   .sort((a, b) => (a === 'terms.json' ? -1 : b === 'terms.json' ? 1 : a.localeCompare(b, 'en', { numeric: true })))
   .flatMap((file) => read(file).terms || []).map((term) => [`/shabdkosh/${term.id}/`, term]));
