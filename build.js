@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "bandhan-bank-cyber-ghatna-28-december-2026": { label: "BANK", icon: "₹", headline: "बंधन बैंक ने साइबर घटना की सूचना दी", points: ["28 दिसंबर को पता चला", "बैंक के मुताबिक़ सेवाएँ जारी रहीं", "ग्राहकों के डेटा या पैसे पर असर का ज़िक्र नहीं"] },
   "27-september-gairhaazri-leave-ufbu-iba-2026": { label: "BANK STAFF", icon: "₹", headline: "27 सितंबर की ग़ैरहाज़िरी पर विवाद", points: ["उस दिन रविवार था", "बिना वेतन की छुट्टी पर यूएफ़बीयू को आपत्ति", "फ़ैसला वापस लेने की माँग"] },
   "purani-pension-aathva-vetan-aayog-lok-sabha-jawab-2026": { label: "PENSION", icon: "₹", headline: "पुरानी पेंशन पर केंद्र का जवाब", points: ["केंद्रीय कर्मचारियों के लिए बहाली का प्रस्ताव विचार में नहीं", "आठवाँ वेतन आयोग पेंशन पर भी सिफ़ारिशें देगा", "पहले से रिटायर लोगों के लाभ पर जवाब साफ़ नहीं"] },
   "rbi-report-2025-26-bank-npa": { label: "RBI", icon: "₹", headline: "बैंकों के कुल कर्ज़ में कितना पैसा फँसा था?", points: ["अनुसूचित वाणिज्यिक बैंकों का GNPA", "मार्च 2026 के अंत में 1.7 प्रतिशत", "सितंबर 2026 के अंत में 1.5 प्रतिशत"] },
@@ -70,7 +71,7 @@ const CARDS = {
   "bank-board-karmchari-director-bill-2026": { label: "BILL", icon: "B", headline: "Bank board: कर्मचारी director का पद", points: ["आज का क़ानून: कर्मचारी और अधिकारी director का एक-एक पद", "Bill की नई सूची: दोनों पद नहीं", "अभी Bill है, क़ानून नहीं"] },
   "paanch-din-banking-sthiti": { label: "STATUS", icon: "5", headline: "5-day banking कहाँ तक पहुँचा", points: ["2015 से: दूसरा और चौथा शनिवार छुट्टी", "सरकार (सितंबर 2026): माँग पर विचार जारी", "समिति की पहली बैठक: 12 नवंबर 2026"] },
   "videshi-sampatti-fast-ds-31-december": { label: "31 DEC", icon: "₹", headline: "विदेशी संपत्ति बताने का आख़िरी मौका", points: ["Tax से बाहर रही: कुल 60%", "बताना रह गया: ₹1 लाख fee", "Form 1, e-filing portal पर"] },
-  "bank-cyber-ghatna-december-2026": { label: "CYBER ALERT", icon: "!", headline: "8 बैंकों की cyber सुरक्षा संबंधी सूचनाएँ", points: ["खाते के लेनदेन देखिए", "अनजान लेनदेन: तुरंत bank और 1930", "OTP, PIN, CVV किसी को नहीं"] },
+  "bank-cyber-ghatna-december-2026": { label: "CYBER ALERT", icon: "!", headline: "9 बैंकों की cyber सुरक्षा संबंधी सूचनाएँ", points: ["खाते के लेनदेन देखिए", "अनजान लेनदेन: तुरंत bank और 1930", "OTP, PIN, CVV किसी को नहीं"] },
   "upi-atm-fail-100-rupaye-roz": { label: "\u20b9100 ROZ", icon: "₹", headline: "पैसा कटा, पर पहुँचा नहीं?", points: ["UPI, IMPS transfer: अगले दिन तक", "ATM, दुकान: 5 दिन तक", "उसके बाद ₹100 रोज़"] },
   "loan-app-block-karna-kaafi-nahi": { label: "EDITORIAL", icon: "✎", headline: "Store की जाँच और मज़बूत हो", points: ["Contacts की पहुँच न दें", "RBI की सूची में नाम मिलाएँ", "धमकी पर चुप न रहें"] },
   "sahara-refund-december-2026": { label: "REFUND", icon: "₹", headline: "दावा सिर्फ़ सरकारी portal पर", points: ["नया दावा: mocrefund", "अटका दावा: mocresubmit", "Link message से न खोलें"] },
@@ -2545,6 +2546,7 @@ function newsArticles(posts) {
     if (url.username || url.password) return skip("source URL mein username ya password");
     const host = url.hostname.toLowerCase();
     if (!host.endsWith(".gov.in") && !host.endsWith(".nic.in") && !host.endsWith(".gov") &&
+        url.href !== "https://nsearchives.nseindia.in/corporate/BANDHANBNK_28122026233042_SE_Disclosure_CyberAttack_28122026_sd.pdf" && // Bandhan Bank, 28 Dec 2026
         url.href !== "https://aisbof.org/rece/CIRCULAR%20NO-120-2026.pdf" && // AISBOF Circular 120, UFBU letter 2026/14
         !domains.some((domain) => host === domain || host.endsWith("." + domain))) {
       return skip("domain official nahi hai");

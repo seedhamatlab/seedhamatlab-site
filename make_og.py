@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'bandhan-bank-cyber-ghatna-28-december-2026':('Bandhan Bank cyber incident','Bank says services continued'),
 '27-september-gairhaazri-leave-ufbu-iba-2026':('Sunday absence on 27 Sep','UFBU disputes unpaid leave'),
 'purani-pension-aathva-vetan-aayog-lok-sabha-jawab-2026':('Central staff pensions','No OPS revival plan under review'),
 'rbi-report-2025-26-bank-npa':('RBI banking report 2025-26','GNPA at 1.5% in Sep 2026'),
@@ -29,7 +30,7 @@ COPY={
 'bank-board-karmchari-director-bill-2026':('Bank board: karmchari director ka pad','Naye Bill ki list me nahi. Abhi Bill hai, kanoon nahi.'),
 'paanch-din-banking-sthiti':('5-day banking: kahan tak pahuncha','Sarkar, Sep 2026: maang par vichar jaari.'),
 'videshi-sampatti-fast-ds-31-december':('Foreign asset not in ITR? 31 Dec last date','Form 1 sirf Income Tax e-filing portal par.'),
-'bank-cyber-ghatna-december-2026':('8 banks ki cyber suraksha soochnayein','Anjaan len-den dikhe to turant bank aur 1930.'),
+'bank-cyber-ghatna-december-2026':('9 banks ki cyber suraksha soochnayein','Anjaan len-den dikhe to turant bank aur 1930.'),
 'upi-atm-fail-100-rupaye-roz':('UPI ya ATM fail? Rs 100 roz ka niyam','Tay samay ke baad muaavza apne aap aana chahiye.'),
 'loan-app-block-karna-kaafi-nahi':('Loan app block karna kaafi nahi','Hamari raay: store ki jaanch aur mazboot ho.'),
 'sahara-refund-december-2026':('Sahara refund: kitna mila, claim kahan','Sirf sarkari portal par, message ke link se nahi.'),
