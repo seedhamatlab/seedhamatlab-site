@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "jio-allianz-general-insurance-irdai-registration-29-december-2026": { label: "IRDAI", icon: "₹", headline: "जियो आलियांज़ को सामान्य बीमा के लिए पंजीकरण मिला", points: ["29 दिसंबर 2026 को फ़ैसला", "देश में अब 30 सामान्य बीमा कंपनियाँ", "बिक्री की तारीख नहीं बताई"] },
   "bima-asba-premium-rokna-30-din-irdai-december-2026": { label: "IRDAI", icon: "₹", headline: "प्रीमियम रोकने की यूपीआई अनुमति की वैधता कितनी है?", points: ["सेहत की जाँच हो तो 30 दिन तक", "बाकी मामलों में 14 दिन तक", "आखिरी तारीख लिखित में पूछें"] },
   "sarkari-karz-yojana-rbi-ek-paripatra-29-december-2026": { label: "RBI", icon: "₹", headline: "चार सरकारी कर्ज़ योजनाओं का एक परिपत्र", points: ["24 पुराने परिपत्र वापस", "R139 हर तिमाही", "R007 हर वित्त वर्ष"] },
   "videshi-mudra-shulk-website-rbi-15-january-2027": { label: "RBI", icon: "₹", headline: "विदेश पैसा भेजने समेत सीमा पार लेनदेन का शुल्क", points: ["15 जनवरी 2027 तक वेबसाइट पर", "ज़रूरी कागज़ और समय भी देखें", "शिकायत कहाँ करें"] },
