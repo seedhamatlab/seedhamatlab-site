@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "avaidh-loan-app-shikayat-lok-sabha-jawab-december-2026": { label: "LOK SABHA", icon: "!", headline: "अवैध लोन ऐप की शिकायतें", points: ["31 अक्टूबर 2026 तक 66,772", "पूरे 2025 में 54,771", "साइबर हेल्पलाइन 1930"] },
   "edli-daave-2025-26-lok-sabha-jawab": { label: "EDLI", icon: "₹", headline: "पीएफ़ के बीमे के दावे 2025-26 में", points: ["97,339 दावे आए", "78,511 दावे निपटे", "19,426 दावे खारिज हुए"] },
   "beema-company-guarantee-fund-lok-sabha-jawab-2026": { label: "LOK SABHA", icon: "?", headline: "बीमा कंपनी बंद हो तो क्या सुरक्षा है?", points: ["अलग गारंटी फंड का फ़िलहाल कोई प्रस्ताव नहीं", "जीवन बीमा की रकम अलग कोष में", "हर हाल में पूरी रकम मिलने की गारंटी नहीं दी गई"] },
   "sarkari-bank-cyber-taiyari-dfs-baithak-28-december-2026": { label: "DFS", icon: "₹", headline: "सरकारी बैंकों को वित्त मंत्रालय की सलाह", points: ["साइबर सुरक्षा की तैयारी जाँचें", "गारंटी के लंबित दावों के कागज़ पूरे करें", "सभी क्षेत्रों में कर्ज़ का प्रवाह सामान्य रखें"] },
