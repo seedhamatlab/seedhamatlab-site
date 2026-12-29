@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "beema-agent-commission-irdai-samiti-31-december-2026": { label: "IRDAI", icon: "₹", headline: "बीमा एजेंट के कमीशन पर सीमा का प्रस्ताव", points: ["अभी नया नियम नहीं बना है", "समिति को 31 दिसंबर तक रिपोर्ट देनी है", "प्रीमियम पर असर तय नहीं है"] },
   "bandhan-bank-cyber-ghatna-28-december-2026": { label: "BANK", icon: "₹", headline: "बंधन बैंक ने साइबर घटना की सूचना दी", points: ["28 दिसंबर को पता चला", "बैंक के मुताबिक़ सेवाएँ जारी रहीं", "ग्राहकों के डेटा या पैसे पर असर का ज़िक्र नहीं"] },
   "27-september-gairhaazri-leave-ufbu-iba-2026": { label: "BANK STAFF", icon: "₹", headline: "27 सितंबर की ग़ैरहाज़िरी पर विवाद", points: ["उस दिन रविवार था", "बिना वेतन की छुट्टी पर यूएफ़बीयू को आपत्ति", "फ़ैसला वापस लेने की माँग"] },
   "purani-pension-aathva-vetan-aayog-lok-sabha-jawab-2026": { label: "PENSION", icon: "₹", headline: "पुरानी पेंशन पर केंद्र का जवाब", points: ["केंद्रीय कर्मचारियों के लिए बहाली का प्रस्ताव विचार में नहीं", "आठवाँ वेतन आयोग पेंशन पर भी सिफ़ारिशें देगा", "पहले से रिटायर लोगों के लाभ पर जवाब साफ़ नहीं"] },
@@ -588,6 +589,9 @@ article header{border-top:1px solid var(--line);padding-top:20px}
 article h1{font-family:var(--serif);font-weight:400;font-size:clamp(25px,6.4vw,33px);line-height:1.3;margin:0 0 12px;text-wrap:balance}
 .standfirst{font-size:17px;line-height:1.66;color:var(--ink-2);margin:0 0 4px}
 .prose{max-width:72ch}
+.post-table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:16px;text-align:left}
+.post-table th,.post-table td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.post-table :is(th,td):last-child{text-align:right}
 @media(min-width:700px){.listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.listings .entry{margin:0}.listings .entry.pinned{grid-column:1/-1}.listings .entry.pinned .visual{min-height:210px}}
 .prose h2{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:0;text-transform:uppercase;color:var(--ink-3);margin:30px 0 6px}
 .prose p{margin:0 0 14px}
@@ -2054,6 +2058,13 @@ function blockHTML(p, spec, il, faq) {
       <p class="cnote" data-o="note">${esc(r.note)}</p>
       <p class="cfine">${esc(c.fine)}</p>
     </div>`;
+  }
+
+  if (name === "table") {
+    const [head, ...rows] = need(p.table, "table");
+    const cells = head.map(t => `<th scope="col">${esc(t)}</th>`).join("");
+    const body = rows.map(row => `<tr>${row.map(t => `<td>${esc(t)}</td>`).join("")}</tr>`).join("");
+    return `<div style="overflow-x:auto"><table class="post-table"><thead><tr>${cells}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
   if (name === "myths") {
