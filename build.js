@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "bank-shikayat-rbi-masauda-sujhav-1-january-2027": { label: "RBI", icon: "?", headline: "बैंक में शिकायत पर आरबीआई का मसौदा", points: ["अभी नया नियम नहीं", "फ़ोन पर तुरंत पावती का प्रस्ताव", "1 जनवरी 2027 तक सुझाव दें"] },
   "beema-agent-commission-irdai-samiti-31-december-2026": { label: "IRDAI", icon: "₹", headline: "बीमा एजेंट के कमीशन पर सीमा का प्रस्ताव", points: ["अभी नया नियम नहीं बना है", "समिति को 31 दिसंबर तक रिपोर्ट देनी है", "प्रीमियम पर असर तय नहीं है"] },
   "bandhan-bank-cyber-ghatna-28-december-2026": { label: "BANK", icon: "₹", headline: "बंधन बैंक ने साइबर घटना की सूचना दी", points: ["28 दिसंबर को पता चला", "बैंक के मुताबिक़ सेवाएँ जारी रहीं", "ग्राहकों के डेटा या पैसे पर असर का ज़िक्र नहीं"] },
   "27-september-gairhaazri-leave-ufbu-iba-2026": { label: "BANK STAFF", icon: "₹", headline: "27 सितंबर की ग़ैरहाज़िरी पर विवाद", points: ["उस दिन रविवार था", "बिना वेतन की छुट्टी पर यूएफ़बीयू को आपत्ति", "फ़ैसला वापस लेने की माँग"] },
