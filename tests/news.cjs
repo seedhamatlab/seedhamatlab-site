@@ -52,7 +52,7 @@ async function checkRender(browser, dir, empty) {
   try {
     const origin = `http://127.0.0.1:${server.address().port}`;
     const groups = empty ? [['.news-empty a', 1]] : [
-      ['#news-list .news-source a', 75], ['#news-list .economy-card > a', 75], ['.crumbs a', 1],
+      ['#news-list .news-source a', 76], ['#news-list .economy-card > a', 76], ['.crumbs a', 1],
     ];
     for (const [width, height] of [[320, 720], [390, 844], [768, 1024], [1280, 800], [1366, 900]]) {
       const page = await browser.newPage({ viewport: { width, height }, serviceWorkers: 'block' });
@@ -176,7 +176,7 @@ async function sourceTarget(browser) {
   // Consume the entire list as flat cards. No unmatched </ul>, hidden wrappers,
   // nested anchors or extra elements can hide in the gaps or inside a card.
   const cards = list.match(/<li class="economy-card">[\s\S]*?<\/li>/g) || [];
-  assert.equal(cards.length, 75, 'Expected 75 news cards');
+  assert.equal(cards.length, 76, 'Expected 76 news cards');
   assert.equal(normalize(list), normalize(cards.join(' ')), 'Unexpected markup between cards');
   const cardShape = new RegExp([
     '^<li class="economy-card">',
@@ -216,7 +216,7 @@ async function sourceTarget(browser) {
     assert.equal(issued, source.main ? source.issued : undefined, `Wrong source date for ${post.id}`);
   }
   await checkRender(browser, root, false);
-  console.log('  75 cards and source links OK at all viewports');
+  console.log('  76 cards and source links OK at all viewports');
 }
 
 async function run() {

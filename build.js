@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "rbi-jurmana-sahkari-bank-28-december-2026": { label: "RBI", icon: "₹", headline: "चार सहकारी बैंकों और एक कंपनी पर जुर्माना", points: ["कुल 37.10 लाख रुपये", "दो बैंकों में केवाईसी से जुड़ी चूक", "ग्राहकों को कोई निर्देश नहीं"] },
   "online-bond-vigyapan-sebi-niyam-8-april-2027": { label: "SEBI", icon: "₹", headline: "बॉन्ड पर तय रिटर्न की गारंटी नहीं", points: ["8 अप्रैल 2027 से विज्ञापन के नए नियम", "सबसे ऊँची दर को उभार नहीं सकेंगे", "रेटिंग की तारीख भी देखें"] },
   "jio-allianz-general-insurance-irdai-registration-29-december-2026": { label: "IRDAI", icon: "₹", headline: "जियो आलियांज़ को सामान्य बीमा के लिए पंजीकरण मिला", points: ["29 दिसंबर 2026 को फ़ैसला", "देश में अब 30 सामान्य बीमा कंपनियाँ", "बिक्री की तारीख नहीं बताई"] },
   "bima-asba-premium-rokna-30-din-irdai-december-2026": { label: "IRDAI", icon: "₹", headline: "प्रीमियम रोकने की यूपीआई अनुमति की वैधता कितनी है?", points: ["सेहत की जाँच हो तो 30 दिन तक", "बाकी मामलों में 14 दिन तक", "आखिरी तारीख लिखित में पूछें"] },
