@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'eps-nyoonatam-pension-unchi-pension-lok-sabha-jawab-2026':('EPS minimum stays at Rs 1,000 a month','Higher pension: 1,53,668 PPOs issued'),
 'gold-loan-aur-sona-notice-nbfc-lok-sabha-jawab-2026':('Gold loan notice for more gold','RBI says auction should be a last resort'),
 'kisan-karz-maafi-kcc-byaj-lok-sabha-jawab-2026':('No central farm loan waiver proposal','KCC loans up to Rs 3 lakh: 4% on timely repayment'),
 'rbi-jurmana-sahkari-bank-28-december-2026':('RBI fines 4 banks and a firm','Rs 37.10 lakh in total'),
