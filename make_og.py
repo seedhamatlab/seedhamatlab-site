@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'kisan-karz-maafi-kcc-byaj-lok-sabha-jawab-2026':('No central farm loan waiver proposal','KCC loans up to Rs 3 lakh: 4% on timely repayment'),
 'rbi-jurmana-sahkari-bank-28-december-2026':('RBI fines 4 banks and a firm','Rs 37.10 lakh in total'),
 'online-bond-vigyapan-sebi-niyam-8-april-2027':('Fixed is not guaranteed','SEBI bond ad rules from 8 Apr 2027'),
 'jio-allianz-general-insurance-irdai-registration-29-december-2026':('IRDAI registers Jio Allianz','India now has 30 general insurers'),
