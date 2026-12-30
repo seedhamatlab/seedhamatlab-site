@@ -151,7 +151,8 @@ const specs = {
     'हर महीने की शुरुआत में निवेश करने पर अंतिम रकम FV = P·(1+r)·((1+r)^n−1)/r। r = अनुमानित सालाना return ÷ 1200। Fund का return तय नहीं है।',
     'हर महीने ₹1,000 के निवेश और 12% अनुमानित सालाना return पर कुल रकम करीब ₹12,809 होगी।'],
   apy: ['Atal Pension Yojana', 'अटल पेंशन योजना (APY) में अपनी उम्र और पेंशन के हिसाब से किस्त देखें।'],
-  'pmjjby-pmsby': ['PMJJBY और PMSBY', 'अपनी उम्र और जुड़ने के महीने के हिसाब से दोनों योजनाओं का प्रीमियम और कवर देखें।'],
+  pmjjby: ['PMJJBY', 'प्रधानमंत्री जीवन ज्योति बीमा योजना में अपनी उम्र और जुड़ने के महीने के हिसाब से प्रीमियम और कवर देखें।'],
+  pmsby: ['PMSBY', 'प्रधानमंत्री सुरक्षा बीमा योजना में सालाना प्रीमियम और दुर्घटना का कवर देखें।'],
   interest: ['Interest', 'साधारण और चक्रवृद्धि ब्याज का हिसाब दिन या दो तारीख से भी लगाइए।', 10000, 8,
     'i = सालाना दर ÷ 100। साधारण ब्याज = P·i·n/12। सालाना चक्रवृद्धि ब्याज = P·((1+i)^(n/12)−1)। चक्रवृद्धि ब्याज में पहले मिले ब्याज पर भी ब्याज जुड़ता है।',
     '₹10,000 पर 8% की सालाना दर से दोनों तरीकों में ₹800 ब्याज मिलेगा।']
@@ -161,7 +162,7 @@ const related = {
   'loan-prepayment': ['prepayment'],
   fd: ['fd', 'fixed-deposit'], rd: ['rd', 'recurring-deposit'], sip: ['sip'],
   apy: ['apy'],
-  'pmjjby-pmsby': ['pmjjby', 'pmsby'],
+  pmjjby: ['pmjjby'], pmsby: ['pmsby'],
   interest: ['simple-interest', 'compound-interest']
 };
 
@@ -224,99 +225,7 @@ function connectCalculator() {
   update();
 }
 
-function insurancePremium(ageInput, month, mode) {
-  const raw = String(ageInput ?? '').trim().replace(/[०-९]/g, d => d.charCodeAt(0) - 2406);
-  if (!raw) return { error: 'अपनी उम्र लिखें।' };
-  if (/^\d*\.\d*$/.test(raw)) return { error: 'उम्र पूरे साल में लिखें। दशमलव न लगाएँ।' };
-  const age = Number(raw);
-  if (!/^\d+$/.test(raw) || age < 1 || age > 120)
-    return { error: 'सही उम्र लिखें। 1 से 120 तक की संख्या भरें।' };
-  if (!/^(?:[1-9]|1[0-2])$/.test(month)) return { error: 'जुड़ने का महीना चुनें।' };
-  if (!['new', 'renewal'].includes(mode)) return { error: 'नया या नवीनीकरण चुनें।' };
-
-  const renewal = mode === 'renewal';
-  const life = age >= 18 && (renewal ? age < 55 : age <= 50);
-  const accident = age >= 18 && age < 70;
-  // June is the first month of the insurance year.
-  const quarter = Math.floor(((Number(month) + 6) % 12) / 3);
-  const pmjjby = life ? (renewal ? 436 : [436, 342, 228, 114][quarter]) : 0;
-  const pmsby = accident ? 20 : 0;
-  const eligible = renewal ? 'नवीनीकरण कर सकते हैं।' : 'जुड़ सकते हैं।';
-  const checkLife = age === (renewal ? 54 : 50);
-  const checkAccident = age === 69;
-  const checkAge = `अगर पिछले जन्मदिन को 6 महीने से ज़्यादा हो गए हैं, तो नियम के मुताबिक आपकी उम्र एक साल ज़्यादा (${age + 1} साल) गिनी जा सकती है। बैंक से अपनी पात्रता पक्की करें।`;
-  const condition = ' (पात्र होने पर)';
-  const tooYoung = 'अभी नहीं। 18 साल पूरे होने चाहिए।';
-  const lifeStatus = age < 18 ? tooYoung : age >= 55 ? '55 साल पूरे होते ही कवर खत्म हो जाता है।'
-    : !life ? '50 साल के बाद नए सिरे से नहीं जुड़ सकते।' : checkLife ? checkAge : eligible;
-  const accidentStatus = age < 18 ? tooYoung : !accident
-    ? '70 साल पूरे होते ही कवर खत्म हो जाता है। बैंक से पक्का करें।' : checkAccident ? checkAge : eligible;
-  return { lifeStatus, accidentStatus, pmjjby, pmsby, total: pmjjby + pmsby,
-    pmjjbyCondition: checkLife ? condition : '', pmsbyCondition: checkAccident ? condition : '',
-    totalCondition: checkLife || checkAccident ? condition : '',
-    lifeAnnual: life ? 436 : 0, accidentAnnual: pmsby, annual: (life ? 436 : 0) + pmsby };
-}
-
-function connectInsurance() {
-  const box = document.querySelector('.calc');
-  const { age, month, mode } = box.elements;
-  function update() {
-    const result = insurancePremium(age.value, month.value, mode.value);
-    box.classList.toggle('bad', !!result.error);
-    box.querySelector('.cnote').textContent = result.error || '';
-    box.querySelector('.results').hidden = !!result.error;
-    for (const el of box.querySelectorAll('[data-value]')) {
-      const value = result[el.dataset.value];
-      el.textContent = result.error ? '' : typeof value === 'number' ? '₹' + value : value;
-    }
-    for (const el of box.querySelectorAll('[data-cover]')) el.hidden = !result[el.dataset.cover];
-  }
-  box.addEventListener('input', update);
-  box.addEventListener('submit', event => { event.preventDefault(); update(); });
-  update();
-}
-
-function insuranceCalculator(links) {
-  const months = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
-  const premiums = (now, annual) => `<div class="out">
-    <div class="o y"><small>इस बार का प्रीमियम<span data-value="${now}Condition"></span></small><b data-value="${now}"></b></div>
-    <div class="o"><small>सालाना प्रीमियम की मौजूदा दर (पात्र रहने पर)*</small><b data-value="${annual}"></b></div>
-  </div>`;
-  return `<form class="calc" data-tool="pmjjby-pmsby" novalidate>
-    <label>उम्र (पूरे साल)<span class="in"><input type="text" inputmode="numeric" name="age" value="30"></span></label>
-    <label>जुड़ने का महीना<select name="month">${months.map((m, i) => `<option value="${i+1}"${i === 11 ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
-    <label>क्या आप पहले से जुड़े हैं?<select name="mode"><option value="new">नया</option><option value="renewal">नवीनीकरण (renewal)</option></select></label>
-    <small>बीमा बंद होने के बाद फिर जुड़ रहे हैं तो “नया” चुनें। दोनों योजनाओं में स्थिति अलग हो तो एक बार में एक योजना का नतीजा देखें।</small>
-    <button class="btn" type="submit">हिसाब देखें</button>
-    <div aria-live="polite"><p class="cnote"></p><div class="results" hidden>
-      <strong>कुल प्रीमियम</strong>${premiums('total', 'annual')}
-      <p class="cfine">*यह मौजूदा सालाना दर है। नवीनीकरण के समय पात्र रहना ज़रूरी है। सबसे नज़दीकी जन्मदिन के हिसाब से उम्र 55 साल होने पर PMJJBY और 70 साल होने पर PMSBY का कवर खत्म हो जाता है।</p>
-      <p><strong>PMJJBY</strong> — <span data-value="lifeStatus"></span></p>
-      ${premiums('pmjjby', 'lifeAnnual')}
-      <p data-cover="pmjjby">किसी भी कारण से मृत्यु पर ₹2 लाख। पहली बार जुड़ने या बीमा बंद करके फिर जुड़ने पर पहले 30 दिन में सिर्फ़ दुर्घटना से मृत्यु पर दावा मिलता है।</p>
-      <p><strong>PMSBY</strong> — <span data-value="accidentStatus"></span></p>
-      ${premiums('pmsby', 'accidentAnnual')}
-      <p data-cover="pmsby">दुर्घटना में मृत्यु पर ₹2 लाख। स्थायी नुकसान पर ₹1 लाख या ₹2 लाख। नीचे देखें कि किस स्थिति में कितनी रकम मिलती है।</p>
-    </div></div>
-    <p>यह अनुमान नहीं, नियम की रकम है। पर जुड़ने से पहले बैंक से पक्का करें।</p>
-    <p>उम्र की ऊपरी सीमा के लिए सबसे नज़दीकी जन्मदिन से उम्र गिनी जाती है। 50, 55 या 70 साल के आसपास हैं तो बैंक से अपनी पात्रता पक्की करें।</p>
-  </form>
-  <div class="prose"><h2>प्रीमियम कब और कितना लगता है?</h2>
-  <p>बीमा वर्ष 1 जून से 31 मई तक है। बीच में जुड़ें तो जिस दिन खाते से प्रीमियम कटता है, उसी दिन से कवर शुरू होता है।</p>
-  <p><strong>PMJJBY</strong> में 18 से 50 साल तक जुड़ सकते हैं। हर साल ₹436 देकर 55 साल पूरे होने से पहले तक बीमा जारी रख सकते हैं। नए सदस्य का प्रीमियम महीने के हिसाब से तय होता है।</p>
-  <ul><li>जून से अगस्त तक ₹436</li><li>सितंबर से नवंबर तक ₹342</li><li>दिसंबर से फ़रवरी तक ₹228</li><li>मार्च से मई तक ₹114</li></ul>
-  <p><strong>PMSBY</strong> में 18 साल पूरे होने पर जुड़ सकते हैं। 70 साल पूरे होते ही कवर खत्म हो जाता है। किसी भी महीने जुड़ें, पूरे ₹20 लगते हैं। हर साल बीमा जारी रखने के लिए भी ₹20 लगते हैं।</p>
-  <p>मिसाल के लिए, 30 साल की उम्र में दिसंबर में पहली बार दोनों योजनाओं से जुड़ें तो ₹228 + ₹20 = ₹248 लगेंगे। अगली 1 जून से दोनों जारी रखें तो ₹436 + ₹20 = ₹456 लगेंगे।</p>
-  <h2>किस स्थिति में कितना कवर मिलता है?</h2>
-  <p><strong>PMJJBY</strong> में किसी भी वजह से मृत्यु पर ₹2 लाख मिलते हैं। पहली बार जुड़ने के बाद पहले 30 दिन में दुर्घटना के अलावा किसी और वजह से मृत्यु हो तो दावा नहीं मिलता। बीमा बंद करके दोबारा जुड़ने पर भी 30 दिन की यही शर्त लागू होती है।</p>
-  <p><strong>PMSBY</strong> में सिर्फ़ दुर्घटना से हुए नुकसान का कवर है। देखने या हाथ-पैर के इस्तेमाल की क्षमता पूरी तरह और हमेशा के लिए चली जाए तो उसे यहाँ स्थायी नुकसान माना गया है।</p>
-  <ul><li>मृत्यु पर ₹2 लाख।</li><li>दोनों आँखों, दोनों हाथों या दोनों पैरों का स्थायी नुकसान हो तो ₹2 लाख। एक आँख के साथ एक हाथ या एक पैर का स्थायी नुकसान हो तो भी ₹2 लाख।</li><li>सिर्फ़ एक आँख, एक हाथ या एक पैर का स्थायी नुकसान हो तो ₹1 लाख।</li></ul>
-  <h2>खाते का क्या नियम है?</h2>
-  <p>हर योजना में एक ही खाते से जुड़ सकते हैं। एक से ज़्यादा खातों से उसी योजना में जुड़ें तो कवर एक ही खाते का मिलेगा। दूसरा प्रीमियम ज़ब्त हो सकता है। खाता बंद हो जाए या प्रीमियम के लिए पैसे कम हों तो कवर बंद हो जाता है।</p>
-  <p>${externalLink('https://jansuraksha.gov.in/Files/PMJJBY/ENGLISH/Rules.pdf', 'PMJJBY के नियम (PDF)')} · ${externalLink('https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/Rules.pdf', 'PMSBY के नियम (PDF)')}</p>
-  ${links ? `<p>शब्दकोश में पढ़िए — ${links}</p>` : ''}</div>
-  <script>(function(){${insurancePremium}\n(${connectInsurance})();})();</script>`;
-}
+const { insurancePremium, insuranceCalculator } = require('./insurance.cjs');
 
 // PFRDA APY FAQ, Annexure p. 14. Each pension tier has monthly, quarterly and half-yearly amounts.
 const apyRates = {
@@ -430,9 +339,9 @@ function apyCalculator(links) {
 
 function calculator(id, terms) {
   const [name, , amount, rate, formula, example] = specs[id];
-  const links = related[id].filter(key => terms.some(t => t.id === key)).map(key => `<a href="/shabdkosh/${key}/">${id === 'apy' ? 'अटल पेंशन योजना' : id === 'pmjjby-pmsby' ? key.toUpperCase() : key === id ? name : key.replace(/-/g, ' ')}</a>`).join(' · ');
+  const links = related[id].filter(key => terms.some(t => t.id === key)).map(key => `<a href="/shabdkosh/${key}/">${id === 'apy' ? 'अटल पेंशन योजना' : key === id ? name : key.replace(/-/g, ' ')}</a>`).join(' · ');
   if (id === 'apy') return apyCalculator(links);
-  if (id === 'pmjjby-pmsby') return insuranceCalculator(links);
+  if (id === 'pmjjby' || id === 'pmsby') return insuranceCalculator(id, links, externalLink);
   const prepay = id === 'loan-prepayment';
   const recurring = id === 'sip' || id === 'rd';
   const allowDays = id === 'fd' || id === 'interest';

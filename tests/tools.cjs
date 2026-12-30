@@ -24,7 +24,7 @@ assert.match(sitemap, /\/tools\/<\/loc>/);
 const pages = JSON.parse(read('search.json')).filter(row => row.u.startsWith('/tools/'));
 assert.deepEqual(pages.map(row => row.u).sort(), ['/tools/', ...Object.keys(specs).map(id => '/tools/' + id + '/')].sort());
 assert.ok(pages.every(row => row.k === 's' && row.t && row.s));
-assert.equal(pages.length, 9);
+assert.equal(pages.length, 10);
 assert.deepEqual(JSON.parse(read('page-manifest.json')).filter(u => u.startsWith('/tools/')),
   pages.map(row => row.u).sort());
 for (const page of ['index.html', 'tools/emi/index.html', 'shabdkosh/prepayment/index.html'])
@@ -117,32 +117,84 @@ function checkApy(html) {
   }
 }
 
-function checkInsurance(html) {
-  for (const page of ['index.html', 'bank-karmchari/index.html', 'shabdkosh/pmjjby/index.html', 'shabdkosh/pmsby/index.html'])
-    assert.ok(read(page).includes('href="/tools/pmjjby-pmsby/"'), page);
-  for (const scheme of ['PMJJBY', 'PMSBY']) {
-    assert.ok(html.includes(`href="/shabdkosh/${scheme.toLowerCase()}/"`));
-    assert.ok(html.includes(`href="https://jansuraksha.gov.in/Files/${scheme}/ENGLISH/Rules.pdf" target="_blank" rel="noopener"`));
-  }
-  for (const phrase of ['<h1>PMJJBY और PMSBY Calculator</h1>', '1 जून से 31 मई', 'दोबारा जुड़ने पर भी 30 दिन',
-    'एक ही खाते से', 'नज़दीकी जन्मदिन', 'यह अनुमान नहीं', '₹1 लाख', '₹2 लाख', 'type="submit">हिसाब देखें'])
+const { insuranceReport } = require('../insurance.cjs');
+const old = read('tools/pmjjby-pmsby/index.html');
+assert.match(old, /<meta name="robots" content="noindex, follow">/);
+assert.match(old, /<meta http-equiv="refresh" content="5; url=https:\/\/seedhamatlab.com\/tools\/pmjjby\/">/);
+assert.doesNotMatch(sitemap, /pmjjby-pmsby/);
+
+function checkInsurance(html, id) {
+  const lifePage = id === 'pmjjby';
+  const scheme = id.toUpperCase();
+  for (const page of ['index.html', 'bank-karmchari/index.html', 'shabdkosh/' + id + '/index.html'])
+    assert.ok(read(page).includes('href="/tools/' + id + '/"'), page);
+  for (const phrase of [`<h1>${scheme} Calculator</h1>`, `href="/shabdkosh/${id}/"`,
+    `href="https://jansuraksha.gov.in/Files/${scheme}/ENGLISH/Rules.pdf" target="_blank" rel="noopener"`,
+    '1 जून से 31 मई', lifePage ? 'दोबारा जुड़ने पर भी 30 दिन' : '₹1 लाख', 'एक ही खाते से',
+    'नज़दीकी जन्मदिन', '₹2 लाख', 'type="submit">हिसाब देखें', 'नवीनीकरण के समय पात्र रहना ज़रूरी है',
+    'इस बार का प्रीमियम', 'हर अगले साल', 'बीमा कवर', 'आखिरी साल आपके जन्मदिन पर निर्भर है', 'प्रीमियम की दर बदल सकती है'])
     assert.ok(html.includes(phrase), phrase);
   assert.equal(html.match(/<select name="month">(.*?)<\/select>/)[1].match(/<option /g).length, 12);
-  assert.equal(html.split('सालाना प्रीमियम की मौजूदा दर (पात्र रहने पर)*').length - 1, 3);
-  assert.doesNotMatch(html, /अगले साल से सालाना दर/);
-  assert.match(html, /नवीनीकरण के समय पात्र रहना ज़रूरी है/);
-  assert.match(html, /50, 55 या 70 साल के आसपास हैं तो बैंक से अपनी पात्रता पक्की करें/);
-  const fields = { age: { value: '30' }, month: { value: '12' }, mode: { value: 'new' } };
-  const note = {}, results = {}, events = {};
-  const outputs = Object.fromEntries([...html.matchAll(/data-value="(\w+)"/g)].map(([, value]) => [value, { dataset: { value } }]));
-  const covers = [...html.matchAll(/data-cover="(\w+)"/g)].map(([, cover]) => ({ dataset: { cover } }));
-  const box = { elements: fields, classList: { toggle() {} },
-    querySelector: key => key === '.cnote' ? note : results,
-    querySelectorAll: key => key === '[data-value]' ? Object.values(outputs) : covers,
-    addEventListener(key, fn) { events[key] = fn; } };
+  assert.equal(html.includes('पैसा वापस नहीं मिलता'), lifePage);
+  assert.deepEqual([...html.matchAll(/<button role="tab"[^>]*>(.*?)<\/button>/g)].map(m=>m[1]), ['हिसाब','रिपोर्ट','ग्राफ़','जानकारी']);
+  assert.ok(html.includes(`aria-labelledby="${id}-tab-3"><details>`));
+  assert.match(html, /<summary>कब जुड़ सकते हैं[?]<\/summary><p>[^<]*नवीनीकरण का प्रीमियम 25 मई के बाद से 1 जून तक कट सकता है।/);
+  const rules = html.match(/<summary>नियम कहाँ पढ़ें[?]<\/summary><p>(.*?)<\/p>/)[1];
+  const formPath = lifePage ? 'PMJJBY/English/applicationform.pdf' : 'PMSBY/English/ApplicationForm.pdf';
+  assert.ok(rules.includes(`href="https://jansuraksha.gov.in/Files/${formPath}" target="_blank" rel="noopener"`));
+  assert.ok(rules.includes(`${scheme} का सहमति फ़ॉर्म (PDF)`));
+  const tabs = Array.from({ length: 4 }, () => ({
+    setAttribute(key,value) { this[key] = value; }, focus() { focused = this; }
+  }));
+  let focused;
+  const panels = [{},{},{},{}];
+  const list = { hidden: true };
+  const tabScript = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('function connectTabs'));
+  vm.runInNewContext(tabScript, { document: { getElementById: () => ({
+    querySelectorAll: key => key === '[role=tab]' ? tabs : panels, querySelector: () => list
+  }) } });
+  assert.equal(list.hidden, false);
+  for (const [from,key,to] of [[0,'ArrowLeft',3],[3,'ArrowRight',0],[0,'End',3],[3,'Home',0],[0,'ArrowRight',1]]) {
+    tabs[from].onkeydown({key, preventDefault() {}});
+    assert.equal(focused, tabs[to]);
+    tabs.forEach((tab,i) => {
+      assert.equal(tab['aria-selected'], String(i===to));
+      assert.equal(tab.tabIndex, i===to ? 0 : -1);
+      assert.equal(panels[i].hidden, i!==to);
+    });
+  }
+  const form = html.match(/<form novalidate>([\s\S]*?)<\/form>/)[1];
+  assert.equal(form.includes('name="mode"'), lifePage);
+  assert.equal(form.includes('बीमा बंद होने के बाद फिर जुड़ रहे हैं तो “नया” चुनें।'), lifePage);
+  if (lifePage) assert.match(html, /नया नामांकन.*50 साल.*महीने के हिसाब से.*30 दिन/);
+  const elements = { age: { value: '30' }, month: { value: '12', parentElement: {} } };
+  if (lifePage) elements.mode = { value: 'new' };
+  const joiningPeriod = html.match(/<p class="fine">(पहला साल चुने हुए महीने से.*?)<\/p>/)[1];
+  const nodes = { form: { elements }, '.report .fine': { textContent: joiningPeriod } };
+  const root = { querySelector: key => nodes[key] ??= { setAttribute(k,v) { this[k] = v; } } };
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes(insurancePremium.toString()));
-  vm.runInNewContext(script, { document: { querySelector: () => box } });
-  assert.equal(outputs.total.textContent, '₹248');
+  vm.runInNewContext(script, { document: { getElementById: () => root } });
+  assert.ok(nodes['.result'].innerHTML.includes(lifePage ? '₹228' : '₹20'));
+  nodes['.monthly'].onclick();
+  assert.match(nodes['.months'].innerHTML, /एक ही बार जोड़ा गया है। बाकी महीनों में ₹0/);
+  assert.equal(nodes['.years'].hidden, true);
+  assert.equal(nodes['.months'].hidden, false);
+  nodes['.yearly'].onclick();
+  assert.equal(nodes['.years'].hidden, false);
+  assert.equal(nodes['.months'].hidden, true);
+  function update(age, month, mode, submit = false) {
+    elements.age.value = String(age);
+    elements.month.value = String(month);
+    if (lifePage) elements.mode.value = mode;
+    if (!submit) return nodes.form.oninput();
+    let prevented = false;
+    nodes.form.onsubmit({ preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+  }
+  function visibility(hidden) {
+    for (const k of ['.result','.report','.graph']) assert.equal(nodes[k].hidden, hidden);
+    for (const k of ['.result','.years','.months','.plot']) assert.equal(nodes[k].innerHTML === '', hidden);
+  }
   for (const [age, month, mode, life, accident, total, annual] of [
     [30, 12, 'new', 228, 20, 248, 456], [30, 6, 'new', 436, 20, 456, 456],
     [51, 12, 'new', 0, 20, 20, 20], [17, 6, 'new', 0, 0, 0, 0], [71, 6, 'new', 0, 0, 0, 0],
@@ -152,39 +204,116 @@ function checkInsurance(html) {
     [68, 5, 'new', 0, 20, 20, 20], [68, 5, 'renewal', 0, 20, 20, 20],
     [69, 5, 'renewal', 0, 20, 20, 20], [69, 5, 'new', 0, 20, 20, 20], [70, 6, 'new', 0, 0, 0, 0], [70, 6, 'renewal', 0, 0, 0, 0]
   ]) {
-    fields.age.value = String(age);
-    fields.month.value = String(month);
-    fields.mode.value = mode;
-    events.input();
-    assert.equal(results.hidden, false);
-    assert.deepEqual(['pmjjby', 'pmsby', 'total', 'lifeAnnual', 'accidentAnnual', 'annual'].map(k => outputs[k].textContent),
-      [life, accident, total, life ? 436 : 0, accident, annual].map(n => '₹' + n));
-    assert.deepEqual(covers.map(el => el.hidden), [!life, !accident]);
+    update(age, month, mode);
+    const r = insurancePremium(age, month, mode);
+    assert.deepEqual([r.pmjjby,r.pmsby,r.total,r.lifeAnnual,r.accidentAnnual,r.annual],
+      [life,accident,total,life ? 436 : 0,accident,annual]);
+    visibility(!r[id]);
+    assert.equal(nodes['.status'].textContent, lifePage ? r.lifeStatus : insurancePremium(age, month, 'new').accidentStatus);
+    if (r[id]) {
+      assert.ok(nodes['.result'].innerHTML.includes(`इस बार का प्रीमियम${r[id+'Condition']}</small><b>₹${r[id]}</b>`));
+      const result = nodes['.result'].innerHTML;
+      const monthly = nodes['.months'].innerHTML;
+      const renewal = lifePage && mode === 'renewal';
+      const last = age === (lifePage ? 54 : 69);
+      if (renewal) {
+        assert.match(result, /<li>इस बार नवीनीकरण के लिए <b>₹436<\/b> लगेंगे। यह रकम 25 मई के बाद से 1 जून तक कट सकती है। 25 मई तक खाते में पूरी रकम रख लें। अगर 1 जून तक पैसा नहीं कटा और बीमा बंद हो गया, तो “नया” चुनकर अपनी पात्रता देखें।<\/li>/);
+        assert.doesNotMatch(result, /मार्च|दिसंबर|अगली 1 जून से/);
+      }
+      if (last && !renewal) {
+        assert.doesNotMatch(monthly, /25 मई|नवीनीकरण का प्रीमियम/);
+        assert.doesNotMatch(result, /25 मई/);
+      } else {
+        assert.ok(monthly.startsWith('<p>इस रिपोर्ट में नवीनीकरण का प्रीमियम जून में जोड़ा गया है। असली कटौती 25 मई के बाद से 1 जून तक हो सकती है। <strong>हमारी सलाह है कि 25 मई तक खाते में पूरी रकम रख लें।</strong></p>'));
+      }
+      if (last) {
+        assert.doesNotMatch(result, /हर अगले साल|अगली 1 जून से|इसके बाद हर साल|प्रीमियम की दर बदल सकती है/);
+        assert.match(result, /इस हिसाब में यही आखिरी किस्त है।/);
+      } else {
+        const next = lifePage ? 436 : 20;
+        assert.ok(result.includes(`<small>हर अगले साल</small><b>₹${next}</b>`), id + ' annual premium');
+        if (renewal) assert.match(result, /इसके बाद हर साल बीमा जारी रखने पर <b>₹436<\/b> लगेंगे। आगे प्रीमियम की दर बदल सकती है।/);
+        else assert.ok(result.includes(`अगली 1 जून से हर साल बीमा जारी रखने पर <b>₹${next}</b> लगेंगे। पैसा 25 मई के बाद से 1 जून तक कट सकता है। आगे प्रीमियम की दर बदल सकती है।`));
+        assert.doesNotMatch(result, /यही आखिरी किस्त/);
+      }
+      assert.ok(nodes['.plot'].innerHTML.includes('<polyline'));
+      for (const key of ['.report-status','.graph-status'])
+        assert.equal(nodes[key].textContent, r[id+'Condition'] ? nodes['.status'].textContent : '');
+    }
     const definite = mode === 'new' ? 'जुड़ सकते हैं।' : 'नवीनीकरण कर सकते हैं।';
     const warning = `अगर पिछले जन्मदिन को 6 महीने से ज़्यादा हो गए हैं, तो नियम के मुताबिक आपकी उम्र एक साल ज़्यादा (${age + 1} साल) गिनी जा सकती है। बैंक से अपनी पात्रता पक्की करें।`;
     const lifeCheck = (age === 50 && mode === 'new') || (age === 54 && mode === 'renewal');
     const accidentCheck = age === 69;
-    if (life) assert.equal(outputs.lifeStatus.textContent, lifeCheck ? warning : definite);
-    if (accident) assert.equal(outputs.accidentStatus.textContent, accidentCheck ? warning : definite);
+    if (life) assert.equal(r.lifeStatus, lifeCheck ? warning : definite);
+    if (accident) assert.equal(r.accidentStatus, accidentCheck ? warning : definite);
     const condition = ' (पात्र होने पर)';
-    assert.equal(outputs.pmjjbyCondition.textContent, lifeCheck ? condition : '');
-    assert.equal(outputs.pmsbyCondition.textContent, accidentCheck ? condition : '');
-    assert.equal(outputs.totalCondition.textContent, lifeCheck || accidentCheck ? condition : '');
-    if (age === 51) assert.match(outputs.lifeStatus.textContent, /नहीं जुड़ सकते/);
-    if (age === 55) assert.match(outputs.lifeStatus.textContent, /55 साल.*खत्म/);
-    if (age === 70) assert.match(outputs.accidentStatus.textContent, /70 साल.*खत्म.*बैंक/);
+    assert.equal(r.pmjjbyCondition, lifeCheck ? condition : '');
+    assert.equal(r.pmsbyCondition, accidentCheck ? condition : '');
+    assert.equal(r.totalCondition, lifeCheck || accidentCheck ? condition : '');
+    if (age === 51) assert.match(r.lifeStatus, /नहीं जुड़ सकते/);
+    if (age === 55) assert.match(r.lifeStatus, /55 साल.*खत्म/);
+    if (age === 70) assert.match(r.accidentStatus, /70 साल.*खत्म.*बैंक/);
   }
-  for (const [i, premium] of [228, 228, 114, 114, 114, 436, 436, 436, 342, 342, 342, 228].entries()) {
+  const premiums = [228, 228, 114, 114, 114, 436, 436, 436, 342, 342, 342, 228];
+  if (lifePage) {
+    const rendered = () => ['.result', '.years', '.months', '.plot'].map(key => nodes[key].innerHTML);
+    update(30, 6, 'renewal');
+    const june = rendered();
+    assert.match(nodes['.months'].innerHTML, /<tbody><tr><th scope="row">जून<\/th><td>₹436<\/td>/);
+    for (const [i, premium] of premiums.entries()) {
+      update(30, i + 1, 'new');
+      elements.mode.value = 'renewal';
+      nodes.form.oninput();
+      assert.equal(elements.month.parentElement.hidden, true);
+      assert.equal(elements.month.disabled, true);
+      assert.equal(nodes['.report .fine'].textContent, 'बीमा वर्ष 1 जून से 31 मई तक है। रिपोर्ट में प्रीमियम 1 जून को जोड़ा है।');
+      assert.deepEqual(rendered(), june);
+      elements.mode.value = 'new';
+      nodes.form.oninput();
+      assert.equal(elements.month.parentElement.hidden, false);
+      assert.equal(elements.month.disabled, false);
+      assert.equal(elements.month.value, String(i + 1));
+      assert.equal(nodes['.report .fine'].textContent, joiningPeriod);
+      assert.ok(nodes['.result'].innerHTML.includes(`में जुड़ने पर इस बार <b>₹${premium}</b>`));
+    }
+  }
+  for (const [i, premium] of premiums.entries()) {
     assert.equal(insurancePremium('३०', i + 1, 'new').pmjjby, premium);
     assert.equal(insurancePremium(51, i + 1, 'renewal').pmjjby, 436);
   }
   for (const [value, message] of [['', /अपनी उम्र/], ['  ', /अपनी उम्र/], ['30.5', /दशमलव/],
     ['-1', /सही उम्र/], ['abc', /सही उम्र/], ['0', /सही उम्र/], ['121', /सही उम्र/]]) {
-    fields.age.value = value;
-    events.submit({ preventDefault() {} });
-    assert.match(note.textContent, message);
-    assert.equal(results.hidden, true);
-    assert.equal(outputs.total.textContent, '');
+    update(30, 12, 'new');
+    visibility(false);
+    update(value, 12, 'new', true);
+    assert.match(nodes['.status'].textContent, message);
+    visibility(true);
+  }
+  const limit = lifePage ? 55 : 70;
+  const annual = lifePage ? 436 : 20;
+  for (let age = 18; age < limit; age++) for (const mode of (lifePage ? ['new','renewal'] : [undefined])) {
+    for (let month = 1; month <= 12; month++) {
+      const { rows, total } = insuranceReport(id, age, month, mode);
+      if (lifePage && mode === 'new' && age > 50) {
+        assert.equal(rows.length, 0);
+        continue;
+      }
+      const first = lifePage && mode === 'new' ? premiums[month - 1] : annual;
+      assert.equal(rows.length, limit - age);
+      assert.equal(total, first + (limit - age - 1) * annual);
+      let sum = 0;
+      for (const [i,row] of rows.entries()) {
+        assert.equal(row.age, age+i);
+        assert.equal(row.year, i+1);
+        assert.equal(row.premium, i ? annual : first);
+        assert.equal(row.total, sum += row.premium);
+        assert.deepEqual(row.payments.map(p=>p.month), [6,7,8,9,10,11,12,1,2,3,4,5].slice(i || mode === 'renewal' ? 0 : (month + 6) % 12));
+        assert.equal(row.payments[0].amount, row.premium);
+        assert.ok(row.payments.slice(1).every(p=>p.amount===0));
+        assert.equal(row.payments.reduce((n,p)=>n+p.amount,0), row.premium);
+      }
+      assert.equal(sum,total);
+    }
   }
 }
 
@@ -198,8 +327,8 @@ for (const id of Object.keys(specs)) {
     checkApy(html);
     continue;
   }
-  if (id === 'pmjjby-pmsby') {
-    checkInsurance(html);
+  if (id === 'pmjjby' || id === 'pmsby') {
+    checkInsurance(html, id);
     continue;
   }
   if (id === 'sip') {
@@ -622,4 +751,32 @@ for (const [kind, key, expected] of [["emi", "emi", 8885], ["fd", "total", 10824
   assert.equal(calculate(kind, p, rate, 12).rounded[key], BigInt(expected));
 }
 assert.match(read("tools/fd/index.html"), /\.prose a\{[^}]*justify-content:flex-start[^}]*min-height:44px/);
-console.log('Tools PASS');
+
+// SM_MOBILE=1 node tests/tools.cjs uses the same local browser setup as news.cjs.
+async function checkMobile() {
+  const tools = process.env.SM_TEST_TOOLS || path.join(require('node:os').homedir(), 'sm-test-tools');
+  const { chromium } = require(path.join(tools, 'node_modules', 'playwright-core'));
+  const executablePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  const browser = await chromium.launch({ executablePath, headless: true });
+  try {
+    for (const id of ['pmjjby','pmsby']) {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, offline: true });
+      await page.route('**/*', route => route.abort());
+      const html = read('tools/' + id + '/index.html').replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,
+        s => s.includes('function connectTabs') || s.includes('function insurancePremium') ? s : '');
+      await page.setContent(html);
+      await page.fill('input[name=age]', '18');
+      const check = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390, id);
+      for (const name of ['हिसाब','रिपोर्ट','ग्राफ़','जानकारी']) {
+        await page.getByRole('tab', { name, exact: true }).click();
+        await check();
+        if (name === 'रिपोर्ट') await page.click('.monthly');
+        await page.locator('.tool-tabs details:visible').evaluateAll(items => items.forEach(d => d.open = true));
+        await check();
+      }
+      await page.close();
+    }
+  } finally { await browser.close(); }
+}
+if (process.env.SM_MOBILE === '1') checkMobile().then(() => console.log('Tools + mobile PASS'));
+else console.log('Tools PASS');

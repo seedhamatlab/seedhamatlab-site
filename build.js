@@ -3952,6 +3952,12 @@ function main() {
       ${id ? tools.calculator(id, terms) : tools.hub()}</article></main>` + foot());
     return { loc: SITE.url + "/" + slug };
   });
+  write("tools/pmjjby-pmsby/index.html", head({
+    title: "PMJJBY और PMSBY Calculator", desc: "दोनों योजनाओं के कैलकुलेटर अब अलग हैं।",
+    canonical: SITE.url + "/tools/pmjjby/", noindex: "noindex, follow", refresh: true,
+  }) + `<main id="main"><article><h1>दोनों योजनाओं के कैलकुलेटर अब अलग हैं।</h1>
+    <p><a href="/tools/pmjjby/">PMJJBY Calculator</a> 5 सेकंड में अपने आप खुल जाएगा।</p>
+    <p>दुर्घटना बीमा के लिए <a href="/tools/pmsby/">PMSBY Calculator खोलें</a>।</p></article></main>` + foot());
   write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
   write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
@@ -4022,6 +4028,7 @@ function main() {
   }
 
   const redirects = new Set([...merged.keys()].map((id) => `/p/${id}/`));
+  redirects.add("/tools/pmjjby-pmsby/");
   write("page-manifest.json", JSON.stringify([...pageManifest].filter((url) => !redirects.has(url)).sort(), null, 2) + "\n");
   console.log(`बन गया: ${posts.length} पोस्ट + होम + 404 → dist/`);
 }
