@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'up-nishkriya-bank-khaate-rajya-sabha-jawab-2026':('UP: 12 public sector banks','About 6.66 crore inactive accounts'),
 'atal-pension-yojana-kist-khaata-lok-sabha-jawab-2026':('APY stays open after missed payments','Pay overdue contributions and interest'),
 'bank-kyc-update-ghar-baithe-rajya-sabha-jawab-2026':('Bank KYC self-declaration from home','No change or only a change of address'),
 'gaon-bank-shakha-staff-khaali-pad-rajya-sabha-2026':('Rural branches of public sector banks','12,198 posts vacant on 1 Dec 2026'),

@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "up-nishkriya-bank-khaate-rajya-sabha-jawab-2026": { label: "उत्तर प्रदेश", icon: "₹", headline: "पुराने खाते का पैसा कैसे खोजें?", points: ["पासबुक में बैंक का नाम देखें", "बिना दावे की रकम उद्गम पर खोजें", "दावा अपने बैंक में करें"] },
   "atal-pension-yojana-kist-khaata-lok-sabha-jawab-2026": { label: "अटल पेंशन योजना", icon: "₹", headline: "किस्त छूटने से खाता बंद नहीं होता", points: ["रकम शून्य होने तक रखरखाव और दूसरे शुल्क कटते रहेंगे", "बकाया किस्तें और ब्याज चुकाएँ", "मौजूदा ग्राहक 1800-889-1030 पर फ़ोन करें"] },
   "bank-kyc-update-ghar-baithe-rajya-sabha-jawab-2026": { label: "बैंक केवाईसी", icon: "₹", headline: "घर बैठे कब दे सकते हैं स्वघोषणा?", points: ["जानकारी वही है या सिर्फ़ पता बदला है", "बैंक के ऐप या नेट बैंकिंग से घोषणा दें", "पत्र से भी घोषणा कर सकते हैं"] },
   "gaon-bank-shakha-staff-khaali-pad-rajya-sabha-2026": { label: "बैंक कर्मचारी", icon: "₹", headline: "सरकारी बैंकों की ग्रामीण शाखाओं में 12,198 पद खाली", points: ["30,402 ग्रामीण शाखाएँ", "1,65,896 कर्मचारियों की ज़रूरत", "1,53,698 कर्मचारी काम पर थे"] },
