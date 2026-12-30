@@ -2233,7 +2233,7 @@ function renderPost(p, all) {
   const others = [...new Set(picked.concat(fill))].slice(0, 4);
   const checked = p.verified || p.date;
   const published = isCalendarDate(p.date) ? p.date : undefined;
-  const modified = isCalendarDate(checked) ? checked : undefined;
+  const modified = latestDate([p.date, p.verified]);
 
   const photo = postPhoto(p);
   const body = renderBodyWiki(p);
@@ -2376,6 +2376,7 @@ function renderEnBody(p) {
 function renderEnPost(p, all) {
   const url = enURL(p.id);
   const checked = p.verified || p.date;
+  const modified = latestDate([p.date, p.verified]);
   const body = renderEnBody(p);
   const others = all.filter((o) => o.id !== p.id).slice(0, 3);
   const rows = [{ d: p.date, t: "Published" }].concat(p.history || []).sort((a, b) => b.d.localeCompare(a.d));
@@ -2386,7 +2387,7 @@ function renderEnPost(p, all) {
     headline: p.title,
     description: p.summary,
     datePublished: p.date,
-    dateModified: checked,
+    dateModified: modified,
     inLanguage: "en-IN",
     articleSection: EN_CATS[p.cat],
     mainEntityOfPage: url,
@@ -2411,7 +2412,7 @@ function renderEnPost(p, all) {
   ${answerSource(p.sources[0])}
 </header>`;
   return head({
-    title: `${p.title} | ${SITE.nameEn}`, desc: p.summary, canonical: url, type: "article", published: p.date, modified: checked,
+    title: `${p.title} | ${SITE.nameEn}`, desc: p.summary, canonical: url, type: "article", published: p.date, modified,
     hero, lang: "en", alternates: p.hi ? langAlternates(p.hi, p.id) : [],
   }) + `
 <main id="main">

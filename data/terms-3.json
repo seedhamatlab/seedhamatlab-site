@@ -1668,6 +1668,10 @@
         {
           "d": "2026-12-27",
           "t": "राजपत्र की 15 अक्टूबर 2026 की अधिसूचना जोड़ी: केंद्र सरकार का 1.16% सिर्फ़ ₹15,000 महीने तक के वेतन पर। पहले लिखा था कि यह wage ceiling तक के वेतन पर है।"
+        },
+        {
+          "d": "2026-12-30",
+          "t": "India Code का स्रोत-link केंद्र की मूल प्रति पर बदला; पन्ने का पाठ वही।"
         }
       ],
       "one": "EPS (Employees' Pension Scheme) नौकरीपेशा लोगों की pension योजना है, जो EPF के साथ चलती है। 29 जून 2026 से Employees' Pension Scheme, 2026 लागू है, जिसने EPS 1995 की जगह ली। कम से कम 10 साल की eligible service हो, तो 58 साल की उम्र पूरी होने पर मासिक pension मिलती है।",
@@ -1896,7 +1900,7 @@
         },
         {
           "label": "India Code — The Code on Social Security, 2020 (Act No. 36 of 2020), पाठ \"As on the 21th November, 2025\"",
-          "url": "https://indiacode.gov.in/act/c22e249e-93ad-4e8d-9205-ab315118f339",
+          "url": "https://indiacode.gov.in/act/1105cbcb-a765-4321-9758-8b92289371ac",
           "used": [
             {
               "ref": "धारा 2(82)",
@@ -34243,6 +34247,10 @@
         {
           "d": "2026-12-07",
           "t": "सीमा शुल्क का सीधा जवाब और खोज के लिए शीर्षक व विवरण सुधारे। जुड़े शब्दों के चार मौजूदा पन्नों के लिंक दिए और जवाब में अपवाद का दायरा स्पष्ट किया।"
+        },
+        {
+          "d": "2026-12-30",
+          "t": "Constitution का स्रोत नए संस्करण पर बदला; entry 83 और अनुच्छेद 246(1) वही।"
         }
       ],
       "one": "Custom Duty (Customs Duty) का मतलब सीमा शुल्क है। Customs Act, 1962 की धारा 12 के तहत यह भारत में आयात या भारत से निर्यात किए जाने वाले माल पर लगता है, जब तक इस Act या किसी अन्य लागू क़ानून में कोई अपवाद न दिया गया हो।",
@@ -34411,8 +34419,8 @@
           ]
         },
         {
-          "label": "India Code — The Constitution of India (May 2022 का diglot संस्करण; अनुच्छेद 246(1) और Seventh Schedule, List I, entry 83) (26 अक्टूबर 2026 को पढ़ा)",
-          "url": "https://indiacode.gov.in/act/bef9888a-5aa2-4251-9069-243283c04d1b",
+          "label": "India Code — The Constitution of India (10 सितंबर 2026 तक का English पाठ; अनुच्छेद 246(1) और Seventh Schedule, List I, entry 83) (30 दिसंबर 2026 को पढ़ा)",
+          "url": "https://indiacode.gov.in/pdf-viewer/544213ec-4072-44b2-a6fc-69fb84df2001/2bd776ff-891e-444c-9344-f63df7b299fc",
           "issued": "",
           "effective": "",
           "used": [
@@ -34423,10 +34431,6 @@
             {
               "ref": "अनुच्छेद 246(1)",
               "c": "List I के विषयों पर क़ानून बनाने का अनन्य अधिकार संसद को"
-            },
-            {
-              "ref": "संस्करण",
-              "c": "India Code पर मिला सबसे नया English संस्करण May 2022 का (105वें संशोधन, 2021 तक)"
             }
           ]
         },
