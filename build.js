@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "gold-loan-aur-sona-notice-nbfc-lok-sabha-jawab-2026": { label: "Gold Loan", icon: "₹", headline: "गोल्ड लोन पर और सोना माँगने का नोटिस", points: ["नियम बदलने का प्रस्ताव नहीं", "कर्ज़दार को समय देने की सलाह", "नीलामी आख़िरी रास्ता हो"] },
   "kisan-karz-maafi-kcc-byaj-lok-sabha-jawab-2026": { label: "KCC", icon: "₹", headline: "केंद्र के पास किसान कर्ज़ माफ़ी का कोई प्रस्ताव नहीं", points: ["3 लाख रुपये तक ब्याज में राहत", "सालाना ब्याज 7%", "3 लाख रुपये तक का कर्ज़ समय पर चुकाएँ तो 4%"] },
   "rbi-jurmana-sahkari-bank-28-december-2026": { label: "RBI", icon: "₹", headline: "चार सहकारी बैंकों और एक कंपनी पर जुर्माना", points: ["कुल 37.10 लाख रुपये", "दो बैंकों में केवाईसी से जुड़ी चूक", "ग्राहकों को कोई निर्देश नहीं"] },
   "online-bond-vigyapan-sebi-niyam-8-april-2027": { label: "SEBI", icon: "₹", headline: "बॉन्ड पर तय रिटर्न की गारंटी नहीं", points: ["8 अप्रैल 2027 से विज्ञापन के नए नियम", "सबसे ऊँची दर को उभार नहीं सकेंगे", "रेटिंग की तारीख भी देखें"] },
