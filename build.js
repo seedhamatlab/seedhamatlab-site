@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "bank-kyc-update-ghar-baithe-rajya-sabha-jawab-2026": { label: "बैंक केवाईसी", icon: "₹", headline: "घर बैठे कब दे सकते हैं स्वघोषणा?", points: ["जानकारी वही है या सिर्फ़ पता बदला है", "बैंक के ऐप या नेट बैंकिंग से घोषणा दें", "पत्र से भी घोषणा कर सकते हैं"] },
   "gaon-bank-shakha-staff-khaali-pad-rajya-sabha-2026": { label: "बैंक कर्मचारी", icon: "₹", headline: "सरकारी बैंकों की ग्रामीण शाखाओं में 12,198 पद खाली", points: ["30,402 ग्रामीण शाखाएँ", "1,65,896 कर्मचारियों की ज़रूरत", "1,53,698 कर्मचारी काम पर थे"] },
   "eps-nyoonatam-pension-unchi-pension-lok-sabha-jawab-2026": { label: "EPS", icon: "₹", headline: "न्यूनतम पेंशन अभी 1,000 रुपये महीना", points: ["बढ़ोतरी की रकम या तारीख नहीं बताई", "ऊँची पेंशन के 1,53,668 पीपीओ जारी", "6,595 पीपीओ बाकी थे"] },
   "gold-loan-aur-sona-notice-nbfc-lok-sabha-jawab-2026": { label: "Gold Loan", icon: "₹", headline: "गोल्ड लोन पर और सोना माँगने का नोटिस", points: ["नियम बदलने का प्रस्ताव नहीं", "कर्ज़दार को समय देने की सलाह", "नीलामी आख़िरी रास्ता हो"] },

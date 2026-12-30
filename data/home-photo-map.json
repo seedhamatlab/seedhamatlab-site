@@ -18,6 +18,7 @@
     "/pariksha/": { "key": "madad-pariksha", "alt": "परीक्षा कक्ष में लिखते विद्यार्थी" }
   },
   "posts": {
+    "bank-kyc-update-ghar-baithe-rajya-sabha-jawab-2026": { "key": "kyc-phone", "alt": "घर पर मोबाइल और काग़ज़ लिए बैठे बुज़ुर्ग दंपती" },
     "gaon-bank-shakha-staff-khaali-pad-rajya-sabha-2026": { "key": "gramin-shakha", "alt": "गाँव की बैंक शाखा के बाहर खड़े ग्राहक" },
     "eps-nyoonatam-pension-unchi-pension-lok-sabha-jawab-2026": { "key": "pensioner-dampati", "alt": "पासबुक देखते बुज़ुर्ग दंपति" },
     "gold-loan-aur-sona-notice-nbfc-lok-sabha-jawab-2026": { "key": "sona-taraazu", "alt": "तराज़ू पर रखे सोने के गहने" },
