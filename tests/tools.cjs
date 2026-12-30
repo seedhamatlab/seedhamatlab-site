@@ -66,11 +66,21 @@ for (const id of Object.keys(specs)) {
   for (const attrs of ['name="amount" min="1" max="10000000000" step="0.01"',
     'name="rate" min="0" max="100" step="0.01"', 'name="months" min="1" max="600" step="1"'])
     assert.ok(html.includes(attrs));
-  assert.ok(html.includes('सीमा: दर 0–100% (दो दशमलव तक), रकम ₹1,000 करोड़ तक और अवधि 600 महीने तक।'));
+  const allowDays = id === 'fd' || id === 'interest';
+  const options = html.match(/<select name="unit"[^>]*>(.*?)<\/select>/)[1];
+  assert.equal(options, '<option value="months">Months</option>' +
+    (allowDays ? '<option value="days">Days</option>' : '') + '<option value="years">Years</option>');
+  assert.ok(html.includes('n = कुल महीने। साल चुनने पर n = साल × 12।'));
+  assert.ok(html.includes('सीमा: दर 0–100% (दो दशमलव तक), रकम ₹1,000 करोड़ तक और अवधि 1–600 महीने' +
+    (allowDays ? ', 1–18,250 दिन' : '') + ' या 1–50 साल। अवधि में दशमलव न लिखें।'));
+  assert.equal(html.includes('1 साल = 365 दिन माना है।'), allowDays);
+  assert.equal(html.includes('अपनी एफडी की रसीद से मिलाइए।'), allowDays);
+  if (id === 'interest') assert.ok(html.includes('₹1,00,000 × 8/100 × 684/365 ≈ ₹14,992।'));
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
     .map(m => m[1]).find(s => s.includes(calculate.toString()));
   assert.ok(script, id);
-  const fields = { amount: { value: '123456' }, rate: { value: '0' }, months: { value: '1' } };
+  const fields = { amount: { value: '123456' }, rate: { value: '0' }, unit: { value: 'months' },
+    months: { value: '1', labels: [{ firstChild: {} }] } };
   if (id === 'interest') fields.mode = { value: 'simple' };
   const note = {}, result = { dataset: { value: 'total' } }, events = {};
   const principal = { dataset: { value: 'principal' } };
@@ -111,6 +121,33 @@ for (const id of Object.keys(specs)) {
     events.input();
     assert.equal(result.textContent, '₹1,210');
   }
+  fields.amount.value = '100000';
+  fields.rate.value = '8';
+  fields.months.value = '24';
+  events.input();
+  const twoYears = result.textContent;
+  fields.months.value = '2';
+  function switchUnit(unit, max) {
+    const before = fields.months.value;
+    fields.unit.value = unit;
+    events.input();
+    assert.equal(fields.months.value, before);
+    assert.equal(fields.months.max, max);
+    assert.equal(fields.months.labels[0].firstChild.nodeValue, 'Tenure (' + unit + ')');
+  }
+  switchUnit('years', '50');
+  assert.equal(result.textContent, twoYears);
+  fields.months.value = '684';
+  if (allowDays) {
+    switchUnit('days', '18250');
+    assert.equal(interest.textContent, id === 'fd' ? '₹16,002' : '₹15,514');
+  }
+  switchUnit('months', '600');
+  assert.match(note.textContent, /1 to 600 months/);
+  assert.equal(result.textContent, '—');
+  fields.months.value = '12';
+  events.input();
+  assert.equal(note.textContent, '');
   fields.amount.value = '';
   events.input();
   assert.ok(note.textContent && result.textContent === '—');
@@ -155,7 +192,7 @@ for (const kind of ['emi', 'fd', 'rd', 'sip', 'simple', 'compound']) {
   for (const p of [0, 0.99, 1.001, 10000000000.01, '10000000000.0000001'])
     assert.match(calculate(kind, p, 8, 12).error, /₹1 to ₹1,000 crore/);
   for (const n of [0, 601, 1.5, '600.00000000000001'])
-    assert.equal(calculate(kind, 100, 8, n).error, 'Tenure must be 1 to 600 months (50 years)');
+    assert.equal(calculate(kind, 100, 8, n).error, 'Tenure must be a whole number from 1 to 600 months');
   for (const args of [['1e5', 8, 12], [100, '2e-57', 12], [100, 8, '1E2']])
     assert.match(calculate(kind, ...args).error, /Scientific notation/);
   assert.equal(calculate(kind, 100, 0, 1).total, 100);
@@ -173,6 +210,48 @@ for (const [amount, months, m, expected] of [[1100, 1, 12, 6], [1300, 3, 4, 20]]
   assert.equal(rounded.interest, BigInt(expected));
   assert.equal(rounded.total, BigInt(amount + expected));
 }
+
+for (const kind of ['emi', 'fd', 'rd', 'sip', 'simple', 'compound']) {
+  for (const m of kind === 'fd' ? [1, 2, 4, 12] : [4]) {
+    for (const years of [1, 2, 50]) {
+      const months = calculate(kind, 12345.67, 7.25, years * 12, m);
+      assert.deepEqual(calculate(kind, 12345.67, 7.25, years, m, 'years'), months);
+      assert.deepEqual(calculate(kind, 12345.67, 7.25, years * 12, m, 'months'), months);
+    }
+  }
+  for (const [unit, max] of [['months', 600], ['years', 50], ['days', 18250]]) {
+    if (unit === 'days' && ['emi', 'rd', 'sip'].includes(kind)) {
+      assert.equal(calculate(kind, 100, 8, 1, 4, unit).error, 'Select a valid tenure unit');
+      continue;
+    }
+    for (const bad of [0, -1, 1.5, max + 1, '', ' ', '1.0000000000000001'])
+      assert.equal(calculate(kind, 100, 8, bad, 4, unit).error,
+        `Tenure must be a whole number from 1 to ${max} ${unit}`);
+  }
+}
+
+const dayCases = [['simple', 1], ['compound', 1], ['fd', 4], ['fd', 12], ['fd', 2], ['fd', 1]];
+for (const [p, rate, days, ...expected] of [
+  [100000, 8, 684, 14992, 15514, 16002, 16116, 15835, 15514],
+  [10000, 8, 365, 800, 800, 824, 830, 816, 800],
+  [100000, 7.25, 45, 894, 867, 890, 895, 882, 867],
+  [50000, 6.5, 1, 9, 9, 9, 9, 9, 9],
+  [100000, 8, 730, 16000, 16640, 17166, 17289, 16986, 16640],
+  [100000, 8, 18250, 400000, 4590161, 5148490, 5287818, 4950495, 4590161]
+]) {
+  dayCases.forEach(([kind, m], i) => {
+    const { rounded } = calculate(kind, p, rate, days, m, 'days');
+    assert.deepEqual(rounded, { principal: BigInt(p), interest: BigInt(expected[i]),
+      total: BigInt(p + expected[i]) }, [kind, m, days].join(' '));
+  });
+}
+
+// A partial period at the upper limits needs more precision than the
+// initial interval. Expected values computed separately with Decimal (100 digits).
+assert.deepEqual(calculate('fd', '9999999999.49', 100, 18249, 12, 'days').rounded, {
+  principal: 9999999999n, total: 7179941268239495283879985794242n,
+  interest: 7179941268239495283869985794242n
+});
 
 // Independent oracle. Newton iteration for fractional periods, then use a geometric sum
 // for irrational RD and monthly accumulation for SIP. All rational paths retain exact denominators.

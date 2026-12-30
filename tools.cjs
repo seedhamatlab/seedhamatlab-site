@@ -1,8 +1,8 @@
 // Self-contained so the static pages and Node tests run identical arithmetic.
-function calculate(kind, amount, rate, months, frequency = 4) {
-  if ([amount, rate, months].some(v => v == null || String(v).trim() === ''))
+function calculate(kind, amount, rate, tenure, frequency = 4, unit = 'months') {
+  if ([amount, rate].some(v => v == null || String(v).trim() === ''))
     return { error: 'Enter amount, rate and tenure' };
-  const values = [amount, rate, months].map(v => String(v).trim());
+  const values = [amount, rate, tenure ?? ''].map(v => String(v).trim());
   if (values.some(v => /[eE][+-]?\d+$/.test(v)))
     return { error: 'Scientific notation is not supported. Enter 100000 instead of 1e5.' };
   function hundredths(value) {
@@ -15,9 +15,13 @@ function calculate(kind, amount, rate, months, frequency = 4) {
     return { error: 'Amount must be ₹1 to ₹1,000 crore, up to 2 decimals' };
   if (bp < 0n || bp > 10000n)
     return { error: 'Rate must be 0% or 0.01%–100%, up to 2 decimals (e.g. 7.25)' };
-  if (!/^\+?\d+(?:\.0*)?$/.test(values[2]) || Number(months) < 1 || Number(months) > 600)
-    return { error: 'Tenure must be 1 to 600 months (50 years)' };
-  const n = BigInt(Number(months));
+  const days = unit === 'days';
+  const max = unit === 'months' ? 600 : unit === 'years' ? 50
+    : days && ['simple', 'compound', 'fd'].includes(kind) ? 18250 : 0;
+  if (!max) return { error: 'Select a valid tenure unit' };
+  if (!/^\+?\d+(?:\.0*)?$/.test(values[2]) || Number(tenure) < 1 || Number(tenure) > max)
+    return { error: `Tenure must be a whole number from 1 to ${max} ${unit}` };
+  const n = BigInt(Number(tenure)) * (unit === 'years' ? 12n : 1n);
   const principal = a * (kind === 'rd' || kind === 'sip' ? n : 1n);
   const round = (x, d) => (2n * x + d) / (2n * d);
   // Total in paise lies in [lo/d, hi/d]. Refine until both endpoints
@@ -35,7 +39,10 @@ function calculate(kind, amount, rate, months, frequency = 4) {
     return { principal: rupees('principal', base), interest, total,
       emi: kind === 'emi' ? rupees('emi', lo, den * n) : undefined, rounded };
   }
-  if (kind === 'simple') return result(a * (120000n + bp * n), 120000n);
+  if (kind === 'simple') {
+    const den = days ? 3650000n : 120000n;
+    return result(a * (den + bp * n), den);
+  }
   if (kind === 'emi' || kind === 'sip') {
     if (!bp) return result(principal, 1n);
     const x = 120000n + bp, u = x ** n, v = 120000n ** n;
@@ -45,17 +52,21 @@ function calculate(kind, amount, rate, months, frequency = 4) {
   if (!['rd', 'fd', 'compound'].includes(kind)) throw new Error('Unknown calculator');
   const m = kind === 'fd' ? Number(frequency) : kind === 'rd' ? 4 : 1;
   if (![1, 2, 4, 12].includes(m)) return { error: 'Select a compounding frequency' };
-  const y = 10000n * BigInt(m), x = y + bp, span = 12n / BigInt(m);
+  const y = 10000n * BigInt(m), x = y + bp, span = days ? 365n : 12n / BigInt(m);
+  const periods = days ? n * BigInt(m) : n;
+  const whole = periods / span, remainder = periods % span;
   if (!bp) return result(principal, 1n);
-  if (kind !== 'rd' && n % span === 0n)
-    return result(a * x ** (n / span), y ** (n / span));
+  if (kind !== 'rd' && !remainder)
+    return result(a * x ** whole, y ** whole);
 
   // Bound the fractional factor by adjacent scaled integers. For these
-  // spans any rational root terminates (denominator has only 2s and 5s).
+  // spans any rational root terminates. For days the reduced root degree
+  // is 5, 73 or 365, so the single possible factor 3 in y must cancel.
+  // Start smaller for 365th powers and refine if rounding is undecided.
   const degree = kind === 'rd' ? 3n : span;
-  const k = kind === 'rd' ? 1n : n % span;
+  const k = kind === 'rd' ? 1n : remainder;
   const u = x ** k, v = y ** k;
-  for (let scale = 10n ** 60n; ; scale *= scale) {
+  for (let scale = 10n ** (days ? 24n : 60n); ; scale *= scale) {
     const target = u * scale ** degree;
     let q = scale, upper = 2n * scale;
     while (upper - q > 1n) {
@@ -66,8 +77,8 @@ function calculate(kind, amount, rate, months, frequency = 4) {
     const exact = q ** degree * v === target;
     if (exact) upper = q;
     if (kind !== 'rd') {
-      const factor = a * x ** (n / span);
-      const answer = result(factor * q, scale * y ** (n / span), factor * upper);
+      const factor = a * x ** whole;
+      const answer = result(factor * q, scale * y ** whole, factor * upper);
       if (answer) return answer;
     } else if (exact) {
       let d = scale;
@@ -91,7 +102,7 @@ const specs = {
     'EMI = P·r·(1+r)^n/((1+r)^n−1). मासिक दर r = सालाना दर ÷ 1200। 0% पर EMI = P ÷ n।',
     '₹1,00,000 के Loan पर 12% की सालाना दर से EMI करीब ₹8,885 होगी।'],
   fd: ['FD', 'FD की अवधि पूरी होने पर कितनी रकम मिलेगी?', 10000, 8,
-    'Maturity = P·(1+i/m)^(m·n/12). i = सालाना दर ÷ 100। साल में जितनी बार ब्याज जुड़ता है, वह संख्या m है। हर तिमाही ब्याज जुड़ने पर m = 4। अधूरी अवधि के लिए भी यही सूत्र इस्तेमाल होता है। Bank छोटी या अधूरी अवधि के लिए साधारण ब्याज दे सकता है।',
+    'Maturity = P·(1+i/m)^(m·n/12). i = सालाना दर ÷ 100। साल में जितनी बार ब्याज जुड़ता है, वह संख्या m है। हर तिमाही ब्याज जुड़ने पर m = 4। अधूरी अवधि के लिए भी यही सूत्र इस्तेमाल होता है।',
     '₹10,000 पर 8% की सालाना दर से हर तिमाही ब्याज जुड़ने पर करीब ₹10,824 मिलेंगे।'],
   rd: ['RD', 'हर महीने की जमा रकम पर तिमाही ब्याज', 1000, 8,
     'हमने माना है कि किस्त हर महीने की शुरुआत में जमा होती है। तिमाही चक्रवृद्धि ब्याज के लिए q = (1 + सालाना दर/400)^(1/3)। अवधि पूरी होने पर पहली किस्त की रकम P·q^n और आखिरी की P·q होती है। कुल रकम = P·q·(q^n−1)/(q−1)।',
@@ -133,8 +144,11 @@ function connectCalculator() {
   const box = document.querySelector('[data-tool]');
   const fields = box.elements;
   function update() {
+    const unit = fields.unit.value;
+    fields.months.max = unit === 'days' ? '18250' : unit === 'years' ? '50' : '600';
+    fields.months.labels[0].firstChild.nodeValue = 'Tenure (' + unit + ')';
     const result = calculate(fields.mode?.value || box.dataset.tool, fields.amount.value,
-      fields.rate.value, fields.months.value, Number(fields.frequency?.value || 4));
+      fields.rate.value, fields.months.value, Number(fields.frequency?.value || 4), unit);
     box.classList.toggle('bad', !!result.error);
     box.querySelector('.cnote').textContent = result.error || '';
     for (const el of box.querySelectorAll('[data-value]')) {
@@ -150,6 +164,7 @@ function calculator(id, terms) {
   const [name, , amount, rate, formula, example] = specs[id];
   const links = related[id].filter(key => terms.some(t => t.id === key)).map(key => `<a href="/shabdkosh/${key}/">${key === id ? name : key.replace(/-/g, ' ')}</a>`).join(' · ');
   const recurring = id === 'sip' || id === 'rd';
+  const allowDays = id === 'fd' || id === 'interest';
   const field = (key, label, value, min, max, step = 0.01) =>
     `<label>${label}<span class="in"><input type="number" inputmode="${step === 0.01 ? 'decimal' : 'numeric'}" name="${key}" min="${min}" max="${max}" step="${step}" value="${value}"></span></label>`;
   const output = (key, label) => `<div class="o ${key === 'interest' ? '' : 'y'}"><small>${label}</small><b data-value="${key}">—</b></div>`;
@@ -158,7 +173,10 @@ function calculator(id, terms) {
     ${id === 'interest' ? '<label>Interest type<select name="mode"><option value="simple">Simple</option><option value="compound">Compound (annual)</option></select></label>' : ''}
     ${field('amount', recurring ? 'Monthly amount (₹)' : 'Amount (₹)', amount, 1, 10000000000)}
     ${field('rate', id === 'sip' ? 'Estimated annual return (%)' : 'Annual interest rate (%)', rate, 0, 100)}
-    ${field('months', 'Tenure (months)', 12, 1, 600, 1)}
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center">
+      ${field('months', 'Tenure (months)', 12, 1, 600, 1)}
+      <label>Unit<select name="unit" style="margin:0;min-height:62px"><option value="months">Months</option>${allowDays ? '<option value="days">Days</option>' : ''}<option value="years">Years</option></select></label>
+    </div>
     ${id === 'fd' ? '<label>Compounding frequency<select name="frequency"><option value="4">Quarterly</option><option value="12">Monthly</option><option value="2">Half-yearly</option><option value="1">Annually</option></select><small>यह हिसाब चक्रवृद्धि ब्याज का है। हर महीने ब्याज देने वाली FD में ब्याज मूलधन में नहीं जुड़ता।</small></label>' : ''}
     <button class="btn" type="submit">Calculate</button>
     <div aria-live="polite"><p class="cnote"></p><div class="out">
@@ -170,10 +188,15 @@ function calculator(id, terms) {
     <p class="cfine">यह अनुमान है। Bank या Fund का असली हिसाब अलग हो सकता है।</p>
   </form>
   <div class="prose"><h2>हिसाब कैसे होता है?</h2>
-  <p>P = ${recurring ? 'हर महीने की रकम' : 'शुरुआती रकम'}, n = महीनों की संख्या। ${formula} ${recurring ? '0% पर कुल रकम = P·n।' : ''}</p>
+  <p>P = ${recurring ? 'हर महीने की रकम' : 'शुरुआती रकम'}, n = कुल महीने। साल चुनने पर n = साल × 12। ${formula} ${recurring ? '0% पर कुल रकम = P·n।' : ''}</p>${allowDays ? `
+  <p>दिन चुनने पर हमने 1 साल = 365 दिन माना है। ${id === 'fd'
+    ? 'अवधि पूरी होने पर रकम = P × (1 + i/m)^(m × दिन/365)। ब्याज = यह रकम − P।'
+    : 'साधारण ब्याज = P × i × दिन/365। सालाना चक्रवृद्धि ब्याज = P × ((1 + i)^(दिन/365) − 1)।'}</p>
+  <p>बैंक पूरी तिमाहियों पर चक्रवृद्धि ब्याज और बचे दिनों पर साधारण ब्याज दे सकता है। वह लीप वर्ष के दिन अलग भी गिन सकता है। इसलिए अपनी एफडी की रसीद से मिलाइए।</p>` : ''}
   ${sources[id]}
-  <p>सीमा: दर 0–100% (दो दशमलव तक), रकम ₹1,000 करोड़ तक और अवधि 600 महीने तक।</p>
+  <p>सीमा: दर 0–100% (दो दशमलव तक), रकम ₹1,000 करोड़ तक और अवधि 1–600 महीने${allowDays ? ', 1–18,250 दिन' : ''} या 1–50 साल। अवधि में दशमलव न लिखें।</p>
   <p><strong>उदाहरण (12 महीने)</strong> — ${example}</p>
+  ${id === 'interest' ? '<p><strong>उदाहरण (684 दिन)</strong> — ₹1,00,000 पर 8% की सालाना दर से साधारण ब्याज = ₹1,00,000 × 8/100 × 684/365 ≈ ₹14,992।</p>' : ''}
   ${links ? `<p>शब्दकोश में पढ़िए — ${links}</p>` : ''}</div>
   <script>(function(){${calculate}\n(${connectCalculator})();})();</script>`;
 }
