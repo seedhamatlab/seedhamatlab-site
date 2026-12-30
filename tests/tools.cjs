@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { calculate, specs, calculator, insurancePremium } = require('../tools.cjs');
+const { calculate, specs, calculator, apyContribution, insurancePremium } = require('../tools.cjs');
 const dist = path.join(__dirname, '../dist');
 const read = file => fs.readFileSync(path.join(dist, file), 'utf8');
 const sitemap = read('sitemap.xml');
@@ -24,7 +24,7 @@ assert.match(sitemap, /\/tools\/<\/loc>/);
 const pages = JSON.parse(read('search.json')).filter(row => row.u.startsWith('/tools/'));
 assert.deepEqual(pages.map(row => row.u).sort(), ['/tools/', ...Object.keys(specs).map(id => '/tools/' + id + '/')].sort());
 assert.ok(pages.every(row => row.k === 's' && row.t && row.s));
-assert.equal(pages.length, 8);
+assert.equal(pages.length, 9);
 assert.deepEqual(JSON.parse(read('page-manifest.json')).filter(u => u.startsWith('/tools/')),
   pages.map(row => row.u).sort());
 for (const page of ['index.html', 'tools/emi/index.html', 'shabdkosh/prepayment/index.html'])
@@ -37,6 +37,86 @@ for (const { u } of pages) {
   assert.match(html, /\.tool-back\{min-width:44px\}/, u);
 }
 assert.doesNotMatch(read('shabdkosh/emi/index.html'), /tool-back/);
+function checkApy(html) {
+  const news = 'p/atal-pension-yojana-kist-khaata-lok-sabha-jawab-2026/';
+  for (const path of ['', 'bank-karmchari/', 'shabdkosh/apy/', news])
+    assert.ok(read(path + 'index.html').includes('href="/tools/apy/"'), path);
+  for (const phrase of ['<h1>Atal Pension Yojana Calculator</h1>', 'href="/shabdkosh/apy/"', `href="/${news}"`,
+    'https://www.pfrda.org.in/documents/33652/676426/APY+FAQs.pdf', '30 दिसंबर 2026', 'हमारा अनुमान', 'overflow-x:auto'])
+    assert.ok(html.includes(phrase), phrase);
+
+  assert.ok(html.includes('योजना से जुड़ने के लिए आपका भारत का नागरिक होना ज़रूरी है।'));
+  assert.ok(html.includes('हर बकाया मासिक किस्त पर देरी के हर महीने के लिए ब्याज लगता है। किस्त के हर ₹100 या उसके किसी हिस्से पर ₹1 ब्याज देना होता है।'));
+  assert.ok(html.includes('अगर 60 साल से पहले आपकी मृत्यु हो जाए तो आपका जीवनसाथी आपके APY खाते में उस दिन तक किस्तें भर सकता है जिस दिन आप 60 साल के होते। इसके बाद जीवनसाथी को इस खाते से जीवन भर पेंशन मिलेगी।'));
+  assert.ok(html.includes('दूसरे विकल्प में जीवनसाथी या नॉमिनी को उस समय तक खाते में जमा पूरी रकम वापस मिलती है। अगर आप अविवाहित हैं तो पूरी जमा रकम नॉमिनी को मिलेगी।'));
+  assert.match(html, /18 साल पूरे होने से 40वें जन्मदिन तक/);
+  assert.match(html, /एक व्यक्ति सिर्फ़ एक APY खाता खोल सकता है। नॉमिनी का विवरण देना ज़रूरी है।/);
+  assert.match(html, /हर बार की किस्त<span class="apy-condition" hidden> \(पात्र होने पर\)<\/span>/);
+  const rates = [];
+  const frequencies = ['monthly', 'quarterly', 'half-yearly'];
+  for (let age = 18; age <= 40; age++) {
+    for (const [tier, nominee] of [170000, 340000, 510000, 680000, 850000].entries()) {
+      for (const [index, frequency] of frequencies.entries()) {
+        const pension = (tier + 1) * 1000;
+        const result = apyContribution(age, pension, frequency);
+        const { installment } = result;
+        assert.deepEqual(result, { installment, years: 60 - age, pension, nominee,
+          total: installment * [12, 4, 2][index] * (60 - age) });
+        rates.push(installment);
+      }
+    }
+  }
+  assert.equal(rates.length, 345);
+  assert.equal(rates.reduce((sum, n) => sum + n, 0), 442978);
+  assert.equal(rates.reduce((sum, n, i) => sum + n * (i + 1), 0), 102002333);
+  const table = html.match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
+  assert.deepEqual([...table.matchAll(/<td>([\d,]+)<\/td>/g)].map(m => Number(m[1].replaceAll(',', ''))), rates);
+  assert.deepEqual([...table.matchAll(/<th scope="row">(\d+)<\/th>/g)].map(m => +m[1]), Array.from({ length: 23 }, (_, i) => i + 18));
+
+  const fields = { age: { value: '30' }, pension: { value: '1000' }, frequency: { value: 'monthly' } };
+  const note = {}, results = {}, condition = {}, events = {};
+  const outputs = Object.fromEntries([...html.matchAll(/data-value="(\w+)"/g)].map(([, value]) => [value, { dataset: { value } }]));
+  const box = { elements: fields, classList: { toggle() {} },
+    querySelector: key => ({ '.cnote': note, '.results': results, '.apy-condition': condition })[key],
+    querySelectorAll: () => Object.values(outputs),
+    addEventListener(key, fn) { events[key] = fn; } };
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes(apyContribution.toString()));
+  vm.runInNewContext(script, { document: { querySelector: () => box } });
+  assert.equal(outputs.installment.textContent, '₹116');
+  for (const age of ['39', '40', '39', '40', '41']) {
+    fields.age.value = age;
+    events.input();
+    assert.equal(results.hidden, age === '41');
+    assert.equal(condition.hidden, age !== '40');
+    assert.equal(outputs.installment.textContent, { 39: '₹264', 40: '₹291', 41: '' }[age]);
+    if (age === '39') assert.equal(note.textContent, '');
+    if (age === '40') assert.match(note.textContent, /40वें जन्मदिन तक ही जुड़ सकते हैं। अगले दिन से आप नहीं जुड़ सकते। बैंक से अपनी पात्रता पक्की करें।/);
+    if (age === '41') assert.match(note.textContent, /इस उम्र में आप नहीं जुड़ सकते/);
+  }
+  for (const [age, pension, frequency, installment, total, nominee] of [
+    [18, 1000, 'monthly', 42, 21168, 170000], [40, 5000, 'monthly', 1454, 348960, 850000],
+    [30, 5000, 'quarterly', 1743, 209160, 850000], [35, 3000, 'half-yearly', 3313, 165650, 510000]
+  ]) {
+    fields.age.value = String(age);
+    fields.pension.value = String(pension);
+    fields.frequency.value = frequency;
+    events.input();
+    assert.equal(results.hidden, false);
+    assert.equal(outputs.years.textContent, (60 - age) + ' साल');
+    for (const [key, value] of Object.entries({ installment, pension, total, nominee }))
+      assert.equal(outputs[key].textContent, '₹' + value.toLocaleString('en-IN'));
+  }
+  const wholeAge = /^उम्र सिर्फ़ पूरे अंकों में लिखें।$/;
+  for (const [age, message] of [['17', /नहीं जुड़ सकते/], ['41', /नहीं जुड़ सकते/], ['', /उम्र भरें/],
+    ['  ', /उम्र भरें/], ['30.5', wholeAge], ['2e1', wholeAge], ['abc', wholeAge], ['-20', wholeAge]]) {
+    fields.age.value = age;
+    events.submit({ preventDefault() {} });
+    assert.match(note.textContent, message);
+    assert.equal(results.hidden, true);
+    assert.equal(outputs.total.textContent, '');
+  }
+}
+
 function checkInsurance(html) {
   for (const page of ['index.html', 'bank-karmchari/index.html', 'shabdkosh/pmjjby/index.html', 'shabdkosh/pmsby/index.html'])
     assert.ok(read(page).includes('href="/tools/pmjjby-pmsby/"'), page);
@@ -114,6 +194,10 @@ for (const id of Object.keys(specs)) {
   assert.ok(hub.includes('href="' + url + '"') && sitemap.includes(url + '</loc>'));
   const html = read('tools/' + id + '/index.html');
   assert.ok(hub.includes(specs[id][0] + ' · Open calculator →'));
+  if (id === 'apy') {
+    checkApy(html);
+    continue;
+  }
   if (id === 'pmjjby-pmsby') {
     checkInsurance(html);
     continue;

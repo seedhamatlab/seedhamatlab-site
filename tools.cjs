@@ -150,6 +150,7 @@ const specs = {
   sip: ['SIP', 'हर महीने किए गए निवेश की अनुमानित कीमत', 1000, 12,
     'हर महीने की शुरुआत में निवेश करने पर अंतिम रकम FV = P·(1+r)·((1+r)^n−1)/r। r = अनुमानित सालाना return ÷ 1200। Fund का return तय नहीं है।',
     'हर महीने ₹1,000 के निवेश और 12% अनुमानित सालाना return पर कुल रकम करीब ₹12,809 होगी।'],
+  apy: ['Atal Pension Yojana', 'अटल पेंशन योजना (APY) में अपनी उम्र और पेंशन के हिसाब से किस्त देखें।'],
   'pmjjby-pmsby': ['PMJJBY और PMSBY', 'अपनी उम्र और जुड़ने के महीने के हिसाब से दोनों योजनाओं का प्रीमियम और कवर देखें।'],
   interest: ['Interest', 'साधारण और चक्रवृद्धि ब्याज का हिसाब दिन या दो तारीख से भी लगाइए।', 10000, 8,
     'i = सालाना दर ÷ 100। साधारण ब्याज = P·i·n/12। सालाना चक्रवृद्धि ब्याज = P·((1+i)^(n/12)−1)। चक्रवृद्धि ब्याज में पहले मिले ब्याज पर भी ब्याज जुड़ता है।',
@@ -159,6 +160,7 @@ const related = {
   emi: ['emi', 'home-loan', 'personal-loan', 'gold-loan', 'term-loan'],
   'loan-prepayment': ['prepayment'],
   fd: ['fd', 'fixed-deposit'], rd: ['rd', 'recurring-deposit'], sip: ['sip'],
+  apy: ['apy'],
   'pmjjby-pmsby': ['pmjjby', 'pmsby'],
   interest: ['simple-interest', 'compound-interest']
 };
@@ -316,9 +318,120 @@ function insuranceCalculator(links) {
   <script>(function(){${insurancePremium}\n(${connectInsurance})();})();</script>`;
 }
 
+// PFRDA APY FAQ, Annexure p. 14. Each pension tier has monthly, quarterly and half-yearly amounts.
+const apyRates = {
+  18: [42,127,256, 84,254,512, 126,381,769, 168,507,1025, 210,634,1281],
+  19: [46,139,281, 92,278,561, 138,417,842, 183,553,1116, 228,689,1391],
+  20: [50,151,305, 100,302,610, 150,453,915, 198,598,1208, 248,749,1513],
+  21: [54,163,329, 108,326,659, 162,489,988, 215,649,1312, 269,812,1641],
+  22: [59,178,360, 117,353,714, 177,535,1080, 234,707,1428, 292,882,1781],
+  23: [64,193,390, 127,384,775, 192,580,1171, 254,767,1550, 318,960,1940],
+  24: [70,211,427, 139,420,848, 208,628,1269, 277,837,1690, 346,1045,2111],
+  25: [76,230,464, 151,456,921, 226,683,1379, 301,909,1836, 376,1136,2294],
+  26: [82,248,500, 164,495,1001, 246,743,1501, 327,988,1995, 409,1235,2495],
+  27: [90,272,549, 178,538,1086, 268,809,1635, 356,1075,2172, 446,1347,2721],
+  28: [97,293,592, 194,586,1184, 292,882,1781, 388,1172,2367, 485,1465,2959],
+  29: [106,320,647, 212,640,1293, 318,960,1940, 423,1277,2581, 529,1598,3227],
+  30: [116,350,708, 231,698,1409, 347,1048,2117, 462,1395,2819, 577,1743,3520],
+  31: [126,381,769, 252,761,1537, 379,1145,2312, 504,1522,3075, 630,1903,3844],
+  32: [138,417,842, 276,834,1684, 414,1250,2526, 551,1664,3362, 689,2081,4204],
+  33: [151,456,921, 302,912,1842, 453,1368,2764, 602,1818,3673, 752,2271,4588],
+  34: [165,498,1007, 330,997,2013, 495,1495,3020, 659,1990,4020, 824,2489,5027],
+  35: [181,547,1104, 362,1093,2209, 543,1640,3313, 722,2180,4405, 902,2724,5503],
+  36: [198,598,1208, 396,1196,2416, 594,1794,3624, 792,2392,4832, 990,2990,6040],
+  37: [218,658,1330, 436,1317,2660, 654,1975,3990, 870,2627,5308, 1087,3283,6632],
+  38: [240,725,1464, 480,1450,2928, 720,2174,4393, 957,2890,5839, 1196,3612,7297],
+  39: [264,797,1611, 528,1595,3221, 792,2392,4832, 1054,3183,6430, 1318,3980,8041],
+  40: [291,879,1775, 582,1758,3551, 873,2636,5326, 1164,3515,7101, 1454,4391,8871]
+};
+const apyNominee = { 1000: 170000, 2000: 340000, 3000: 510000, 4000: 680000, 5000: 850000 };
+
+function apyContribution(ageInput, pensionInput, frequency) {
+  const age = String(ageInput ?? '').trim();
+  if (!age) return { error: 'जुड़ते समय की उम्र भरें।' };
+  if (!/^\d+$/.test(age)) return { error: 'उम्र सिर्फ़ पूरे अंकों में लिखें।' };
+  if (+age < 18 || +age > 40) return { error: 'इस उम्र में आप नहीं जुड़ सकते। आप 18 साल पूरे होने से 40वें जन्मदिन तक जुड़ सकते हैं।' };
+  const pension = Number(pensionInput);
+  if (!apyNominee[pension]) return { error: 'हर महीने की पेंशन चुनें।' };
+  const period = ['monthly', 'quarterly', 'half-yearly'].indexOf(frequency);
+  if (period < 0) return { error: 'किस्त भरने का तरीका चुनें।' };
+  const installment = apyRates[+age][(pension / 1000 - 1) * 3 + period];
+  const years = 60 - age;
+  return { installment, years, total: installment * [12, 4, 2][period] * years, pension, nominee: apyNominee[pension] };
+}
+
+function connectApy() {
+  const box = document.querySelector('.calc');
+  const { age, pension, frequency } = box.elements;
+  function update() {
+    const result = apyContribution(age.value, pension.value, frequency.value);
+    box.classList.toggle('bad', !!result.error);
+    const conditional = !result.error && Number(age.value) === 40;
+    box.querySelector('.cnote').textContent = result.error || (conditional
+      ? 'आप सिर्फ़ अपने 40वें जन्मदिन तक ही जुड़ सकते हैं। अगले दिन से आप नहीं जुड़ सकते। बैंक से अपनी पात्रता पक्की करें।'
+      : '');
+    box.querySelector('.apy-condition').hidden = !conditional;
+    box.querySelector('.results').hidden = !!result.error;
+    for (const el of box.querySelectorAll('[data-value]')) {
+      const key = el.dataset.value;
+      el.textContent = result.error ? '' : key === 'years' ? result.years + ' साल' : '₹' + result[key].toLocaleString('en-IN');
+    }
+  }
+  box.addEventListener('input', update);
+  box.addEventListener('submit', event => { event.preventDefault(); update(); });
+  update();
+}
+
+function apyCalculator(links) {
+  const pensions = Object.keys(apyNominee).map(Number);
+  const periods = ['मासिक', 'तिमाही', 'छमाही'];
+  const amount = n => '₹' + n.toLocaleString('en-IN');
+  return `<form class="calc" data-tool="apy" novalidate>
+    <label>जुड़ते समय उम्र (पूरे साल में)<span class="in"><input type="text" inputmode="numeric" name="age" value="30"></span></label>
+    <label>हर महीने कितनी पेंशन चाहिए?<select name="pension">${pensions.map(n => `<option value="${n}">${amount(n)}</option>`).join('')}</select></label>
+    <label>किस्त कैसे भरेंगे?<select name="frequency"><option value="monthly">मासिक (हर महीने)</option><option value="quarterly">तिमाही (हर 3 महीने)</option><option value="half-yearly">छमाही (हर 6 महीने)</option></select></label>
+    <button class="btn" type="submit">हिसाब देखें</button>
+    <div aria-live="polite"><p class="cnote"></p><div class="results" hidden>
+      <div class="out">
+        <div class="o y"><small>हर बार की किस्त<span class="apy-condition" hidden> (पात्र होने पर)</span></small><b data-value="installment"></b></div>
+        <div class="o"><small>कितने साल किस्त भरनी है</small><b data-value="years"></b></div>
+        <div class="o"><small>60 साल तक कुल किस्तें (हमारा अनुमान)</small><b data-value="total"></b></div>
+        <div class="o"><small>60 साल से हर महीने पेंशन</small><b data-value="pension"></b></div>
+        <div class="o"><small>आपकी और जीवनसाथी की मृत्यु के बाद नॉमिनी को अनुमानित रकम</small><b data-value="nominee"></b></div>
+      </div>
+    </div></div>
+  </form>
+  <div class="prose">
+    <h2>कुल किस्तों का जोड़ कैसे निकाला?</h2>
+    <p>60 में से जुड़ने की उम्र घटाएँ। इतने साल तक किस्त भरनी होगी। एक साल में 12 मासिक, 4 तिमाही या 2 छमाही किस्तें होंगी। कुल किस्तों का हमारा अनुमान = एक किस्त की रकम × साल में किस्तों की संख्या × कुल साल। इसमें शुल्क, देरी का ब्याज और जमा रकम पर कमाई शामिल नहीं हैं।</p>
+    <h2>कौन जुड़ सकता है?</h2>
+    <p>योजना से जुड़ने के लिए आपका भारत का नागरिक होना ज़रूरी है। आप 18 साल पूरे होने से 40वें जन्मदिन तक जुड़ सकते हैं। बैंक या डाकघर में बचत खाता होना ज़रूरी है। एक व्यक्ति सिर्फ़ एक APY खाता खोल सकता है। नॉमिनी का विवरण देना ज़रूरी है। 1 अक्टूबर 2022 से जो लोग अभी आयकरदाता हैं या पहले कभी आयकरदाता रहे हैं, वे योजना में नहीं जुड़ सकते।</p>
+    <h2>किस्त छूट जाए तो क्या होगा?</h2>
+    <p>खाता बंद नहीं होता। हर बकाया मासिक किस्त पर देरी के हर महीने के लिए ब्याज लगता है। किस्त के हर ₹100 या उसके किसी हिस्से पर ₹1 ब्याज देना होता है। जैसे, ₹42 की किस्त एक महीने देर से भरने पर ₹1 ब्याज लगेगा। जमा रकम शून्य होने तक खाते से शुल्क कटते रहते हैं। <a href="/p/atal-pension-yojana-kist-khaata-lok-sabha-jawab-2026/">किस्त छूटने पर लोक सभा में सरकार का जवाब पढ़ें।</a></p>
+    <h2>मृत्यु के बाद किसे क्या मिलेगा?</h2>
+    <p>अगर 60 साल से पहले आपकी मृत्यु हो जाए तो आपका जीवनसाथी आपके APY खाते में उस दिन तक किस्तें भर सकता है जिस दिन आप 60 साल के होते। इसके बाद जीवनसाथी को इस खाते से जीवन भर पेंशन मिलेगी।</p>
+    <p>दूसरे विकल्प में जीवनसाथी या नॉमिनी को उस समय तक खाते में जमा पूरी रकम वापस मिलती है। अगर आप अविवाहित हैं तो पूरी जमा रकम नॉमिनी को मिलेगी।</p>
+    <p>60 साल की उम्र से आपको जीवन भर पेंशन मिलती है। आपकी मृत्यु के बाद जीवनसाथी को जीवन भर उतनी ही पेंशन मिलती है। दोनों की मृत्यु के बाद नॉमिनी को 60 साल की उम्र तक जमा पेंशन की रकम मिलती है।${links ? ' शब्दकोश में पढ़िए ' + links + '।' : ''}</p>
+    <h2 id="apy-table">हर उम्र और पेंशन के लिए किस्तें (रुपये में)</h2>
+    <p>किस्तों की तालिका ${externalLink('https://www.pfrda.org.in/documents/33652/676426/APY+FAQs.pdf', 'PFRDA की है (पन्ना 14)')}। हमने इसे 30 दिसंबर 2026 को पढ़ा। जुड़ने से पहले बैंक से पक्का करें।</p>
+    <p>ऊपर हर महीने की पेंशन देखें। अपनी उम्र की पंक्ति में किस्त देखें। फ़ोन पर पूरी तालिका देखने के लिए इसे बाएँ खिसकाएँ।</p>
+    <div role="region" aria-labelledby="apy-table" tabindex="0" style="overflow-x:auto">
+      <table class="post-table" style="white-space:nowrap;text-align:right">
+        <thead><tr><th rowspan="2" scope="col">उम्र</th>${pensions.map(n => `<th colspan="3" scope="colgroup" style="text-align:center">${amount(n)} पेंशन</th>`).join('')}</tr>
+        <tr>${pensions.map(() => periods.map(label => `<th scope="col">${label}</th>`).join('')).join('')}</tr></thead>
+        <tbody>${Object.entries(apyRates).map(([age, row]) => `<tr><th scope="row">${age}</th>${row.map(n => `<td>${n.toLocaleString('en-IN')}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>
+  </div>
+  <script>(function(){const apyRates = ${JSON.stringify(apyRates)}, apyNominee = ${JSON.stringify(apyNominee)};
+  ${apyContribution}
+  (${connectApy})();})();</script>`;
+}
+
 function calculator(id, terms) {
   const [name, , amount, rate, formula, example] = specs[id];
-  const links = related[id].filter(key => terms.some(t => t.id === key)).map(key => `<a href="/shabdkosh/${key}/">${id === 'pmjjby-pmsby' ? key.toUpperCase() : key === id ? name : key.replace(/-/g, ' ')}</a>`).join(' · ');
+  const links = related[id].filter(key => terms.some(t => t.id === key)).map(key => `<a href="/shabdkosh/${key}/">${id === 'apy' ? 'अटल पेंशन योजना' : id === 'pmjjby-pmsby' ? key.toUpperCase() : key === id ? name : key.replace(/-/g, ' ')}</a>`).join(' · ');
+  if (id === 'apy') return apyCalculator(links);
   if (id === 'pmjjby-pmsby') return insuranceCalculator(links);
   const prepay = id === 'loan-prepayment';
   const recurring = id === 'sip' || id === 'rd';
@@ -393,4 +506,4 @@ function hub() {
     <p><strong>Bank forms</strong> — फ़ॉर्म अपने Bank की आधिकारिक वेबसाइट से ही डाउनलोड कीजिए।</p></div>`;
 }
 
-module.exports = { calculate, insurancePremium, specs, related, calculator, hub };
+module.exports = { calculate, apyContribution, insurancePremium, specs, related, calculator, hub };
