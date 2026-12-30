@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'gaon-bank-shakha-staff-khaali-pad-rajya-sabha-2026':('Rural branches of public sector banks','12,198 posts vacant on 1 Dec 2026'),
 'eps-nyoonatam-pension-unchi-pension-lok-sabha-jawab-2026':('EPS minimum stays at Rs 1,000 a month','Higher pension: 1,53,668 PPOs issued'),
 'gold-loan-aur-sona-notice-nbfc-lok-sabha-jawab-2026':('Gold loan notice for more gold','RBI says auction should be a last resort'),
 'kisan-karz-maafi-kcc-byaj-lok-sabha-jawab-2026':('No central farm loan waiver proposal','KCC loans up to Rs 3 lakh: 4% on timely repayment'),
