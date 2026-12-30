@@ -1540,15 +1540,19 @@ main .topband{background:linear-gradient(var(--band) 8%,var(--band-2))}
   .money{margin-top:36px}
   .emi-result b{font-size:52px}
 }
-.home-trust a{gap:4px;border-left:4px solid var(--verify);border-radius:0 12px 12px 0;padding:12px 16px}
+.home-trust a{border-left:4px solid var(--verify)}
+.home-trust p{margin-top:4px}
 .home-trust h3{font-size:17px}
-.home-section .economy-card,.home-section .catalog-links a,.home-section .quickpaths a{height:100%;padding:14px 16px;border-radius:14px}
+.home-section .economy-card{height:100%;padding:14px 16px;border-radius:14px}
+.home-section a.home-box{display:block;height:100%;min-height:44px;padding:0;border-radius:14px;overflow:hidden}
+.home-box img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.home-box > div{padding:12px 14px}
 .home-section .catalog-links,.home-section .quickpaths{margin:0;gap:12px}
 .home-section .catalog-links{grid-template-columns:repeat(4,minmax(0,1fr))}
 .home-section .catalog-links > li:last-child:nth-child(4n+3){grid-column:span 2}
 .home-section .catalog-links a{text-decoration:none}
 .home-section .catalog-links a:is(:hover,:focus){text-decoration:underline;text-underline-offset:3px}
-.home-section .catalog-links small{color:#687380;font-size:14px}
+.home-section .catalog-links small{color:var(--ink-2);font-size:14px}
 .home-section .quickpaths{grid-template-columns:repeat(5,minmax(0,1fr))}
 .home-section .quickpaths a:hover,.home-section .termcard:hover{transform:none}
 .home-main a:hover h3{text-decoration:underline;text-underline-offset:3px}
@@ -1593,6 +1597,13 @@ footer h2{font:600 13px var(--sans);text-transform:uppercase;color:var(--gold);m
   .home-section .economy-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   footer h2{margin-bottom:3px}
 }
+@media(max-width:610px){
+  #home-groups + .catalog-links a.home-box{padding:0}
+  .home-section .quickpaths{grid-template-columns:minmax(0,1fr)}
+  .home-section nav a.home-box{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center}
+  nav .home-box img{height:100%;min-height:0}
+  .home-box > div{padding:10px}
+}
 `;
 
 function readingMinutes(post) {
@@ -1624,6 +1635,14 @@ function postPhoto(post) {
   if (!entry) return "";
   if (!entry.alt?.trim()) throw new Error(`Missing photo alt: ${post.id}`);
   return `<img src=${photoSource(entry.key)} alt="${esc(entry.alt)}" loading="lazy" decoding="async">`;
+}
+
+function homeBox(url, content) {
+  const entry = photoMap.boxes?.[url];
+  if (!entry?.alt?.trim() || !photos[entry.key]) {
+    throw new Error(`Missing Home box photo or alt: ${url} (${entry?.key || "unmapped"})`);
+  }
+  return `<a class="home-box" href="${esc(url)}"><img src=${photoSource(entry.key)} alt="${esc(entry.alt)}" loading="lazy" decoding="async"><div>${content}</div></a>`;
 }
 
 function homePostList(posts) {
@@ -1925,9 +1944,9 @@ function renderIndex(posts, catalog, economyCards, terms) {
   <section class="home-section" aria-labelledby="home-trust-title">
     <h2 id="home-trust-title">भरोसा क्यों करें?</h2>
     <nav class="home-trust" aria-label="Verification and Corrections">
-      <a href="/how-we-verify/"><h3>मूल दस्तावेज़ से</h3><p>RBI, SEBI, NPCI, India Code जैसे आधिकारिक स्रोत से मिलान।</p></a>
-      <a href="/shabdkosh/"><h3>हर शब्द-पन्ने पर तारीख़</h3><p>Source Verified की तारीख़ और Update History खुली।</p></a>
-      <a href="/sudhaar/"><h3>गलती दिखी तो सुधार</h3><p>शब्दकोश के दर्ज बदलाव सुधार सूची में।</p></a>
+      ${homeBox("/how-we-verify/", "<h3>मूल दस्तावेज़ से</h3><p>RBI, SEBI, NPCI, India Code जैसे आधिकारिक स्रोत से मिलान।</p>")}
+      ${homeBox("/shabdkosh/", "<h3>हर शब्द-पन्ने पर तारीख़</h3><p>Source Verified की तारीख़ और Update History खुली।</p>")}
+      ${homeBox("/sudhaar/", "<h3>गलती दिखी तो सुधार</h3><p>शब्दकोश के दर्ज बदलाव सुधार सूची में।</p>")}
     </nav>
   </section>
   ${economyCards.length ? `<section class="home-section" aria-labelledby="economy-title">
@@ -1936,16 +1955,16 @@ function renderIndex(posts, catalog, economyCards, terms) {
   </section>` : ""}
   <section class="home-section" aria-labelledby="home-groups">
     <h2 id="home-groups">Topic Groups</h2>
-    ${catalogLinks(catalog.groups.filter(({ count }) => count > 0), true)}
+    ${catalogLinks(catalog.groups.filter(({ count }) => count > 0), true, homeBox)}
   </section>
   <section class="home-section" aria-labelledby="home-help-title">
     <h2 id="home-help-title">Guides &amp; Safety</h2>
     <nav class="quickpaths" aria-label="Guides &amp; Safety">
-      <a href="/how-to-check/"><strong>Got a Suspicious Message?</strong><span>Link, Call या Offer जाँचने का तरीका</span></a>
-      <a href="/p/online-fraud-kya-kare/"><strong>Money Deducted?</strong><span>Bank और Cyber Fraud की शिकायत कैसे करें</span></a>
-      <a href="/scam-safety/"><strong>Cyber Fraud Safety</strong><span>आम Scam पहचानें और सुरक्षित कदम जानें</span></a>
-      <a href="/faq/"><strong>FAQ</strong><span>अक्सर पूछे जाने वाले सवाल</span></a>
-      <a href="/pariksha/"><strong>Exams</strong><span>UPSC, SSC, State PSC and Banking Exam Prep</span></a>
+      ${homeBox("/how-to-check/", "<strong>Got a Suspicious Message?</strong><span>Link, Call या Offer जाँचने का तरीका</span>")}
+      ${homeBox("/p/online-fraud-kya-kare/", "<strong>Money Deducted?</strong><span>Bank और Cyber Fraud की शिकायत कैसे करें</span>")}
+      ${homeBox("/scam-safety/", "<strong>Cyber Fraud Safety</strong><span>आम Scam पहचानें और सुरक्षित कदम जानें</span>")}
+      ${homeBox("/faq/", "<strong>FAQ</strong><span>अक्सर पूछे जाने वाले सवाल</span>")}
+      ${homeBox("/pariksha/", "<strong>Exams</strong><span>UPSC, SSC, State PSC and Banking Exam Prep</span>")}
     </nav>
   </section>
   </div>
@@ -2670,11 +2689,12 @@ ${jsonLD(ld)}
 ${breadcrumbJSONLD(trail)}` + foot();
 }
 
-function catalogLinks(items, showCount = false) {
-  return `<ul class="catalog-links">${items.map(({ name, url, count }) => count === 0
-    ? `<li><span class="catalog-pending">${esc(name)}<small>Coming Soon</small></span></li>`
-    : `<li><a href="${esc(url)}">${esc(name)}${showCount ? `<small>${count} topics ready</small>` : ""}</a></li>`
-  ).join("")}</ul>`;
+function catalogLinks(items, showCount = false, renderLink = (url, content) => `<a href="${esc(url)}">${content}</a>`) {
+  return `<ul class="catalog-links">${items.map(({ name, url, count }) => {
+    if (count === 0) return `<li><span class="catalog-pending">${esc(name)}<small>Coming Soon</small></span></li>`;
+    const content = esc(name) + (showCount ? `<small>${count} topics ready</small>` : "");
+    return `<li>${renderLink(url, content)}</li>`;
+  }).join("")}</ul>`;
 }
 
 function renderCatalogHub(hub) {

@@ -191,6 +191,24 @@ const outsideCards = html.replace(articleSection, () =>
 assert.ok(!outsideCards.includes('/home-photos/lead-') || !outsideCards.includes('/home-photos/phone-'));
 const photos = require('../data/home-photos.json');
 const photoMap = require('../data/home-photo-map.json');
+for (const [id, count] of [['home-trust-title', 3], ['home-groups', 8], ['home-help-title', 5]]) {
+  const markup = section(id);
+  assert.equal(links(markup).length, count, id);
+  assert.equal(markup.match(/<img\b/g)?.length, count, id);
+  for (const [, url, body] of markup.matchAll(/<a\b[^>]* href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const { key, alt } = photoMap.boxes[url];
+    const file = `home-photos/${key}-${photos[key].sha256.slice(0, 8)}.webp`;
+    const [img] = body.match(/<img\b[^>]*>/g) || [];
+    assert.ok(alt.trim() && img?.includes(` alt="${escapeText(alt)}"`), url);
+    assert.ok(img.includes(` src="/${file}"`) && fs.statSync(path.join(dist, file)).size > 0, url);
+    assert.match(img, / loading="lazy"/);
+    assert.match(img, / decoding="async"/);
+  }
+}
+const catalogLists = read('shabdkosh/index.html').match(/<ul class="catalog-links">[\s\S]*?<\/ul>/g);
+assert.ok(catalogLists?.length, 'Missing Shabdkosh catalog links');
+for (const list of catalogLists) assert.doesNotMatch(list, /<img\b/);
+
 const cards = [...html.matchAll(/<a class="story [^"]+" href="\/p\/([^/]+)\/">([\s\S]*?)<\/a>/g)]
   .map(([, slug, body]) => {
     const id = decodeURIComponent(slug);

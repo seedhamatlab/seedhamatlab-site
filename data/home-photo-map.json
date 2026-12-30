@@ -1,4 +1,22 @@
 {
+  "boxes": {
+    "/how-we-verify/": { "key": "ghar-srot", "alt": "काग़ज़ों की फ़ाइल पर रखा आवर्धक लेंस" },
+    "/shabdkosh/": { "key": "ghar-tareekh", "alt": "कैलेंडर पर तारीख़ पर निशान लगाता हाथ" },
+    "/sudhaar/": { "key": "ghar-sudhaar", "alt": "लाल पेन से पन्ना सुधारते संपादक" },
+    "/shabdkosh/group/economics-foundations/": { "key": "samuh-buniyaad", "alt": "सब्ज़ी मंडी में तराज़ू से तौलता दुकानदार" },
+    "/shabdkosh/group/indian-economy/": { "key": "samuh-bharat", "alt": "शहर में मेट्रो, सड़क और ऊँची इमारतें" },
+    "/shabdkosh/group/banking-money-payments/": { "key": "samuh-bank", "alt": "दुकान पर फ़ोन से भुगतान करती महिला" },
+    "/shabdkosh/group/budget-tax-law/": { "key": "samuh-kar", "alt": "मेज़ पर कैलकुलेटर, काग़ज़ और लकड़ी का हथौड़ा" },
+    "/shabdkosh/group/investment-personal-finance/": { "key": "samuh-nivesh", "alt": "घर पर हिसाब लिखते युवा दंपति" },
+    "/shabdkosh/group/global-economy/": { "key": "samuh-duniya", "alt": "बंदरगाह पर कंटेनर और मालवाहक जहाज़" },
+    "/shabdkosh/group/sectors-development/": { "key": "samuh-kshetra", "alt": "खेत में ट्रैक्टर और पीछे कारख़ाना" },
+    "/shabdkosh/group/consumer-cyber-safety/": { "key": "samuh-suraksha", "alt": "लैपटॉप पर ताला और पास में फ़ोन" },
+    "/how-to-check/": { "key": "madad-sandesh", "alt": "फ़ोन पर आया संदेश ध्यान से देखता व्यक्ति" },
+    "/p/online-fraud-kya-kare/": { "key": "madad-paisa", "alt": "पासबुक देखते हुए फ़ोन पर बात करता व्यक्ति" },
+    "/scam-safety/": { "key": "madad-suraksha", "alt": "बुज़ुर्ग दंपति को फ़ोन समझाती युवती" },
+    "/faq/": { "key": "madad-sawal", "alt": "सहायता डेस्क पर सवाल का जवाब देती महिला" },
+    "/pariksha/": { "key": "madad-pariksha", "alt": "परीक्षा कक्ष में लिखते विद्यार्थी" }
+  },
   "posts": {
     "gaon-bank-shakha-staff-khaali-pad-rajya-sabha-2026": { "key": "gramin-shakha", "alt": "गाँव की बैंक शाखा के बाहर खड़े ग्राहक" },
     "eps-nyoonatam-pension-unchi-pension-lok-sabha-jawab-2026": { "key": "pensioner-dampati", "alt": "पासबुक देखते बुज़ुर्ग दंपति" },
