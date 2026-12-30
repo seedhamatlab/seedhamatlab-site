@@ -1,8 +1,10 @@
 // Self-contained so the static pages and Node tests run identical arithmetic.
-function calculate(kind, amount, rate, tenure, frequency = 4, unit = 'months') {
+function calculate(kind, amount, rate, tenure, frequency = 4, unit = 'months', paid, lumpSum) {
   if ([amount, rate].some(v => v == null || String(v).trim() === ''))
     return { error: 'Enter amount, rate and tenure' };
   const values = [amount, rate, tenure ?? ''].map(v => String(v).trim());
+  const prepay = kind === 'loan-prepayment';
+  if (prepay) values.push(String(paid ?? '').trim(), String(lumpSum ?? '').trim());
   if (values.some(v => /[eE][+-]?\d+$/.test(v)))
     return { error: 'Scientific notation is not supported. Enter 100000 instead of 1e5.' };
   function hundredths(value) {
@@ -42,6 +44,38 @@ function calculate(kind, amount, rate, tenure, frequency = 4, unit = 'months') {
   if (kind === 'simple') {
     const den = days ? 3650000n : 120000n;
     return result(a * (den + bp * n), den);
+  }
+  if (prepay) {
+    if (!/^\+?\d+(?:\.0*)?$/.test(values[3]) || Number(paid) < 1 || Number(paid) >= Number(n))
+      return { error: 'चुकाई गई किस्तों की संख्या पूरी लिखें। यह कम से कम 1 और कुल महीनों से कम होनी चाहिए।' };
+    const k = BigInt(Number(paid)), lump = hundredths(values[4]);
+    if (lump <= 0n) return { error: 'एकमुश्त रकम शून्य से ज़्यादा लिखें, दो दशमलव तक।' };
+
+    // Exact EMI and B_k in paise over a common denominator. Substituting
+    // EMI in B_k cancels the (1+r)^k denominator.
+    const y = 120000n, x = y + bp, u = x ** n;
+    const d = bp ? y * (u - y ** n) : n;
+    const emi = bp ? a * bp * u : a;
+    const before = bp ? a * y * (u - x ** k * y ** (n - k)) : a * (n - k);
+    let balance = before - lump * d;
+    if (balance < 0n) return { error: 'एकमुश्त रकम बाकी मूलधन से ज़्यादा नहीं हो सकती।' };
+
+    // Scale all numerators together each month, including the final partial EMI.
+    let scale = 1n, months = k;
+    let newInterest = emi * k - (a * d - before);
+    while (balance > 0n) {
+      scale *= y;
+      months++;
+      newInterest = newInterest * y + balance * bp;
+      const due = balance * x;
+      balance = due > emi * scale ? due - emi * scale : 0n;
+    }
+    const oldInterest = emi * n - a * d;
+    return { months, savedMonths: n - months, rounded: {
+      emi: round(emi, 100n * d), balance: round(before, 100n * d),
+      oldInterest: round(oldInterest, 100n * d), newInterest: round(newInterest, 100n * d * scale),
+      savings: round(oldInterest * scale - newInterest, 100n * d * scale)
+    } };
   }
   if (kind === 'emi' || kind === 'sip') {
     if (!bp) return result(principal, 1n);
@@ -101,6 +135,12 @@ const specs = {
   emi: ['EMI', 'Loan की मासिक किस्त और कुल भुगतान', 100000, 12,
     'EMI = P·r·(1+r)^n/((1+r)^n−1). मासिक दर r = सालाना दर ÷ 1200। 0% पर EMI = P ÷ n।',
     '₹1,00,000 के Loan पर 12% की सालाना दर से EMI करीब ₹8,885 होगी।'],
+  'loan-prepayment': ['Loan Prepayment', 'एकमुश्त रकम चुकाने पर कितना ब्याज बचेगा? इस हिसाब में EMI वही रहती है।', 100000, 12,
+    `मासिक दर r = सालाना ब्याज दर ÷ 1200। EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1)।</p>
+  <p>k किस्तों के बाद बाकी मूलधन B = P × (1+r)^k − EMI × ((1+r)^k − 1) ÷ r। 0% पर EMI = P ÷ n और B = P − k × EMI।</p>
+  <p>किस्त चुकाते ही एकमुश्त रकम B से घटाएँ। पूरी बाकी रकम चुका दें तो लोन वहीं बंद हो जाता है। वरना हर महीने का ब्याज = बाकी मूलधन × r। EMI में से ब्याज घटाकर जो बचे, उतना मूलधन कम करें। आखिरी किस्त छोटी हो सकती है।</p>
+  <p>पुराना कुल ब्याज = n × EMI − P। नया कुल ब्याज = सभी किस्तों का जोड़ + एकमुश्त रकम − P। ब्याज की बचत = पुराना कुल ब्याज − नया कुल ब्याज।`,
+    '₹1,00,000 के लोन पर 12% सालाना ब्याज है। EMI करीब ₹8,885 है। 6 किस्तों के बाद करीब ₹51,492 मूलधन बाकी है। उसी समय ₹20,000 चुकाने पर करीब ₹31,492 बचेंगे। अब 4 और किस्तें लगेंगी। लोन 10 महीने में चुक जाएगा, यानी 2 किस्तें कम। कुल ब्याज करीब ₹6,619 से घटकर ₹5,543 होगा। बचत करीब ₹1,075 होगी।'],
   fd: ['FD', 'FD की अवधि पूरी होने पर कितनी रकम मिलेगी?', 10000, 8,
     'Maturity = P·(1+i/m)^(m·n/12). i = सालाना दर ÷ 100। साल में जितनी बार ब्याज जुड़ता है, वह संख्या m है। हर तिमाही ब्याज जुड़ने पर m = 4। अधूरी अवधि के लिए भी यही सूत्र इस्तेमाल होता है।',
     '₹10,000 पर 8% की सालाना दर से हर तिमाही ब्याज जुड़ने पर करीब ₹10,824 मिलेंगे।'],
@@ -116,6 +156,7 @@ const specs = {
 };
 const related = {
   emi: ['emi', 'home-loan', 'personal-loan', 'gold-loan', 'term-loan'],
+  'loan-prepayment': ['prepayment'],
   fd: ['fd', 'fixed-deposit'], rd: ['rd', 'recurring-deposit'], sip: ['sip'],
   interest: ['simple-interest', 'compound-interest']
 };
@@ -134,6 +175,7 @@ const annuityBasis = `आधार: गणित का मानक annuity (fu
 const sources = {
   emi: `<p>नियम: ${rbiDirections}, पैरा 348(3) — APR और Equated Periodic Instalment वाले repayment schedule का उदाहरण।</p>
   <p>गणित का आधार: Annuity सूत्र — ${annuities}।</p>`,
+  'loan-prepayment': `<p>EMI के गणित का आधार — ${annuities}।</p>`,
   fd: `<p>आधार: गणित का मानक चक्रवृद्धि सूत्र A = P(1 + r/n)^(nt) — ${compoundInterest}; किसी सरकारी circular का सूत्र नहीं। ${bankNote}</p>`,
   rd: `<p>${annuityBasis} ${bankNote}</p>`,
   sip: `<p>${annuityBasis} SIP में return तय नहीं होता; असली रकम Fund की NAV और हर किस्त की तारीख पर निर्भर करती है, इसलिए अपने Fund statement से मिलाइए।</p>`,
@@ -163,11 +205,14 @@ function connectCalculator() {
       }
     }
     const result = error ? { error } : calculate(fields.mode?.value || box.dataset.tool, fields.amount.value,
-      fields.rate.value, tenure, Number(fields.frequency?.value || 4), dates ? 'days' : unit);
+      fields.rate.value, tenure, Number(fields.frequency?.value || 4), dates ? 'days' : unit,
+      fields.paid?.value, fields.lumpSum?.value);
     box.classList.toggle('bad', !!result.error);
     box.querySelector('.cnote').textContent = result.error || '';
     for (const el of box.querySelectorAll('[data-value]')) {
-      el.textContent = result.error ? '—' : '₹' + result.rounded[el.dataset.value].toLocaleString('en-IN');
+      const key = el.dataset.value;
+      el.textContent = result.error ? '—' : key === 'months' || key === 'savedMonths'
+        ? String(result[key]) : '₹' + result.rounded[key].toLocaleString('en-IN');
     }
   }
   box.addEventListener('input', update);
@@ -178,6 +223,7 @@ function connectCalculator() {
 function calculator(id, terms) {
   const [name, , amount, rate, formula, example] = specs[id];
   const links = related[id].filter(key => terms.some(t => t.id === key)).map(key => `<a href="/shabdkosh/${key}/">${key === id ? name : key.replace(/-/g, ' ')}</a>`).join(' · ');
+  const prepay = id === 'loan-prepayment';
   const recurring = id === 'sip' || id === 'rd';
   const allowDays = id === 'fd' || id === 'interest';
   const field = (key, label, value, min, max, step = 0.01) =>
@@ -186,6 +232,7 @@ function calculator(id, terms) {
   return `<form class="calc" data-tool="${id}" novalidate>
     <span class="l">${name} CALCULATOR</span>
     ${id === 'interest' ? '<label>Interest type<select name="mode"><option value="simple">Simple</option><option value="compound">Compound (annual)</option></select></label>' : ''}
+    ${prepay ? '<p>लोन की शुरुआती रकम और कुल अवधि भरें। ब्याज दर पूरे समय एक ही मानी गई है।</p>' : ''}
     ${field('amount', recurring ? 'Monthly amount (₹)' : 'Amount (₹)', amount, 1, 10000000000)}
     ${field('rate', id === 'sip' ? 'Estimated annual return (%)' : 'Annual interest rate (%)', rate, 0, 100)}
     <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center">
@@ -193,6 +240,9 @@ function calculator(id, terms) {
       ${id === 'interest' ? '<output name="dayCount" aria-label="अवधि" hidden></output>' : ''}
       <label>Unit<select name="unit" style="margin:0;min-height:62px"><option value="months">Months</option>${allowDays ? '<option value="days">Days</option>' : ''}<option value="years">Years</option>${id === 'interest' ? '<option value="dates">Dates</option>' : ''}</select></label>
     </div>
+    ${prepay ? `
+    ${field('paid', 'कितनी किस्तें चुका चुके हैं?', 6, 1, 599, 1)}
+    ${field('lumpSum', 'एकमुश्त रकम (₹)', 20000, 0.01, 10000000000)}` : ''}
     ${id === 'interest' ? `
     <small>इकाई बदलने पर संख्या वही रहती है।</small>
     <div class="date-range" hidden>
@@ -203,12 +253,23 @@ function calculator(id, terms) {
     ${id === 'fd' ? '<label>Compounding frequency<select name="frequency"><option value="4">Quarterly</option><option value="12">Monthly</option><option value="2">Half-yearly</option><option value="1">Annually</option></select><small>यह हिसाब चक्रवृद्धि ब्याज का है। हर महीने ब्याज देने वाली FD में ब्याज मूलधन में नहीं जुड़ता।</small></label>' : ''}
     <button class="btn" type="submit">Calculate</button>
     <div aria-live="polite"><p class="cnote"></p><div class="out">
+      ${prepay ? `
+      ${output('savings', 'ब्याज की बचत')}
+      ${output('savedMonths', 'कितनी किस्तें कम होंगी')}
+      ${output('months', 'नई कुल अवधि (महीने)')}
+      ${output('balance', 'एकमुश्त भुगतान से पहले बाकी मूलधन')}
+      ${output('emi', 'Monthly EMI')}
+      ${output('oldInterest', 'पुराना कुल ब्याज')}
+      ${output('newInterest', 'नया कुल ब्याज')}` : `
       ${id === 'emi' ? output('emi', 'Monthly EMI') : output('principal', 'Principal')}
       ${output('total', id === 'emi' ? 'Total payment' : id === 'interest' ? 'Total amount' : 'Maturity')}
-      ${output('interest', id === 'sip' ? 'Estimated gain' : 'Total interest')}
+      ${output('interest', id === 'sip' ? 'Estimated gain' : 'Total interest')}`}
     </div></div>
+    ${prepay ? `<p class="cfine">बचत बिना round किए निकाली गई है। रकम नज़दीकी रुपये में दिखाई गई है, इसलिए दोनों ब्याज का अंतर बचत से ₹1 अलग दिख सकता है।</p>
+    <p class="cfine">यह अनुमान है। बैंक EMI घटाने का विकल्प भी दे सकता है। तब बचत अलग होगी।</p>
+    <p class="cfine">Prepayment पर शुल्क लगता है या नहीं, अपने लोन के कागज़ और बैंक से पक्का करें।</p>` : `
     <p class="cfine">सभी रकम नज़दीकी रुपये तक round की जाती है, इसलिए मूलधन + ब्याज का जोड़ कभी-कभी ₹1 अलग दिख सकता है।</p>
-    <p class="cfine">यह अनुमान है। Bank या Fund का असली हिसाब अलग हो सकता है।</p>
+    <p class="cfine">यह अनुमान है। Bank या Fund का असली हिसाब अलग हो सकता है।</p>`}
   </form>
   <div class="prose"><h2>हिसाब कैसे होता है?</h2>
   <p>P = ${recurring ? 'हर महीने की रकम' : 'शुरुआती रकम'}, n = कुल महीने। साल चुनने पर n = साल × 12। ${formula} ${recurring ? '0% पर कुल रकम = P·n।' : ''}</p>${allowDays ? `
@@ -220,6 +281,8 @@ function calculator(id, terms) {
   <p>सीमा: दर 0–100% (दो दशमलव तक), रकम ₹1,000 करोड़ तक और अवधि 1–600 महीने${allowDays ? ', 1–18,250 दिन' : ''} या 1–50 साल। अवधि में दशमलव न लिखें।</p>
   <p><strong>उदाहरण (12 महीने)</strong> — ${example}</p>
   ${id === 'interest' ? '<p><strong>उदाहरण (684 दिन)</strong> — 15 फ़रवरी 2025 से 31 दिसंबर 2026 तक ₹1,00,000 पर 8% की सालाना दर से साधारण ब्याज = ₹1,00,000 × 8/100 × 684/365 ≈ ₹14,992।</p>' : ''}
+  ${id === 'emi' ? '<p><a href="/tools/loan-prepayment/">एकमुश्त रकम चुकाने पर ब्याज की बचत देखें</a></p>' : ''}
+  ${prepay ? '<p><a href="/tools/emi/">EMI Calculator से मासिक किस्त और कुल भुगतान देखें</a></p>' : ''}
   ${links ? `<p>शब्दकोश में पढ़िए — ${links}</p>` : ''}</div>
   <script>(function(){${calculate}\n(${connectCalculator})();})();</script>`;
 }

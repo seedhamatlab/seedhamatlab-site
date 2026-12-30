@@ -12,6 +12,7 @@ const annuities = 'https://openstax.org/books/principles-finance-2e/pages/8-2-an
 const compoundInterest = 'https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-key-equations';
 const sourceUrls = {
   emi: ['https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13140', annuities],
+  'loan-prepayment': [annuities],
   fd: [compoundInterest],
   rd: [annuities],
   sip: [annuities],
@@ -23,6 +24,11 @@ assert.match(sitemap, /\/tools\/<\/loc>/);
 const pages = JSON.parse(read('search.json')).filter(row => row.u.startsWith('/tools/'));
 assert.deepEqual(pages.map(row => row.u).sort(), ['/tools/', ...Object.keys(specs).map(id => '/tools/' + id + '/')].sort());
 assert.ok(pages.every(row => row.k === 's' && row.t && row.s));
+assert.equal(pages.length, 7);
+assert.deepEqual(JSON.parse(read('page-manifest.json')).filter(u => u.startsWith('/tools/')),
+  pages.map(row => row.u).sort());
+for (const page of ['index.html', 'tools/emi/index.html', 'shabdkosh/prepayment/index.html'])
+  assert.ok(read(page).includes('href="/tools/loan-prepayment/"'), page);
 for (const { u } of pages) {
   const html = read(u.slice(1) + 'index.html');
   const href = u === '/tools/' ? '/' : '/tools/';
@@ -54,7 +60,14 @@ for (const id of Object.keys(specs)) {
   assert.ok(sourceSection, id);
   const sourceLinks = [...sourceSection.matchAll(/<a href="([^"]+)" target="_blank" rel="noopener">/g)];
   assert.deepEqual(sourceLinks.map(match => match[1]), sourceUrls[id], id);
-  if (id === 'emi') {
+  const prepay = id === 'loan-prepayment';
+  if (prepay) {
+    assert.ok(html.indexOf('EMI वही रहती है') >= 0 && html.indexOf('EMI वही रहती है') < html.indexOf('<form class="calc"'));
+    for (const text of ['href="/tools/emi/"', 'href="/shabdkosh/prepayment/"', 'बैंक EMI घटाने का विकल्प',
+      'अपने लोन के कागज़ और बैंक से पक्का करें', '₹1,075', 'name="paid"', 'name="lumpSum"'])
+      assert.ok(html.includes(text), text);
+    assert.match(sourceSection, /EMI के गणित का आधार/);
+  } else if (id === 'emi') {
     assert.match(sourceSection, /पैरा 348\(3\)/);
   } else {
     assert.ok(sourceSection.includes('किसी सरकारी circular का सूत्र नहीं।'), id);
@@ -63,7 +76,8 @@ for (const id of Object.keys(specs)) {
       : 'Bank का असली हिसाब (compounding की अवधि, TDS) अलग हो सकता है, इसलिए अपनी FD/RD receipt या Bank की जानकारी से मिलाइए।';
     assert.ok(sourceSection.includes(note), id);
   }
-  assert.ok(html.includes('<p class="cfine">सभी रकम नज़दीकी रुपये तक round की जाती है, इसलिए मूलधन + ब्याज का जोड़ कभी-कभी ₹1 अलग दिख सकता है।</p>'));
+  if (prepay) assert.match(html, /बचत बिना round किए निकाली गई है।/);
+  else assert.ok(html.includes('<p class="cfine">सभी रकम नज़दीकी रुपये तक round की जाती है, इसलिए मूलधन + ब्याज का जोड़ कभी-कभी ₹1 अलग दिख सकता है।</p>'));
   for (const attrs of ['name="amount" min="1" max="10000000000" step="0.01"',
     'name="rate" min="0" max="100" step="0.01"', 'name="months" min="1" max="600" step="1"'])
     assert.ok(html.includes(attrs));
@@ -88,6 +102,10 @@ for (const id of Object.keys(specs)) {
   assert.ok(script, id);
   const fields = { amount: { value: '123456' }, rate: { value: '0' }, unit: { value: 'months' },
     months: { value: '1', labels: [{ firstChild: {} }] } };
+  if (prepay) Object.assign(fields, {
+    paid: { value: '3' }, lumpSum: { value: '30000' }, amount: { value: '120000' },
+    months: { value: '12', labels: [{ firstChild: {} }] }
+  });
   const range = {};
   if (id === 'interest') Object.assign(fields, {
     mode: { value: 'simple' }, startDate: {}, endDate: {}, dayCount: {}
@@ -95,10 +113,28 @@ for (const id of Object.keys(specs)) {
   const note = {}, result = { dataset: { value: 'total' } }, events = {};
   const principal = { dataset: { value: 'principal' } };
   const interest = { dataset: { value: 'interest' } };
+  const outputs = prepay ? [...html.matchAll(/data-value="([^"]+)"/g)].map(m => ({ dataset: { value: m[1] } }))
+    : [result, interest, principal];
   const box = { elements: fields, dataset: { tool: id }, classList: { toggle() {} },
-    querySelector: selector => selector === '.date-range' ? range : note, querySelectorAll: () => [result, interest, principal],
+    querySelector: selector => selector === '.date-range' ? range : note, querySelectorAll: () => outputs,
     addEventListener(key, fn) { events[key] = fn; } };
   vm.runInNewContext(script, { document: { querySelector: () => box } });
+  if (prepay) {
+    const show = () => outputs.map(el => el.textContent);
+    assert.deepEqual(show(), ['₹0', '3', '9', '₹90,000', '₹10,000', '₹0', '₹0']);
+    fields.months.value = '1';
+    switchUnit('years', '50');
+    assert.deepEqual(show(), ['₹0', '3', '9', '₹90,000', '₹10,000', '₹0', '₹0']);
+    fields.lumpSum.value = '90000.01';
+    events.input();
+    assert.match(note.textContent, /बाकी मूलधन/);
+    assert.deepEqual(show(), Array(7).fill('—'));
+    fields.lumpSum.value = '90000';
+    events.input();
+    assert.equal(note.textContent, '');
+    assert.deepEqual(show(), ['₹0', '9', '3', '₹90,000', '₹10,000', '₹0', '₹0']);
+    continue;
+  }
   assert.equal(result.textContent, '₹1,23,456');
   if (id === 'interest') {
     // Principal in paise, rate in basis points. Round only the final rupees.
@@ -203,6 +239,33 @@ for (const id of Object.keys(specs)) {
   events.input();
   assert.ok(note.textContent && result.textContent === '—');
 }
+
+const prepayment = (p, rate, n, k, lump, unit = 'months') =>
+  calculate('loan-prepayment', p, rate, n, 4, unit, k, lump);
+for (const [p, rate, n, k, lump, emi, balance, oldInterest, newInterest, savings, months, saved] of [
+  [3000000, 8.5, 240, 12, 200000, 26035, 2940293, 3248327, 2560812, 687516, 206, 34],
+  [500000, 11, 60, 24, 100000, 10871, 332060, 152273, 120338, 31934, 48, 12],
+  [1000000, 9, 120, 1, 50000, 12668, 994832, 520109, 452206, 67904, 111, 9],
+  [100000, 12, 12, 6, 20000, 8885, 51492, 6619, 5543, 1075, 10, 2],
+  [120000, 0, 12, 3, 30000, 10000, 90000, 0, 0, 0, 9, 3],
+  [2500000, 8.75, 300, 60, 500000, 20554, 2325828, 3666077, 2184995, 1481083, 204, 96],
+  [2010, 12, 2, 1, 1010, 1020, 1010, 30, 20, 10, 1, 1]
+]) {
+  const actual = prepayment(p, rate, n, k, lump);
+  assert.deepEqual(actual, { months: BigInt(months), savedMonths: BigInt(saved), rounded: {
+    emi: BigInt(emi), balance: BigInt(balance), oldInterest: BigInt(oldInterest),
+    newInterest: BigInt(newInterest), savings: BigInt(savings)
+  } });
+  if (n % 12 === 0) assert.deepEqual(prepayment(p, rate, n / 12, k, lump, 'years'), actual);
+}
+for (const k of [0, -1, 12, 13, 1.5, '', '1.0000000000000001'])
+  assert.match(prepayment(120000, 0, 12, k, 1000).error, /किस्तों/);
+for (const lump of [0, -1, 0.001, '', '100.001'])
+  assert.match(prepayment(120000, 0, 12, 3, lump).error, /एकमुश्त/);
+assert.match(prepayment(2010, 12, 2, 1, 1010.01).error, /बाकी मूलधन/);
+assert.equal(prepayment(2010, 12, 2, 1, 1009.99).savedMonths, 0n);
+assert.match(prepayment(100000, 12, 12.5, 6, 20000).error, /Tenure/);
+assert.match(prepayment(0, 12, 12, 6, 20000).error, /Amount/);
 
 function check(kind, p, rate, months, expected, frequency) {
   const result = calculate(kind, p, rate, months, frequency);
