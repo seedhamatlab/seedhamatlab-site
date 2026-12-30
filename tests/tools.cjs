@@ -7,6 +7,7 @@ const dist = path.join(__dirname, '../dist');
 const read = file => fs.readFileSync(path.join(dist, file), 'utf8');
 const sitemap = read('sitemap.xml');
 const hub = read('tools/index.html');
+for (const page of [hub, read('index.html')]) assert.match(page, /दिन या दो तारीख से भी/);
 const annuities = 'https://openstax.org/books/principles-finance-2e/pages/8-2-annuities';
 const compoundInterest = 'https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-key-equations';
 const sourceUrls = {
@@ -69,24 +70,33 @@ for (const id of Object.keys(specs)) {
   const allowDays = id === 'fd' || id === 'interest';
   const options = html.match(/<select name="unit"[^>]*>(.*?)<\/select>/)[1];
   assert.equal(options, '<option value="months">Months</option>' +
-    (allowDays ? '<option value="days">Days</option>' : '') + '<option value="years">Years</option>');
+    (allowDays ? '<option value="days">Days</option>' : '') + '<option value="years">Years</option>' +
+    (id === 'interest' ? '<option value="dates">Dates</option>' : ''));
+  assert.equal((html.match(/type="date"/g) || []).length, id === 'interest' ? 2 : 0);
   assert.ok(html.includes('n = कुल महीने। साल चुनने पर n = साल × 12।'));
   assert.ok(html.includes('सीमा: दर 0–100% (दो दशमलव तक), रकम ₹1,000 करोड़ तक और अवधि 1–600 महीने' +
     (allowDays ? ', 1–18,250 दिन' : '') + ' या 1–50 साल। अवधि में दशमलव न लिखें।'));
   assert.equal(html.includes('1 साल = 365 दिन माना है।'), allowDays);
-  assert.equal(html.includes('अपनी एफडी की रसीद से मिलाइए।'), allowDays);
+  assert.equal(html.includes('अपनी एफडी की रसीद से मिलाइए।'), id === 'fd');
+  if (id === 'interest') {
+    for (const text of ['पहला दिन गिना जाता है, आखिरी दिन नहीं', 'बैंक की रसीद या खाता विवरण से मिलाइए',
+      'इकाई बदलने पर संख्या वही रहती है', 'Start date', 'End date']) assert.ok(html.includes(text));
+  }
   if (id === 'interest') assert.ok(html.includes('₹1,00,000 × 8/100 × 684/365 ≈ ₹14,992।'));
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
     .map(m => m[1]).find(s => s.includes(calculate.toString()));
   assert.ok(script, id);
   const fields = { amount: { value: '123456' }, rate: { value: '0' }, unit: { value: 'months' },
     months: { value: '1', labels: [{ firstChild: {} }] } };
-  if (id === 'interest') fields.mode = { value: 'simple' };
+  const range = {};
+  if (id === 'interest') Object.assign(fields, {
+    mode: { value: 'simple' }, startDate: {}, endDate: {}, dayCount: {}
+  });
   const note = {}, result = { dataset: { value: 'total' } }, events = {};
   const principal = { dataset: { value: 'principal' } };
   const interest = { dataset: { value: 'interest' } };
   const box = { elements: fields, dataset: { tool: id }, classList: { toggle() {} },
-    querySelector: () => note, querySelectorAll: () => [result, interest, principal],
+    querySelector: selector => selector === '.date-range' ? range : note, querySelectorAll: () => [result, interest, principal],
     addEventListener(key, fn) { events[key] = fn; } };
   vm.runInNewContext(script, { document: { querySelector: () => box } });
   assert.equal(result.textContent, '₹1,23,456');
@@ -141,6 +151,47 @@ for (const id of Object.keys(specs)) {
   if (allowDays) {
     switchUnit('days', '18250');
     assert.equal(interest.textContent, id === 'fd' ? '₹16,002' : '₹15,514');
+  }
+  if (id === 'interest') {
+    fields.unit.value = 'dates';
+    function setDates(start, end) {
+      fields.startDate.valueAsNumber = Date.parse(start);
+      fields.endDate.valueAsNumber = Date.parse(end);
+      events.input();
+    }
+    for (const [start, end, days, amount, rate, expected] of [
+      ['2025-02-15', '2026-12-31', 684, 100000, 8, 14992],
+      ['2024-02-28', '2024-03-01', 2, 100000, 7.5, 41],
+      ['2025-02-28', '2025-03-01', 1, 100000, 7.5, 21],
+      ['2026-01-01', '2027-01-01', 365, 50000, 9, 4500],
+      ['2026-12-30', '2026-12-31', 1, 100000, 10, 27],
+      ['2000-01-01', '2049-12-19', 18250, 100000, 8, 400000]
+    ]) {
+      fields.amount.value = String(amount);
+      fields.rate.value = String(rate);
+      fields.mode.value = 'simple';
+      setDates(start, end);
+      assert.equal(fields.dayCount.value, days + ' दिन');
+      assert.equal(interest.textContent, '₹' + expected.toLocaleString('en-IN'));
+      fields.mode.value = 'compound';
+      events.input();
+      const compound = calculate('compound', amount, rate, days, 1, 'days');
+      assert.equal(interest.textContent, '₹' + compound.rounded.interest.toLocaleString('en-IN'));
+    }
+    assert.equal(range.hidden, false);
+    assert.equal(fields.months.labels[0].hidden, true);
+    for (const [end, message] of [['', /चुनिए/], ['2000-01-01', /के बाद/],
+      ['1999-12-31', /के बाद/], ['2049-12-20', /18,250/]]) {
+      setDates('2000-01-01', end);
+      assert.match(note.textContent, message);
+      assert.equal(interest.textContent, '—');
+      assert.equal(fields.dayCount.value, '—');
+    }
+    switchUnit('days', '18250');
+    assert.equal(range.hidden, true);
+    assert.equal(fields.months.labels[0].hidden, false);
+    assert.equal(fields.months.value, '684');
+    assert.equal(interest.textContent, '₹15,514');
   }
   switchUnit('months', '600');
   assert.match(note.textContent, /1 to 600 months/);

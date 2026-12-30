@@ -110,7 +110,7 @@ const specs = {
   sip: ['SIP', 'हर महीने किए गए निवेश की अनुमानित कीमत', 1000, 12,
     'हर महीने की शुरुआत में निवेश करने पर अंतिम रकम FV = P·(1+r)·((1+r)^n−1)/r। r = अनुमानित सालाना return ÷ 1200। Fund का return तय नहीं है।',
     'हर महीने ₹1,000 के निवेश और 12% अनुमानित सालाना return पर कुल रकम करीब ₹12,809 होगी।'],
-  interest: ['Interest', 'साधारण और चक्रवृद्धि ब्याज का हिसाब', 10000, 8,
+  interest: ['Interest', 'साधारण और चक्रवृद्धि ब्याज का हिसाब दिन या दो तारीख से भी लगाइए।', 10000, 8,
     'i = सालाना दर ÷ 100। साधारण ब्याज = P·i·n/12। सालाना चक्रवृद्धि ब्याज = P·((1+i)^(n/12)−1)। चक्रवृद्धि ब्याज में पहले मिले ब्याज पर भी ब्याज जुड़ता है।',
     '₹10,000 पर 8% की सालाना दर से दोनों तरीकों में ₹800 ब्याज मिलेगा।']
 };
@@ -147,8 +147,23 @@ function connectCalculator() {
     const unit = fields.unit.value;
     fields.months.max = unit === 'days' ? '18250' : unit === 'years' ? '50' : '600';
     fields.months.labels[0].firstChild.nodeValue = 'Tenure (' + unit + ')';
-    const result = calculate(fields.mode?.value || box.dataset.tool, fields.amount.value,
-      fields.rate.value, fields.months.value, Number(fields.frequency?.value || 4), unit);
+    let tenure = fields.months.value, error = '';
+    const dates = unit === 'dates';
+    if (fields.startDate) {
+      fields.months.labels[0].hidden = dates;
+      fields.dayCount.hidden = !dates;
+      box.querySelector('.date-range').hidden = !dates;
+      if (dates) {
+        // Date inputs expose midnight UTC in milliseconds, independent of local DST.
+        tenure = (fields.endDate.valueAsNumber - fields.startDate.valueAsNumber) / 86400000;
+        if (!Number.isFinite(tenure)) error = 'पहली और आखिरी तारीख चुनिए।';
+        else if (tenure <= 0) error = 'आखिरी तारीख पहली तारीख के बाद होनी चाहिए।';
+        else if (tenure > 18250) error = 'दोनों तारीखों के बीच 18,250 दिन से ज़्यादा नहीं हो सकते।';
+        fields.dayCount.value = error ? '—' : tenure + ' दिन';
+      }
+    }
+    const result = error ? { error } : calculate(fields.mode?.value || box.dataset.tool, fields.amount.value,
+      fields.rate.value, tenure, Number(fields.frequency?.value || 4), dates ? 'days' : unit);
     box.classList.toggle('bad', !!result.error);
     box.querySelector('.cnote').textContent = result.error || '';
     for (const el of box.querySelectorAll('[data-value]')) {
@@ -175,8 +190,16 @@ function calculator(id, terms) {
     ${field('rate', id === 'sip' ? 'Estimated annual return (%)' : 'Annual interest rate (%)', rate, 0, 100)}
     <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center">
       ${field('months', 'Tenure (months)', 12, 1, 600, 1)}
-      <label>Unit<select name="unit" style="margin:0;min-height:62px"><option value="months">Months</option>${allowDays ? '<option value="days">Days</option>' : ''}<option value="years">Years</option></select></label>
+      ${id === 'interest' ? '<output name="dayCount" aria-label="अवधि" hidden></output>' : ''}
+      <label>Unit<select name="unit" style="margin:0;min-height:62px"><option value="months">Months</option>${allowDays ? '<option value="days">Days</option>' : ''}<option value="years">Years</option>${id === 'interest' ? '<option value="dates">Dates</option>' : ''}</select></label>
     </div>
+    ${id === 'interest' ? `
+    <small>इकाई बदलने पर संख्या वही रहती है।</small>
+    <div class="date-range" hidden>
+      <label>Start date<span class="in"><input type="date" name="startDate"></span></label>
+      <label>End date<span class="in"><input type="date" name="endDate"></span></label>
+      <small>पहला दिन गिना जाता है, आखिरी दिन नहीं। 1 साल = 365 दिन।</small>
+    </div>` : ''}
     ${id === 'fd' ? '<label>Compounding frequency<select name="frequency"><option value="4">Quarterly</option><option value="12">Monthly</option><option value="2">Half-yearly</option><option value="1">Annually</option></select><small>यह हिसाब चक्रवृद्धि ब्याज का है। हर महीने ब्याज देने वाली FD में ब्याज मूलधन में नहीं जुड़ता।</small></label>' : ''}
     <button class="btn" type="submit">Calculate</button>
     <div aria-live="polite"><p class="cnote"></p><div class="out">
@@ -192,11 +215,11 @@ function calculator(id, terms) {
   <p>दिन चुनने पर हमने 1 साल = 365 दिन माना है। ${id === 'fd'
     ? 'अवधि पूरी होने पर रकम = P × (1 + i/m)^(m × दिन/365)। ब्याज = यह रकम − P।'
     : 'साधारण ब्याज = P × i × दिन/365। सालाना चक्रवृद्धि ब्याज = P × ((1 + i)^(दिन/365) − 1)।'}</p>
-  <p>बैंक पूरी तिमाहियों पर चक्रवृद्धि ब्याज और बचे दिनों पर साधारण ब्याज दे सकता है। वह लीप वर्ष के दिन अलग भी गिन सकता है। इसलिए अपनी एफडी की रसीद से मिलाइए।</p>` : ''}
+  <p>बैंक पूरी तिमाहियों पर चक्रवृद्धि ब्याज और बचे दिनों पर साधारण ब्याज दे सकता है। वह लीप वर्ष के दिन अलग भी गिन सकता है। इसलिए ${id === 'fd' ? 'अपनी एफडी की रसीद' : 'बैंक की रसीद या खाता विवरण'} से मिलाइए।</p>` : ''}
   ${sources[id]}
   <p>सीमा: दर 0–100% (दो दशमलव तक), रकम ₹1,000 करोड़ तक और अवधि 1–600 महीने${allowDays ? ', 1–18,250 दिन' : ''} या 1–50 साल। अवधि में दशमलव न लिखें।</p>
   <p><strong>उदाहरण (12 महीने)</strong> — ${example}</p>
-  ${id === 'interest' ? '<p><strong>उदाहरण (684 दिन)</strong> — ₹1,00,000 पर 8% की सालाना दर से साधारण ब्याज = ₹1,00,000 × 8/100 × 684/365 ≈ ₹14,992।</p>' : ''}
+  ${id === 'interest' ? '<p><strong>उदाहरण (684 दिन)</strong> — 15 फ़रवरी 2025 से 31 दिसंबर 2026 तक ₹1,00,000 पर 8% की सालाना दर से साधारण ब्याज = ₹1,00,000 × 8/100 × 684/365 ≈ ₹14,992।</p>' : ''}
   ${links ? `<p>शब्दकोश में पढ़िए — ${links}</p>` : ''}</div>
   <script>(function(){${calculate}\n(${connectCalculator})();})();</script>`;
 }

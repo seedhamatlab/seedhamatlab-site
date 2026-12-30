@@ -3937,7 +3937,11 @@ function main() {
       .prose a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;min-width:44px;max-width:100%;padding:4px;margin-block:3px}
       .calc label,.calc select{display:block;margin-bottom:12px}
       .calc input,.calc select,.calc button{min-height:44px;font-size:16px}
-      .calc select{width:100%;border-radius:10px;padding:6px}
+      .calc select{width:100%;border-radius:10px;padding:6px;background:rgba(255,255,255,.07);color:var(--on-dark);border:1px solid rgba(255,255,255,.18);color-scheme:dark}
+      .calc [hidden]{display:none}
+      .calc output{font-size:20px;font-weight:700;color:var(--gold)}
+      .calc>.date-range small,.calc>small{display:block;color:var(--on-dark-2);margin-bottom:10px}
+      .calc .date-range input{color-scheme:dark;font-size:16px}
       .calc .out{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
       .calc .o,.prose{overflow-wrap:anywhere}.termcard{margin:10px 0}`
     }) + `<main id="main"><a class="back tool-back" href="${id ? '/tools/' : '/'}">← ${id ? 'Tools' : 'Home'}</a>
