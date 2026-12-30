@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'atal-pension-yojana-kist-khaata-lok-sabha-jawab-2026':('APY stays open after missed payments','Pay overdue contributions and interest'),
 'bank-kyc-update-ghar-baithe-rajya-sabha-jawab-2026':('Bank KYC self-declaration from home','No change or only a change of address'),
 'gaon-bank-shakha-staff-khaali-pad-rajya-sabha-2026':('Rural branches of public sector banks','12,198 posts vacant on 1 Dec 2026'),
 'eps-nyoonatam-pension-unchi-pension-lok-sabha-jawab-2026':('EPS minimum stays at Rs 1,000 a month','Higher pension: 1,53,668 PPOs issued'),
@@ -105,7 +106,8 @@ THEME={
  'alert': dict(bg=(20,14,13),  deep=(58,22,17),  accent=(240,160,140), pill=(38,24,22), rule=(70,44,40)),
 }
 LABEL={'scam':'SCAM CHECK','bank':'BANKING SAFETY','insurance':'INSURANCE','consumer':'CONSUMER HELP','epfo':'EPF SELF-CHECK','invest':'INVESTOR CHECK','editorial':'EDITORIAL','staff':'BANK STAFF','world':'WORLD ECONOMY'}
-LABEL_ID={'purani-pension-aathva-vetan-aayog-lok-sabha-jawab-2026':'PENSION NEWS'}
+LABEL_ID={'atal-pension-yojana-kist-khaata-lok-sabha-jawab-2026':'PENSION / APY',
+          'purani-pension-aathva-vetan-aayog-lok-sabha-jawab-2026':'PENSION NEWS'}
 WHITE=(244,245,242); MUTED=(152,163,174)
 
 def fit(draw,s,xmax,size=62,floor=32):
