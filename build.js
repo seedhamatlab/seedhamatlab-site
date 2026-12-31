@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "chhoti-bachat-byaj-dar-january-march-2027": { label: "छोटी बचत", icon: "₹", headline: "जनवरी से मार्च 2027 तक ब्याज दरें वही", points: ["पीपीएफ 7.1%", "सुकन्या समृद्धि 8.2%", "वरिष्ठ नागरिक बचत योजना 8.2%"] },
   "rbi-jurmana-karnataka-sahkari-bank-29-december-2026": { label: "RBI", icon: "₹", headline: "कर्नाटक के चार सहकारी बैंकों पर जुर्माना", points: ["कुल 65 लाख रुपये", "बेलगावी के बैंक में कर्ज़ मंज़ूर करने में चूक", "तीन बैंकों ने समय पर दस्तावेज़ नहीं दिए"] },
   "up-nishkriya-bank-khaate-rajya-sabha-jawab-2026": { label: "उत्तर प्रदेश", icon: "₹", headline: "पुराने खाते का पैसा कैसे खोजें?", points: ["पासबुक में बैंक का नाम देखें", "बिना दावे की रकम उद्गम पर खोजें", "दावा अपने बैंक में करें"] },
   "atal-pension-yojana-kist-khaata-lok-sabha-jawab-2026": { label: "अटल पेंशन योजना", icon: "₹", headline: "किस्त छूटने से खाता बंद नहीं होता", points: ["रकम शून्य होने तक रखरखाव और दूसरे शुल्क कटते रहेंगे", "बकाया किस्तें और ब्याज चुकाएँ", "मौजूदा ग्राहक 1800-889-1030 पर फ़ोन करें"] },
