@@ -27,7 +27,7 @@ COPY={
 'sarkari-bank-cyber-taiyari-dfs-baithak-28-december-2026':('Public sector bank review','Cyber readiness and credit'),
 'iip-november-2026-udyog-utpadan':('Industrial output up 2.8%','India | November 2026'),
 'bank-shikayat-rbi-masauda-sujhav-1-january-2027':('RBI draft on bank complaints','Feedback by 1 Jan 2027'),
-'beema-agent-commission-irdai-samiti-31-december-2026':('Proposed agent commission caps','Panel report due 31 Dec'),
+'beema-agent-commission-irdai-samiti-31-december-2026':('Proposed agent commission caps','Panel report due 31 Jan 2027'),
 'bandhan-bank-cyber-ghatna-28-december-2026':('Bandhan Bank cyber incident','Bank says services continued'),
 '27-september-gairhaazri-leave-ufbu-iba-2026':('Sunday absence on 27 Sep','UFBU disputes unpaid leave'),
 'purani-pension-aathva-vetan-aayog-lok-sabha-jawab-2026':('Central staff pensions','No OPS revival plan under review'),
