@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'bank-karz-badhat-rbi-november-2026':('Nov 2026: Non-food credit','Up 20.1% year on year'),
 '1-january-2027-se-kya-badlega':('1 Jan 2027: Five changes','Banking, SIMs and used cars'),
 'bank-karz-fd-ausat-dar-rbi-december-2026':('Nov 2026: New FD avg 5.94%','New loan avg 8.54%'),
 'sgb-2018-19-series-iv-bhugtaan-1-january-2027':('SGB 2018-19 Series IV','Rs 12,354 per unit on 1 Jan 2027'),
