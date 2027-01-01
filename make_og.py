@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'bank-galat-bikri-niyam-1-january-2027':('RBI rules from 1 Jan 2027','Full refund if mis-selling is proven'),
 'chhoti-bachat-byaj-dar-january-march-2027':('Small savings rates unchanged','Jan-Mar 2027: PPF 7.1%, SCSS 8.2%'),
 'rbi-jurmana-karnataka-sahkari-bank-29-december-2026':('RBI fines 4 Karnataka co-op banks','Rs 65 lakh in total'),
 'up-nishkriya-bank-khaate-rajya-sabha-jawab-2026':('UP: 12 public sector banks','About 6.66 crore inactive accounts'),
