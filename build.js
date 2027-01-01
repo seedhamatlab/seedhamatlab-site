@@ -2314,11 +2314,12 @@ function renderPost(p, all) {
     ].map((it, i) => ({ ...it, position: i + 1 })),
   };
 
+  const chitra = p.chitra ? require("./chitra.cjs")(require(`./data/chitra/${p.chitra}.json`)) : null;
   const hero = `<header class="arthero">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(SITE.name)}</a> <span>›</span> ${hub ? `<a href="/${hub.slug}/">${esc(hub.label)}</a> <span>›</span> ` : ""}<span>${esc(catLabel(p.cat))}</span></nav>
   <div class="kindrow"><span class="kind">${esc(catLabel(p.cat))} · ${esc(SEV[p.severity] || SEV.info)}</span><span class="verified">✓ Source Verified · ${fmtDateEn(checked)}</span><button class="pdf-top pdf-btn" type="button">PDF / Print</button>${PDF_STATUS}</div>
   ${english ? langSwitch(p.id, english.id, "hi") : ""}<h1>${esc(p.title)}</h1>
-  <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">In One Line</span><p>${esc(p.one || p.summary)}</p></div>
+  <div class="one"><span class="l"><img src="/sm-mascot.webp" width="240" height="257" alt="">In One Line${chitra?.quick || ""}</span><p>${esc(p.one || p.summary)}</p></div>
   ${answerSource(p.oneSources ? p.oneSources.map((n) => srcs[n - 1]) : srcs[0])}
 </header>`;
 
@@ -2334,11 +2335,11 @@ function renderPost(p, all) {
     ogImage: `${SITE.url}/post-og/${encodeURIComponent(p.id)}.png`,
     alternates: english ? langAlternates(p.id, english.id) : [],
     hero,
-    pageCSS: photo ? "article>figure{max-width:760px;margin:18px 0 20px}@media(min-width:760px){article>figure{margin-top:28px}}article>figure>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px}" : "",
+    pageCSS: (chitra?.css || "") + (photo ? "article>figure{max-width:760px;margin:18px 0 20px}@media(min-width:760px){article>figure{margin-top:28px}}article>figure>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px}" : ""),
   }) + `
 <main id="main">
   <article>
-    ${photo ? `<figure>${photo}<figcaption style="font-size:13px;margin-top:6px">${esc("तस्वीर प्रतीकात्मक है, AI से बनी")}</figcaption></figure>` : ""}${tiles}
+    ${chitra?.html || ""}${photo ? `<figure>${photo}<figcaption style="font-size:13px;margin-top:6px">${esc("तस्वीर प्रतीकात्मक है, AI से बनी")}</figcaption></figure>` : ""}${tiles}
     ${tocHTML}
     <div class="prose wk">${body.html}
     ${srcs.length ? `<h2 id="src"><i aria-hidden="true">${srcNo}</i><span>Sources — Check Yourself</span></h2>

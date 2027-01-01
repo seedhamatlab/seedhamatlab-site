@@ -1,0 +1,191 @@
+.sm-chitra:not(.quick){font:17px/1.52 var(--sans);overflow-wrap:anywhere;margin:12px 0 28px;color:var(--ink)}
+.sm-chitra .row,.sm-chitra .trail,.sm-chitra .options,.sm-chitra h2,.sm-chitra h3,.sm-chitra button,.sm-chitra .dial{display:flex;align-items:center;gap:10px}
+.sm-chitra #smc-title,.sm-chitra h2,.sm-chitra h3,.sm-chitra h4,.sm-chitra p{margin:0}
+.sm-chitra #smc-title{font-size:clamp(30px,3.4vw,48px);line-height:1.2;display:block;margin:0 0 10px;letter-spacing:-.025em}
+.sm-chitra em{font-style:normal;color:var(--accent)}
+.sm-chitra h2{font-size:26px;line-height:1.3;flex-wrap:wrap}
+.sm-chitra h3{font-size:22px;color:var(--accent);line-height:1.35;margin-bottom:10px}
+.sm-chitra h4{margin-top:18px;font-size:19px}
+.sm-chitra p{margin:8px 0}
+.sm-chitra svg{flex:none;width:1.17em;height:1.17em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.sm-chitra a{color:var(--accent);font-weight:700;text-underline-offset:4px}
+.sm-chitra button,.sm-chitra .dial{justify-content:center;min-height:46px;border-radius:11px;border:1px solid var(--accent);color:var(--accent);background:var(--surface);font:inherit;font-weight:600;padding:8px 16px;cursor:pointer;transition:box-shadow .15s}
+.sm-chitra button:hover,.sm-chitra .dial:hover{box-shadow:0 0 0 2px var(--accent)}
+.sm-chitra :focus-visible{outline:3px solid var(--verify);outline-offset:4px}
+.sm-chitra .hot :focus-visible{outline-color:var(--on-dark)}
+.sm-chitra .urgent,.sm-chitra .hot,.sm-chitra .lanes,.sm-chitra .cards{display:grid;gap:16px}
+.sm-chitra .urgent{grid-template-columns:2.35fr 1fr}
+.sm-chitra .hot,.sm-chitra .portal,.sm-chitra article{border-radius:20px;padding:25px;border:1px solid var(--line)}
+.sm-chitra .hot{background:var(--band-2);color:var(--on-dark);grid-template-columns:.92fr 1.38fr;align-items:center;gap:24px;border-color:var(--band)}
+.sm-chitra .hot>div+div{border-left:1px solid var(--on-dark-2);padding-left:24px}
+.sm-chitra .hot h3{color:var(--gold);font-size:23px}
+.sm-chitra .dial{color:var(--gold-ink);background:var(--gold);font-size:23px;min-height:62px;text-decoration:none;margin:17px 0 10px;border:none}
+.sm-chitra .early{color:var(--gold)}
+.sm-chitra .fine{font-size:14px;color:var(--on-dark);display:block}
+.sm-chitra .portal,.sm-chitra article{background:var(--surface);box-shadow:var(--shadow)}
+.sm-chitra .portal{display:flex;flex-direction:column;justify-content:center;background:var(--accent-soft)}
+.sm-chitra .portal h3{font-size:23px;color:var(--accent)}
+.sm-chitra .portal a{font-size:20px}
+.sm-chitra section+section,.sm-chitra #smc-refs,.sm-chitra #smc-sources{margin-top:30px}
+.sm-chitra .row{justify-content:space-between;flex-wrap:wrap}
+.sm-chitra .trail,.sm-chitra .options{flex-wrap:wrap}
+.sm-chitra .trail button{font-size:15px;background:var(--accent-soft)}
+.sm-chitra .trail:not(:empty){margin-top:14px}
+.sm-chitra .question,.sm-chitra #smc-chart article,.sm-chitra #smc-rules .cards,.sm-chitra .lanes{margin-top:16px}
+.sm-chitra .question{scroll-margin:18px}
+.sm-chitra .question:focus{outline:none}
+.sm-chitra .question:focus-visible{outline:3px solid var(--accent)}
+.sm-chitra small{display:block;font-weight:bold;color:var(--ink-2);margin-bottom:5px}
+.sm-chitra .question>h3{font-size:25px;color:var(--ink)}
+.sm-chitra .options button{flex:1;min-height:54px;font-size:19px}
+.sm-chitra .controls{margin-top:18px}
+.sm-chitra .controls button{border-color:var(--ink-2)}
+.sm-chitra .note,.sm-chitra .warn{background:var(--accent-soft);padding:12px 16px;border-radius:12px;margin:12px 0}
+.sm-chitra .note p{margin:3px 0}
+.sm-chitra .cards{grid-template-columns:repeat(3,1fr)}
+.sm-chitra .cards article{border-top:4px solid var(--accent)}
+.sm-chitra .cards article:nth-child(2){border-top-color:var(--c-bank)}
+.sm-chitra .cards article:nth-child(2) h3{color:var(--c-bank)}
+.sm-chitra .cards article:last-child{border-top-color:var(--gold)}
+.sm-chitra .cards article:last-child h3{color:var(--c-consumer)}
+.sm-chitra .lanes{grid-template-columns:1fr 1fr}
+.sm-chitra .step{border-left:2px solid var(--line);padding:12px 0 12px 20px;position:relative;margin-left:6px}
+.sm-chitra .step:before{content:"";position:absolute;top:17px;left:-7px;width:12px;height:12px;background:var(--accent);border-radius:50%}
+.sm-chitra .active{background:var(--accent-soft);border-color:var(--accent)}
+.sm-chitra #smc-status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:1050px){
+.sm-chitra .urgent,.sm-chitra .cards{grid-template-columns:1fr}
+.sm-chitra .hot{grid-template-columns:1fr 1.5fr}
+.sm-chitra .portal{padding:18px 24px}
+}
+@media(max-width:760px){
+.sm-chitra h2,.sm-chitra .question>h3{font-size:21px}
+.sm-chitra h3,.sm-chitra .hot h3,.sm-chitra .portal h3{font-size:20px}
+.sm-chitra .hot,.sm-chitra .lanes{grid-template-columns:1fr}
+.sm-chitra .hot,.sm-chitra article,.sm-chitra .portal{padding:17px;border-radius:16px}
+.sm-chitra .hot>div:first-child h3{display:none}
+.sm-chitra .hot>div+div{padding:13px 0 0;border:0;border-top:1px solid var(--on-dark-2)}
+.sm-chitra .hot,.sm-chitra .urgent,.sm-chitra .lanes{gap:12px}
+.sm-chitra .hot p,.sm-chitra .portal p{margin:6px 0 0}
+.sm-chitra .dial{margin:0;min-height:55px;font-size:22px}
+.sm-chitra .portal a{font-size:18px;margin-top:6px}
+.sm-chitra .fine{margin-top:7px}
+.sm-chitra section+section{margin-top:23px}
+.sm-chitra #smc-toggle{font-size:15px;padding:7px 10px}
+.sm-chitra .options button{flex-basis:100%;min-height:48px;font-size:17px}
+.sm-chitra .options button:first-child:nth-last-child(2),.sm-chitra .options button:first-child:nth-last-child(2)~button{flex-basis:40%}
+.sm-chitra .controls button,.sm-chitra .trail button{padding:7px 9px;font-size:14px}
+.sm-chitra .lanes article{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+.sm-chitra button,.sm-chitra .dial{transition:none}
+}
+.sm-chitra #smc-workspace{scroll-margin:12px}
+.sm-chitra #smc-toggle,.sm-chitra #smc-refs{scroll-margin:15px}
+.sm-chitra #smc-chart .lanes article{margin-top:0}
+.sm-chitra #smc-chart .step:last-child{padding-bottom:2px}
+.sm-chitra #smc-chart .step.active{padding-right:10px}
+.sm-chitra #smc-chart .step.active:before{box-shadow:0 0 0 4px var(--accent-soft)}
+.sm-chitra #smc-chart .step b{color:var(--accent)}
+.sm-chitra #smc-chart .step.active b:after{content:" ✓"}
+.sm-chitra #smc-chart>article{columns:2;column-gap:36px}
+.sm-chitra #smc-chart>article h3{column-span:all}
+.sm-chitra #smc-chart>article p{break-inside:avoid}
+@media(max-width:760px){
+.sm-chitra #smc-chart>article{columns:1}
+}
+.sm-chitra #smc-flow{display:flex;align-items:center;gap:6px;margin:12px 0;scroll-margin:12px;color:var(--ink-2)}
+.sm-chitra #smc-flow button{flex:1;font-size:16px;line-height:1.2;padding:5px;border-color:var(--ink-2);min-height:54px}
+.sm-chitra #smc-flow button:last-child{flex:1.65}
+.sm-chitra #smc-flow [aria-current],.sm-chitra .options button:hover,.sm-chitra form button{background:var(--accent);color:var(--surface)}
+.sm-chitra #smc-flow [aria-current]{box-shadow:0 0 0 3px var(--gold)}
+.sm-chitra summary{cursor:pointer;color:var(--accent);font-weight:650;padding:10px 0;min-height:44px}
+.sm-chitra details{border-top:1px solid var(--line);margin-top:6px;scroll-margin:12px}
+.sm-chitra .result{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:18px}
+.sm-chitra .result>*{grid-column:2}
+.sm-chitra .result .next{grid-column:1;grid-row:1/4;align-self:start;background:var(--band-2);color:var(--on-dark);padding:20px;border-radius:14px}
+.sm-chitra .next b{color:var(--gold)}
+.sm-chitra .next h3{color:var(--on-dark);margin:5px 0 12px;font-size:26px}
+.sm-chitra .next a,.sm-chitra .next button{display:inline-flex;align-items:center;color:var(--band-2);background:var(--gold);border:none;text-decoration:none;border-radius:10px;padding:8px 16px;min-height:46px;font-weight:700}
+.sm-chitra .next :focus-visible{outline-color:var(--on-dark)}
+.sm-chitra .result details,.sm-chitra .result fieldset,.sm-chitra .result .controls{grid-column:1/-1}
+.sm-chitra .result ul{list-style:none;margin:6px 0;padding:0;line-height:1.65;font-weight:600}
+.sm-chitra .result li span{display:inline-block;width:21px;color:var(--c-consumer);font-weight:bold}
+.sm-chitra .result .ok,.sm-chitra .result .ok span{color:var(--accent)}
+.sm-chitra .result>p{margin:2px 0;color:var(--ink-2)}
+.sm-chitra .result fieldset{border:none;padding:0;margin:6px 0;display:grid;grid-template-columns:1fr 1fr}
+.sm-chitra legend{padding:0;font-weight:bold}
+.sm-chitra fieldset label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.sm-chitra input[type=checkbox]{margin:0;width:18px;height:18px;accent-color:var(--accent)}
+.sm-chitra .result .controls{margin-top:4px}
+.sm-chitra #smc-rules .scope{color:var(--ink-2)}
+.sm-chitra .cards article{padding:18px 20px 6px}
+.sm-chitra .cards strong{display:block;font-size:31px;line-height:1.2;margin-top:6px}
+.sm-chitra .cards h3{margin-bottom:4px}
+.sm-chitra .cards p{margin:5px 0}
+.sm-chitra #smc-estimate{margin-top:14px;background:var(--accent-soft);padding:18px}
+.sm-chitra form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px}
+.sm-chitra form input{display:block;width:100%;border:1px solid var(--ink-2);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;min-height:46px;padding:6px 10px}
+.sm-chitra form label{min-width:0}
+.sm-chitra output{grid-column:1/-1;font-size:19px;font-weight:bold}
+.sm-chitra output:empty{display:none}
+.sm-chitra #smc-estimate small{margin:7px 0 0}
+@media(max-width:760px){
+.sm-chitra #smc-flow{gap:3px;font-size:12px}
+.sm-chitra #smc-flow button{font-size:14px;padding:4px 1px;min-height:60px}
+.sm-chitra #smc-flow button:last-child{flex:1.75;font-size:12px}
+.sm-chitra #smc-flow button:first-child{flex:.85}
+.sm-chitra .result{display:block;padding:12px 14px}
+.sm-chitra .result .next{padding:13px 15px}
+.sm-chitra .next h3{font-size:22px;margin:2px 0 8px}
+.sm-chitra .result fieldset{display:block}
+.sm-chitra .result details{margin:0}
+.sm-chitra #smc-rules .cards{gap:10px;margin-top:10px}
+.sm-chitra .cards article{padding:12px 15px 0}
+.sm-chitra .cards h3{font-size:17px;display:inline-flex;margin:0 9px 0 0;gap:5px}
+.sm-chitra .cards strong{font-size:28px;margin-top:4px}
+.sm-chitra .cards p{margin:3px 0}
+.sm-chitra .warn{padding:9px 12px;margin:6px 0}
+.sm-chitra form{grid-template-columns:1fr 1fr;font-size:15px;gap:7px}
+.sm-chitra form button{grid-column:1/-1}
+.sm-chitra #smc-estimate{padding:12px}
+.sm-chitra #smc-guide>.row h2{font-size:18px}
+.sm-chitra #smc-toggle{font-size:14px;padding:5px}
+}
+@media(max-width:760px){
+.sm-chitra section+section,.sm-chitra #smc-refs{margin-top:16px}
+.sm-chitra .hot,.sm-chitra .portal{padding:13px 15px}
+.sm-chitra .hot,.sm-chitra .urgent{gap:9px}
+.sm-chitra .hot>div+div{padding-top:9px}
+.sm-chitra #smc-flow{margin:9px 0}
+.sm-chitra .question{margin-top:10px}
+.sm-chitra #smc-rules>p{margin:5px 0}
+.sm-chitra #smc-rules .cards{gap:8px}
+.sm-chitra .cards details{margin-top:0}
+.sm-chitra .cards article{padding-top:9px}
+.sm-chitra .cards strong{font-size:26px}
+.sm-chitra #smc-estimate{margin-top:10px}
+.sm-chitra #smc-estimate h3{margin-bottom:5px}
+.sm-chitra #smc-estimate small{margin-bottom:0}
+}
+.sm-chitra #smc-all fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}
+@media(max-width:760px){
+.sm-chitra #smc-rules .cards p{line-height:1.4}
+.sm-chitra #smc-rules .cards strong{margin-top:2px}
+.sm-chitra .result ul{line-height:1.55}
+}
+.sm-chitra fieldset,.sm-chitra button{min-width:0}
+.sm-chitra .hot h3{margin:0}
+.sm-chitra .dial:hover{box-shadow:0 0 0 2px var(--on-dark)}
+@media(max-width:760px){
+.sm-chitra{font-size:16px;line-height:1.46;margin-top:6px}
+.sm-chitra #smc-title{font-size:21px}
+}
+
+.sm-chitra.quick{display:none}
+@media screen and (max-width:760px){
+  .sm-chitra.quick{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;
+    min-height:44px;padding:5px 10px;border-radius:10px;background:var(--gold);color:var(--gold-ink);
+    font:700 16px/1.3 var(--sans);text-decoration:none;text-align:center}
+  .sm-chitra.quick:focus-visible{outline:3px solid var(--on-dark);outline-offset:3px}
+}
