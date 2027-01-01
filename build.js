@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "sgb-2018-19-series-iv-bhugtaan-1-january-2027": { label: "SGB 2018-19 Series IV", icon: "₹", headline: "अंतिम भुगतान ₹12,354 प्रति यूनिट", points: ["1 जनवरी 2027 को आठ साल पूरे", "10 यूनिट के ₹1,23,540", "आख़िरी ब्याज अलग से मिलेगा"] },
   "bank-galat-bikri-niyam-1-january-2027": { label: "RBI", icon: "₹", headline: "गलत बिक्री साबित होने पर पूरी रकम वापस", points: ["1 जनवरी 2027 से नियम लागू", "हर product के लिए अलग सहमति", "ज़रूरी बीमा की कंपनी आप चुनें"] },
   "chhoti-bachat-byaj-dar-january-march-2027": { label: "छोटी बचत", icon: "₹", headline: "जनवरी से मार्च 2027 तक ब्याज दरें वही", points: ["पीपीएफ 7.1%", "सुकन्या समृद्धि 8.2%", "वरिष्ठ नागरिक बचत योजना 8.2%"] },
   "rbi-jurmana-karnataka-sahkari-bank-29-december-2026": { label: "RBI", icon: "₹", headline: "कर्नाटक के चार सहकारी बैंकों पर जुर्माना", points: ["कुल 65 लाख रुपये", "बेलगावी के बैंक में कर्ज़ मंज़ूर करने में चूक", "तीन बैंकों ने समय पर दस्तावेज़ नहीं दिए"] },
