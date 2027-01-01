@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "floating-rate-savings-bond-byaj-january-june-2027": { label: "RBI", icon: "₹", headline: "फ्लोटिंग रेट सेविंग्स बॉन्ड पर 8.05% सालाना ब्याज बरकरार", points: ["1 जनवरी से 30 जून 2027 तक", "ब्याज 1 जुलाई 2027 को मिलेगा", "बॉन्ड के काग़ज़ों में खाता नंबर जाँचें"] },
   "udgam-2-40-bank-lavaris-jama-january-2027": { label: "RBI", icon: "₹", headline: "UDGAM पर अब 40 बैंकों की लावारिस जमा खोजें", points: ["पुरानी पासबुक पर बैंक का नाम देखें", "udgam.rbi.org.in पर जमा खोजें", "रकम का दावा उसी बैंक से करें"] },
   "rbi-10-20-100-rupaye-note-january-2027": { label: "RBI", icon: "₹", headline: "₹10, ₹20 और ₹100 के पुराने नोट चलते रहेंगे", points: ["तीनों नोटों का डिज़ाइन वही रहेगा", "₹10 और ₹20 का काग़ज़ थोड़ा मोटा होगा", "₹100 पर वार्निश की हल्की चमक दिखेगी"] },
   "beema-grahak-sudhaar-prastav-irdai-january-2027": { label: "IRDAI", icon: "₹", headline: "बीमा ग्राहकों के लिए तीन प्रमुख प्रस्ताव", points: ["पॉलिसी की शर्तें सरल भाषा में", "ख़ारिज क्लेम की समीक्षा समिति करे", "बीमा भरोसा पर कई भाषाओं में शिकायत"] },
