@@ -10,8 +10,9 @@ const hub = read('tools/index.html');
 for (const page of [hub, read('index.html')]) assert.match(page, /दिन या दो तारीख से भी/);
 const annuities = 'https://openstax.org/books/principles-finance-2e/pages/8-2-annuities';
 const compoundInterest = 'https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-key-equations';
+const rbiLinks = require('../data/rbi-naye-link.json');
 const sourceUrls = {
-  emi: ['https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13140', annuities],
+  emi: ['https://www.rbi.org.in' + rbiLinks.notifications[13140], annuities],
   'loan-prepayment': [annuities],
   fd: [compoundInterest],
   rd: [annuities],

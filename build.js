@@ -189,6 +189,8 @@ function fmtDateStack(iso) {
 
 // RBI ke "Scripts" panne chhoti screen (phone) par apne-aap RBI home par chale jaate hain;
 // isliye srot link usi dastavez ki rbidocs PDF par bhejte hain (har jodi 8 Oct 2026 ko jaanchi).
+// 1 January 2027 se RBI ki nayi website ka link pehle dekhein, phir PDF.
+const RBI_LINKS = require("./data/rbi-naye-link.json");
 const RBI_PDF = {
   "/scripts/BS_ViewMasDirections.aspx?id=13140": "/rdocs/notification/PDFs/170MD.PDF",
   "/scripts/BS_ViewMasDirections.aspx?id=12926": "/rdocs/notification/PDFs/378MD65D46FCCF0C34491B34505C6E1DACFFE.PDF",
@@ -220,10 +222,24 @@ const RBI_PDF = {
   "/scripts/BS_PressReleaseDisplay.aspx?prid=44392": "/rdocs/PressRelease/PDFs/PR34185CD1641DDF4C018E0414A93B3DC0F6.PDF",
 };
 function srcUrl(u) {
-  const m = /^https?:\/\/(?:www\.)?rbi\.org\.in(\/[sS]cripts\/.+)$/.exec(String(u || ""));
+  const m = /^https?:\/\/(?:www\.)?rbi\.org\.in\/scripts\/([^?#]+)(\?[^#]*)?(#.*)?$/i.exec(u);
   if (!m) return u;
-  const key = "/scripts/" + m[1].slice(9).replace(/&amp;/g, "&");
-  return RBI_PDF[key] ? "https://rbidocs.rbi.org.in" + RBI_PDF[key] : u;
+  const [, page, query = "", hash = ""] = m;
+  const params = query.replace(/&amp;/gi, "&");
+  let group;
+  if (/^(NotificationUser|BS_ViewMasDirections|BS_ViewMasCircular\w*)\.aspx$/i.test(page)) group = "notifications";
+  else if (/^BS_PressReleaseDisplay\.aspx$/i.test(page)) group = "press-releases";
+  else if (/^FAQ(View|Display)\.aspx$/i.test(page)) group = "faqs";
+  if (group) {
+    const key = group === "press-releases" ? "prid" : "id";
+    for (const [name, id] of new URLSearchParams(params)) {
+      if (name.toLowerCase() === key && Object.hasOwn(RBI_LINKS[group], id)) {
+        return "https://www.rbi.org.in" + RBI_LINKS[group][id] + hash;
+      }
+    }
+  }
+  const pdf = RBI_PDF["/scripts/" + page + params];
+  return pdf ? "https://rbidocs.rbi.org.in" + pdf + hash : u;
 }
 
 function inline(s) {
@@ -3808,6 +3824,9 @@ function write(rel, content) {
   }
   const full = path.join(__dirname, "dist", rel);
   fs.mkdirSync(path.dirname(full), { recursive: true });
+  // Include quoted URLs emitted directly by widgets, news cards and JSON-LD.
+  if (typeof content === "string") content = content.replace(/(["'])(https?:\/\/(?:www\.)?rbi\.org\.in\/scripts\/[^"<>\\\s]+?)\1/gi,
+    (_, quote, url) => quote + srcUrl(url) + quote);
   fs.writeFileSync(full, content, "utf8");
 }
 
@@ -4045,4 +4064,5 @@ function main() {
   console.log(`बन गया: ${posts.length} पोस्ट + होम + 404 → dist/`);
 }
 
-main();
+if (require.main === module) main();
+module.exports = { srcUrl };
