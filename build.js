@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "beema-grahak-sudhaar-prastav-irdai-january-2027": { label: "IRDAI", icon: "₹", headline: "बीमा ग्राहकों के लिए तीन प्रमुख प्रस्ताव", points: ["पॉलिसी की शर्तें सरल भाषा में", "ख़ारिज क्लेम की समीक्षा समिति करे", "बीमा भरोसा पर कई भाषाओं में शिकायत"] },
   "stand-up-india-january-2027": { label: "स्टैंड-अप इंडिया", icon: "₹", headline: "जनवरी 2027 में शुरुआत प्रस्तावित", points: ["नया उद्यम शुरू करने के लिए कर्ज़", "₹10 लाख से ज़्यादा और ₹1 करोड़ तक", "आवेदन की तारीख़ नहीं बताई गई"] },
   "bank-karz-badhat-rbi-november-2026": { label: "RBI · नवंबर 2026", icon: "₹", headline: "गैर-खाद्य बैंक कर्ज़ एक साल में 20.1% बढ़ा", points: ["पिछले साल बढ़त 11.4% थी", "सेवाओं में 25.1%, उद्योग में 19.9%", "खेती और जुड़े कामों में 18.0%, व्यक्तिगत कर्ज़ में 15.9%"] },
   "1-january-2027-se-kya-badlega": { label: "1 जनवरी 2027", icon: "₹", headline: "नए साल में पाँच बदलाव", points: ["गलत बिक्री साबित होने पर पूरी रकम वापस", "वसूली का समय सुबह 8 से शाम 7", "नया messaging खाता SIM से जुड़ेगा"] },
