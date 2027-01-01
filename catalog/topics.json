@@ -2950,5 +2950,45 @@
     "title": "Demat Account",
     "status": "EXISTING",
     "canonical_url": "/shabdkosh/demat-account/"
+  },
+  {
+    "topic_id": "SM-EX-dpd",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "DPD (Days Past Due)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/dpd/"
+  },
+  {
+    "topic_id": "SM-EX-credit-utilisation",
+    "cat_id": "07",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Credit Utilisation",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/credit-utilisation/"
+  },
+  {
+    "topic_id": "SM-EX-term-insurance",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Term Insurance",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/term-insurance/"
+  },
+  {
+    "topic_id": "SM-EX-health-insurance",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Health Insurance",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/health-insurance/"
+  },
+  {
+    "topic_id": "SM-EX-bank-statement",
+    "cat_id": "06",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Bank Statement",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/bank-statement/"
   }
 ]
