@@ -2990,5 +2990,61 @@
     "title": "Bank Statement",
     "status": "EXISTING",
     "canonical_url": "/shabdkosh/bank-statement/"
+  },
+  {
+    "topic_id": "SM-EX-deductible",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Deductible",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/deductible/"
+  },
+  {
+    "topic_id": "SM-EX-co-payment",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Co-payment",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/co-payment/"
+  },
+  {
+    "topic_id": "SM-EX-insurance-exclusions",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Exclusions (स्वास्थ्य बीमा)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/insurance-exclusions/"
+  },
+  {
+    "topic_id": "SM-EX-no-claim-bonus",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "No Claim Bonus (NCB)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/no-claim-bonus/"
+  },
+  {
+    "topic_id": "SM-EX-sub-limit",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Sub-limit",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/sub-limit/"
+  },
+  {
+    "topic_id": "SM-EX-pre-existing-disease",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Pre-existing Disease (PED)",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/pre-existing-disease/"
+  },
+  {
+    "topic_id": "SM-EX-family-floater",
+    "cat_id": "15",
+    "module": "मौजूदा शब्द-पृष्ठ",
+    "title": "Family Floater",
+    "status": "EXISTING",
+    "canonical_url": "/shabdkosh/family-floater/"
   }
 ]
