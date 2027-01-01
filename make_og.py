@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'1-january-2027-se-kya-badlega':('1 Jan 2027: Five changes','Banking, SIMs and used cars'),
 'bank-karz-fd-ausat-dar-rbi-december-2026':('Nov 2026: New FD avg 5.94%','New loan avg 8.54%'),
 'sgb-2018-19-series-iv-bhugtaan-1-january-2027':('SGB 2018-19 Series IV','Rs 12,354 per unit on 1 Jan 2027'),
 'bank-galat-bikri-niyam-1-january-2027':('RBI rules from 1 Jan 2027','Full refund if mis-selling is proven'),
@@ -151,7 +152,8 @@ for p in posts:
  assert source.isascii(),(key,source)
  if len(source)>55: source=source[:52]+'...'
  d.line((80,506,1120,506),fill=t['rule'],width=2)
- d.text((80,528),'Source: '+source,font=F(17),fill=MUTED)
+ credit='Sources: RBI, DoT, MoRTH' if key=='1-january-2027-se-kya-badlega' else 'Source: '+source
+ d.text((80,528),credit,font=F(17),fill=MUTED)
  d.text((80,557),'Checked '+p.get('verified',p['date'])+'   |   seedhamatlab.com',font=F(15),fill=MUTED)
 
  buff=io.BytesIO(); im.quantize(colors=48,dither=Image.Dither.NONE).save(buff,'PNG',optimize=True)
