@@ -7010,6 +7010,10 @@
         {
           "d": "2026-10-07",
           "t": "पन्ना बना। RBI के Commercial Banks – Responsible Business Conduct Directions, 2025 (1 अक्टूबर 2026 तक update), RBI के UDGAM portal FAQ और RBI की FAME पुस्तिका से जाँचा।"
+        },
+        {
+          "d": "2027-01-01",
+          "t": "UDGAM 2.0: 40 bank"
         }
       ],
       "one": "Unclaimed deposit वह रकम है, जो bank के किसी खाते या जमा में 10 साल या उससे ज़्यादा समय से बिना चले या बिना दावे के पड़ी है। ऐसी रकम RBI के DEA Fund में भेज दी जाती है, पर उसका दावा उसी bank से किया जा सकता है।",
@@ -7074,7 +7078,7 @@
         },
         {
           "m": "\"UDGAM पर कुछ नहीं मिला, मतलब कहीं कुछ नहीं है।\"",
-          "f": "ज़रूरी नहीं। RBI के FAQ में दर्ज 4 मार्च 2024 की स्थिति के मुताबिक सभी bank UDGAM पर नहीं थे।[^2] हर bank को ऐसी जमा की सूची अपनी website पर भी रखनी है, खोजने की सुविधा के साथ।[^1]"
+          "f": "ज़रूरी नहीं। UDGAM 2.0 पर अभी 40 बैंक हैं। RBI की योजना धीरे-धीरे सभी बैंकों को जोड़ने की है।[^4][^5] हर bank को ऐसी जमा की सूची अपनी website पर भी रखनी है, खोजने की सुविधा के साथ।[^1]"
         },
         {
           "m": "\"पुराना खाता चालू कराने पर bank charge लेगा।\"",
@@ -7092,7 +7096,7 @@
         },
         {
           "q": "UDGAM क्या है?",
-          "a": "UDGAM का पूरा नाम Unclaimed Deposits – Gateway to Access inforMation है। यह RBI का बनाया online portal है, जहाँ registered user कई banks की unclaimed deposits एक ही जगह खोज सकते हैं।"
+          "a": "UDGAM का पूरा नाम Unclaimed Deposits – Gateway to Access inforMation है। यह RBI का बनाया online portal है, जहाँ आप 40 बैंकों की unclaimed deposits एक ही जगह खोज सकते हैं।"
         },
         {
           "q": "क्या UDGAM से पैसा वापस मिल जाता है?",
@@ -7174,20 +7178,21 @@
           ]
         },
         {
-          "label": "RBI — Frequently Asked Questions (FAQs) on UDGAM Portal",
-          "url": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQonUDGAMPortal.pdf",
+          "label": "RBI UDGAM Portal — FAQ (1 January 2027)",
+          "url": "https://udgam.rbi.org.in/unclaimed-deposits/#/faq",
+          "issued": "2027-01-01",
           "used": [
             {
-              "ref": "सवाल 1 और 2",
-              "c": "UDGAM क्या है; 4 मार्च 2024 को 30 bank, लगभग 90% रकम"
+              "ref": "सवाल 3",
+              "c": "सीधे या पंजीकरण के बाद लॉग इन"
             },
             {
-              "ref": "सवाल 4",
-              "c": "register करना; खोजने के लिए क्या देना होता है"
+              "ref": "सवाल 7",
+              "c": "व्यक्ति की जमा खोजने के लिए नाम, बैंक और पता या पहचान"
             },
             {
-              "ref": "सवाल 5 और 6",
-              "c": "दावा सिर्फ़ उसी bank से; UDGAM सिर्फ़ खोज और जानकारी; UDRN"
+              "ref": "सवाल 11",
+              "c": "दावा सिर्फ़ संबंधित बैंक से"
             }
           ]
         },
@@ -7200,9 +7205,46 @@
               "c": "पकी हुई FD की बिना ली गई रकम पर ब्याज"
             }
           ]
+        },
+        {
+          "label": "RBI Press Release 2026-2027/1838 — Reserve Bank of India Launches Four Key Digital Initiatives (1 January 2027)",
+          "url": "https://www.rbi.org.in/press-releases/reserve-bank-india-launches-four-key-digital-initiatives-645779",
+          "issued": "2027-01-01",
+          "used": [
+            {
+              "ref": "विज्ञप्ति 1838",
+              "c": "UDGAM 2.0 की शुरुआत, 40 बैंक और बाकी बैंकों को जोड़ने की योजना"
+            }
+          ]
+        },
+        {
+          "label": "RBI UDGAM Portal — Find your bank (1 January 2027)",
+          "url": "https://udgam.rbi.org.in/unclaimed-deposits/",
+          "issued": "2027-01-01",
+          "used": [
+            {
+              "ref": "Find your bank और मुख्य पृष्ठ",
+              "c": "बैंकों की सूची, लॉग इन और खोज की सीमा, भाषा और दावा करने का तरीका"
+            }
+          ]
+        },
+        {
+          "label": "UDGAM User Manual (18 December 2026 तक updated)",
+          "url": "https://udgam.rbi.org.in/unclaimed-deposits/assets/pdf/User-Guide-for-UDGAM-portal-English.pdf",
+          "used": [
+            {
+              "ref": "पन्ने 4, 7 और 9",
+              "c": "बैंक के रिकॉर्ड जैसा नाम, एक बार में एक श्रेणी और उसी के एक या ज़्यादा बैंक"
+            },
+            {
+              "ref": "पन्ने 10 और 11",
+              "c": "राज्य या केंद्रशासित प्रदेश के साथ पता या कम से कम एक पहचान"
+            }
+          ],
+          "issued": "2026-12-18"
         }
       ],
-      "body": "## मतलब\n\nRBI के निर्देशों के मुताबिक unclaimed deposit bank के किसी deposit खाते की वह जमा रकम है, जो 10 साल या उससे ज़्यादा समय से चलाई नहीं गई, या कोई ऐसी रकम, जिसका 10 साल या उससे ज़्यादा समय से दावा नहीं हुआ।[^1]\n\nऐसी रकम RBI के Depositor Education and Awareness (DEA) Fund में भेजी जाती है, और हर ऐसी जमा को एक Unclaimed Deposit Reference Number (UDRN) दिया जाता है।[^1] इसके बाद भी रकम का दावा उसी bank से किया जा सकता है।[^2]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **दावा bank से ही:** UDGAM portal या RBI से रकम नहीं मिलती। Unclaimed deposit का दावा सिर्फ़ उसी bank से किया जा सकता है।[^2]\n- **किसी भी शाखा में KYC:** खाता या जमा चालू कराने के लिए KYC update की सुविधा bank को अपनी सभी शाखाओं में देनी है, home branch के अलावा भी।[^1]\n- **3 working दिन:** पूरा आवेदन मिलने के 3 working दिन के भीतर bank को चालू कराने की अर्ज़ी निपटानी है।[^1]\n- **Savings खाते का ब्याज चलता रहता है:** खाता चल रहा हो या नहीं, savings खाते का ब्याज नियमित रूप से जमा होता है।[^1]\n- **FD पक गई और रकम नहीं ली:** bank में बिना दावे के पड़ी उस रकम पर savings खाते की ब्याज दर या FD की तय दर मिलती है, जो भी कम हो।[^3]\n\n## रकम unclaimed कैसे बनती है | कैसे बनती है\n\n::flow\n\n- खाते में एक साल से ज़्यादा कोई customer-induced लेनदेन न हो, तो bank को चिट्ठी, email या SMS से बताना है कि अगले एक साल में भी लेनदेन न हुआ, तो खाता inoperative हो जाएगा।[^1]\n- FD को renew करने का साफ़ निर्देश न हो, और पकने के बाद रकम न निकाली गई हो, तो bank को ऐसी जमा की समीक्षा करनी है, ताकि वह unclaimed न बने।[^1]\n- Bank को inoperative खाते और unclaimed deposit के धारक से चिट्ठी, email या SMS से संपर्क करना है। Email या SMS हर तिमाही भेजना है।[^1]\n- धारक का पता न चले, तो bank को खाता खुलवाते समय के introducer से, और दर्ज Nominee से संपर्क करना है।[^1]\n- एक ग्राहक के कई खाते या जमा हों, तो हर एक को अलग से परखा जाता है।[^1]\n\n## कैसे ढूँढें | कैसे ढूँढें\n\n- **UDGAM portal:** यह RBI का बनाया online portal है, जहाँ registered user कई banks की unclaimed deposits एक ही जगह खोज सकते हैं।[^2]\n- **खोजने के लिए क्या चाहिए:** खाताधारक का नाम, bank का नाम, और PAN, Driving Licence number, Voter ID number, Passport number या जन्मतिथि में से कोई एक। इनमें से कुछ न हो, तो खाताधारक का पता डालकर भी खोजा जा सकता है।[^2]\n- **सभी bank नहीं:** RBI के FAQ में 4 मार्च 2024 की स्थिति दर्ज है। तब 30 bank portal पर थे, जो रकम के हिसाब से DEA Fund की लगभग 90% unclaimed deposits को cover करते थे।[^2]\n- **Bank की website पर भी:** हर bank को DEA Fund में भेजी गई unclaimed deposits की सूची अपनी website पर रखनी है, खोजने की सुविधा के साथ, और उसे कम से कम हर महीने update करना है।[^1]\n- **सूची में क्या दिखता है:** सिर्फ़ खाताधारक का नाम, पता (PIN code के बिना) और UDRN। खाता number, बकाया रकम और शाखा का नाम नहीं दिखाया जाता।[^1]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Unclaimed deposit का दावा उसी bank से किया जा सकता है।[^2] खाताधारक की मृत्यु हो चुकी हो, तो उसका nominee या क़ानूनी वारिस दावा कर सकता है।[^1]\n\n- **KYC के बाद ही चालू:** bank KYC के निर्देश पूरे होने के बाद ही inoperative खाता या unclaimed deposit चालू करता है।[^1]\n- **चालू होते ही सूचना:** bank को SMS और registered email से बताना है कि खाते का inoperative status हटा दिया गया है।[^1]\n- **Video से KYC:** bank को यह सुविधा V-CIP, यानी video से पहचान, के ज़रिए भी देने की कोशिश करनी है।[^1]\n- **प्रक्रिया की जानकारी:** bank को अपनी website और शाखाओं में बताना है कि ऐसा खाता या जमा चालू कैसे होती है, और उसमें पड़ी रकम का दावा कैसे किया जाता है।[^1]\n\n## अभी क्या करें\n\n- UDGAM portal (udgam.rbi.org.in) पर अपने नाम और mobile number से register करके खोजिए।[^2]\n- UDGAM पर न मिले, तो उस bank की website पर unclaimed deposits की सूची में भी खोजिए।[^1]\n- रकम मिल जाए, तो उसी bank की किसी भी शाखा में KYC के काग़ज़ लेकर जाइए।[^1]\n- अपने खातों में ख़ुद लेनदेन करते रहिए। दो साल से ज़्यादा समय तक कोई customer-induced लेनदेन न हो, तो खाता inoperative हो जाता है।[^1]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nRBI के निर्देशों के मुताबिक unclaimed deposit bank के किसी deposit खाते की वह जमा रकम है, जो 10 साल या उससे ज़्यादा समय से चलाई नहीं गई, या कोई ऐसी रकम, जिसका 10 साल या उससे ज़्यादा समय से दावा नहीं हुआ।[^1]\n\nऐसी रकम RBI के Depositor Education and Awareness (DEA) Fund में भेजी जाती है, और हर ऐसी जमा को एक Unclaimed Deposit Reference Number (UDRN) दिया जाता है।[^1] इसके बाद भी रकम का दावा उसी bank से किया जा सकता है।[^2]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **दावा bank से ही:** UDGAM portal या RBI से रकम नहीं मिलती। Unclaimed deposit का दावा सिर्फ़ उसी bank से किया जा सकता है।[^2]\n- **किसी भी शाखा में KYC:** खाता या जमा चालू कराने के लिए KYC update की सुविधा bank को अपनी सभी शाखाओं में देनी है, home branch के अलावा भी।[^1]\n- **3 working दिन:** पूरा आवेदन मिलने के 3 working दिन के भीतर bank को चालू कराने की अर्ज़ी निपटानी है।[^1]\n- **Savings खाते का ब्याज चलता रहता है:** खाता चल रहा हो या नहीं, savings खाते का ब्याज नियमित रूप से जमा होता है।[^1]\n- **FD पक गई और रकम नहीं ली:** bank में बिना दावे के पड़ी उस रकम पर savings खाते की ब्याज दर या FD की तय दर मिलती है, जो भी कम हो।[^3]\n\n## रकम unclaimed कैसे बनती है | कैसे बनती है\n\n::flow\n\n- खाते में एक साल से ज़्यादा कोई customer-induced लेनदेन न हो, तो bank को चिट्ठी, email या SMS से बताना है कि अगले एक साल में भी लेनदेन न हुआ, तो खाता inoperative हो जाएगा।[^1]\n- FD को renew करने का साफ़ निर्देश न हो, और पकने के बाद रकम न निकाली गई हो, तो bank को ऐसी जमा की समीक्षा करनी है, ताकि वह unclaimed न बने।[^1]\n- Bank को inoperative खाते और unclaimed deposit के धारक से चिट्ठी, email या SMS से संपर्क करना है। Email या SMS हर तिमाही भेजना है।[^1]\n- धारक का पता न चले, तो bank को खाता खुलवाते समय के introducer से, और दर्ज Nominee से संपर्क करना है।[^1]\n- एक ग्राहक के कई खाते या जमा हों, तो हर एक को अलग से परखा जाता है।[^1]\n\n## कैसे ढूँढें | कैसे ढूँढें\n\n- **UDGAM portal:** यह RBI का बनाया online portal है, जहाँ आप कई banks की unclaimed deposits एक ही जगह खोज सकते हैं।[^5]\n- **खोजने के लिए क्या चाहिए:** खाताधारक का नाम लिखें। पहले बैंक की श्रेणी (सरकारी, निजी, विदेशी, ग्रामीण या सहकारी) चुनें, फिर उसी श्रेणी के एक या ज़्यादा बैंक चुनें। दूसरी श्रेणी के लिए अलग खोज करें। पते से खोजने के लिए राज्य या केंद्रशासित प्रदेश (State/UT) चुनें और पता लिखें। या PAN, ड्राइविंग लाइसेंस नंबर, वोटर आईडी नंबर, पासपोर्ट नंबर और जन्मतिथि में से कम से कम एक जानकारी दें।[^2][^6]\n- **कौन से बैंक हैं?** 1 जनवरी 2027 से UDGAM 2.0 पर 40 बैंकों की लावारिस जमा खोज सकते हैं।[^4][^5] [40 बैंकों की सूची और खोजने का तरीका](/p/udgam-2-40-bank-lavaris-jama-january-2027/) देखें।\n- **Bank की website पर भी:** हर bank को DEA Fund में भेजी गई unclaimed deposits की सूची अपनी website पर रखनी है, खोजने की सुविधा के साथ, और उसे कम से कम हर महीने update करना है।[^1]\n- **सूची में क्या दिखता है:** सिर्फ़ खाताधारक का नाम, पता (PIN code के बिना) और UDRN। खाता number, बकाया रकम और शाखा का नाम नहीं दिखाया जाता।[^1]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Unclaimed deposit का दावा उसी bank से किया जा सकता है।[^2] खाताधारक की मृत्यु हो चुकी हो, तो उसका nominee या क़ानूनी वारिस दावा कर सकता है।[^1]\n\n- **KYC के बाद ही चालू:** bank KYC के निर्देश पूरे होने के बाद ही inoperative खाता या unclaimed deposit चालू करता है।[^1]\n- **चालू होते ही सूचना:** bank को SMS और registered email से बताना है कि खाते का inoperative status हटा दिया गया है।[^1]\n- **Video से KYC:** bank को यह सुविधा V-CIP, यानी video से पहचान, के ज़रिए भी देने की कोशिश करनी है।[^1]\n- **प्रक्रिया की जानकारी:** bank को अपनी website और शाखाओं में बताना है कि ऐसा खाता या जमा चालू कैसे होती है, और उसमें पड़ी रकम का दावा कैसे किया जाता है।[^1]\n\n## अभी क्या करें\n\n- UDGAM portal (udgam.rbi.org.in) पर भारतीय मोबाइल नंबर और OTP से सीधे लॉग इन कर सकते हैं। चाहें तो पंजीकरण के बाद पासवर्ड और मोबाइल OTP से लॉग इन करें।[^2]\n- UDGAM पर न मिले, तो उस bank की website पर unclaimed deposits की सूची में भी खोजिए।[^1]\n- रकम मिल जाए, तो उसी bank की किसी भी शाखा में KYC के काग़ज़ लेकर जाइए।[^1]\n- अपने खातों में ख़ुद लेनदेन करते रहिए। दो साल से ज़्यादा समय तक कोई customer-induced लेनदेन न हो, तो खाता inoperative हो जाता है।[^1]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "inoperative-account",
@@ -7420,7 +7462,7 @@
       "fullEn": "RBI portal to search unclaimed deposits",
       "group": "बैंकिंग",
       "created": "2026-10-07",
-      "verified": "2026-10-11",
+      "verified": "2027-01-01",
       "history": [
         {
           "d": "2026-10-07",
@@ -7429,9 +7471,13 @@
         {
           "d": "2026-10-11",
           "t": "जोड़ा: User Guide के Login Steps का बिंदु 5 (जो mobile number registered नहीं है, उस पर भी OTP से जाँच के बाद खोज का पन्ना खुलता है)। Portal की 30 banks की सूची 11 अक्टूबर 2026 को दोबारा देखी; वही है।"
+        },
+        {
+          "d": "2027-01-01",
+          "t": "UDGAM 2.0: 40 bank"
         }
       ],
-      "one": "UDGAM, RBI का बनाया online portal है, जहाँ register करके कई banks में पड़ी unclaimed deposits एक ही जगह खोजी जा सकती हैं। यह सिर्फ़ खोजने में मदद करता है; रकम का दावा उसी bank से करना होता है।",
+      "one": "UDGAM, RBI का बनाया online portal है। 1 जनवरी 2027 से UDGAM 2.0 पर 40 बैंकों की लावारिस जमा एक ही जगह खोज सकते हैं। यह सिर्फ़ खोजने में मदद करता है; रकम का दावा उसी bank से करना होता है।",
       "facts": [
         {
           "k": "किसका portal",
@@ -7440,8 +7486,8 @@
         },
         {
           "k": "Portal पर bank",
-          "v": "30",
-          "s": "11 अक्टूबर 2026 को portal पर दर्ज सूची"
+          "v": "40",
+          "s": "1 जनवरी 2027 की सूची"
         },
         {
           "k": "दावा कहाँ",
@@ -7458,12 +7504,12 @@
       "flow": {
         "nodes": [
           {
-            "t": "Register",
-            "s": "mobile number और नाम से"
+            "t": "लॉग इन",
+            "s": "भारतीय मोबाइल नंबर, कैप्चा और OTP से"
           },
           {
             "t": "खोज",
-            "s": "नाम, bank, और एक पहचान या पता"
+            "s": "नाम, एक श्रेणी के बैंक और पहचान या State/UT के साथ पता"
           },
           {
             "t": "उसी bank में दावा",
@@ -7472,8 +7518,8 @@
         ],
         "arrows": [
           {
-            "b": "OTP",
-            "s": "आपके mobile number पर आता है"
+            "b": "या पंजीकरण के बाद",
+            "s": "पासवर्ड और मोबाइल OTP से लॉग इन"
           },
           {
             "b": "नतीजे में UDRN",
@@ -7489,7 +7535,7 @@
         },
         {
           "m": "\"UDGAM पर देश के सभी bank हैं।\"",
-          "f": "नहीं। RBI के FAQ में दर्ज 4 मार्च 2024 की स्थिति के मुताबिक portal पर 30 bank थे, जो रकम के हिसाब से DEA Fund की लगभग 90% unclaimed deposits को cover करते थे।[^1] 11 अक्टूबर 2026 को भी portal के पहले पन्ने की सूची में 30 bank दर्ज थे।[^5]"
+          "f": "नहीं। 1 जनवरी 2027 से UDGAM 2.0 पर 40 बैंकों की लावारिस जमा खोज सकते हैं। RBI की योजना धीरे-धीरे सभी बैंकों को जोड़ने की है।[^7][^5]"
         },
         {
           "m": "\"UDGAM पर कुछ नहीं मिला, मतलब कहीं कुछ नहीं है।\"",
@@ -7507,7 +7553,7 @@
         },
         {
           "q": "UDGAM कब शुरू हुआ?",
-          "a": "RBI के Governor ने इसे 17 अगस्त 2023 को शुरू किया। शुरू में 7 banks की जमा खोजी जा सकती थीं। 28 सितंबर 2023 से 30 banks की जमा खोजी जा सकती हैं।"
+          "a": "RBI के Governor ने इसे 17 अगस्त 2023 को शुरू किया। शुरू में 7 banks की जमा खोजी जा सकती थीं। 28 सितंबर 2023 से 30 banks की जमा खोजी जा सकती थीं। 1 जनवरी 2027 से UDGAM 2.0 पर 40 बैंकों की लावारिस जमा खोज सकते हैं।"
         },
         {
           "q": "UDGAM किसने बनाया?",
@@ -7515,15 +7561,15 @@
         },
         {
           "q": "UDGAM पर खोजने के लिए क्या चाहिए?",
-          "a": "खाताधारक का नाम, जैसा bank के record में है, और bank का नाम; एक, कई या सभी bank चुने जा सकते हैं। इसके साथ PAN, Voter ID, Driving Licence, Passport number या जन्मतिथि में से कम से कम एक, या फिर राज्य के साथ पता।"
+          "a": "खाताधारक का नाम लिखें। पहले बैंक की श्रेणी (सरकारी, निजी, विदेशी, ग्रामीण या सहकारी) चुनें, फिर उसी श्रेणी के एक या ज़्यादा बैंक चुनें। दूसरी श्रेणी के लिए अलग खोज करें। पते से खोजने के लिए राज्य या केंद्रशासित प्रदेश (State/UT) चुनें और पता लिखें। या PAN, ड्राइविंग लाइसेंस नंबर, वोटर आईडी नंबर, पासपोर्ट नंबर और जन्मतिथि में से कम से कम एक जानकारी दें।"
         },
         {
           "q": "कंपनी या firm के नाम की जमा कैसे खोजें?",
-          "a": "Portal में 'Non-individual' tab है। इसमें संस्था का नाम और bank चुनने के बाद authorised signatory का नाम, PAN, CIN या Date of Incorporation में से कम से कम एक, या फिर राज्य के साथ पता देना होता है।"
+          "a": "UDGAM पर कंपनी, ट्रस्ट या HUF जैसी संस्थाओं की जमा भी खोज सकते हैं।"
         },
         {
           "q": "खोज के नतीजे में क्या दिखता है?",
-          "a": "खाताधारक का नाम, जगह, bank का नाम और Unclaimed Deposit Reference Number (UDRN)। Bank के नाम पर click करने से उस bank का वह webpage खुलता है, जहाँ दावा करने या जमा चालू कराने का तरीक़ा लिखा है।"
+          "a": "खाताधारक का नाम, पता (PIN code के बिना), bank का नाम और Unclaimed Deposit Reference Number (UDRN)। Bank के नाम पर click करने से उस bank का वह webpage खुलता है, जहाँ दावा करने या जमा चालू कराने का तरीक़ा लिखा है।"
         },
         {
           "q": "क्या UDGAM से पैसा वापस मिल जाता है?",
@@ -7535,11 +7581,7 @@
         },
         {
           "q": "एक दिन में कितनी बार खोज सकते हैं?",
-          "a": "Portal की User Guide के मुताबिक एक user दिन में ज़्यादा से ज़्यादा 10 बार login कर सकता है, और हर login में ज़्यादा से ज़्यादा 10 बार खोज सकता है।"
-        },
-        {
-          "q": "Citi Bank में खाता था, तो कहाँ खोजें?",
-          "a": "Portal की User Guide के मुताबिक 'Individual' tab में Citi Bank का विकल्प नहीं है, क्योंकि Citi Bank के retail खाते Axis Bank में दिखते हैं।"
+          "a": "Portal की User Manual के मुताबिक एक user दिन में ज़्यादा से ज़्यादा 10 बार login कर सकता है, और हर login में ज़्यादा से ज़्यादा 10 बार खोज सकता है।"
         },
         {
           "q": "खाताधारक न रहे हों, तो दावा कौन कर सकता है?",
@@ -7573,56 +7615,66 @@
       "articleLabel": "पुरानी passbook या FD पड़ी है? बैंक का पैसा 10 साल बाद भी आपका ही रहता है",
       "sources": [
         {
-          "label": "RBI — Frequently Asked Questions (FAQs) on UDGAM Portal",
-          "url": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQonUDGAMPortal.pdf",
+          "label": "RBI UDGAM Portal — FAQ (1 January 2027)",
+          "url": "https://udgam.rbi.org.in/unclaimed-deposits/#/faq",
+          "issued": "2027-01-01",
           "used": [
             {
-              "ref": "सवाल 1 और 2",
-              "c": "UDGAM क्या है; 4 मार्च 2024 को 30 bank, लगभग 90% रकम; बाक़ी bank जोड़े जाने की प्रक्रिया में"
+              "ref": "सवाल 3",
+              "c": "सीधे या पंजीकरण के बाद लॉग इन"
             },
             {
-              "ref": "सवाल 4",
-              "c": "नाम और mobile number से register करना; portal का पता; पता डालकर खोज"
+              "ref": "सवाल 4 और 5",
+              "c": "दिन में 10 लॉग इन प्रयास और हर लॉग इन में 10 खोज"
             },
             {
-              "ref": "सवाल 5 और 6",
-              "c": "दावा सिर्फ़ उसी bank से; UDGAM सिर्फ़ खोज और जानकारी; UDRN"
+              "ref": "सवाल 7",
+              "c": "व्यक्ति की जमा खोजने के लिए नाम, बैंक और पता या पहचान"
+            },
+            {
+              "ref": "सवाल 9 और 10",
+              "c": "UDRN और खोज के नतीजे में दिखने वाली जानकारी"
+            },
+            {
+              "ref": "सवाल 11",
+              "c": "दावा सिर्फ़ संबंधित बैंक से"
             }
           ]
         },
         {
-          "label": "RBI — Guide to use UDGAM Portal (portal की User Manual; दस्तावेज़ पर तारीख़ नहीं है)",
+          "label": "UDGAM User Manual (18 December 2026 तक updated)",
           "url": "https://udgam.rbi.org.in/unclaimed-deposits/assets/pdf/User-Guide-for-UDGAM-portal-English.pdf",
           "used": [
             {
-              "ref": "Steps to follow for Registration, बिंदु 1 से 5",
-              "c": "हिंदी या English; mobile number, नाम और password; दो check box; OTP और एक मिनट की सीमा"
+              "ref": "पन्ना 3",
+              "c": "10 साल या उससे ज़्यादा समय से निष्क्रिय या लावारिस रकम DEA Fund में"
             },
             {
-              "ref": "Login Steps, बिंदु 5",
-              "c": "जो mobile number registered नहीं है, उस पर OTP से जाँच के बाद Search Page; profile में नाम नहीं दिखता"
+              "ref": "पन्ना 4",
+              "c": "लॉग इन और खोज की सीमा, संस्था की जमा, नतीजे, PDF और बैंक की दावा-प्रक्रिया का लिंक"
             },
             {
-              "ref": "Login Steps, बिंदु 6",
-              "c": "password और OTP से, या सिर्फ़ OTP से login"
+              "ref": "पन्ना 5",
+              "c": "वैकल्पिक पंजीकरण, नाम, मोबाइल नंबर, पासवर्ड, कैप्चा, सहमति और 60 सेकंड का OTP"
             },
             {
-              "ref": "Steps to search Unclaimed Deposits, बिंदु 1 से 3",
-              "c": "Individual और Non-individual tab; नाम bank के record जैसा; एक, कई या सभी bank; पता या पहचान; Citi Bank की टिप्पणी"
+              "ref": "पन्ना 6",
+              "c": "मोबाइल नंबर और कैप्चा के बाद OTP या पासवर्ड"
             },
             {
-              "ref": "Steps to search Unclaimed Deposits, बिंदु 5 से 7",
-              "c": "नतीजे में क्या दिखता है; bank के webpage का link; Export PDF; जवाब न देने वाले bank"
+              "ref": "पन्ने 4, 7 और 9",
+              "c": "बैंक के रिकॉर्ड जैसा नाम, एक बार में एक श्रेणी और उसी के एक या ज़्यादा बैंक"
             },
             {
-              "ref": "Notes, बिंदु 1 और 2",
-              "c": "सिर्फ़ DEA Fund में गई जमा खोजी जा सकती हैं; दावा उसी bank से"
+              "ref": "पन्ने 10 और 11",
+              "c": "राज्य या केंद्रशासित प्रदेश के साथ पता या कम से कम एक पहचान"
             },
             {
-              "ref": "Notes, बिंदु 5 और 6",
-              "c": "दिन में 10 login, हर login में 10 खोज; जन्मतिथि अनोखी पहचान नहीं"
+              "ref": "पन्ना 11",
+              "c": "जन्मतिथि के साथ दूसरी पहचान देने का फ़ायदा"
             }
-          ]
+          ],
+          "issued": "2026-12-18"
         },
         {
           "label": "RBI — Press Release: RBI launches उद्गम - UDGAM - Centralised Web Portal for searching Unclaimed Deposits (Press Release: 2023-2024/765)",
@@ -7651,21 +7703,26 @@
           ]
         },
         {
-          "label": "RBI — UDGAM portal, पहला पन्ना (11 अक्टूबर 2026 को देखा)",
+          "label": "RBI UDGAM Portal — Find your bank (1 January 2027)",
           "url": "https://udgam.rbi.org.in/unclaimed-deposits/",
+          "issued": "2027-01-01",
           "used": [
             {
-              "ref": "List of 30 Banks",
-              "c": "portal पर दर्ज 30 banks के नाम"
+              "ref": "Find your bank और मुख्य पृष्ठ",
+              "c": "बैंकों की सूची, लॉग इन और खोज की सीमा, भाषा और दावा करने का तरीका"
+            },
+            {
+              "ref": "11 अक्टूबर 2026 को देखी गई सूची और Disclaimer",
+              "c": "तुलना के लिए 30 बैंकों की पुरानी सूची (11 अक्टूबर 2026)। जानकारी banks की दी हुई; RBI उसके सही या पूरे होने की ज़िम्मेदारी नहीं लेता; क़ानूनी काम में इस्तेमाल के लिए नहीं"
             },
             {
               "ref": "Disclaimer",
-              "c": "जानकारी banks की दी हुई; RBI उसके सही या पूरे होने की ज़िम्मेदारी नहीं लेता; क़ानूनी काम में इस्तेमाल के लिए नहीं"
+              "c": "सिर्फ़ 10 साल या उससे ज़्यादा समय से लावारिस जमा या निष्क्रिय खाते खोज सकते हैं"
             }
           ]
         },
         {
-          "label": "RBI — Reserve Bank of India (Commercial Banks – Responsible Business Conduct) Directions, 2025 (RBI/DOR/2025-26/170; Updated as on October 1, 2026)",
+          "label": "RBI — Reserve Bank of India (Commercial Banks – Responsible Business Conduct) Directions, 2025 (RBI/DOR/2025-26/170; Updated as on January 01, 2027)",
           "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
           "issued": "2025-11-28",
           "used": [
@@ -7686,9 +7743,20 @@
               "c": "nominee या क़ानूनी वारिस का दावा"
             }
           ]
+        },
+        {
+          "label": "RBI Press Release 2026-2027/1838 — Reserve Bank of India Launches Four Key Digital Initiatives (1 January 2027)",
+          "url": "https://www.rbi.org.in/press-releases/reserve-bank-india-launches-four-key-digital-initiatives-645779",
+          "issued": "2027-01-01",
+          "used": [
+            {
+              "ref": "विज्ञप्ति 1838",
+              "c": "UDGAM 2.0 की शुरुआत, 40 बैंक और बाकी बैंकों को जोड़ने की योजना"
+            }
+          ]
         }
       ],
-      "body": "## मतलब\n\nRBI के मुताबिक UDGAM एक online portal है, जिसे RBI ने बनाया है। यहाँ registered user कई banks की unclaimed deposits और खाते एक ही जगह खोज सकते हैं। इसका पूरा नाम Unclaimed Deposits – Gateway to Access inforMation है।[^1]\n\nRBI के Governor ने इसे 17 अगस्त 2023 को शुरू किया।[^3] Portal पर सिर्फ़ वही खाते और जमा खोजे जा सकते हैं, जो 10 साल या उससे ज़्यादा समय से चलाए नहीं गए या जिनका दावा नहीं हुआ, और जिनकी रकम RBI के Depositor Education and Awareness (DEA) Fund में जा चुकी है।[^2]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **एक जगह, कई bank:** एक ही खोज में एक, कई या portal के सभी bank चुने जा सकते हैं।[^2]\n- **रकम portal से नहीं मिलती:** UDGAM सिर्फ़ खोजने की सुविधा और हर bank की दावा-प्रक्रिया की जानकारी देता है। दावा सिर्फ़ उसी bank से किया जा सकता है।[^1]\n- **पहचान का number न हो, तब भी:** PAN जैसी कोई पहचान न हो, तो खाताधारक का पता डालकर भी खोजा जा सकता है।[^1]\n- **हिंदी में भी:** portal पर हिंदी या English चुनी जा सकती है।[^2]\n- **खोज की सीमा:** एक user दिन में ज़्यादा से ज़्यादा 10 बार login कर सकता है, और हर login में ज़्यादा से ज़्यादा 10 बार खोज सकता है।[^2]\n\n## UDGAM पर खोज कैसे होती है | कैसे चलता है\n\n::flow\n\n- **Register:** mobile number, first name और last name देकर अपना password बनाना होता है। फिर उसी mobile number पर OTP आता है, जिसे एक मिनट के भीतर डालना होता है।[^2]\n- **दो check box:** register करते समय Disclaimer और Privacy Policy मानने के लिए, और यह घोषणा करने के लिए tick करना होता है कि portal का इस्तेमाल अपने जायज़ काम के लिए है।[^2]\n- **Login:** registered user password और OTP से, या सिर्फ़ OTP से login कर सकता है।[^2]\n- **Number register न हो, तो:** User Guide के Login Steps (बिंदु 5) के मुताबिक जो mobile number registered नहीं है, उस पर भी OTP से जाँच के बाद खोज का पन्ना खुलता है; तब profile में नाम नहीं, सिर्फ़ mobile number दिखता है। उसी Guide के पहले पन्ने पर यह भी लिखा है कि पहली बार आने वालों के लिए registration ज़रूरी है।[^2]\n- **खोज:** खाताधारक का नाम वैसा डालना होता है, जैसा bank के record में है। फिर एक, कई या सभी bank चुने जाते हैं।[^2]\n- **साथ में:** PAN, Voter ID, Driving Licence, Passport number या जन्मतिथि में से कम से कम एक; या फिर राज्य के साथ पता, जिससे मोटे नतीजे मिलते हैं।[^2]\n- **नतीजा:** खाताधारक का नाम, जगह, bank का नाम और UDRN दिखता है। Bank के नाम पर click करने से उस bank का वह webpage खुलता है, जहाँ दावा करने या जमा चालू कराने का तरीक़ा लिखा है।[^2]\n\n## Portal पर कौन-से bank हैं | कौन-से bank\n\n- **शुरुआत:** 17 अगस्त 2023 को 7 banks की जमा खोजी जा सकती थीं।[^3]\n- **28 सितंबर 2023 से:** 30 banks की जमा खोजी जा सकती हैं। RBI ने तब बताया था कि ये रकम के हिसाब से DEA Fund की लगभग 90% unclaimed deposits को cover करते हैं।[^4]\n- **4 मार्च 2024:** RBI के FAQ में भी 30 bank दर्ज हैं, और लिखा है कि बाक़ी bank जोड़े जाने की प्रक्रिया में हैं।[^1]\n- **11 अक्टूबर 2026 को portal की सूची:** Axis Bank, Bank of Baroda, Bank of India, Bank of Maharashtra, Canara Bank, Central Bank of India, Citibank, DBS Bank India, Dhanlaxmi Bank, Federal Bank, HDFC Bank, HSBC, ICICI Bank, IDBI Bank, Indian Bank, Indian Overseas Bank, IndusInd Bank, Jammu and Kashmir Bank, Karnataka Bank, Kotak Mahindra Bank, Punjab National Bank, Punjab and Sind Bank, Saraswat Co-operative Bank, South Indian Bank, Standard Chartered Bank, State Bank of India, Tamilnad Mercantile Bank, Karur Vysya Bank, UCO Bank और Union Bank of India।[^5]\n- **Citi Bank:** 'Individual' tab में Citi Bank का विकल्प नहीं है, क्योंकि Citi Bank के retail खाते Axis Bank में दिखते हैं।[^2]\n- **Bank ने जवाब न दिया हो:** नतीजों के नीचे एक link बताता है कि किन banks ने खोज का जवाब नहीं दिया। ऐसे banks में कुछ देर बाद दोबारा खोजना होता है।[^2]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Unclaimed deposit का दावा उसी bank से किया जा सकता है।[^1] Inoperative खाता चालू कराने पर bank कोई charge नहीं ले सकता।[^6]\n\n- **किसी भी शाखा में KYC:** खाता या जमा चालू कराने के लिए KYC update की सुविधा bank को अपनी सभी शाखाओं में देनी है, home branch के अलावा भी।[^6]\n- **3 working दिन:** पूरा आवेदन मिलने के 3 working दिन के भीतर bank को चालू कराने की अर्ज़ी निपटानी है।[^6]\n- **खाताधारक न रहे हों:** उसका Nominee या क़ानूनी वारिस रकम का दावा कर सकता है।[^6]\n- **Bank की अपनी सूची:** हर bank को DEA Fund में भेजी गई unclaimed deposits की सूची अपनी website पर भी रखनी है, खोजने की सुविधा के साथ।[^6]\n\n## अभी क्या करें\n\n- Portal (udgam.rbi.org.in) पर अपने नाम और mobile number से register कीजिए।[^1]\n- खाताधारक का नाम वैसा ही डालिए, जैसा bank के record में है।[^2]\n- जन्मतिथि अनोखी पहचान नहीं है; उससे खोजने पर कई खातों के नतीजे आ सकते हैं।[^2]\n- नतीजा मिले, तो 'Export PDF' से उसे save या print कर लीजिए।[^2]\n- नतीजे में bank के नाम पर click करके उस bank की दावा-प्रक्रिया पढ़िए।[^2]\n- फिर KYC के काग़ज़ लेकर उसी bank की किसी भी शाखा में जाइए।[^6]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
+      "body": "## मतलब\n\nRBI के मुताबिक UDGAM एक online portal है, जिसे RBI ने बनाया है। यहाँ आप कई banks की unclaimed deposits और खाते एक ही जगह खोज सकते हैं। इसका पूरा नाम Unclaimed Deposits – Gateway to Access inforMation है।[^3]\n\nRBI के Governor ने इसे 17 अगस्त 2023 को शुरू किया।[^3] Portal पर सिर्फ़ वही खाते और जमा खोजे जा सकते हैं, जो 10 साल या उससे ज़्यादा समय से चलाए नहीं गए या जिनका दावा नहीं हुआ, और जिनकी रकम RBI के Depositor Education and Awareness (DEA) Fund में जा चुकी है।[^2][^5]\n\n## इसका मतलब आपके लिए क्या है | आपके लिए\n\n- **एक जगह, कई bank:** एक खोज में एक ही श्रेणी के एक या ज़्यादा बैंक चुन सकते हैं।[^2]\n- **रकम portal से नहीं मिलती:** UDGAM सिर्फ़ खोजने की सुविधा और हर bank की दावा-प्रक्रिया की जानकारी देता है। दावा सिर्फ़ उसी bank से किया जा सकता है।[^1]\n- **पहचान का number न हो, तब भी:** PAN जैसी कोई पहचान न हो, तो State/UT चुनकर खाताधारक का पता डालें।[^1][^2]\n- **हिंदी में भी:** portal पर हिंदी या English चुनी जा सकती है।[^5]\n- **खोज की सीमा:** एक user दिन में ज़्यादा से ज़्यादा 10 बार login कर सकता है, और हर login में ज़्यादा से ज़्यादा 10 बार खोज सकता है।[^2]\n\n## UDGAM पर खोज कैसे होती है | कैसे चलता है\n\n::flow\n\n- **पंजीकरण ज़रूरी नहीं है।** चाहें तो मोबाइल नंबर, पहला और आख़िरी नाम लिखें, पासवर्ड बनाएँ और कैप्चा भरें। Disclaimer, Privacy Policy और घोषणा पर सहमति दें। मोबाइल पर आया OTP 60 सेकंड के भीतर डालें।[^2]\n- **लॉग इन:** भारतीय मोबाइल नंबर और कैप्चा भरें। फिर OTP से सीधे लॉग इन कर सकते हैं। चाहें तो पंजीकरण के बाद पासवर्ड और मोबाइल OTP से लॉग इन करें।[^1][^2]\n- **खोज:** खाताधारक का नाम वैसा डालना होता है, जैसा bank के record में है। ‘Select Bank’ में पहले बैंक की श्रेणी (सरकारी, निजी, विदेशी, ग्रामीण या सहकारी) चुनें, फिर उसी श्रेणी के एक या ज़्यादा बैंक चुनें। ‘All’ से उसी श्रेणी के सभी बैंक चुन सकते हैं। ‘Confirm’ दबाएँ। दूसरी श्रेणी के लिए अलग खोज करें।[^2]\n- **साथ में:** पते से खोजने के लिए राज्य या केंद्रशासित प्रदेश (State/UT) चुनें और पता लिखें। या PAN, ड्राइविंग लाइसेंस नंबर, वोटर आईडी नंबर, पासपोर्ट नंबर और जन्मतिथि में से कम से कम एक जानकारी दें।[^1][^2]\n- **नतीजा:** खाताधारक का नाम, पता (PIN code के बिना), bank का नाम और UDRN दिखता है। Bank के नाम पर click करने से उस bank का वह webpage खुलता है, जहाँ दावा करने या जमा चालू कराने का तरीक़ा लिखा है।[^2]\n\n## Portal पर कौन-से bank हैं | कौन-से bank\n\n- **शुरुआत:** 17 अगस्त 2023 को 7 banks की जमा खोजी जा सकती थीं।[^3]\n- **28 सितंबर 2023 से:** 30 बैंकों की जमा खोजी जा सकती थीं। RBI के मुताबिक सितंबर 2023 में इन 30 बैंकों का हिस्सा रकम के हिसाब से DEA Fund की लावारिस जमा का लगभग 90% था।[^4]\n- **UDGAM 2.0:** 1 जनवरी 2027 से UDGAM 2.0 पर 40 बैंकों की लावारिस जमा खोज सकते हैं।[^7][^5] [40 बैंकों की सूची और खोजने का तरीका](/p/udgam-2-40-bank-lavaris-jama-january-2027/) पढ़ें।\n- **सरकारी (12):** Bank of Baroda, Bank of India, Bank of Maharashtra, Canara Bank, Central Bank of India, Indian Bank, Indian Overseas Bank, Punjab National Bank, Punjab and Sind Bank, State Bank of India, UCO Bank, Union Bank of India।[^5]\n- **निजी (16):** Axis Bank, CSB Bank, City Union Bank, Dhanlaxmi Bank, Federal Bank, HDFC Bank, ICICI Bank, IDBI Bank, IndusInd Bank, Karnataka Bank, Kotak Mahindra Bank, RBL Bank, South Indian Bank, Tamilnad Mercantile Bank, Jammu & Kashmir Bank, Karur Vysya Bank।[^5]\n- **विदेशी (4):** Citi Bank, DBS Bank, HSBC (Hong Kong and Shanghai Banking Corporation), Standard Chartered Bank।[^5]\n- **ग्रामीण (5):** Chhattisgarh Rajya Gramin Bank, Karnataka Grameena Bank, Kerala Gramin Bank, Maharashtra Gramin Bank, Telangana Grameena Bank।[^5]\n- **सहकारी (3):** Abhyudaya Co-operative Bank, Kerala State Co-operative Bank, Saraswat Cooperative Bank।[^5]\n- **11 अक्टूबर 2026 की सूची से तुलना:** ये दस बैंक उस दिन देखी गई 30 बैंकों की सूची में नहीं थे — Abhyudaya Co-operative Bank, CSB Bank, Chhattisgarh Rajya Gramin Bank, City Union Bank, Karnataka Grameena Bank, Kerala Gramin Bank, Kerala State Co-operative Bank, Maharashtra Gramin Bank, RBL Bank, Telangana Grameena Bank।[^5]\n\n## आम ग़लतफ़हमी | ग़लतफ़हमी\n\n::myths\n\n## आपका अधिकार\n\n> Unclaimed deposit का दावा उसी bank से किया जा सकता है।[^1] Inoperative खाता चालू कराने पर bank कोई charge नहीं ले सकता।[^6]\n\n- **किसी भी शाखा में KYC:** खाता या जमा चालू कराने के लिए KYC update की सुविधा bank को अपनी सभी शाखाओं में देनी है, home branch के अलावा भी।[^6]\n- **3 working दिन:** पूरा आवेदन मिलने के 3 working दिन के भीतर bank को चालू कराने की अर्ज़ी निपटानी है।[^6]\n- **खाताधारक न रहे हों:** उसका Nominee या क़ानूनी वारिस रकम का दावा कर सकता है।[^6]\n- **Bank की अपनी सूची:** हर bank को DEA Fund में भेजी गई unclaimed deposits की सूची अपनी website पर भी रखनी है, खोजने की सुविधा के साथ।[^6]\n\n## अभी क्या करें\n\n- Portal (udgam.rbi.org.in) पर भारतीय मोबाइल नंबर और कैप्चा भरकर OTP से सीधे लॉग इन कीजिए।[^1][^2]\n- खाताधारक का नाम वैसा ही डालिए, जैसा bank के record में है।[^2]\n- जन्मतिथि के साथ एक और पहचान देने पर सही नतीजा मिलने की संभावना बढ़ती है।[^2]\n- नतीजा मिले, तो उसे PDF में डाउनलोड कर लीजिए।[^2]\n- नतीजे में bank के नाम पर click करके उस bank की दावा-प्रक्रिया पढ़िए।[^2]\n- फिर KYC के काग़ज़ लेकर उसी bank की किसी भी शाखा में जाइए।[^6]\n\n## सवाल-जवाब\n\n::faq\n\n## जुड़े शब्द | -\n\n::related"
     },
     {
       "id": "legal-heir",
