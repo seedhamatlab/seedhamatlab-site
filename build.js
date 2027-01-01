@@ -317,7 +317,7 @@ const catColor = (c) => (CATS[c] ? `var(${CATS[c].v})` : "var(--ink-3)");
 
 const CSS = `
 :root{
-  --paper:#EDEFE9;--surface:#FBFBF7;--ink:#15202B;--ink-2:#4B5762;--ink-3:#77828B;
+  --paper:#EDEFE9;--surface:#FBFBF7;--ink:#15202B;--ink-2:#4B5762;--ink-3:#5D6973;
   --line:#D4D8CE;--line-soft:#E2E5DC;--stamp:#A62D1F;--verify:#0E5E57;
   --c-scam:#A62D1F;--c-bank:#1F4FA6;--c-consumer:#8A5514;--c-insurance:#5B3E8C;--c-epfo:#0E5E57;--c-invest:#7A3B69;--c-editorial:#4A4F57;--c-staff:#1F4FA6;--c-world:#2F5D3A;
   --accent:#0E5E57;--accent-soft:#E7F1EF;
@@ -354,6 +354,7 @@ button{font:inherit;color:inherit}
 .menu-toggle,.site-search button{min-height:44px}
 .site-search{display:flex;gap:8px;margin:0 0 12px;max-width:520px}
 .site-search input{flex:1;min-width:0;padding:8px 12px;border:1px solid #76828D;border-radius:8px;font:inherit;color:var(--ink);background:var(--surface)}
+.site-search input::placeholder{color:var(--ink-3);opacity:1}
 .site-search button{padding:6px 12px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:var(--band);cursor:pointer}
 .topband :focus-visible{outline-color:var(--gold)}
 .site-search .skip:focus{color:var(--ink)}
@@ -440,7 +441,7 @@ button{font:inherit;color:inherit}
 .pyq a.tl:hover,.pyq a.tl:focus-visible{background:#EEF1FB;border-bottom-color:#1F4FA6}
 /* ---- Shabdkosh: menu ke bahar patti + homepage box + SM mascot ---- */
 .koshbar{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px 10px 10px;border:1px solid rgba(233,185,73,.55);border-radius:14px;background:linear-gradient(100deg,rgba(233,185,73,.16),rgba(233,185,73,.05));text-decoration:none;color:var(--on-dark)}
-.koshbar:hover,.koshbar:focus-visible{border-color:var(--gold);background:linear-gradient(100deg,rgba(233,185,73,.26),rgba(233,185,73,.08))}
+.koshbar:hover,.koshbar:focus-visible{border-color:var(--gold);background:linear-gradient(100deg,rgba(233,185,73,.22),rgba(233,185,73,.08))}
 .koshbar .kb-ic{flex:none;display:grid;place-items:center;width:46px;height:40px;border-radius:10px;background:#000}
 .koshbar .kb-ic img{display:block;width:40px;height:auto}
 .koshbar .kb-t{flex:1;min-width:0;line-height:1.3}
@@ -515,7 +516,7 @@ button{font:inherit;color:inherit}
 .herosearch:focus-within{border-color:rgba(233,185,73,.6)}
 .herosearch svg{flex:none;opacity:.5}
 .herosearch input{flex:1;min-width:0;border:0;background:transparent;color:var(--on-dark);font:inherit;font-size:15.5px;outline:none;padding:0}
-.herosearch input::placeholder{color:#76828D}
+.herosearch input::placeholder{color:var(--on-dark-2);opacity:1}
 .herosearch .go{flex:none;background:var(--gold);color:var(--gold-ink);border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:var(--sans)}
 .herosearch .go:hover{filter:brightness(1.07)}
 .popular{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
@@ -659,17 +660,18 @@ article h1{font-family:var(--serif);font-weight:400;font-size:clamp(25px,6.4vw,3
 .footband .wrap{padding-block:0 40px}
 footer{padding-top:38px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}
-footer h4{font-family:var(--sans);font-size:10px;letter-spacing:0;text-transform:uppercase;color:var(--gold);margin:0 0 9px;font-weight:500}
+footer h2{font-family:var(--sans);font-size:10px;letter-spacing:0;text-transform:uppercase;color:var(--gold);margin:0 0 9px;font-weight:500}
 footer p{margin:0;font-size:14px;color:var(--on-dark-2);line-height:1.66}
 footer a{min-height:44px;min-width:44px}
 .links{display:flex;flex-direction:column;gap:6px}
 .links a{font-size:14px;color:var(--on-dark);text-decoration:none;display:flex;gap:8px;align-items:baseline}
+footer .links a{align-items:center}
 .links a:hover{text-decoration:underline;text-underline-offset:3px}
 .hublinks .links a{color:var(--verify);text-decoration:underline;text-underline-offset:3px}
 .links .handle{font-family:var(--mono);font-size:12px;color:var(--on-dark-2)}
 .footer-about .handle,.footer-hotline .handle{font-family:var(--sans)}
 .footer-mobile{display:none}
-.footer-social{display:contents}
+.footer-social,.footer-about nav{display:contents}
 .fine{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:var(--on-dark-2)}
 .copyright{display:flex;align-items:center;gap:9px;margin-top:17px;color:var(--on-dark-2);font-size:12px}
 .copyright img{border-radius:50%;width:27px;height:27px}
@@ -677,7 +679,7 @@ footer a{min-height:44px;min-width:44px}
 .topband{overflow:hidden}
 .arthero{position:relative;isolation:isolate;border-top:1px solid rgba(255,255,255,.08);padding:2px 0 26px}
 .arthero:after{content:"";position:absolute;right:-78px;top:-64px;width:230px;height:230px;border-radius:50%;border:26px solid rgba(255,255,255,.045);z-index:-1;pointer-events:none}
-.arthero .crumbs{color:#76828D;margin:14px 0 13px}
+.arthero .crumbs{color:var(--on-dark-2);margin:14px 0 13px}
 .arthero .crumbs a{color:var(--on-dark-2)}
 .kindrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .kind{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:0;color:var(--gold);border:1px solid rgba(233,185,73,.55);border-radius:999px;padding:3px 11px}
@@ -777,7 +779,7 @@ sup.ref a{color:var(--verify);text-decoration:none}
 .azbar{display:flex;flex-wrap:wrap;gap:5px;margin:20px 0 4px}
 .azbar a,.azbar span{display:grid;place-items:center;min-width:31px;height:31px;border-radius:8px;font-family:var(--mono);font-size:13px;text-decoration:none}
 .azbar a{background:var(--accent);color:#fff;font-weight:500}
-.azbar span{background:var(--surface);color:var(--line);border:1px solid var(--line-soft)}
+.azbar span{background:var(--surface);color:var(--ink-3);border:1px solid var(--line-soft)}
 .azcount{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin:10px 0 0}
 .azletter{font-family:var(--sans);font-weight:800;font-size:22px;line-height:1;color:var(--accent);margin:22px 0 0;padding-bottom:7px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
 .azgroup .termlist{margin:12px 0 4px}
@@ -833,7 +835,7 @@ sup.ref a{color:var(--verify);text-decoration:none}
   .footband .wrap{padding-bottom:8px}
   footer{padding-top:8px}
   .fgrid{grid-template-columns:minmax(0,1fr);gap:6px}
-  footer h4{margin-bottom:3px}
+  footer h2{margin-bottom:3px}
   footer p,.links a{font-size:13px;line-height:1.4}
   .footer-about .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
   .footer-about .links a{flex-wrap:wrap;align-content:center;gap:0 8px;overflow-wrap:anywhere}
@@ -844,7 +846,7 @@ sup.ref a{color:var(--verify);text-decoration:none}
   .footer-mobile{display:inline}
   .footer-hotline{display:none}
   .footer-numbers,.footer-numbers .links{display:flex;flex-wrap:wrap;align-items:center;flex-direction:row;gap:4px}
-  .footer-numbers h4{margin:0}
+  .footer-numbers h2{margin:0}
   .fine{margin-top:6px;padding-top:6px}
   .copyright{margin-top:4px}
   .copyright img{width:20px;height:20px}
@@ -973,7 +975,6 @@ ${home ? "" : '<div class="wrap">'}
 
 function foot(home = false, lang = "hi") {
   const en = lang === "en";
-  const heading = home ? "h2" : "h4";
   const wa = SITE.whatsapp
     ? `<a href="${esc(SITE.whatsapp)}" target="_blank" rel="noopener">WhatsApp <span class="handle">Seedha Matlab</span></a>`
     : "";
@@ -990,11 +991,11 @@ ${home ? "" : "</div>"}
 <footer id="contact">
   <div class="fgrid">
     <div>
-      <${heading}>What This Desk Is</${heading}>
+      <h2>What This Desk Is</h2>
       <p>${en ? "Rules and warnings in plain language, with a link to the official source in every article." : `नियम और चेतावनियाँ सीधी भाषा में — बिना डर बेचे, बिना वायरल किए। हर पोस्ट के नीचे सरकारी स्रोत का लिंक रहता है ताकि आप खुद जाँच सकें।`}</p>
     </div>
     <div class="footer-contacts">
-      <${heading}>Find Us</${heading}>
+      <h2>Find Us</h2>
       <div class="links">
         <a href="mailto:${esc(SITE.email)}"><span class="footer-label">Contact </span><span class="handle">${esc(SITE.email)}</span></a>
         <a href="${esc(SITE.url)}/"><span class="footer-label">Website </span><span class="handle">seedhamatlab.com</span></a>
@@ -1008,7 +1009,7 @@ ${home ? "" : "</div>"}
       </div>
     </div>
     <div class="footer-about">
-      <${heading}>About This Desk</${heading}>
+      <h2>About This Desk</h2>
       <div class="links">
         <a href="/scam-safety/">Suspicious Messages &amp; Scams</a>
         <a href="/paise-ke-adhikar/">Your Money Rights</a>
@@ -1019,8 +1020,10 @@ ${home ? "" : "</div>"}
         ${TERM_LINKS.re ? `<a href="/shabdkosh/">Money Shabdkosh</a>` : ""}
         <a href="/about/">About Us</a>
         <a href="/source-policy/">Source Policy</a>
-        ${trustPageLink(HOW_WE_VERIFY)}
-        ${trustPageLink(CORRECTIONS)}
+        <nav aria-label="Verification and Corrections">
+          ${trustPageLink(HOW_WE_VERIFY)}
+          ${trustPageLink(CORRECTIONS)}
+        </nav>
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/disclaimer/">Disclaimer</a>
@@ -1028,7 +1031,7 @@ ${home ? "" : "</div>"}
       </div>
     </div>
     <div class="footer-numbers">
-      <${heading}>Important Numbers</${heading}>
+      <h2>Important Numbers</h2>
       <div class="links">
         <a href="${HELP_URLS.cyber}" target="_blank" rel="noopener"><span class="footer-label">Cyber Fraud </span><span class="handle">1930</span></a>
         <span class="footer-mobile" aria-hidden="true">·</span>
@@ -3172,7 +3175,6 @@ const PRIVACY = {
 ### पढ़ने की गिनती — दो सेवाएँ
 
 1. Cloudflare Web Analytics — इससे कुल visits, कौन-सा पन्ना कितनी बार खुला, पन्ना खुलने की गति, देश, device, browser और पाठक किस साइट से आए, इसका कुल हिसाब मिलता है। Cloudflare के अनुसार उसकी यह सेवा पाठकों की पहचान के लिए **cookie इस्तेमाल नहीं करती**। हमें इससे यह नहीं दिखता कि आप कौन हैं। [Cloudflare की Privacy Policy](https://www.cloudflare.com/privacypolicy/)
-
 2. Google Analytics 4 (GA4) — 22 दिसंबर 2026 से। इससे मोटे तौर पर पता चलता है कि कितने पाठक दोबारा लौटे, किस पन्ने पर कितनी देर रुके और किस रास्ते (Google, Bing, WhatsApp, सीधे) से आए। इसके लिए GA4 आपके browser में _ga और _ga_<ID> नाम की cookie रख सकता है। Google के अनुसार इनकी default अवधि 2 साल है; browser की अपनी सीमा से यह कम भी हो सकती है। इन्हें आप कभी भी मिटा सकते हैं।
 - क्या जाता है: खोले गए पन्ने का नाम और पता (URL), समय, cookie वाली पहचान संख्या, पन्ने पर बिताया अंदाज़न समय, scroll, बाहर के link पर click और उस link का पता, form शुरू या submit करने की सूचना (इसमें form या button का नाम और form का पता भी हो सकता है), अंदाज़न शहर/देश, भाषा, device, screen, browser और आने का रास्ता। अंदाज़न शहर/देश निकालने के लिए IP पता इस्तेमाल होता है, पर Google के अनुसार GA4 उसे न दर्ज करता है, न रखता है।
 - क्या नहीं भेजते: हम आपका नाम, email, फ़ोन नंबर या Search box और Calculator में लिखी बात GA4 को जानबूझकर नहीं भेजते। जिस पन्ने के पते (URL) में search का शब्द हो (q, s, search, query या keyword), उस पर GA4 को चलने से रोका गया है। फिर भी Search box या Calculator में निजी जानकारी मत लिखिए।
@@ -3204,7 +3206,7 @@ const PRIVACY = {
 
 ## भारतीय कानून
 
-डिजिटल वैयक्तिक डेटा संरक्षण अधिनियम, 2023 और DPDP Rules, 2025 के प्रावधान अलग-अलग चरणों में लागू हो रहे हैं। हम लागू नियमों का पालन करने और पाठकों की जानकारी सुरक्षित रखने का प्रयास करते हैं। निजता से जुड़ा सवाल, शिकायत या अपनी जानकारी हटाने का अनुरोध hello@seedhamatlab.com पर भेजिए।
+डिजिटल वैयक्तिक डेटा संरक्षण अधिनियम, 2023 और DPDP Rules, 2025 के प्रावधान अलग-अलग चरणों में लागू हो रहे हैं। हम लागू नियमों का पालन करने और पाठकों की जानकारी सुरक्षित रखने का प्रयास करते हैं। निजता से जुड़ा सवाल, शिकायत या अपनी जानकारी हटाने का अनुरोध ${SITE.email} पर भेजिए।
 
 ## आगे अगर कुछ बदले
 

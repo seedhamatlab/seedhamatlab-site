@@ -181,7 +181,7 @@ const sources = {
   emi: `<p>नियम: ${rbiDirections}, पैरा 348(3) — APR और Equated Periodic Instalment वाले repayment schedule का उदाहरण।</p>
   <p>गणित का आधार: Annuity सूत्र — ${annuities}।</p>`,
   'loan-prepayment': `<p>EMI के गणित का आधार — ${annuities}।</p>`,
-  fd: `<p>आधार: गणित का मानक चक्रवृद्धि सूत्र A = P(1 + r/n)^(nt) — ${compoundInterest}; किसी सरकारी circular का सूत्र नहीं। ${bankNote}</p>`,
+  fd: `<p>आधार: गणित का मानक चक्रवृद्धि सूत्र A = P(1 + r/n)^(nt) — ${compoundInterest}; किसी सरकारी circular का सूत्र नहीं। इस सूत्र में n बताता है कि एक साल में कितनी बार ब्याज जुड़ता है। ऊपर के Maturity वाले सूत्र में n महीनों की कुल संख्या है। ${bankNote}</p>`,
   rd: `<p>${annuityBasis} ${bankNote}</p>`,
   sip: `<p>${annuityBasis} SIP में return तय नहीं होता; असली रकम Fund की NAV और हर किस्त की तारीख पर निर्भर करती है, इसलिए अपने Fund statement से मिलाइए।</p>`,
   interest: `<p>आधार: साधारण ब्याज — ${simpleInterest}। चक्रवृद्धि ब्याज — ${compoundInterest}। किसी सरकारी circular का सूत्र नहीं। ${bankNote}</p>`
@@ -387,7 +387,8 @@ function calculator(id, terms) {
     ${prepay ? `<p class="cfine">बचत बिना round किए निकाली गई है। रकम नज़दीकी रुपये में दिखाई गई है, इसलिए दोनों ब्याज का अंतर बचत से ₹1 अलग दिख सकता है।</p>
     <p class="cfine">यह अनुमान है। बैंक EMI घटाने का विकल्प भी दे सकता है। तब बचत अलग होगी।</p>
     <p class="cfine">Prepayment पर शुल्क लगता है या नहीं, अपने लोन के कागज़ और बैंक से पक्का करें।</p>` : `
-    <p class="cfine">सभी रकम नज़दीकी रुपये तक round की जाती है, इसलिए मूलधन + ब्याज का जोड़ कभी-कभी ₹1 अलग दिख सकता है।</p>
+    <p class="cfine">सभी रकम नज़दीकी रुपये तक round की जाती है, इसलिए मूलधन + ब्याज का जोड़ कभी-कभी ₹1 अलग दिख सकता है।</p>${id === 'emi' ? `
+    <p class="cfine">यह हिसाब एक ही ब्याज दर और बराबर किस्तें मानकर किया गया है। रकम को नज़दीकी रुपये तक round करने से EMI × महीनों की संख्या और Total payment में अंतर हो सकता है।</p>` : ''}
     <p class="cfine">यह अनुमान है। Bank या Fund का असली हिसाब अलग हो सकता है।</p>`}
   </form>
   <div class="prose"><h2>हिसाब कैसे होता है?</h2>
