@@ -5,6 +5,7 @@ root=Path(__file__).parent
 posts=json.loads((root/'data/posts.json').read_text())['posts']
 # DejaVu me Devanagari nahi hai — isliye har post ka Latin/Hinglish copy yahan.
 COPY={
+'udgam-2-40-bank-lavaris-jama-january-2027':('UDGAM 2.0','Search across 40 banks'),
 'rbi-10-20-100-rupaye-note-january-2027':('Rs 10, 20 and 100','Old notes stay valid'),
 'beema-grahak-sudhaar-prastav-irdai-january-2027':('IRDAI proposals','Policies, claims and complaints'),
 'stand-up-india-january-2027':('Stand-Up India','Jan 2027 launch proposed'),

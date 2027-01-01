@@ -46,6 +46,7 @@ const CATS = {
 const SEV = { alert: "Alert", right: "Your Rights", info: "Info" };
 // Small, article-specific decision cards. These are typographic illustrations, not evidence.
 const CARDS = {
+  "udgam-2-40-bank-lavaris-jama-january-2027": { label: "RBI", icon: "₹", headline: "UDGAM पर अब 40 बैंकों की लावारिस जमा खोजें", points: ["पुरानी पासबुक पर बैंक का नाम देखें", "udgam.rbi.org.in पर जमा खोजें", "रकम का दावा उसी बैंक से करें"] },
   "rbi-10-20-100-rupaye-note-january-2027": { label: "RBI", icon: "₹", headline: "₹10, ₹20 और ₹100 के पुराने नोट चलते रहेंगे", points: ["तीनों नोटों का डिज़ाइन वही रहेगा", "₹10 और ₹20 का काग़ज़ थोड़ा मोटा होगा", "₹100 पर वार्निश की हल्की चमक दिखेगी"] },
   "beema-grahak-sudhaar-prastav-irdai-january-2027": { label: "IRDAI", icon: "₹", headline: "बीमा ग्राहकों के लिए तीन प्रमुख प्रस्ताव", points: ["पॉलिसी की शर्तें सरल भाषा में", "ख़ारिज क्लेम की समीक्षा समिति करे", "बीमा भरोसा पर कई भाषाओं में शिकायत"] },
   "stand-up-india-january-2027": { label: "स्टैंड-अप इंडिया", icon: "₹", headline: "जनवरी 2027 में शुरुआत प्रस्तावित", points: ["नया उद्यम शुरू करने के लिए कर्ज़", "₹10 लाख से ज़्यादा और ₹1 करोड़ तक", "आवेदन की तारीख़ नहीं बताई गई"] },
