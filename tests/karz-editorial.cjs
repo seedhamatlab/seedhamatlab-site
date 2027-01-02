@@ -1,0 +1,38 @@
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const { calculate } = require('../tools.cjs');
+const id = 'karz-badhat-aur-grahak-ki-dar-january-2027';
+const posts = require('../data/posts.json').posts.filter(p => p.id === id);
+assert.equal(posts.length, 1);
+const [p] = posts;
+assert.deepEqual([p.cat, p.date, p.verified], ['editorial', '2027-01-02', '2027-01-02']);
+for (const field of ['khabar', 'author']) assert(!Object.hasOwn(p, field));
+const words = p.body.trim().split(/\s+/).length;
+assert(words >= 450 && words <= 650);
+assert(p.body.startsWith('> यह संपादकीय है।'));
+assert.deepEqual(p.sources.map(s => s.issued),
+  ['2026-12-31', '2026-12-31', '2025-11-28', '2026-12-08', '2026-12-08']);
+assert(p.sources.every(s => !Object.hasOwn(s, 'main')));
+assert.match(p.sources[2].label, /Updated as on January 1, 2027/);
+assert.deepEqual([...new Set([...p.body.matchAll(/\[\^(\d+)\]/g)].map(m => Number(m[1])))], [1, 2, 3, 4, 5]);
+for (const field of ['title', 'summary', 'seoTitle', 'one']) assert.match(p[field], /मंज़ूरी पत्र में भी/);
+assert.match(p.body, /भारित औसत ब्याज दर 8\.54%/);
+assert.match(p.body, /1 अक्टूबर 2024.*खुदरा.*MSME.*मियादी.*क्रेडिट कार्ड.*\[\^3\]/);
+assert.match(p.body, /मद 7.*0\.25 प्रतिशत अंक.*EPI.*किस्तों की संख्या/);
+assert.match(p.body, /1 जनवरी 2024.*349\(1\).*मंज़ूरी.*किस्त, अवधि.*\[\^3\][\s\S]*8 दिसंबर 2026/);
+assert.match(p.body, /मंज़ूरी पत्र में, और साथ में KFS या मुख्य नियम और शर्तों के दस्तावेज़ \(MITC\) में, बेंचमार्क.*रीसेट.*स्प्रेड.*\[\^5\]/);
+assert.match(p.sources[4].used[0].c, /मंज़ूरी पत्र में, और साथ में KFS या MITC में, बेंचमार्क/);
+assert.match(p.body, /## हमारी राय[\s\S]*प्रावधान पहले से है.*बदलाव में हमें किस्त पर असर बताने की बात नहीं मिली/);
+assert.match(p.body, /## आप क्या करें\n\n- .*Floating rate.*मद 7.*0\.25 प्रतिशत अंक.*EPI.*किस्तों की संख्या.*खाली.*KFS न मिला.*लिखित/);
+assert.match(p.body, /दूसरी तरफ़ की दलील/);
+assert.match(p.body, /29 दिसंबर 2026 बीत चुकी है। लागू होने की प्रस्तावित तारीख़ 1 अप्रैल 2027/);
+assert(p.body.includes('](/tools/emi/)'));
+const [before, after] = [8, 8.25].map(rate => calculate('emi', 3000000, rate, 240).emi);
+for (const amount of [before, after, after - before])
+  assert(p.body.includes('₹' + Math.round(amount).toLocaleString('en-IN')));
+const { key, alt } = require('../data/home-photo-map.json').posts[id];
+assert.equal(key, 'karz-samjhauta');
+assert(alt.trim());
+const photo = require('../data/home-photos.json')[key];
+assert.equal(createHash('sha256').update(photo.b64, 'base64').digest('hex'), photo.sha256);
+console.log('Editorial OK, words:', words);
