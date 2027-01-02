@@ -1410,8 +1410,8 @@
     },
     {
       "id": "msf",
-      "seoTitle": "MSF (Marginal Standing Facility) का मतलब — RBI से रातभर का उधार",
-      "seoDesc": "MSF, RBI की सुविधा है जिससे पात्र बैंक रातभर के लिए उधार ले सकते हैं। इसकी ब्याज दर LAF रेपो दर से ऊपर रहती है। आम लोग इस सुविधा से उधार नहीं ले सकते।",
+      "seoTitle": "MSF meaning in Hindi — Marginal Standing Facility क्या है?",
+      "seoDesc": "MSF के ज़रिए पात्र बैंक RBI से रातभर के लिए उधार ले सकते हैं। जानें कि इसमें ज़रूरी SLR का कितना हिस्सा इस्तेमाल हो सकता है और MSF की ब्याज दर क्या है।",
       "term": "MSF",
       "aliases": [
         "Marginal Standing Facility",
@@ -1436,7 +1436,7 @@
           "t": "RBI CRR/SLR Directions का स्रोत 27 नवंबर 2026 वाले संस्करण से मिलाया।"
         }
       ],
-      "one": "MSF का पूरा नाम Marginal Standing Facility है। RBI के मुताबिक यह वह सुविधा है, जिसमें पात्र bank RBI से रातभर (overnight) के लिए पैसा उधार ले सकते हैं, अपनी ज़रूरी SLR holding में से भी, एक तय सीमा तक। इसकी ब्याज दर, यानी MSF rate, LAF repo rate से ऊपर रहती है; 4 दिसंबर 2026 से यह 6.25% है।",
+      "one": "MSF (Marginal Standing Facility) पात्र बैंकों को RBI से रातभर (overnight) के लिए उधार लेने की सुविधा है। इसके लिए बैंक अपनी ज़रूरी SLR का भी एक तय सीमा तक इस्तेमाल कर सकते हैं। MSF की ब्याज दर LAF रेपो दर से ऊपर रहती है। 4 दिसंबर 2026 से यह 6.25% है।",
       "facts": [
         {
           "k": "MSF rate",
